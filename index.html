@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NSC Maths Wizard</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Splash -->
+  <div id="splash" aria-label="Loading">
+    <div class="splashWrap">
+      <div class="splashTop">
+        <div class="brandMini">
+          <div class="sankofaMark" aria-hidden="true"></div>
+          <div>
+            <h2 class="splashTitle">Sankofa Maths • Wizard</h2>
+            <p class="splashSub" id="splashLine">Preparing calm, correct steps…</p>
+          </div>
+        </div>
+        <div class="chip">Loading: <b id="splashSeconds">3s</b></div>
+      </div>
+
+      <div class="mathStream" aria-hidden="true">
+        <div class="streamRow">
+          <span>Domain</span><span>•</span><span>One Log</span><span>•</span><span>Exponent Form</span><span>•</span><span>Solve</span><span>•</span><span>Check</span>
+        </div>
+      </div>
+
+      <div class="bar"><div class="barFill"></div></div>
+
+      <div class="splashFooter">
+        <div class="tiny"><b>Sankofa:</b> go back, fix the method, move forward stronger.</div>
+        <div class="spinner" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1 id="pageTitle">NSC Wizard</h1>
+          <div class="sub" id="pageSub">Local build • Organogram • Cycles • Badges</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span class="chip">Student: <b id="studentLabel">—</b></span>
+        <span class="chip">View: <b id="viewLabel">Organogram</b></span>
+        <span class="chip">Mode: <b id="modeLabel">Student</b></span>
+        <span class="chip">Input: <b id="inputLabel">—</b></span>
+
+        <button class="btn" id="navOrgBtn" type="button">Organogram</button>
+        <button class="btn" id="navCycleBtn" type="button">Cycle</button>
+        <button class="btn" id="navPackBtn" type="button">Pack</button>
+
+        <button class="btn" id="toggleInputBtn" type="button">Tap/Drag</button>
+        <button class="btn" id="toggleModeBtn" type="button">Lecturer</button>
+        <button class="btn" id="exportBtn" type="button">Export</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <!-- Controls -->
+      <section class="panel">
+        <div class="grid2">
+          <div class="mini">
+            <label>Student</label>
+            <select title="sel_student" id="studentSelect"></select>
+            <div class="hint mono">Tip: use URL like <span class="kbd">?student=rorisang</span></div>
+          </div>
+
+          <div class="mini">
+            <label>Cycle</label>
+            <select title="sel_cycle" id="cycleSelect"></select>
+            <div class="hint mono">Tip: use URL like <span class="kbd">?cycle=cycle_demo_v1</span></div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <span class="chip">Pack: <b id="packLabel">—</b></span>
+          <span class="chip">Cycle: <b id="cycleLabel">—</b></span>
+          <span class="chip">Readiness: <b id="readinessLabel">—</b></span>
+          <span class="chip">Streak: <b id="streakLabel">--</b></span>
+          <span class="chip">Patterns: <b id="patternLabel">—</b></span>
+        </div>
+
+        <div class="hint" id="globalHint"></div>
+      </section>
+
+      <!-- Student Feedback panel -->
+      <section class="hero" id="feedback">
+        <h2 id="feedbackTitle">—</h2>
+        <p id="feedbackIntro">—</p>
+        <div class="callout" id="didRightBox"></div>
+        <div class="rulebox" id="hesitatedBox"></div>
+        <div class="callout" id="whyBox"></div>
+        <div class="anchorRow">
+          <a class="btn" href="#org">See the organogram</a>
+          <a class="btn" href="#wizard">Start practice</a>
+          <a class="btn" href="#cbt">CBT</a>
+        </div>
+        <div class="hint mono" id="mantraLine"></div>
+      </section>
+
+      <!-- ORGANOGRAM VIEW -->
+      <section class="wizard" id="org">
+        <div class="wizTop">
+          <div>
+            <h3 style="margin:0 0 6px;">Organogram • Algebra is the spine</h3>
+            <div class="mono">Tap a node to open its pack. Badges show readiness.</div>
+          </div>
+          <div class="meter">
+            <span class="tag">Accuracy</span>
+            <span class="tag">Stability</span>
+            <span class="tag">Confidence</span>
+          </div>
+        </div>
+
+        <div class="tree" id="tree"></div>
+      </section>
+
+      <!-- CYCLE VIEW -->
+      <section class="wizard hidden" id="cycle">
+        <div class="wizTop">
+          <div>
+            <h3 style="margin:0 0 6px;">Cycle • Playlist route</h3>
+            <div class="mono">This is your exam-ready pipeline: packs → patterns → next cycle.</div>
+          </div>
+        </div>
+
+        <div class="cycleGrid" id="cycleGrid"></div>
+
+        <div class="row">
+          <button class="btn" id="createCycleBtn" type="button">Create next cycle</button>
+        </div>
+        <div class="callout" id="nextCycleBox" style="margin-top:12px;"></div>
+
+        <div class="callout" id="cycleAdvice" style="margin-top:12px;"></div>
+      </section>
+
+      <!-- PACK VIEW (Wizard) -->
+      <section class="wizard hidden" id="pack">
+        <div class="wizTop">
+          <div>
+            <h3 id="wizardTitle" style="margin:0 0 6px;">Pack Practice</h3>
+            <div class="mono" id="wizardSub">Build step order → check → reflect → repeat</div>
+          </div>
+          <div class="stepbar" id="stepbar"></div>
+        </div>
+
+        <div class="problem" id="problem"></div>
+        <div class="hint" id="domainHint"></div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div class="mini">
+            <label for="confBefore">Confidence BEFORE (0–10)</label>
+            <input id="confBefore" type="range" min="0" max="10" step="1" />
+            <div class="mono">Selected: <span id="confBeforeVal">—</span>/10</div>
+          </div>
+          <div class="mini">
+            <label for="confAfter">Confidence AFTER (0–10)</label>
+            <input id="confAfter" type="range" min="0" max="10" step="1" />
+            <div class="mono">Selected: <span id="confAfterVal">—</span>/10</div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div class="mini">
+            <div class="mono">Badges (this pack)</div>
+            <div class="badgeRow" id="packBadges"></div>
+            <div class="hint" id="inputHint"></div>
+          </div>
+          <div class="mini">
+            <div class="mono">Most common pattern</div>
+            <div class="big" id="packPattern">—</div>
+            <div class="hint mono">We fix patterns, not personalities.</div>
+          </div>
+        </div>
+
+        <div class="zones">
+          <div class="zone">
+            <h4>Step Cards Bank</h4>
+            <div id="bank"></div>
+            <div class="hint" id="bankHelp"></div>
+          </div>
+
+          <div class="zone">
+            <h4>Answer Path</h4>
+            <div id="path"></div>
+            <div class="hint" id="modeHint"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="checkBtn" type="button">Check order</button>
+          <button class="btn" id="revealBtn" type="button">Reveal</button>
+          <button class="btn" id="saveOrderBtn" type="button" style="display:none;">Save lecturer order</button>
+          <button class="btn" id="resetQBtn" type="button">Reset Q</button>
+          <button class="btn" id="cbtResetBtn" type="button">CBT reset</button>
+        </div>
+
+        <div class="status" id="statusBox">Pick a pack from the organogram or cycle playlist.</div>
+
+        <section class="wizard" style="margin-top:12px;" id="cbt">
+          <h3 style="margin:0 0 8px;">CBT Micro-Prompts (after errors)</h3>
+          <div class="grid2">
+            <div>
+              <label for="cbtThought">1) Thought</label>
+              <textarea id="cbtThought"></textarea>
+            </div>
+            <div>
+              <label for="cbtEvidence">2) Evidence for/against</label>
+              <textarea id="cbtEvidence"></textarea>
+            </div>
+          </div>
+          <div class="grid2" style="margin-top:12px;">
+            <div>
+              <label for="cbtReframe">3) Reframe</label>
+              <textarea id="cbtReframe"></textarea>
+            </div>
+            <div>
+              <label for="cbtNext">4) Next action</label>
+              <textarea id="cbtNext"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" id="saveCbtBtn" type="button">Save CBT</button>
+            <button class="btn" id="clearCbtBtn" type="button">Clear</button>
+          </div>
+          <div class="hint mono">Local-only for now (per student). Later we can publish to Supabase.</div>
+        </section>
+      </section>
+
+      <footer class="foot">
+        <div class="mono">Local build v0.1 • Sankofa vibe • No backend • Git-friendly evolution</div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
+
