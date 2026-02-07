@@ -1,0 +1,1330 @@
+// NSC Wizard Local v0.1
+// - Organogram tree (Algebra spine -> Paper 1/2)
+// - Topic packs (JSON)
+// - Cycle playlist (JSON)
+// - 3 badges: Accuracy / Stability / Confidence
+// - Lecturer mode: same URL with &lecturer=1 (local password check)
+// - Local storage persistence per student
+
+const $ = (id) => document.getElementById(id);
+
+function qparam(name){
+  const u = new URL(window.location.href);
+  return u.searchParams.get(name);
+}
+
+function isTouchDevice(){
+  return (("ontouchstart" in window) || navigator.maxTouchPoints > 0);
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+function safeJSONParse(str, fallback){
+  try{ return JSON.parse(str); } catch { return fallback; }
+}
+
+async function fetchJSON(path){
+  const res = await fetch(path, { cache: "no-store" });
+
+  // If status is not OK, read body text so we can see server message
+  if(!res.ok){
+    const body = await res.text().catch(()=> "");
+    throw new Error(
+      `Failed to load JSON: ${path}\n` +
+      `Status: ${res.status} ${res.statusText}\n` +
+      `Body (first 200 chars): ${body.slice(0,200)}`
+    );
+  }
+
+  // Read raw text first so we can detect empty or HTML
+  const text = await res.text();
+
+  if(!text.trim()){
+    throw new Error(`Empty JSON file (0 bytes or not saved): ${path}`);
+  }
+
+  // If server returned HTML (common for mis-paths), catch it early
+  const ct = res.headers.get("content-type") || "";
+  const looksLikeHTML = text.trim().startsWith("<!doctype") || text.trim().startsWith("<html");
+  if(looksLikeHTML || ct.includes("text/html")){
+    throw new Error(
+      `Expected JSON but got HTML for: ${path}\n` +
+      `This usually means the file path is wrong or the server is returning index.html.\n` +
+      `HTML (first 200 chars): ${text.slice(0,200)}`
+    );
+  }
+
+  try{
+    return JSON.parse(text);
+  } catch(err){
+    throw new Error(
+      `Invalid JSON in: ${path}\n` +
+      `Parse error: ${err.message}\n` +
+      `Content (first 200 chars): ${text.slice(0,200)}`
+    );
+  }
+}
+
+
+// --------- Local “Security” note ---------
+// This is intentionally local-only for Phase 1 visual build.
+// For real security later, we move lecturer auth to server/API + env var.
+const LOCAL_LECTURER_PASSWORD = "SANKOFA2026";
+
+// ---------- Global state ----------
+let STUDENTS = [];
+let TOPICS = [];
+let CYCLES = [];
+
+let studentId = "";
+let cycleId = "";
+let currentPackId = "";  // topicId
+let currentQuestionIndex = 0;
+
+let MODE = "student"; // student | lecturer
+let INPUT = "tap";    // tap | drag
+let VIEW = "org";     // org | cycle | pack
+
+// DOM refs
+const splash = $("splash");
+const splashSecondsEl = $("splashSeconds");
+
+const studentLabel = $("studentLabel");
+const viewLabel = $("viewLabel");
+const modeLabel = $("modeLabel");
+const inputLabel = $("inputLabel");
+
+const studentSelect = $("studentSelect");
+const cycleSelect = $("cycleSelect");
+
+const packLabel = $("packLabel");
+const cycleLabel = $("cycleLabel");
+const readinessLabel = $("readinessLabel");
+const patternLabel = $("patternLabel");
+const streakLabel = $("streakLabel");
+
+const globalHint = $("globalHint");
+
+const feedbackTitle = $("feedbackTitle");
+const feedbackIntro = $("feedbackIntro");
+const didRightBox = $("didRightBox");
+const hesitatedBox = $("hesitatedBox");
+const whyBox = $("whyBox");
+const mantraLine = $("mantraLine");
+
+const navOrgBtn = $("navOrgBtn");
+const navCycleBtn = $("navCycleBtn");
+const navPackBtn = $("navPackBtn");
+
+const toggleInputBtn = $("toggleInputBtn");
+const toggleModeBtn = $("toggleModeBtn");
+const exportBtn = $("exportBtn");
+
+const treeEl = $("tree");
+const cycleGrid = $("cycleGrid");
+const cycleAdvice = $("cycleAdvice");
+const createCycleBtn = $("createCycleBtn");
+const nextCycleBox = $("nextCycleBox");
+
+const packSection = $("pack");
+const orgSection = $("org");
+const cycleSection = $("cycle");
+
+const stepbar = $("stepbar");
+const problemEl = $("problem");
+const domainHintEl = $("domainHint");
+const bankEl = $("bank");
+const pathEl = $("path");
+const modeHint = $("modeHint");
+
+const confBefore = $("confBefore");
+const confAfter = $("confAfter");
+const confBeforeVal = $("confBeforeVal");
+const confAfterVal = $("confAfterVal");
+
+const packBadges = $("packBadges");
+const packPattern = $("packPattern");
+const inputHint = $("inputHint");
+const bankHelp = $("bankHelp");
+
+const checkBtn = $("checkBtn");
+const revealBtn = $("revealBtn");
+const saveOrderBtn = $("saveOrderBtn");
+const resetQBtn = $("resetQBtn");
+const cbtResetBtn = $("cbtResetBtn");
+const statusBox = $("statusBox");
+
+const cbtThought = $("cbtThought");
+const cbtEvidence = $("cbtEvidence");
+const cbtReframe = $("cbtReframe");
+const cbtNext = $("cbtNext");
+const saveCbtBtn = $("saveCbtBtn");
+const clearCbtBtn = $("clearCbtBtn");
+
+// --------- Storage keys ----------
+function LS_BASE(){
+  return `nscwiz_local__${studentId || "anon"}`;
+}
+function LS_INPUT(){ return `${LS_BASE()}__input`; }
+function LS_ORDERS(){ return `${LS_BASE()}__orders`; }
+function LS_STATS(){ return `${LS_BASE()}__stats`; }
+function LS_CBT(){ return `${LS_BASE()}__cbt`; }
+function LS_CONF(){ return `${LS_BASE()}__conf`; }
+
+// --------- Local storage helpers ----------
+function loadJSON(key, fallback){
+  const raw = localStorage.getItem(key);
+  return raw ? safeJSONParse(raw, fallback) : fallback;
+}
+function saveJSON(key, value){
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+// --------- Confidence draft (auto-save) ----------
+function getConfDrafts(){ return loadJSON(LS_CONF(), {}); }
+function setConfDrafts(obj){ saveJSON(LS_CONF(), obj); }
+function loadConfDraft(topicId, qid){
+  const all = getConfDrafts();
+  return all[`${topicId}__${qid}`] || null;
+}
+function saveConfDraft(topicId, qid, beforeVal, afterVal){
+  const all = getConfDrafts();
+  all[`${topicId}__${qid}`] = {
+    before: beforeVal,
+    after: afterVal,
+    ts: new Date().toISOString()
+  };
+  setConfDrafts(all);
+}
+
+// --------- Input mode ----------
+function defaultInputMode(){
+  return isTouchDevice() ? "tap" : "drag";
+}
+function getInputMode(){
+  const saved = localStorage.getItem(LS_INPUT());
+  return (saved === "tap" || saved === "drag") ? saved : defaultInputMode();
+}
+function setInputMode(mode){
+  localStorage.setItem(LS_INPUT(), mode);
+  INPUT = mode;
+  updateInputUI();
+}
+
+function updateInputUI(){
+  inputLabel.textContent = (INPUT==="tap") ? "Tap" : "Drag";
+  if(INPUT === "tap"){
+    inputHint.textContent = "Tap mode: tap card Bank ↔ Path. Use ↑/↓ to reorder in Answer Path.";
+    bankHelp.textContent = "Tap a step to move it. Tap again to send back.";
+  } else {
+    inputHint.textContent = "Drag mode: drag into Answer Path. If mobile drop fails, switch to Tap.";
+    bankHelp.textContent = "Drag a step into Answer Path (tap mode is best on phones).";
+  }
+}
+
+// --------- Mode ----------
+function setMode(mode){
+  MODE = mode;
+  modeLabel.textContent = (MODE === "student") ? "Student" : "Lecturer";
+  saveOrderBtn.style.display = (MODE === "lecturer") ? "inline-flex" : "none";
+  modeHint.textContent =
+    (MODE === "student")
+      ? "Student: build your order, then check ✅"
+      : "Lecturer: set the correct order, then save 🧠";
+}
+
+function requestLecturerAccess(){
+  const attempt = prompt("Lecturer mode is locked (local build). Enter password:");
+  if(attempt === null) return false;
+  if(attempt === LOCAL_LECTURER_PASSWORD) return true;
+  alert("Incorrect password.");
+  return false;
+}
+
+// --------- View ----------
+function setView(view){
+  VIEW = view;
+  viewLabel.textContent =
+    (VIEW==="org") ? "Organogram" :
+    (VIEW==="cycle") ? "Cycle" :
+    "Pack";
+
+  orgSection.classList.toggle("hidden", VIEW!=="org");
+  cycleSection.classList.toggle("hidden", VIEW!=="cycle");
+  packSection.classList.toggle("hidden", VIEW!=="pack");
+}
+
+// --------- Data lookup ----------
+function getStudentById(id){ return STUDENTS.find(s=>s.id===id); }
+function getCycleById(id){ return CYCLES.find(c=>c.cycleId===id); }
+function getTopicById(id){ return TOPICS.find(t=>t.topicId===id); }
+
+// --------- Stats model (local) ----------
+function getStats(){
+  return loadJSON(LS_STATS(), {
+    // per topicId -> per questionId -> attempts/correct/conf arrays
+    topics: {},
+    streak: 0,
+    lastWasCorrect: null
+  });
+}
+function setStats(stats){ saveJSON(LS_STATS(), stats); }
+
+function topicStats(topicId){
+  const stats = getStats();
+  stats.topics[topicId] = stats.topics[topicId] || { attempts:{}, correct:{}, conf:{} , errors:{} };
+  return stats;
+}
+
+// Record attempt + tag errors by patternKey
+function recordAttempt(topicId, questionId, wasCorrect, confB, confA, patternKey){
+  const stats = getStats();
+  const t = stats.topics[topicId] || { attempts:{}, correct:{}, conf:{}, errors:{} };
+  stats.topics[topicId] = t;
+
+  t.attempts[questionId] = (t.attempts[questionId] || 0) + 1;
+  if(wasCorrect) t.correct[questionId] = (t.correct[questionId] || 0) + 1;
+
+  t.conf[questionId] = t.conf[questionId] || { before:[], after:[] };
+  t.conf[questionId].before.push(confB);
+  t.conf[questionId].after.push(confA);
+
+  if(!wasCorrect && patternKey){
+    t.errors[patternKey] = (t.errors[patternKey] || 0) + 1;
+  }
+
+  if(wasCorrect){
+    stats.streak = (stats.lastWasCorrect === true) ? (stats.streak + 1) : 1;
+    stats.lastWasCorrect = true;
+  } else {
+    stats.streak = 0;
+    stats.lastWasCorrect = false;
+  }
+
+  setStats(stats);
+}
+
+// --------- 3 badges computation ----------
+function computeBadgesForTopic(topicId){
+  const stats = getStats();
+  const t = stats.topics[topicId];
+  if(!t) return {
+    accuracy:{pct:null, level:"mid", label:"Accuracy: —"},
+    stability:{score:null, level:"mid", label:"Stability: —"},
+    confidence:{lift:null, level:"mid", label:"Confidence: —"},
+  };
+
+  let attempts=0, correct=0;
+  let sumB=0,countB=0, sumA=0,countA=0;
+
+  Object.keys(t.attempts).forEach(qid=>{
+    const a = t.attempts[qid] || 0;
+    const c = t.correct[qid] || 0;
+    attempts += a; correct += c;
+
+    const arrB = t.conf[qid]?.before || [];
+    const arrA = t.conf[qid]?.after || [];
+    arrB.forEach(v=>{sumB+=v;countB++;});
+    arrA.forEach(v=>{sumA+=v;countA++;});
+  });
+
+  const pct = attempts ? Math.round((correct/attempts)*100) : null;
+  const avgB = countB ? (sumB/countB) : null;
+  const avgA = countA ? (sumA/countA) : null;
+  const lift = (avgB!==null && avgA!==null) ? (avgA-avgB) : null;
+
+  // Stability: use streak + attempts; quick heuristic:
+  // - if attempts < 4 -> unknown
+  // - else stability score ~ min(100, streak*20 + pct*0.6)
+  let stabilityScore = null;
+  if(attempts >= 4 && pct !== null){
+    const streak = stats.streak || 0;
+    stabilityScore = Math.min(100, Math.round(streak*20 + pct*0.6));
+  }
+
+  const accLevel =
+    (pct===null) ? "mid" :
+    (pct>=80) ? "good" :
+    (pct>=60) ? "mid" : "bad";
+
+  const stabLevel =
+    (stabilityScore===null) ? "mid" :
+    (stabilityScore>=75) ? "good" :
+    (stabilityScore>=50) ? "mid" : "bad";
+
+  const confLevel =
+    (lift===null) ? "mid" :
+    (lift>=1.0) ? "good" :
+    (lift>=0.2) ? "mid" : "bad";
+
+  return {
+    accuracy:{pct, level:accLevel, label:`Accuracy: ${pct===null?"—":pct+"%"}`},
+    stability:{score:stabilityScore, level:stabLevel, label:`Stability: ${stabilityScore===null?"—":stabilityScore}`},
+    confidence:{lift, level:confLevel, label:`Confidence: ${lift===null?"—":(lift>=0?"+":"")+lift.toFixed(1)}`},
+  };
+}
+
+function renderBadge(label, level){
+  const s = document.createElement("span");
+  s.className = `badge ${level}`;
+  s.textContent = label;
+  return s;
+}
+
+function mostCommonPattern(topicId){
+  const stats = getStats();
+  const t = stats.topics[topicId];
+  if(!t || !t.errors) return "—";
+  const entries = Object.entries(t.errors);
+  if(!entries.length) return "—";
+  entries.sort((a,b)=>b[1]-a[1]);
+  return `${entries[0][0]} (${entries[0][1]})`;
+}
+
+// --------- Lecturer orders for a question ----------
+function getOrders(){ return loadJSON(LS_ORDERS(), {}); }
+function setOrders(o){ saveJSON(LS_ORDERS(), o); }
+function getCorrectOrder(topicId, q){
+  const orders = getOrders();
+  const key = `${topicId}__${q.id}`;
+  return orders[key] || q.defaultOrder;
+}
+function saveCorrectOrder(topicId, q, orderArr){
+  const orders = getOrders();
+  const key = `${topicId}__${q.id}`;
+  orders[key] = orderArr;
+  setOrders(orders);
+}
+
+// --------- CBT notes ----------
+function getCbtAll(){ return loadJSON(LS_CBT(), {}); }
+function setCbtAll(obj){ saveJSON(LS_CBT(), obj); }
+function loadCbt(topicId, qid){
+  const all = getCbtAll();
+  return all[`${topicId}__${qid}`] || {};
+}
+function saveCbt(topicId, qid, note){
+  const all = getCbtAll();
+  all[`${topicId}__${qid}`] = note;
+  setCbtAll(all);
+}
+
+// --------- Wizard (drag/tap) ----------
+let dropZonesInit = false;
+
+function setupDropZonesOnce(){
+  if(dropZonesInit) return;
+  setupDropZone(bankEl);
+  setupDropZone(pathEl);
+  dropZonesInit = true;
+}
+
+function setupDropZone(zoneEl){
+  zoneEl.addEventListener("dragover", (e)=>{
+    if(INPUT!=="drag") return;
+    e.preventDefault();
+    zoneEl.style.outline="1px solid rgba(245,158,11,.35)";
+  });
+  zoneEl.addEventListener("dragleave", ()=> zoneEl.style.outline="none");
+  zoneEl.addEventListener("drop", (e)=>{
+    if(INPUT!=="drag") return;
+    e.preventDefault();
+    zoneEl.style.outline="none";
+    const key = e.dataTransfer.getData("text/plain");
+    const el = document.querySelector(`.cardStep[data-key="${CSS.escape(key)}"]`);
+    if(!el) return;
+    zoneEl.appendChild(el);
+    refreshIndices();
+  });
+}
+
+function currentPathKeys(){
+  return [...pathEl.querySelectorAll(".cardStep")].map(el => el.dataset.key);
+}
+function refreshIndices(){
+  [...pathEl.querySelectorAll(".cardStep")].forEach((el, i) => el.querySelector(".idx").textContent = String(i+1));
+  [...bankEl.querySelectorAll(".cardStep")].forEach((el) => el.querySelector(".idx").textContent = (INPUT==="tap") ? "tap" : "↕");
+}
+
+function removeReorderControls(cardEl){
+  const r = cardEl.querySelector(".reorder");
+  if(r) r.remove();
+}
+function addReorderControls(cardEl){
+  if(cardEl.querySelector(".reorder")) return;
+  const box = document.createElement("div");
+  box.className = "reorder";
+
+  const up = document.createElement("button");
+  up.type="button"; up.className="reBtn"; up.textContent="↑";
+
+  const down = document.createElement("button");
+  down.type="button"; down.className="reBtn"; down.textContent="↓";
+
+  up.addEventListener("click", (e)=>{
+    e.stopPropagation();
+    const prev = cardEl.previousElementSibling;
+    if(prev) pathEl.insertBefore(cardEl, prev);
+    refreshIndices();
+  });
+  down.addEventListener("click", (e)=>{
+    e.stopPropagation();
+    const next = cardEl.nextElementSibling;
+    if(next) pathEl.insertBefore(next, cardEl);
+    refreshIndices();
+  });
+
+  box.appendChild(up); box.appendChild(down);
+  cardEl.appendChild(box);
+}
+function moveToPath(cardEl){
+  removeReorderControls(cardEl);
+  if(INPUT==="tap") addReorderControls(cardEl);
+  pathEl.appendChild(cardEl);
+  refreshIndices();
+}
+function moveToBank(cardEl){
+  removeReorderControls(cardEl);
+  bankEl.appendChild(cardEl);
+  refreshIndices();
+}
+
+function seededShuffle(arr, seedStr){
+  let seed = 0;
+  for (let i=0;i<seedStr.length;i++) seed = (seed*31 + seedStr.charCodeAt(i)) >>> 0;
+  function rand(){ seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; }
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(rand()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function makeCard(step){
+  const div = document.createElement("div");
+  div.className = "cardStep";
+  div.dataset.key = step.k;
+
+  const idx = document.createElement("div");
+  idx.className = "idx";
+  const p = document.createElement("p");
+  p.textContent = step.t;
+
+  div.appendChild(idx);
+  div.appendChild(p);
+
+  if(INPUT==="drag"){
+    div.classList.add("drag");
+    div.draggable = true;
+    div.addEventListener("dragstart", (e)=>{
+      if(INPUT!=="drag") return;
+      e.dataTransfer.setData("text/plain", step.k);
+      e.dataTransfer.effectAllowed = "move";
+      div.style.opacity="0.6";
+    });
+    div.addEventListener("dragend", ()=> div.style.opacity="1");
+  } else {
+    div.classList.add("tap");
+    div.draggable = false;
+    div.addEventListener("click", ()=>{
+      if(INPUT!=="tap") return;
+      if(bankEl.contains(div)) moveToPath(div);
+      else moveToBank(div);
+    });
+  }
+
+  return div;
+}
+
+// --------- Render: Student feedback ----------
+function renderStudentFeedback(){
+  const s = getStudentById(studentId);
+  if(!s) return;
+
+  studentLabel.textContent = s.studentName;
+
+  const F = s.feedback || {};
+  feedbackTitle.textContent = F.title || `${s.studentName} 💛 let’s build method.`;
+  feedbackIntro.textContent = F.intro || "We train the method so pressure can’t steal your marks.";
+  didRightBox.innerHTML = F.didRightHtml || "<strong>What you did right ✅</strong><br>Effort + structure.";
+  hesitatedBox.innerHTML = F.hesitatedHtml || "<strong>Where you hesitated ⚠️</strong><br>Pressure → shortcuts. We fix that.";
+  whyBox.innerHTML = F.whyHtml || "<strong>Wizard path</strong><br><span class='kbd'>Domain → One Log → Exponent → Solve → Check</span>";
+  mantraLine.textContent = F.mantra || "Mantra: method > panic.";
+}
+
+// --------- Render: Organogram ----------
+function buildOrganogramModel(){
+  // Minimal, meaningful tree that proves “algebra is the spine”
+  // Each node references a topic pack id.
+  return [
+    {
+      branchTitle: "Algebra Core (Spine)",
+      nodes: [
+        {
+          title: "Algebra Core Skills",
+          topicId: "algebra_core_pack",
+          desc: "Manipulation, factorisation, substitution, solving — the engine behind BOTH papers.",
+          onCycle: false
+        },
+        {
+          title: "K-method & Quadratics",
+          topicId: "kmethod_pack_01",
+          desc: "Factorisation & roots feed into functions, graphs, trig solving, and analytic geometry.",
+          onCycle: false
+        }
+      ]
+    },
+    {
+      branchTitle: "Paper 1 (Functions & Number)",
+      nodes: [
+        {
+          title: "Exponents & Exponential Equations",
+          topicId: "exponentials_pack_01",
+          desc: "Same algebra moves: rewrite → isolate → solve → check domain.",
+          onCycle: false
+        },
+        {
+          title: "Logarithms",
+          topicId: "logs_pack_01",
+          desc: "Log laws are algebra laws in disguise. One log → exponent form → solve.",
+          onCycle: false
+        }
+      ]
+    },
+    {
+      branchTitle: "Paper 2 (Geometry & Trig)",
+      nodes: [
+        {
+          title: "Algebra inside Trig",
+          topicId: "algebra_core_pack",
+          desc: "Rearranging, simplifying, factorising, solving — trig proofs & equations live here.",
+          onCycle: false
+        }
+      ]
+    }
+  ];
+}
+
+function isTopicInCycle(topicId){
+  const c = getCycleById(cycleId);
+  if(!c) return false;
+  return (c.packs || []).some(p=>p.topicId === topicId);
+}
+
+function renderTree(){
+  treeEl.innerHTML = "";
+
+  const model = buildOrganogramModel();
+  model.forEach(branch=>{
+    const b = document.createElement("div");
+    b.className = "branch";
+
+    const h = document.createElement("h4");
+    h.textContent = branch.branchTitle;
+    b.appendChild(h);
+
+    branch.nodes.forEach(node=>{
+      const t = getTopicById(node.topicId);
+      if(!t) return;
+
+      const badges = computeBadgesForTopic(node.topicId);
+
+      const card = document.createElement("div");
+      card.className = "node";
+      card.onclick = ()=> {
+        openPack(node.topicId);
+        setView("pack");
+      };
+
+      const top = document.createElement("div");
+      top.className = "nodeTop";
+
+      const left = document.createElement("div");
+      const title = document.createElement("div");
+      title.className = "nodeTitle";
+      title.textContent = node.title;
+
+      const desc = document.createElement("div");
+      desc.className = "nodeDesc";
+      desc.textContent = node.desc;
+
+      left.appendChild(title);
+      left.appendChild(desc);
+
+      const right = document.createElement("div");
+      right.className = "nodeBadges";
+      right.appendChild(renderBadge(badges.accuracy.label, badges.accuracy.level));
+      right.appendChild(renderBadge(badges.stability.label, badges.stability.level));
+      right.appendChild(renderBadge(badges.confidence.label, badges.confidence.level));
+
+      top.appendChild(left);
+      top.appendChild(right);
+
+      const meta = document.createElement("div");
+      meta.className = "nodeMeta";
+
+      const pill = document.createElement("span");
+      pill.className = "pillMini";
+      pill.textContent = `Pack: ${t.topicTitle}`;
+
+      const pill2 = document.createElement("span");
+      pill2.className = "pillMini " + (isTopicInCycle(node.topicId) ? "on" : "");
+      pill2.textContent = isTopicInCycle(node.topicId) ? "In current Cycle" : "Not in Cycle";
+
+      meta.appendChild(pill);
+      meta.appendChild(pill2);
+
+      card.appendChild(top);
+      card.appendChild(meta);
+
+      b.appendChild(card);
+    });
+
+    treeEl.appendChild(b);
+  });
+}
+
+// --------- Render: Cycle view ----------
+function computeCycleReadiness(){
+  const c = getCycleById(cycleId);
+  if(!c) return { score:null, label:"—", patterns:"—", advice:"Pick a cycle." };
+
+  // Simple heuristic:
+  // - Overall accuracy average across included topic packs
+  // - Stability average
+  // - Confidence lift average
+  // Convert into readiness % and a short label.
+  const packs = c.packs || [];
+  if(!packs.length) return { score:null, label:"—", patterns:"—", advice:"Cycle has no packs." };
+
+  let accSum=0, accCount=0;
+  let stabSum=0, stabCount=0;
+  let confSum=0, confCount=0;
+
+  let patternCounts = {};
+  const stats = getStats();
+
+  packs.forEach(p=>{
+    const b = computeBadgesForTopic(p.topicId);
+
+    if(b.accuracy.pct !== null){ accSum += b.accuracy.pct; accCount++; }
+    if(b.stability.score !== null){ stabSum += b.stability.score; stabCount++; }
+    if(b.confidence.lift !== null){ confSum += b.confidence.lift; confCount++; }
+
+    // gather patterns
+    const t = stats.topics[p.topicId];
+    if(t?.errors){
+      for(const [k,v] of Object.entries(t.errors)){
+        patternCounts[k] = (patternCounts[k] || 0) + v;
+      }
+    }
+  });
+
+  const accAvg = accCount ? (accSum/accCount) : null;
+  const stabAvg = stabCount ? (stabSum/stabCount) : null;
+
+  // confidence lift mapped into 0..100 influence: lift 0 = 50, lift 1.5 = 90
+  const confAvg = confCount ? (confSum/confCount) : null;
+  const confScore = (confAvg===null) ? null : Math.max(0, Math.min(100, Math.round(50 + (confAvg*26.7))));
+
+  let score = null;
+  if(accAvg!==null || stabAvg!==null || confScore!==null){
+    const parts = [];
+    if(accAvg!==null) parts.push(accAvg);
+    if(stabAvg!==null) parts.push(stabAvg);
+    if(confScore!==null) parts.push(confScore);
+    score = Math.round(parts.reduce((a,b)=>a+b,0)/parts.length);
+  }
+
+  const label =
+    (score===null) ? "—" :
+    (score>=80) ? `High (${score}%)` :
+    (score>=65) ? `Developing (${score}%)` :
+    `Not ready yet (${score}%)`;
+
+  const patternsArr = Object.entries(patternCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const patterns = patternsArr.length ? patternsArr.map(([k,v])=>`${k}:${v}`).join(" • ") : "—";
+
+  const advice =
+    (score===null) ? "Start practice inside the cycle packs." :
+    (score>=80) ? "You’re close to exam-ready. Next cycle should be harder combos + time pressure." :
+    (score>=65) ? "Build stability: repeat same pack until streak improves, then add combo questions." :
+    "We go back to core method. Reduce patterns first. One clean method beats 10 rushed tries.";
+
+  return { score, label, patterns, advice };
+}
+
+function getTopPatternsForCycle(cycle, limit=3){
+  const stats = getStats();
+  const counts = {};
+  (cycle?.packs || []).forEach(p=>{
+    const t = stats.topics[p.topicId];
+    if(!t?.errors) return;
+    for(const [k,v] of Object.entries(t.errors)){
+      counts[k] = (counts[k] || 0) + v;
+    }
+  });
+  return Object.entries(counts)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0, limit);
+}
+
+function generateNextCyclePreview(){
+  const c = getCycleById(cycleId);
+  if(!c){
+    nextCycleBox.innerHTML = "<strong>Next cycle draft:</strong><br>Pick a cycle first.";
+    return;
+  }
+
+  const readiness = computeCycleReadiness();
+  const top = getTopPatternsForCycle(c, 3);
+  const focus = top.length ? top.map(([k,v])=>`${k} (${v})`).join(", ") : "No pattern data yet";
+
+  let difficulty = "Hold level and repeat clean method.";
+  if(readiness.score !== null){
+    if(readiness.score >= 80) difficulty = "Increase difficulty: add combos + time pressure.";
+    else if(readiness.score >= 65) difficulty = "Slight increase: add 1 mixed-step question per pack.";
+  }
+
+  nextCycleBox.innerHTML =
+    `<strong>Next cycle draft</strong><br>` +
+    `Focus patterns: <span class="mono">${focus}</span><br>` +
+    `Difficulty: ${difficulty}<br>` +
+    `Packs: ${(c.packs || []).map(p=>p.topicId).join(", ") || "—"}`;
+}
+
+function renderCycle(){
+  cycleGrid.innerHTML = "";
+  if(nextCycleBox) nextCycleBox.innerHTML = "";
+  const c = getCycleById(cycleId);
+  if(!c){
+    cycleGrid.innerHTML = `<div class="mono">No cycle loaded.</div>`;
+    return;
+  }
+
+  (c.packs || []).forEach(p=>{
+    const t = getTopicById(p.topicId);
+    if(!t) return;
+
+    const b = computeBadgesForTopic(p.topicId);
+
+    const card = document.createElement("div");
+    card.className = "cycleCard";
+
+    const h = document.createElement("h4");
+    h.textContent = `${t.topicTitle}`;
+
+    const desc = document.createElement("div");
+    desc.className = "mono";
+    desc.textContent = p.goal || "Goal: accuracy + stability + confidence lift";
+
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "badgeRow";
+    badgeRow.appendChild(renderBadge(b.accuracy.label, b.accuracy.level));
+    badgeRow.appendChild(renderBadge(b.stability.label, b.stability.level));
+    badgeRow.appendChild(renderBadge(b.confidence.label, b.confidence.level));
+
+    const open = document.createElement("button");
+    open.type="button";
+    open.className="btn";
+    open.textContent="Open pack";
+    open.onclick = ()=>{
+      openPack(p.topicId);
+      setView("pack");
+    };
+
+    card.appendChild(h);
+    card.appendChild(desc);
+    card.appendChild(badgeRow);
+    card.appendChild(open);
+
+    cycleGrid.appendChild(card);
+  });
+
+  const r = computeCycleReadiness();
+  readinessLabel.textContent = r.label;
+  patternLabel.textContent = r.patterns;
+  cycleAdvice.innerHTML = `<strong>Cycle advice:</strong><br>${r.advice}`;
+}
+
+// --------- Pack/Wizard load ----------
+function renderStepbar(topic){
+  stepbar.innerHTML = "";
+  topic.questions.forEach((q, idx)=>{
+    const b = document.createElement("button");
+    b.type="button";
+    b.className = "pill" + (idx===currentQuestionIndex ? " active" : "");
+    b.textContent = q.id;
+    b.onclick = ()=>{
+      currentQuestionIndex = idx;
+      loadQuestion();
+    };
+    stepbar.appendChild(b);
+  });
+}
+
+function loadConfidence(topicId, qid){
+  const stats = getStats();
+  const t = stats.topics[topicId];
+  const item = t?.conf?.[qid];
+  const arrB = item?.before || [];
+  const arrA = item?.after || [];
+
+  const draft = loadConfDraft(topicId, qid);
+  const lastB = (draft?.before ?? (arrB.length ? arrB[arrB.length-1] : 5));
+  const lastA = (draft?.after ?? (arrA.length ? arrA[arrA.length-1] : 5));
+
+  confBefore.value = lastB;
+  confAfter.value = lastA;
+  confBeforeVal.textContent = String(lastB);
+  confAfterVal.textContent = String(lastA);
+}
+
+function loadCbtToUI(topicId, qid){
+  const note = loadCbt(topicId, qid);
+  cbtThought.value = note.thought || "";
+  cbtEvidence.value = note.evidence || "";
+  cbtReframe.value = note.reframe || "";
+  cbtNext.value = note.next || "";
+}
+
+function openPack(topicId){
+  currentPackId = topicId;
+  currentQuestionIndex = 0;
+
+  const topic = getTopicById(currentPackId);
+  if(!topic) return;
+
+  packLabel.textContent = topic.topicTitle;
+  renderPackBadges();
+    renderStreak();
+  renderStepbar(topic);
+  loadQuestion();
+
+  globalHint.innerHTML =
+    `<span class="kbd">Algebra is the spine</span> — this pack is one branch. Master it and other branches get easier.`;
+}
+
+function renderPackBadges(){
+  packBadges.innerHTML = "";
+  if(!currentPackId){
+    packBadges.innerHTML = `<span class="mono">—</span>`;
+    return;
+  }
+
+  const b = computeBadgesForTopic(currentPackId);
+  packBadges.appendChild(renderBadge(b.accuracy.label, b.accuracy.level));
+  packBadges.appendChild(renderBadge(b.stability.label, b.stability.level));
+  packBadges.appendChild(renderBadge(b.confidence.label, b.confidence.level));
+
+  packPattern.textContent = mostCommonPattern(currentPackId);
+}
+
+function renderStreak(){
+  const stats = getStats();
+  streakLabel.textContent = (stats.streak === null || typeof stats.streak === "undefined") ? "--" : String(stats.streak);
+}
+
+function loadQuestion(){
+  const topic = getTopicById(currentPackId);
+  if(!topic) {
+    statusBox.className="status";
+    statusBox.textContent = "Pick a pack from Organogram or Cycle first.";
+    return;
+  }
+
+  updateInputUI();
+  setupDropZonesOnce();
+
+  bankEl.innerHTML = "";
+  pathEl.innerHTML = "";
+
+  const q = topic.questions[currentQuestionIndex];
+
+  problemEl.textContent = q.problem;
+  domainHintEl.innerHTML = `<span class="mono">Domain hint:</span> ${q.domain}`;
+
+  // shuffle steps in bank
+  seededShuffle([...q.steps], `${topic.topicId}_${q.id}`).forEach(s => bankEl.appendChild(makeCard(s)));
+
+  loadConfidence(topic.topicId, q.id);
+  loadCbtToUI(topic.topicId, q.id);
+
+  statusBox.className="status";
+  statusBox.textContent = `Question ${q.id} loaded. Build your order. ✅`;
+
+  renderStepbar(topic);
+  refreshIndices();
+}
+
+// --------- Check / Reveal / Save lecturer order ----------
+function autoCbtNudge(){
+  if(!cbtThought.value.trim()) cbtThought.value = "I feel pressure and want to rush.";
+  if(!cbtEvidence.value.trim()) cbtEvidence.value = "FOR: I’ve made mistakes under stress. AGAINST: I improve with steps.";
+  if(!cbtReframe.value.trim()) cbtReframe.value = "This is method-order, not intelligence. Follow the path.";
+  if(!cbtNext.value.trim()) cbtNext.value = "Domain → One rule → Solve → Check.";
+}
+
+function explainOrder(q, order){
+  const map = {}; q.steps.forEach(s => map[s.k] = s.t);
+  return order.map((k,i)=>`${i+1}. ${map[k] || `[${k}]`}`).join("\n");
+}
+
+function checkOrder(){
+  const topic = getTopicById(currentPackId);
+  if(!topic) return;
+
+  const q = topic.questions[currentQuestionIndex];
+  const user = currentPathKeys();
+  const correct = getCorrectOrder(topic.topicId, q);
+
+  const confB = parseInt(confBefore.value,10);
+  const confA = parseInt(confAfter.value,10);
+
+  if(user.length === 0){
+    statusBox.className="status bad";
+    statusBox.textContent="Put at least one step in Answer Path 🙂";
+    return;
+  }
+
+  const exact = (user.length === correct.length) && user.every((k,i)=>k===correct[i]);
+
+  if(exact){
+    statusBox.className="status good";
+    statusBox.innerHTML = `<strong style="color:var(--leaf)">Perfect ✅</strong> Answer: <span class="mono">${q.answer}</span>`;
+    recordAttempt(topic.topicId, q.id, true, confB, confA, null);
+    renderPackBadges();
+    renderStreak();
+    renderTree();
+    renderCycle();
+    return;
+  }
+
+  // wrong: record most likely pattern for this question (from JSON)
+  const pat = q.patternKey || "method_rush";
+  statusBox.className="status bad";
+  statusBox.innerHTML = `<strong style="color:var(--gold)">Not exact yet.</strong> CBT reset + rebuild.`;
+  autoCbtNudge();
+  recordAttempt(topic.topicId, q.id, false, confB, confA, pat);
+
+  renderPackBadges();
+    renderStreak();
+  renderTree();
+  renderCycle();
+}
+
+function reveal(){
+  const topic = getTopicById(currentPackId);
+  if(!topic) return;
+
+  const q = topic.questions[currentQuestionIndex];
+  const correct = getCorrectOrder(topic.topicId, q);
+  const text = explainOrder(q, correct);
+
+  statusBox.className="status";
+  statusBox.innerHTML =
+    `<strong>Correct order:</strong>` +
+    `<pre class="problem" style="margin-top:10px;">${text.replace(/</g,"&lt;")}</pre>` +
+    `<div class="mono" style="margin-top:8px;">Final answer: ${q.answer}</div>`;
+}
+
+function saveLecturerOrder(){
+  const topic = getTopicById(currentPackId);
+  if(!topic) return;
+
+  const q = topic.questions[currentQuestionIndex];
+  const keys = currentPathKeys();
+  const allKeys = q.steps.map(s=>s.k);
+  const set = new Set(keys);
+
+  const ok = (keys.length===allKeys.length) && (set.size===keys.length) && allKeys.every(k=>set.has(k));
+  if(!ok){
+    statusBox.className="status bad";
+    statusBox.innerHTML="Save failed. Path must contain <strong>all</strong> steps exactly once.";
+    return;
+  }
+
+  saveCorrectOrder(topic.topicId, q, keys);
+  statusBox.className="status good";
+  statusBox.innerHTML=`<strong style="color:var(--leaf)">Saved ✅</strong> Lecturer order stored.`;
+}
+
+// --------- CBT actions ----------
+function cbtReset(){
+  statusBox.className="status";
+  statusBox.innerHTML = `<strong>CBT reset ✅</strong> Next step only: <span class="kbd">DOMAIN</span>.`;
+  autoCbtNudge();
+}
+function saveCbtNow(){
+  const topic = getTopicById(currentPackId);
+  if(!topic) return;
+
+  const q = topic.questions[currentQuestionIndex];
+  saveCbt(topic.topicId, q.id, {
+    thought: cbtThought.value.trim(),
+    evidence: cbtEvidence.value.trim(),
+    reframe: cbtReframe.value.trim(),
+    next: cbtNext.value.trim(),
+    ts: new Date().toISOString()
+  });
+
+  statusBox.className="status good";
+  statusBox.innerHTML = `<strong style="color:var(--leaf)">CBT saved ✅</strong>`;
+}
+function clearCbt(){
+  cbtThought.value=""; cbtEvidence.value=""; cbtReframe.value=""; cbtNext.value="";
+}
+
+// --------- Export ----------
+function exportProgress(){
+  const s = getStudentById(studentId);
+  const stats = getStats();
+
+  const lines = [];
+  lines.push(`${s?.studentName || "Student"} — NSC Wizard Export`);
+  lines.push(`Date: ${new Date().toLocaleString()}`);
+  lines.push(`Cycle: ${cycleId || "—"} | Mode: ${MODE} | Input: ${INPUT}`);
+  lines.push("");
+
+  // Export per topic in current cycle first
+  const c = getCycleById(cycleId);
+  const topicIds = c?.packs?.map(p=>p.topicId) || TOPICS.map(t=>t.topicId);
+
+  topicIds.forEach(tid=>{
+    const t = getTopicById(tid);
+    if(!t) return;
+    const b = computeBadgesForTopic(tid);
+    lines.push(`== ${t.topicTitle} ==`);
+    lines.push(`${b.accuracy.label} | ${b.stability.label} | ${b.confidence.label}`);
+    lines.push(`Top pattern: ${mostCommonPattern(tid)}`);
+
+    const topicStats = stats.topics[tid];
+    if(topicStats){
+      Object.keys(topicStats.attempts).forEach(qid=>{
+        const a = topicStats.attempts[qid] || 0;
+        const c = topicStats.correct[qid] || 0;
+        const acc = a ? Math.round((c/a)*100) : 0;
+        lines.push(`- ${qid}: attempts ${a}, correct ${c}, acc ${a?acc+"%":"—"}`);
+      });
+    } else {
+      lines.push("- (no attempts yet)");
+    }
+    lines.push("");
+  });
+
+  const out = lines.join("\n");
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(out)
+      .then(()=>alert("Export copied to clipboard ✅"))
+      .catch(()=>prompt("Copy export:", out));
+  } else {
+    prompt("Copy export:", out);
+  }
+}
+
+// --------- Populate selects ----------
+function fillStudentSelect(){
+  studentSelect.innerHTML = "";
+  STUDENTS.forEach(s=>{
+    const opt = document.createElement("option");
+    opt.value = s.id;
+    opt.textContent = s.studentName;
+    studentSelect.appendChild(opt);
+  });
+  studentSelect.value = studentId;
+}
+
+function fillCycleSelect(){
+  cycleSelect.innerHTML = "";
+  CYCLES.forEach(c=>{
+    const opt = document.createElement("option");
+    opt.value = c.cycleId;
+    opt.textContent = c.name;
+    cycleSelect.appendChild(opt);
+  });
+  cycleSelect.value = cycleId;
+}
+
+// --------- Load all data ----------
+async function loadAllData(){
+  const studentFiles = ["rorisang","mamello","neo_modise","neo_magadlela"];
+  const topicFiles = ["algebra_core_pack","logs_pack_01","kmethod_pack_01","exponentials_pack_01"];
+  const cycleFiles = ["cycle_demo_v1"];
+
+  async function loadList(kind, files, basePath){
+    const out = [];
+    for(const f of files){
+      const path = `${basePath}${f}.json`;
+      try{
+        out.push(await fetchJSON(path));
+      } catch(e){
+        console.error(`❌ ${kind} load failed:`, path, e);
+        throw e;
+      }
+    }
+    return out;
+  }
+
+  STUDENTS = await loadList("Student", studentFiles, "./data/students/");
+  TOPICS = await loadList("Topic", topicFiles, "./data/topics/algebraic_equations/");
+  CYCLES = await loadList("Cycle", cycleFiles, "./data/cycles/");
+}
+
+
+// --------- URL init ----------
+function initFromURL(){
+  studentId = qparam("student") || "rorisang";
+  cycleId = qparam("cycle") || "cycle_demo_v1";
+
+  // lecturer view: same url + &lecturer=1
+  if(qparam("lecturer") === "1"){
+    // don’t force prompt on load (annoying). Let them click Lecturer button.
+    // but we can hint:
+    globalHint.innerHTML = `Lecturer flag detected in URL. Click <span class="kbd">Lecturer</span> to unlock.`;
+  }
+
+  // pack direct open
+  const topic = qparam("topic");
+  if(topic){
+    currentPackId = topic;
+    setView("pack");
+  } else {
+    setView("org");
+  }
+}
+
+// --------- Global header labels ----------
+function renderTopLabels(){
+  const c = getCycleById(cycleId);
+  cycleLabel.textContent = c ? c.name : "—";
+
+  const t = getTopicById(currentPackId);
+  packLabel.textContent = t ? t.topicTitle : "—";
+
+  const r = computeCycleReadiness();
+  readinessLabel.textContent = r.label;
+  patternLabel.textContent = r.patterns;
+    renderStreak();
+}
+
+// --------- Splash ----------
+async function runSplash(){
+  const seconds = 3;
+  splashSecondsEl.textContent = `${seconds}s`;
+  await sleep(seconds*1000);
+  splash.style.display = "none";
+}
+
+// --------- Wire events ----------
+function wireUI(){
+  navOrgBtn.addEventListener("click", ()=> setView("org"));
+  navCycleBtn.addEventListener("click", ()=> setView("cycle"));
+  navPackBtn.addEventListener("click", ()=> setView("pack"));
+
+  toggleInputBtn.addEventListener("click", ()=>{
+    setInputMode(INPUT==="tap" ? "drag" : "tap");
+    loadQuestion();
+  });
+
+  toggleModeBtn.addEventListener("click", ()=>{
+    if(MODE==="student"){
+      // if URL has lecturer=1 OR user clicked intentionally, prompt
+      if(requestLecturerAccess()){
+        setMode("lecturer");
+      }
+    } else {
+      setMode("student");
+    }
+  });
+
+  exportBtn.addEventListener("click", exportProgress);
+
+  studentSelect.addEventListener("change", ()=>{
+    studentId = studentSelect.value;
+    // refresh per-student storage scope
+    INPUT = getInputMode();
+    updateInputUI();
+    renderStudentFeedback();
+    renderTree();
+    renderCycle();
+    renderTopLabels();
+    if(currentPackId) openPack(currentPackId);
+  });
+
+  cycleSelect.addEventListener("change", ()=>{
+    cycleId = cycleSelect.value;
+    renderTree();
+    renderCycle();
+    renderTopLabels();
+  });
+
+  if(createCycleBtn){
+    createCycleBtn.addEventListener("click", generateNextCyclePreview);
+  }
+
+  confBefore.addEventListener("input", ()=>{
+    confBeforeVal.textContent = confBefore.value;
+    if(currentPackId){
+      const topic = getTopicById(currentPackId);
+      const q = topic?.questions?.[currentQuestionIndex];
+      if(q) saveConfDraft(topic.topicId, q.id, parseInt(confBefore.value,10), parseInt(confAfter.value,10));
+    }
+  });
+  confAfter.addEventListener("input", ()=>{
+    confAfterVal.textContent = confAfter.value;
+    if(currentPackId){
+      const topic = getTopicById(currentPackId);
+      const q = topic?.questions?.[currentQuestionIndex];
+      if(q) saveConfDraft(topic.topicId, q.id, parseInt(confBefore.value,10), parseInt(confAfter.value,10));
+    }
+  });
+
+  checkBtn.addEventListener("click", checkOrder);
+  revealBtn.addEventListener("click", reveal);
+  saveOrderBtn.addEventListener("click", saveLecturerOrder);
+  resetQBtn.addEventListener("click", loadQuestion);
+  cbtResetBtn.addEventListener("click", cbtReset);
+
+  saveCbtBtn.addEventListener("click", saveCbtNow);
+  clearCbtBtn.addEventListener("click", clearCbt);
+}
+
+// --------- Boot ----------
+async function boot(){
+  initFromURL();
+  await loadAllData();
+
+  // Fix if bad ids
+  if(!getStudentById(studentId)) studentId = STUDENTS[0].id;
+  if(!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
+
+  // Input mode per student
+  INPUT = getInputMode();
+  updateInputUI();
+
+  fillStudentSelect();
+  fillCycleSelect();
+
+  renderStudentFeedback();
+  setMode("student");
+
+  renderTree();
+  renderCycle();
+  renderTopLabels();
+
+  if(currentPackId && getTopicById(currentPackId)){
+    openPack(currentPackId);
+    setView("pack");
+  } else {
+    setView("org");
+  }
+
+  wireUI();
+  await runSplash();
+}
+
+boot().catch(err=>{
+  console.error(err);
+  alert("Failed to boot app. Open console for details.");
+});
+
