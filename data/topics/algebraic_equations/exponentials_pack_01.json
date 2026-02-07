@@ -5,30 +5,30 @@
     {
       "id": "E1",
       "patternKey": "exp_same_base",
-      "problem": "Solve for x:  2^(x+1) = 16",
+      "problem": "Solve for x:  2<sup>(x+1)</sup> = 16",
       "domain": "All real numbers",
       "answer": "x = 3",
       "steps": [
-        { "k": "rewrite", "t": "Rewrite 16 as a power of 2: 16 = 2^4." },
-        { "k": "samebase", "t": "Now 2^(x+1) = 2^4 (same base)." },
+        { "k": "rewrite", "t": "Rewrite 16 as a power of 2: 16 = 2<sup>4</sup>." },
+        { "k": "samebase", "t": "Now 2<sup>(x+1)</sup> = 2<sup>4</sup> (same base)." },
         { "k": "equate", "t": "Equate exponents: x+1 = 4." },
         { "k": "solve", "t": "Solve: x = 3." },
-        { "k": "check", "t": "Check: 2^(3+1)=2^4=16." }
+        { "k": "check", "t": "Check: 2<sup>(3+1)</sup>=2<sup>4</sup>=16." }
       ],
       "defaultOrder": ["rewrite","samebase","equate","solve","check"]
     },
     {
       "id": "E2",
       "patternKey": "exp_log_take",
-      "problem": "Solve for x:  3^x = 20  (leave answer in log form or approximate)",
+      "problem": "Solve for x:  3<sup>x</sup> = 20  (leave answer in log form or approximate)",
       "domain": "All real numbers",
       "answer": "x = log(20)/log(3) ~ 2.7268",
       "steps": [
-        { "k": "takeLogs", "t": "Take log on both sides: log(3^x) = log(20)." },
-        { "k": "powerRule", "t": "Use log power rule: log(3^x) = x*log(3)." },
+        { "k": "takeLogs", "t": "Take log on both sides: log(3<sup>x</sup>) = log(20)." },
+        { "k": "powerRule", "t": "Use log power rule: log(3<sup>x</sup>) = x*log(3)." },
         { "k": "isolate", "t": "Isolate x: x = log(20)/log(3)." },
         { "k": "approx", "t": "Optional: approximate x on calculator." },
-        { "k": "check", "t": "Reasonableness check: 3^2=9 and 3^3=27, so x is between 2 and 3." }
+        { "k": "check", "t": "Reasonableness check: 3<sup>2</sup>=9 and 3<sup>3</sup>=27, so x is between 2 and 3." }
       ],
       "defaultOrder": ["takeLogs","powerRule","isolate","approx","check"]
     }

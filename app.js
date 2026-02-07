@@ -75,6 +75,10 @@ const LOCAL_LECTURER_PASSWORD = "SANKOFA2026";
 let STUDENTS = [];
 let TOPICS = [];
 let CYCLES = [];
+let ERROR_MAP = [];
+let TOOLBOXES = [];
+let LESSONS = [];
+let TASKS = [];
 
 let studentId = "";
 let cycleId = "";
@@ -83,7 +87,7 @@ let currentQuestionIndex = 0;
 
 let MODE = "student"; // student | lecturer
 let INPUT = "tap";    // tap | drag
-let VIEW = "org";     // org | cycle | pack
+let VIEW = "start";   // start | practice | review | org | cycle
 
 // DOM refs
 const splash = $("splash");
@@ -112,20 +116,27 @@ const hesitatedBox = $("hesitatedBox");
 const whyBox = $("whyBox");
 const mantraLine = $("mantraLine");
 
+const navStartBtn = $("navStartBtn");
+const navPracticeBtn = $("navPracticeBtn");
+const navReviewBtn = $("navReviewBtn");
 const navOrgBtn = $("navOrgBtn");
 const navCycleBtn = $("navCycleBtn");
-const navPackBtn = $("navPackBtn");
 
-const toggleInputBtn = $("toggleInputBtn");
 const toggleModeBtn = $("toggleModeBtn");
 const exportBtn = $("exportBtn");
+const focusToggleBtn = $("focusToggleBtn");
 
 const treeEl = $("tree");
 const cycleGrid = $("cycleGrid");
 const cycleAdvice = $("cycleAdvice");
 const createCycleBtn = $("createCycleBtn");
 const nextCycleBox = $("nextCycleBox");
+const readinessBig = $("readinessBig");
+const cycleClosureBox = $("cycleClosureBox");
 
+const startSection = $("start");
+const practiceSection = $("practice");
+const reviewSection = $("review");
 const packSection = $("pack");
 const orgSection = $("org");
 const cycleSection = $("cycle");
@@ -160,6 +171,43 @@ const cbtReframe = $("cbtReframe");
 const cbtNext = $("cbtNext");
 const saveCbtBtn = $("saveCbtBtn");
 const clearCbtBtn = $("clearCbtBtn");
+const errorMapPanel = $("errorMapPanel");
+const errorMapBody = $("errorMapBody");
+const errorMapSteps = $("errorMapSteps");
+const errorMapTools = $("errorMapTools");
+const errorMapShare = $("errorMapShare");
+const startPracticeBtn = $("startPracticeBtn");
+const startClosureBtn = $("startClosureBtn");
+const dashAccuracy = $("dashAccuracy");
+const dashStability = $("dashStability");
+const dashConfidence = $("dashConfidence");
+const analysisText = $("analysisText");
+const analysisFile = $("analysisFile");
+const analysisLink = $("analysisLink");
+const analysisLoadBtn = $("analysisLoadBtn");
+const analysisSaveBtn = $("analysisSaveBtn");
+const analysisList = $("analysisList");
+const analysisLatest = $("analysisLatest");
+const focusExitBtn = $("focusExitBtn");
+const focusReviewBtn = $("focusReviewBtn");
+const suggestedTasksList = $("suggestedTasksList");
+const lessonFilter = $("lessonFilter");
+const lessonList = $("lessonList");
+const attendanceDate = $("attendanceDate");
+const attendanceList = $("attendanceList");
+const attendanceAllPresentBtn = $("attendanceAllPresentBtn");
+const attendanceClearBtn = $("attendanceClearBtn");
+const pdfFile = $("pdfFile");
+const pdfSource = $("pdfSource");
+const pdfPages = $("pdfPages");
+const pdfType = $("pdfType");
+const pdfTitle = $("pdfTitle");
+const pdfTopic = $("pdfTopic");
+const pdfExtract = $("pdfExtract");
+const pdfImportSaveBtn = $("pdfImportSaveBtn");
+const pdfImportClearBtn = $("pdfImportClearBtn");
+const pdfImportList = $("pdfImportList");
+const assessmentList = $("assessmentList");
 
 // --------- Storage keys ----------
 function LS_BASE(){
@@ -170,6 +218,13 @@ function LS_ORDERS(){ return `${LS_BASE()}__orders`; }
 function LS_STATS(){ return `${LS_BASE()}__stats`; }
 function LS_CBT(){ return `${LS_BASE()}__cbt`; }
 function LS_CONF(){ return `${LS_BASE()}__conf`; }
+function LS_PREFS(){ return `${LS_BASE()}__prefs`; }
+function LS_ANALYSIS(){ return `${LS_BASE()}__analysis`; }
+function LS_TASKS(){ return `${LS_BASE()}__tasks`; }
+function LS_ATTENDANCE(){ return `${LS_BASE()}__attendance`; }
+function LS_IMPORTS(){ return `${LS_BASE()}__imports`; }
+function LS_LESSONS_LOCAL(){ return `${LS_BASE()}__lessons_local`; }
+function LS_ASSESSMENTS_LOCAL(){ return `${LS_BASE()}__assessments_local`; }
 
 // --------- Local storage helpers ----------
 function loadJSON(key, fallback){
@@ -178,6 +233,69 @@ function loadJSON(key, fallback){
 }
 function saveJSON(key, value){
   localStorage.setItem(key, JSON.stringify(value));
+}
+
+// --------- Preferences ----------
+function getPrefs(){
+  return loadJSON(LS_PREFS(), { shareErrorMap:false, focus:false });
+}
+function setPrefs(prefs){
+  saveJSON(LS_PREFS(), prefs);
+}
+
+// --------- Analysis storage ----------
+function getAnalysisAll(){ return loadJSON(LS_ANALYSIS(), []); }
+function setAnalysisAll(list){ saveJSON(LS_ANALYSIS(), list); }
+function addAnalysisItems(items){
+  const cur = getAnalysisAll();
+  const next = cur.concat(items || []);
+  setAnalysisAll(next);
+}
+
+
+
+// --------- PDF Imports + local banks ----------
+function getImports(){ return loadJSON(LS_IMPORTS(), []); }
+function setImports(list){ saveJSON(LS_IMPORTS(), list); }
+function addImport(item){
+  const list = getImports();
+  list.unshift(item);
+  setImports(list);
+}
+function getLocalLessons(){ return loadJSON(LS_LESSONS_LOCAL(), []); }
+function setLocalLessons(list){ saveJSON(LS_LESSONS_LOCAL(), list); }
+function getLocalAssessments(){ return loadJSON(LS_ASSESSMENTS_LOCAL(), []); }
+function setLocalAssessments(list){ saveJSON(LS_ASSESSMENTS_LOCAL(), list); }
+
+// --------- Tasks (assignments) ----------
+function getTaskState(){ return loadJSON(LS_TASKS(), {}); }
+function setTaskState(obj){ saveJSON(LS_TASKS(), obj); }
+function setTaskAssigned(taskId, assigned){
+  const all = getTaskState();
+  all[taskId] = all[taskId] || { assigned:false, done:false, ts:null };
+  all[taskId].assigned = assigned;
+  all[taskId].ts = new Date().toISOString();
+  setTaskState(all);
+}
+function setTaskDone(taskId, done){
+  const all = getTaskState();
+  all[taskId] = all[taskId] || { assigned:false, done:false, ts:null };
+  all[taskId].done = done;
+  all[taskId].ts = new Date().toISOString();
+  setTaskState(all);
+}
+
+// --------- Attendance ----------
+function getAttendanceAll(){ return loadJSON(LS_ATTENDANCE(), {}); }
+function setAttendanceAll(obj){ saveJSON(LS_ATTENDANCE(), obj); }
+function getAttendanceDay(dateStr){
+  const all = getAttendanceAll();
+  return all[dateStr] || {};
+}
+function setAttendanceDay(dateStr, day){
+  const all = getAttendanceAll();
+  all[dateStr] = day;
+  setAttendanceAll(all);
 }
 
 // --------- Confidence draft (auto-save) ----------
@@ -214,7 +332,7 @@ function setInputMode(mode){
 function updateInputUI(){
   inputLabel.textContent = (INPUT==="tap") ? "Tap" : "Drag";
   if(INPUT === "tap"){
-    inputHint.textContent = "Tap mode: tap card Bank ↔ Path. Use ↑/↓ to reorder in Answer Path.";
+    inputHint.textContent = "Tap mode: tap card Bank <-> Path. Use Up/Down to reorder in Answer Path.";
     bankHelp.textContent = "Tap a step to move it. Tap again to send back.";
   } else {
     inputHint.textContent = "Drag mode: drag into Answer Path. If mobile drop fails, switch to Tap.";
@@ -226,11 +344,16 @@ function updateInputUI(){
 function setMode(mode){
   MODE = mode;
   modeLabel.textContent = (MODE === "student") ? "Student" : "Lecturer";
+  document.body.classList.toggle("mode-student", MODE === "student");
   saveOrderBtn.style.display = (MODE === "lecturer") ? "inline-flex" : "none";
   modeHint.textContent =
     (MODE === "student")
-      ? "Student: build your order, then check ✅"
-      : "Lecturer: set the correct order, then save 🧠";
+      ? "Student: build your order, then check."
+      : "Lecturer: set the correct order, then save.";
+  updateErrorMapVisibility();
+  renderLatestAnalysis();
+  renderSuggestedTasks();
+  renderLessonBank();
 }
 
 function requestLecturerAccess(){
@@ -245,13 +368,18 @@ function requestLecturerAccess(){
 function setView(view){
   VIEW = view;
   viewLabel.textContent =
+    (VIEW==="start") ? "Start" :
+    (VIEW==="practice") ? "Practice" :
+    (VIEW==="review") ? "Review" :
     (VIEW==="org") ? "Organogram" :
     (VIEW==="cycle") ? "Cycle" :
-    "Pack";
+    "Start";
 
+  startSection.classList.toggle("hidden", VIEW!=="start");
+  practiceSection.classList.toggle("hidden", VIEW!=="practice");
+  reviewSection.classList.toggle("hidden", VIEW!=="review");
   orgSection.classList.toggle("hidden", VIEW!=="org");
   cycleSection.classList.toggle("hidden", VIEW!=="cycle");
-  packSection.classList.toggle("hidden", VIEW!=="pack");
 }
 
 // --------- Data lookup ----------
@@ -309,9 +437,9 @@ function computeBadgesForTopic(topicId){
   const stats = getStats();
   const t = stats.topics[topicId];
   if(!t) return {
-    accuracy:{pct:null, level:"mid", label:"Accuracy: —"},
-    stability:{score:null, level:"mid", label:"Stability: —"},
-    confidence:{lift:null, level:"mid", label:"Confidence: —"},
+    accuracy:{pct:null, level:"mid", label:"Accuracy: --"},
+    stability:{score:null, level:"mid", label:"Stability: --"},
+    confidence:{lift:null, level:"mid", label:"Confidence: --"},
   };
 
   let attempts=0, correct=0;
@@ -374,9 +502,9 @@ function renderBadge(label, level){
 function mostCommonPattern(topicId){
   const stats = getStats();
   const t = stats.topics[topicId];
-  if(!t || !t.errors) return "—";
+  if(!t || !t.errors) return "--";
   const entries = Object.entries(t.errors);
-  if(!entries.length) return "—";
+  if(!entries.length) return "--";
   entries.sort((a,b)=>b[1]-a[1]);
   return `${entries[0][0]} (${entries[0][1]})`;
 }
@@ -508,7 +636,7 @@ function makeCard(step){
   const idx = document.createElement("div");
   idx.className = "idx";
   const p = document.createElement("p");
-  p.textContent = step.t;
+  p.innerHTML = step.t;
 
   div.appendChild(idx);
   div.appendChild(p);
@@ -536,6 +664,217 @@ function makeCard(step){
   return div;
 }
 
+
+// --------- Suggested tasks + lesson bank ----------
+function topErrorPatterns(limit=3){
+  const stats = getStats();
+  const counts = {};
+  Object.values(stats.topics || {}).forEach(t=>{
+    Object.entries(t.errors || {}).forEach(([k,v])=>{ counts[k] = (counts[k]||0) + v; });
+  });
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0, limit).map(([k])=>k);
+}
+
+function weakTopics(){
+  const weak = [];
+  TOPICS.forEach(t=>{
+    const acc = computeBadgesForTopic(t.topicId).accuracy.pct;
+    if(acc !== null && acc < 70) weak.push(t.topicId);
+  });
+  return weak;
+}
+
+function buildSuggestedTasks(){
+  const patterns = topErrorPatterns(3);
+  const weak = weakTopics();
+
+  const scored = (TASKS || []).map(task=>{
+    let score = 0;
+    if(task.patternKey && patterns.includes(task.patternKey)) score += 3;
+    if(task.topicId && weak.includes(task.topicId)) score += 2;
+    if(task.core === true) score += 1;
+    return { task, score };
+  });
+
+  let list = scored.filter(s=>s.score>0).sort((a,b)=>b.score-a.score).map(s=>s.task);
+  if(list.length < 3){
+    const baseline = (TASKS || []).filter(t=>t.core).slice(0,3);
+    list = list.concat(baseline.filter(t=>!list.find(x=>x.id===t.id)));
+  }
+  return list.slice(0,5);
+}
+
+function renderSuggestedTasks(){
+  if(!suggestedTasksList) return;
+  const list = buildSuggestedTasks();
+  const state = getTaskState();
+  if(!list.length){
+    suggestedTasksList.innerHTML = '<div class="text-xs text-amber-100/60">No task suggestions yet.</div>';
+    return;
+  }
+
+  suggestedTasksList.innerHTML = '';
+  list.forEach(task=>{
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    const s = state[task.id] || { assigned:false, done:false };
+    const status = s.done ? 'Done' : (s.assigned ? 'Assigned' : 'Suggested');
+
+    const cbt = task.cbt ? `CBT: ${task.cbt.thought} | Evidence: ${task.cbt.evidence} | Reframe: ${task.cbt.reframe} | Next: ${task.cbt.next}` : "";
+    row.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-sm font-semibold">${task.title}</div>
+          <div class="text-xs text-amber-100/60">${task.why || ''}</div>
+        </div>
+        <div class="chip text-xs px-3 py-1 rounded-full">${status}</div>
+      </div>
+      <div class="text-xs text-amber-100/70 mt-2">${(task.steps||[]).join(' ? ')}</div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" data-task-assign="${task.id}" type="button">Assign</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" data-task-done="${task.id}" type="button">Mark done</button>
+      </div>
+    `;
+    suggestedTasksList.appendChild(row);
+  });
+}
+
+function renderLessonBank(){
+  if(!lessonList || !lessonFilter) return;
+  const categories = ['All'].concat([...new Set(((LESSONS||[]).concat(getLocalLessons())).map(l=>l.category))]);
+  if(!lessonFilter.options.length){
+    lessonFilter.innerHTML = '';
+    categories.forEach(c=>{
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      lessonFilter.appendChild(opt);
+    });
+  }
+
+  const active = lessonFilter.value || 'All';
+  const list = (LESSONS||[]).filter(l => active === 'All' || l.category === active);
+  lessonList.innerHTML = '';
+
+  list.forEach(lesson=>{
+    const div = document.createElement('div');
+    div.className = 'panel rounded-xl p-3';
+    const steps = (lesson.steps || []).map(s=>`<div class="text-xs text-amber-100/70">${s}</div>`).join('');
+    const practice = (lesson.practice || []).map(p=>`<div class="text-xs text-amber-100/60">? ${p}</div>`).join('');
+
+    div.innerHTML = `
+      <div class="text-sm font-semibold">${lesson.title}</div>
+      <div class="text-xs text-amber-100/60">${lesson.summary || ''}</div>
+      <div class="grid gap-1 mt-2">${steps}</div>
+      <div class="text-xs text-amber-100/70 mt-2">Exam-style practice:</div>
+      <div class="grid gap-1 mt-1">${practice}</div>
+    `;
+    lessonList.appendChild(div);
+  });
+}
+
+
+
+function generateAssessmentTemplates(text){
+  if(!text) return [];
+  const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  const picks = [];
+
+  const markers = lines.filter(l => /^Q\d+\b|^Question\b|^\d+\./i.test(l));
+  (markers.length ? markers : lines).slice(0, 6).forEach((line, i)=>{
+    picks.push({
+      id: `tpl_${i+1}`,
+      prompt: line,
+      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"]
+    });
+  });
+
+  if(!picks.length){
+    picks.push({
+      id: "tpl_1",
+      prompt: "Solve using correct step order.",
+      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"]
+    });
+  }
+
+  return picks;
+}
+
+
+
+function renderImportList(){
+  if(!pdfImportList) return;
+  const items = getImports();
+  if(!items.length){
+    pdfImportList.innerHTML = '<div class="text-xs text-amber-100/60">No imports yet.</div>';
+    return;
+  }
+  pdfImportList.innerHTML = '';
+  items.slice(0,8).forEach(item=>{
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    row.innerHTML = `
+      <div class="text-sm font-semibold">${item.title || 'Untitled'} <span class="chip text-xs px-2 py-1 rounded-full">${item.type}</span></div>
+      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} | pages ${item.pages || '--'} | ${item.topic || 'General'}</div>
+      <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
+    `;
+    pdfImportList.appendChild(row);
+  });
+}
+
+function renderAssessmentBank(){
+  if(!assessmentList) return;
+  const list = getLocalAssessments();
+  if(!list.length){
+    assessmentList.innerHTML = '<div class="text-xs text-amber-100/60">No assessments yet.</div>';
+    return;
+  }
+  assessmentList.innerHTML = '';
+  list.forEach(item=>{
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    const templates = (item.templates || []).map(t=>`<div class="text-xs text-amber-100/70">- ${t.prompt}</div>`).join("");
+    row.innerHTML = `
+      <div class="text-sm font-semibold">${item.title || 'Assessment'}</div>
+      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} | pages ${item.pages || '--'} | ${item.topic || 'General'}</div>
+      <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
+      ${templates ? `<div class="text-xs text-amber-100/60 mt-2">Templates:</div><div class="grid gap-1 mt-1">${templates}</div>` : ``}
+    `;
+    assessmentList.appendChild(row);
+  });
+}
+
+function renderAttendance(){
+  if(!attendanceList || !attendanceDate) return;
+  const dateStr = attendanceDate.value;
+  if(!dateStr){
+    attendanceList.innerHTML = '<div class="text-xs text-amber-100/60">Select a date.</div>';
+    return;
+  }
+
+  const day = getAttendanceDay(dateStr);
+  attendanceList.innerHTML = '';
+
+  STUDENTS.forEach(s=>{
+    const entry = day[s.id] || { status: 'absent', note: '' };
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    const cbt = task.cbt ? `CBT: ${task.cbt.thought} | Evidence: ${task.cbt.evidence} | Reframe: ${task.cbt.reframe} | Next: ${task.cbt.next}` : "";
+    row.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-sm font-semibold">${s.studentName}</div>
+        <select class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" data-attendance-status="${s.id}">
+          <option value="present" ${entry.status==='present'?'selected':''}>Present</option>
+          <option value="late" ${entry.status==='late'?'selected':''}>Late</option>
+          <option value="absent" ${entry.status==='absent'?'selected':''}>Absent</option>
+        </select>
+      </div>
+      <input class="w-full mt-2 rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" data-attendance-note="${s.id}" placeholder="Note..." value="${entry.note || ''}" />
+    `;
+    attendanceList.appendChild(row);
+  });
+}
+
 // --------- Render: Student feedback ----------
 function renderStudentFeedback(){
   const s = getStudentById(studentId);
@@ -544,11 +883,11 @@ function renderStudentFeedback(){
   studentLabel.textContent = s.studentName;
 
   const F = s.feedback || {};
-  feedbackTitle.textContent = F.title || `${s.studentName} 💛 let’s build method.`;
-  feedbackIntro.textContent = F.intro || "We train the method so pressure can’t steal your marks.";
-  didRightBox.innerHTML = F.didRightHtml || "<strong>What you did right ✅</strong><br>Effort + structure.";
-  hesitatedBox.innerHTML = F.hesitatedHtml || "<strong>Where you hesitated ⚠️</strong><br>Pressure → shortcuts. We fix that.";
-  whyBox.innerHTML = F.whyHtml || "<strong>Wizard path</strong><br><span class='kbd'>Domain → One Log → Exponent → Solve → Check</span>";
+  feedbackTitle.textContent = F.title || `${s.studentName} - let us build method.`;
+  feedbackIntro.textContent = F.intro || "We train the method so pressure cannot steal your marks.";
+  didRightBox.innerHTML = F.didRightHtml || "<strong>What you did right</strong><br>Effort + structure.";
+  hesitatedBox.innerHTML = F.hesitatedHtml || "<strong>Where you hesitated</strong><br>Pressure leads to shortcuts. We fix that.";
+  whyBox.innerHTML = F.whyHtml || "<strong>Wizard path</strong><br><span class='kbd'>Domain -> Rule -> Solve -> Check</span>";
   mantraLine.textContent = F.mantra || "Mantra: method > panic.";
 }
 
@@ -743,7 +1082,7 @@ function computeCycleReadiness(){
     `Not ready yet (${score}%)`;
 
   const patternsArr = Object.entries(patternCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const patterns = patternsArr.length ? patternsArr.map(([k,v])=>`${k}:${v}`).join(" • ") : "—";
+  const patterns = patternsArr.length ? patternsArr.map(([k,v])=>`${k}:${v}`).join(" | ") : "—";
 
   const advice =
     (score===null) ? "Start practice inside the cycle packs." :
@@ -751,7 +1090,106 @@ function computeCycleReadiness(){
     (score>=65) ? "Build stability: repeat same pack until streak improves, then add combo questions." :
     "We go back to core method. Reduce patterns first. One clean method beats 10 rushed tries.";
 
-  return { score, label, patterns, advice };
+  return { score, label, patterns, advice, accAvg, stabAvg, confScore };
+}
+
+// --------- Error map ----------
+function findErrorPattern(key){
+  return ERROR_MAP.find(e=>e.key === key);
+}
+function updateErrorMapVisibility(){
+  if(!errorMapPanel) return;
+  const prefs = getPrefs();
+  const canSee = (MODE === "lecturer") || prefs.shareErrorMap;
+  errorMapPanel.classList.toggle("hidden", !canSee);
+}
+function renderErrorMap(patternKey){
+  if(!errorMapBody) return;
+  const p = findErrorPattern(patternKey);
+  if(!p){
+    errorMapBody.textContent = "No error map for this pattern yet.";
+    errorMapSteps.innerHTML = "";
+    errorMapTools.innerHTML = "";
+    return;
+  }
+
+  errorMapBody.innerHTML = `<b>${p.label}</b><br>${p.summary}`;
+  errorMapSteps.innerHTML = "";
+  (p.steps || []).forEach((s, i)=>{
+    const div = document.createElement("div");
+    div.className = "stepItem";
+    div.innerHTML = `<b>Step ${i+1}:</b> ${s}`;
+    errorMapSteps.appendChild(div);
+  });
+
+  errorMapTools.innerHTML = "";
+  (p.toolbox || []).forEach((tKey)=>{
+    const t = TOOLBOXES.find(tb=>tb.key===tKey);
+    if(!t) return;
+    const div = document.createElement("div");
+    div.className = "toolItem";
+    div.innerHTML = `<b>${t.name}</b><br>${t.use}<br><span class="mono">${t.formula}</span>`;
+    errorMapTools.appendChild(div);
+  });
+}
+
+// --------- Analysis ingest + display ----------
+let analysisStaging = [];
+
+function normalizeAnalysisItem(item){
+  return {
+    studentId: item.studentId || studentId,
+    cycleId: item.cycleId || cycleId,
+    questionId: item.questionId || "",
+    analysis: item.analysis || "",
+    score: (item.score ?? null),
+    tags: item.tags || [],
+    visible: (item.visible ?? false),
+    ts: item.ts || new Date().toISOString()
+  };
+}
+
+function renderAnalysisList(){
+  if(!analysisList) return;
+  const all = getAnalysisAll().filter(a=>a.studentId === studentId);
+  if(!all.length){
+    analysisList.innerHTML = "<div class=\"text-xs\">No analysis stored for this student yet. See AI_PIPELINE.md for prompt guidance and analysis standards.</div>";
+    return;
+  }
+  analysisList.innerHTML = "";
+  all.slice().reverse().forEach((a, idx)=>{
+    const div = document.createElement("div");
+    div.className = "panel rounded-xl p-3 mb-2";
+    div.innerHTML = `<div class="text-xs text-amber-100/60">${a.ts} | Q: ${a.questionId || "--"} | Score: ${a.score ?? "--"}</div>` +
+      `<div class="text-sm mt-1">${a.analysis}</div>` +
+      `<div class="text-xs text-amber-100/60 mt-2">Tags: ${(a.tags || []).join(", ") || "--"}</div>`;
+    analysisList.appendChild(div);
+  });
+}
+
+function renderLatestAnalysis(){
+  if(!analysisLatest) return;
+  const all = getAnalysisAll().filter(a=>a.studentId === studentId);
+  const visible = (MODE === "lecturer") ? all : all.filter(a=>a.visible);
+  if(!visible.length){
+    analysisLatest.textContent = "No analysis yet.";
+    return;
+  }
+  const a = visible[visible.length - 1];
+  analysisLatest.innerHTML = `<b>Latest:</b> ${a.analysis} <span class="text-xs text-amber-100/60">(Score: ${a.score ?? "--"})</span>`;
+}
+
+async function loadAnalysisFromLink(url){
+  const res = await fetch(url, { cache: "no-store" });
+  if(!res.ok) throw new Error("Failed to load analysis link.");
+  const data = await res.json();
+  return Array.isArray(data) ? data : [data];
+}
+
+function parseAnalysisText(text){
+  const data = safeJSONParse(text, null);
+  if(!data) throw new Error("Invalid JSON.");
+  return Array.isArray(data) ? data : [data];
 }
 
 function getTopPatternsForCycle(cycle, limit=3){
@@ -793,6 +1231,23 @@ function generateNextCyclePreview(){
     `Packs: ${(c.packs || []).map(p=>p.topicId).join(", ") || "—"}`;
 }
 
+function renderCycleClosure(){
+  if(!cycleClosureBox) return;
+  const closure = getTopicById("cycle_closure_100");
+  if(!closure){
+    cycleClosureBox.innerHTML = "Cycle closure pack not found.";
+    return;
+  }
+  cycleClosureBox.innerHTML = "";
+  (closure.questions || []).forEach((q, idx)=>{
+    const div = document.createElement("div");
+    div.className = "qCard";
+    const order = (q.defaultOrder || []).join(" -> ");
+    div.innerHTML = `<div class="qTitle">Q${idx+1} (${q.marks} marks): ${q.problem}</div>` +
+      `<div class="mono">Order: ${order}</div>`;
+    cycleClosureBox.appendChild(div);
+  });
+}
 function renderCycle(){
   cycleGrid.innerHTML = "";
   if(nextCycleBox) nextCycleBox.innerHTML = "";
@@ -844,7 +1299,10 @@ function renderCycle(){
   const r = computeCycleReadiness();
   readinessLabel.textContent = r.label;
   patternLabel.textContent = r.patterns;
+  if(readinessBig) readinessBig.textContent = r.label;
   cycleAdvice.innerHTML = `<strong>Cycle advice:</strong><br>${r.advice}`;
+  renderDashboard();
+  renderCycleClosure();
 }
 
 // --------- Pack/Wizard load ----------
@@ -897,18 +1355,19 @@ function openPack(topicId){
 
   packLabel.textContent = topic.topicTitle;
   renderPackBadges();
-    renderStreak();
+  renderStreak();
+  renderDashboard();
   renderStepbar(topic);
   loadQuestion();
 
   globalHint.innerHTML =
-    `<span class="kbd">Algebra is the spine</span> — this pack is one branch. Master it and other branches get easier.`;
+    `<span class="kbd">Algebra is the spine</span> - this pack is one branch. Master it and other branches get easier.`;
 }
 
 function renderPackBadges(){
   packBadges.innerHTML = "";
   if(!currentPackId){
-    packBadges.innerHTML = `<span class="mono">—</span>`;
+    packBadges.innerHTML = `<span class="mono">--</span>`;
     return;
   }
 
@@ -929,7 +1388,7 @@ function loadQuestion(){
   const topic = getTopicById(currentPackId);
   if(!topic) {
     statusBox.className="status";
-    statusBox.textContent = "Pick a pack from Organogram or Cycle first.";
+    statusBox.textContent = "Pick a pack from Start or Cycle first.";
     return;
   }
 
@@ -941,7 +1400,7 @@ function loadQuestion(){
 
   const q = topic.questions[currentQuestionIndex];
 
-  problemEl.textContent = q.problem;
+  problemEl.innerHTML = q.problem;
   domainHintEl.innerHTML = `<span class="mono">Domain hint:</span> ${q.domain}`;
 
   // shuffle steps in bank
@@ -949,6 +1408,7 @@ function loadQuestion(){
 
   loadConfidence(topic.topicId, q.id);
   loadCbtToUI(topic.topicId, q.id);
+  renderErrorMap(q.patternKey);
 
   statusBox.className="status";
   statusBox.textContent = `Question ${q.id} loaded. Build your order. ✅`;
@@ -995,6 +1455,7 @@ function checkOrder(){
     recordAttempt(topic.topicId, q.id, true, confB, confA, null);
     renderPackBadges();
     renderStreak();
+  renderDashboard();
     renderTree();
     renderCycle();
     return;
@@ -1006,9 +1467,11 @@ function checkOrder(){
   statusBox.innerHTML = `<strong style="color:var(--gold)">Not exact yet.</strong> CBT reset + rebuild.`;
   autoCbtNudge();
   recordAttempt(topic.topicId, q.id, false, confB, confA, pat);
+  renderErrorMap(pat);
 
   renderPackBadges();
     renderStreak();
+  renderDashboard();
   renderTree();
   renderCycle();
 }
@@ -1147,8 +1610,8 @@ function fillCycleSelect(){
 
 // --------- Load all data ----------
 async function loadAllData(){
-  const studentFiles = ["rorisang","mamello","neo_modise","neo_magadlela"];
-  const topicFiles = ["algebra_core_pack","logs_pack_01","kmethod_pack_01","exponentials_pack_01"];
+  const studentFiles = ["rorisang","mamello","neo_modise","neo_magadlela","boitumelo","eric","katlego dlamini","katlego l","keletso","picachu","rea","rethabile","sibusiso","siya"];
+  const topicFiles = ["algebra_core_pack","logs_pack_01","kmethod_pack_01","exponentials_pack_01","cycle_closure_100"];
   const cycleFiles = ["cycle_demo_v1"];
 
   async function loadList(kind, files, basePath){
@@ -1168,6 +1631,10 @@ async function loadAllData(){
   STUDENTS = await loadList("Student", studentFiles, "./data/students/");
   TOPICS = await loadList("Topic", topicFiles, "./data/topics/algebraic_equations/");
   CYCLES = await loadList("Cycle", cycleFiles, "./data/cycles/");
+  ERROR_MAP = await fetchJSON("./data/error_map.json");
+  TOOLBOXES = await fetchJSON("./data/toolbox_library.json");
+  LESSONS = await fetchJSON("./data/lesson_bank.json");
+  TASKS = await fetchJSON("./data/tasks_bank.json");
 }
 
 
@@ -1187,25 +1654,36 @@ function initFromURL(){
   const topic = qparam("topic");
   if(topic){
     currentPackId = topic;
-    setView("pack");
+    setView("practice");
   } else {
-    setView("org");
+    setView("start");
   }
 }
 
 // --------- Global header labels ----------
 function renderTopLabels(){
   const c = getCycleById(cycleId);
-  cycleLabel.textContent = c ? c.name : "—";
+  cycleLabel.textContent = c ? c.name : "--";
 
   const t = getTopicById(currentPackId);
-  packLabel.textContent = t ? t.topicTitle : "—";
+  packLabel.textContent = t ? t.topicTitle : "--";
 
   const r = computeCycleReadiness();
   readinessLabel.textContent = r.label;
   patternLabel.textContent = r.patterns;
-    renderStreak();
+  renderStreak();
+  renderDashboard();
+  renderLatestAnalysis();
+  renderSuggestedTasks();
+  renderLessonBank();
 }
+function renderDashboard(){
+  const r = computeCycleReadiness();
+  if(dashAccuracy) dashAccuracy.textContent = (r.accAvg===null) ? "--" : `${Math.round(r.accAvg)}%`;
+  if(dashStability) dashStability.textContent = (r.stabAvg===null) ? "--" : `${Math.round(r.stabAvg)}`;
+  if(dashConfidence) dashConfidence.textContent = (r.confScore===null) ? "--" : `${Math.round(r.confScore)}`;
+}
+
 
 // --------- Splash ----------
 async function runSplash(){
@@ -1217,18 +1695,83 @@ async function runSplash(){
 
 // --------- Wire events ----------
 function wireUI(){
-  navOrgBtn.addEventListener("click", ()=> setView("org"));
-  navCycleBtn.addEventListener("click", ()=> setView("cycle"));
-  navPackBtn.addEventListener("click", ()=> setView("pack"));
+  if(navStartBtn) navStartBtn.addEventListener("click", ()=> setView("start"));
+  if(navPracticeBtn) navPracticeBtn.addEventListener("click", ()=> setView("practice"));
+  if(navReviewBtn) navReviewBtn.addEventListener("click", ()=> setView("review"));
+  if(navOrgBtn) navOrgBtn.addEventListener("click", ()=> setView("org"));
+  if(navCycleBtn) navCycleBtn.addEventListener("click", ()=> setView("cycle"));
 
-  toggleInputBtn.addEventListener("click", ()=>{
-    setInputMode(INPUT==="tap" ? "drag" : "tap");
-    loadQuestion();
+  if(startPracticeBtn) startPracticeBtn.addEventListener("click", ()=>{
+if(!currentPackId){
+      const c = getCycleById(cycleId);
+      const first = c?.packs?.[0]?.topicId;
+      if(first) openPack(first);
+    }
+    setView("practice");
   });
+  if(startClosureBtn) startClosureBtn.addEventListener("click", ()=>{
+    openPack("cycle_closure_100");
+    setView("practice");
+  });
+
+  if(focusToggleBtn){
+    focusToggleBtn.addEventListener("click", ()=>{
+      const prefs = getPrefs();
+      prefs.focus = !prefs.focus;
+      setPrefs(prefs);
+      document.body.classList.toggle("focus-on", prefs.focus);
+      document.body.classList.toggle("focus-off", !prefs.focus);
+      if(prefs.focus) setView("practice");
+    });
+  }
+
+  if(errorMapShare){
+    errorMapShare.addEventListener("change", ()=>{
+      const prefs = getPrefs();
+      prefs.shareErrorMap = !!errorMapShare.checked;
+      setPrefs(prefs);
+      updateErrorMapVisibility();
+    });
+  }
+
+  if(analysisLoadBtn){
+    analysisLoadBtn.addEventListener("click", async ()=>{
+      try{
+        if(analysisLink?.value){
+          analysisStaging = (await loadAnalysisFromLink(analysisLink.value.trim())).map(normalizeAnalysisItem);
+        } else if(analysisFile?.files?.length){
+          const text = await analysisFile.files[0].text();
+          analysisStaging = parseAnalysisText(text).map(normalizeAnalysisItem);
+        } else if(analysisText?.value?.trim()){
+          analysisStaging = parseAnalysisText(analysisText.value.trim()).map(normalizeAnalysisItem);
+        } else {
+          alert("Provide analysis JSON, file, or link.");
+          return;
+        }
+        analysisList.innerHTML = `<div class="text-xs">Loaded ${analysisStaging.length} analysis item(s). Click Save analysis to store.</div>`;
+      } catch(e){
+        alert("Failed to load analysis: " + e.message);
+      }
+    });
+  }
+
+  if(analysisSaveBtn){
+    analysisSaveBtn.addEventListener("click", ()=>{
+      if(!analysisStaging.length){
+        alert("Nothing loaded yet.");
+        return;
+      }
+      addAnalysisItems(analysisStaging);
+      analysisStaging = [];
+      renderAnalysisList();
+      renderLatestAnalysis();
+  renderSuggestedTasks();
+  renderLessonBank();
+    });
+  }
 
   toggleModeBtn.addEventListener("click", ()=>{
     if(MODE==="student"){
-      // if URL has lecturer=1 OR user clicked intentionally, prompt
       if(requestLecturerAccess()){
         setMode("lecturer");
       }
@@ -1241,13 +1784,15 @@ function wireUI(){
 
   studentSelect.addEventListener("change", ()=>{
     studentId = studentSelect.value;
-    // refresh per-student storage scope
     INPUT = getInputMode();
     updateInputUI();
     renderStudentFeedback();
     renderTree();
     renderCycle();
     renderTopLabels();
+    renderAnalysisList();
+    renderImportList();
+    renderAssessmentBank();
     if(currentPackId) openPack(currentPackId);
   });
 
@@ -1261,6 +1806,11 @@ function wireUI(){
   if(createCycleBtn){
     createCycleBtn.addEventListener("click", generateNextCyclePreview);
   }
+
+  if(lessonFilter){
+    lessonFilter.addEventListener("change", renderLessonBank);
+  }
+
 
   confBefore.addEventListener("input", ()=>{
     confBeforeVal.textContent = confBefore.value;
@@ -1287,18 +1837,120 @@ function wireUI(){
 
   saveCbtBtn.addEventListener("click", saveCbtNow);
   clearCbtBtn.addEventListener("click", clearCbt);
+
+  if(suggestedTasksList){
+    suggestedTasksList.addEventListener("click", (e)=>{
+      const assignId = e.target?.dataset?.taskAssign;
+      const doneId = e.target?.dataset?.taskDone;
+      if(assignId){
+        setTaskAssigned(assignId, true);
+        renderSuggestedTasks();
+      }
+      if(doneId){
+        setTaskDone(doneId, true);
+        renderSuggestedTasks();
+      }
+    });
+  }
+
+  if(attendanceDate){
+    attendanceDate.addEventListener("change", renderAttendance);
+  }
+  if(attendanceAllPresentBtn){
+    attendanceAllPresentBtn.addEventListener("click", ()=>{
+      if(!attendanceDate?.value) return;
+      const day = getAttendanceDay(attendanceDate.value);
+      STUDENTS.forEach(s=>{ day[s.id] = { status:"present", note: day[s.id]?.note || "" }; });
+      setAttendanceDay(attendanceDate.value, day);
+      renderAttendance();
+    });
+  }
+  if(attendanceClearBtn){
+    attendanceClearBtn.addEventListener("click", ()=>{
+      if(!attendanceDate?.value) return;
+      setAttendanceDay(attendanceDate.value, {});
+      renderAttendance();
+    });
+  }
+
+  if(pdfImportSaveBtn){
+    pdfImportSaveBtn.addEventListener("click", ()=>{
+      const type = pdfType?.value || "lesson";
+      const item = {
+        id: `import_${Date.now()}`,
+        type,
+        title: pdfTitle?.value?.trim() || "Untitled",
+        topic: pdfTopic?.value?.trim() || "General",
+        source: pdfSource?.value?.trim() || (pdfFile?.files?.[0]?.name || "PDF"),
+        pages: pdfPages?.value?.trim() || "--",
+        extract: pdfExtract?.value?.trim() || "",
+        fileName: pdfFile?.files?.[0]?.name || "",
+        fileSize: pdfFile?.files?.[0]?.size || 0,
+        ts: new Date().toISOString()
+      };
+      addImport(item);
+      if(type === "lesson"){
+        const locals = getLocalLessons();
+        locals.unshift({
+          id: item.id,
+          category: item.topic,
+          title: item.title,
+          summary: item.source + " p." + item.pages,
+          steps: item.extract ? [item.extract] : [],
+          practice: []
+        });
+        setLocalLessons(locals);
+        renderLessonBank();
+      } else {
+        const locals = getLocalAssessments();
+        item.templates = generateAssessmentTemplates(item.extract);
+        locals.unshift(item);
+        setLocalAssessments(locals);
+        renderAssessmentBank();
+      }
+      renderImportList();
+    });
+  }
+
+  if(pdfImportClearBtn){
+    pdfImportClearBtn.addEventListener("click", ()=>{
+      if(pdfFile) pdfFile.value = "";
+      if(pdfSource) pdfSource.value = "";
+      if(pdfPages) pdfPages.value = "";
+      if(pdfTitle) pdfTitle.value = "";
+      if(pdfTopic) pdfTopic.value = "";
+      if(pdfExtract) pdfExtract.value = "";
+    });
+  }
+
+  if(attendanceList){
+    attendanceList.addEventListener("change", (e)=>{
+      const statusId = e.target?.dataset?.attendanceStatus;
+      const noteId = e.target?.dataset?.attendanceNote;
+      if(!attendanceDate?.value) return;
+      const day = getAttendanceDay(attendanceDate.value);
+      if(statusId){
+        day[statusId] = day[statusId] || { status:"absent", note:"" };
+        day[statusId].status = e.target.value;
+      }
+      if(noteId){
+        day[noteId] = day[noteId] || { status:"absent", note:"" };
+        day[noteId].note = e.target.value;
+      }
+      setAttendanceDay(attendanceDate.value, day);
+    });
+  }
 }
+
 
 // --------- Boot ----------
 async function boot(){
   initFromURL();
   await loadAllData();
 
-  // Fix if bad ids
   if(!getStudentById(studentId)) studentId = STUDENTS[0].id;
   if(!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
 
-  // Input mode per student
   INPUT = getInputMode();
   updateInputUI();
 
@@ -1311,12 +1963,19 @@ async function boot(){
   renderTree();
   renderCycle();
   renderTopLabels();
+  renderAnalysisList();
+
+  const prefs = getPrefs();
+  document.body.classList.toggle("focus-on", prefs.focus);
+  document.body.classList.toggle("focus-off", !prefs.focus);
+  if(errorMapShare) errorMapShare.checked = !!prefs.shareErrorMap;
+  updateErrorMapVisibility();
 
   if(currentPackId && getTopicById(currentPackId)){
     openPack(currentPackId);
-    setView("pack");
+    setView("practice");
   } else {
-    setView("org");
+    setView("start");
   }
 
   wireUI();
@@ -1327,4 +1986,36 @@ boot().catch(err=>{
   console.error(err);
   alert("Failed to boot app. Open console for details.");
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

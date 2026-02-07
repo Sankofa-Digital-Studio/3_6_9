@@ -1,0 +1,98 @@
+[
+  {
+    "key": "algebra_simplify",
+    "label": "Simplify with domain and cancellation",
+    "summary": "When you cancel, you must keep the original restriction. The order is: domain -> factor -> cancel -> check.",
+    "steps": [
+      "State domain restriction from the denominator.",
+      "Factor numerator and denominator fully.",
+      "Cancel common factors only (not terms).",
+      "Restate the domain restriction in the final answer."
+    ],
+    "toolbox": ["domain_check", "factor_cancel"]
+  },
+  {
+    "key": "log_domain",
+    "label": "Logs: domain first",
+    "summary": "Logs only accept positive arguments and valid bases. Domain is step 1.",
+    "steps": [
+      "Write domain restrictions for every log term.",
+      "Combine logs only if bases match.",
+      "Swap to exponential form.",
+      "Solve, then check domain again."
+    ],
+    "toolbox": ["log_product_quotient", "log_def_swap", "domain_check"]
+  },
+  {
+    "key": "log_laws",
+    "label": "Log laws: combine correctly",
+    "summary": "Plus logs -> multiply inside. Minus logs -> divide inside. Bases must match.",
+    "steps": [
+      "Check that all log bases are the same.",
+      "Combine into one log using product or quotient law.",
+      "Swap to exponential form.",
+      "Solve and verify with domain."
+    ],
+    "toolbox": ["log_product_quotient", "log_def_swap", "domain_check"]
+  },
+  {
+    "key": "exp_same_base",
+    "label": "Exponentials: same base",
+    "summary": "Rewrite to the same base, then equate exponents.",
+    "steps": [
+      "Rewrite all numbers as powers of the same base.",
+      "Set the exponents equal.",
+      "Solve the linear equation.",
+      "Check by substitution."
+    ],
+    "toolbox": ["same_base", "domain_check"]
+  },
+  {
+    "key": "exp_log_take",
+    "label": "Exponentials: take logs",
+    "summary": "If bases cannot match, take logs and isolate the exponent.",
+    "steps": [
+      "Apply log to both sides.",
+      "Use the power law to bring the exponent down.",
+      "Solve for the variable.",
+      "Check by estimating reasonableness."
+    ],
+    "toolbox": ["log_power", "log_change_base"]
+  },
+  {
+    "key": "kmethod_middle_term",
+    "label": "K-method: split the middle term",
+    "summary": "Find two numbers that multiply to ac and add to b, then group and factor.",
+    "steps": [
+      "Identify a, b, c and compute ac.",
+      "Find two numbers that multiply to ac and add to b.",
+      "Rewrite, group, factor, and solve.",
+      "Check solutions."
+    ],
+    "toolbox": ["kmethod_split", "factor_by_grouping"]
+  },
+  {
+    "key": "function_composition_order",
+    "label": "Functions: inside first",
+    "summary": "Translate the brackets: do the inner function first, then the outer.",
+    "steps": [
+      "Translate f(g(x)) as: do g(x) first.",
+      "Compute the inner result.",
+      "Substitute into the outer function.",
+      "Check domain if logs are involved."
+    ],
+    "toolbox": ["composition_inside_first", "domain_check"]
+  },
+  {
+    "key": "fraction_lcm",
+    "label": "Fractions: clear denominators",
+    "summary": "Multiply the entire equation by the LCM before solving.",
+    "steps": [
+      "Find the LCM of all denominators.",
+      "Multiply every term by the LCM.",
+      "Simplify and solve the new equation.",
+      "Check restricted values from the original denominators."
+    ],
+    "toolbox": ["fraction_lcm", "domain_check"]
+  }
+]
