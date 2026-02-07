@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{--amber:#d4a017;--amber-2:#a87810;--ink:#f3efe6;--muted:#c9c4b7;--panel:rgba(255,255,255,.06);--line:rgba(212,160,23,.28)}
+    body{background:radial-gradient(1100px 800px at 10% -10%, rgba(212,160,23,.18), transparent 60%),radial-gradient(900px 700px at 90% 0%, rgba(212,160,23,.10), transparent 60%),linear-gradient(180deg,#070708,#0a0b0c);color:var(--ink)}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(to right, rgba(212,160,23,.035) 1px, transparent 1px),linear-gradient(to bottom, rgba(212,160,23,.03) 1px, transparent 1px);background-size:64px 64px;mask-image: radial-gradient(900px 550px at 30% 0%, #000 55%, transparent 100%);opacity:.8}
+    .chip{border:1px solid var(--line);background:rgba(15,15,17,.55);color:var(--muted)}
+    .panel{border:1px solid var(--line);background:var(--panel)}
+    .cardStep{user-select:none;margin:.5rem 0;padding:.6rem;border-radius:.9rem;border:1px solid var(--line);background:rgba(18,18,22,.75);display:flex;gap:.6rem;align-items:flex-start}
+    .cardStep.tap{cursor:pointer}
+    .cardStep.drag{cursor:grab}
+    .idx{width:26px;height:26px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(212,160,23,.14);outline:1px solid rgba(212,160,23,.22);font-weight:900;font-size:12px;flex:0 0 auto}
+    .reorder{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+    .reBtn{border:1px solid var(--line);background:rgba(6,6,8,.45);color:var(--ink);padding:.35rem .6rem;border-radius:.7rem;font-weight:900;font-size:12px;cursor:pointer}
+    .badge{border-radius:999px;padding:.35rem .6rem;font-size:11px;font-weight:900;border:1px solid var(--line);background:rgba(10,10,12,.55)}
+    .badge.good{border-color:rgba(46,125,50,.35);background:rgba(46,125,50,.12)}
+    .badge.mid{border-color:rgba(212,160,23,.35);background:rgba(212,160,23,.12)}
+    .badge.bad{border-color:rgba(178,59,43,.35);background:rgba(178,59,43,.12)}
+    .status{border:1px solid var(--line);background:rgba(6,6,8,.45);color:var(--muted)}
+    .status.good{border-color:rgba(46,125,50,.30);background:rgba(46,125,50,.10)}
+    .status.bad{border-color:rgba(178,59,43,.30);background:rgba(178,59,43,.12)}
+    .zone{border:1px dashed rgba(212,160,23,.28);border-radius:.9rem;padding:.6rem;background:rgba(6,6,8,.35);min-height:140px}
+    .pill{padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line);background:rgba(6,6,8,.45);color:var(--muted);font-size:11px;cursor:pointer}
+    .pill.active{background:rgba(212,160,23,.16);color:var(--ink);outline:1px solid rgba(212,160,23,.28)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+    .problem{border:1px solid rgba(212,160,23,.22);background:rgba(6,6,8,.55)}
+    .hidden{display:none !important}
+
+    #focusBar{display:none}
+    body.focus-on #focusBar{display:flex}
+    body.focus-on header{display:none}
+    body.focus-on main{padding-top:12px}
+    @media (max-width: 640px){
+      header .chip{display:none}
+      header .text-xs{font-size:11px}
+      header button{padding:.35rem .6rem}
+      .panel{padding:.8rem}
+    }
+
+    #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 20% 10%, rgba(212,160,23,.24), transparent 60%),radial-gradient(900px 600px at 80% 20%, rgba(212,160,23,.14), transparent 65%),#050608}
+    .splashWrap{width:min(860px,92vw);border:1px solid rgba(212,160,23,.18);background:rgba(15,15,20,.55);border-radius:26px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.52)}
+    .sankofaMark{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg, rgba(212,160,23,.95), rgba(58,43,10,.75));position:relative}
+    .sankofaMark::after{content:"S";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-size:22px;font-weight:900;color:rgba(5,5,5,.8)}
+    .bar{margin-top:14px;height:12px;border-radius:999px;border:1px solid rgba(212,160,23,.18);background:rgba(6,6,8,.50);overflow:hidden}
+    .barFill{height:100%;width:0%;background:linear-gradient(90deg, rgba(212,160,23,.85), rgba(58,43,10,.85));animation:fill3 3s linear forwards}
+    @keyframes fill3{to{width:100%}}
+    .spinner{width:44px;height:44px;border-radius:999px;border:4px solid rgba(212,160,23,.18);border-top-color:rgba(212,160,23,.85);border-right-color:rgba(58,43,10,.85);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    body.focus-on .panel.slim, body.focus-on #errorMapPanel, body.focus-on #cbtPanel, body.focus-on #review, body.focus-on #org, body.focus-on #cycle, body.focus-on #start{display:none !important}
+    body.focus-on #practice{display:block !important}
+    body.mode-student .ghost{display:none}
