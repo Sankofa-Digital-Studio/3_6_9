@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lesson_number_patterns_01",
+    "category": "Number Patterns",
+    "title": "Number Patterns: Spot the Rule, Then Prove It",
+    "summary": "Calm method: difference table, position rule, then a quick check.",
+    "steps": [
+      "Step 1: Write the first 5 terms clearly.",
+      "Step 2: Find first differences. If constant, it is linear.",
+      "Step 3: If differences are not constant, check second differences (quadratic).",
+      "Step 4: Build the term rule T(n), then test n=1 and n=2.",
+      "Step 5: Use the rule to find T(15) or the requested term."
+    ],
+    "practice": [
+      "Find the rule for: 4, 7, 12, 19, 28, ...",
+      "If T(1)=3 and T(2)=8 with constant second difference 2, find T(n).",
+      "Show that T(n)=n<sup>2</sup>+1 generates 2,5,10,17,26."
+    ]
+  },
+  {
+    "id": "lesson_sequences_series_01",
+    "category": "Sequences & Series",
+    "title": "Sequences & Series: Arithmetic and Geometric Engine",
+    "summary": "Know when the difference is constant (A.P.) or ratio is constant (G.P.).",
+    "steps": [
+      "Step 1: Identify A.P. (constant difference) or G.P. (constant ratio).",
+      "Step 2: Write the formula: A.P. T(n)=a+(n-1)d, S(n)=n/2(2a+(n-1)d).",
+      "Step 3: For G.P., T(n)=a?r<sup>(n-1)</sup>, S(n)=a(1-r<sup>n</sup>)/(1-r).",
+      "Step 4: Substitute values carefully and solve for the unknown.",
+      "Step 5: Check the first two terms to confirm."
+    ],
+    "practice": [
+      "Arithmetic: If T(3)=11 and T(7)=23, find a, d and T(20).",
+      "Geometric: If T(2)=6 and T(5)=162, find a, r and S(5).",
+      "Is 2, 6, 18, 54 a sequence? Find T(n)."
+    ]
+  },
+  {
+    "id": "lesson_finance_01",
+    "category": "Finance",
+    "title": "Finance: Simple vs Compound Interest without Panic",
+    "summary": "Separate the formulas and label your variables every time.",
+    "steps": [
+      "Step 1: Identify: Simple (linear) or Compound (exponential).",
+      "Step 2: Use A = P(1 + i?n) for simple interest.",
+      "Step 3: Use A = P(1 + i)<sup>n</sup> for compound interest.",
+      "Step 4: If time is in months, convert to years or adjust the rate.",
+      "Step 5: Round only at the end, not in the middle."
+    ],
+    "practice": [
+      "R5 000 invested at 9% p.a. simple interest for 4 years. Find A.",
+      "R12 000 at 8% p.a. compounded annually for 3 years. Find A.",
+      "R2 500 at 10% p.a. compounded monthly for 2 years. Find A."
+    ]
+  },
+  {
+    "id": "lesson_functions_01",
+    "category": "Functions",
+    "title": "Functions: Inputs, Outputs, and Composition Order",
+    "summary": "Always do the inside first. Then check domain restrictions.",
+    "steps": [
+      "Step 1: Identify the function: f(x), g(x), or h(x).",
+      "Step 2: For f(g(x)), compute g(x) first, then substitute into f.",
+      "Step 3: For inverses, swap x and y then solve for y.",
+      "Step 4: Check domain restrictions (especially for roots and logs).",
+      "Step 5: State the final answer clearly with any exclusions."
+    ],
+    "practice": [
+      "If f(x)=2x-3 and g(x)=x<sup>2</sup>+1, find f(g(x)).",
+      "Find f<sup>-1</sup>(x) for f(x)=3x+5.",
+      "Given h(x)=1/(x-2), state the domain."
+    ]
+  },
+  {
+    "id": "lesson_probability_01",
+    "category": "Probability",
+    "title": "Probability: Events, Complements, and Trees",
+    "summary": "Translate words into events. Use complements to simplify.",
+    "steps": [
+      "Step 1: Define events with letters (A, B).",
+      "Step 2: Draw a tree if events are in order.",
+      "Step 3: Use P(A or B) = P(A)+P(B)-P(A and B).",
+      "Step 4: Use complement: P(not A)=1-P(A).",
+      "Step 5: Check that total probabilities add to 1."
+    ],
+    "practice": [
+      "A bag has 3 red, 2 blue. Find P(red).",
+      "Two coins are tossed. Find P(exactly one head).",
+      "A card is drawn. Find P(not an ace)."
+    ]
+  }
+]

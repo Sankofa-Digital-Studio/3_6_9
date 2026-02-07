@@ -3,8 +3,9 @@
   "name": "Cycle Demo v1 (Foundations)",
   "packs": [
     { "topicId": "algebra_core_pack", "goal": "Stop algebra leakage: simplify + factor + domain." },
-    { "topicId": "logs_pack_01", "goal": "One log → exponent form → solve → domain check." },
-    { "topicId": "exponentials_pack_01", "goal": "Same base OR logs. No guessing." },
-    { "topicId": "kmethod_pack_01", "goal": "Split the middle term cleanly. Factor by grouping." }
+    { "topicId": "logs_pack_01", "goal": "One log -> exponent form -> solve -> domain check." },
+    { "topicId": "exponentials_pack_01", "goal": "Same base or logs. No guessing." },
+    { "topicId": "kmethod_pack_01", "goal": "Split the middle term cleanly. Factor by grouping." },
+    { "topicId": "cycle_closure_100", "goal": "Cycle closure: 100-mark exam-style reinforcement." }
   ]
 }
