@@ -44,3 +44,10 @@ See TESTCASE.md for Cypress setup and e2e steps.
 5) feat: export + CBT notes
 
 Next evolution: Supabase publishing for feedback + persistence across devices.
+
+## Production note (Tailwind CDN)
+This build uses the Tailwind CDN for speed in v0.2. Browsers warn that `cdn.tailwindcss.com` is not for production.
+For production, install Tailwind via PostCSS or the Tailwind CLI and build a static CSS file.
+
+## PDF import
+Lecturer mode includes a PDF import panel. Because there is no PDF parsing library in v0.2, you should copy/paste extracted text (from your PDF viewer or a separate extractor). Imports are stored locally and can be promoted to the Lesson Bank or Assessment Bank.
