@@ -51,3 +51,24 @@ For production, install Tailwind via PostCSS or the Tailwind CLI and build a sta
 
 ## PDF import
 Lecturer mode includes a PDF import panel. Because there is no PDF parsing library in v0.2, you should copy/paste extracted text (from your PDF viewer or a separate extractor). Imports are stored locally and can be promoted to the Lesson Bank or Assessment Bank.
+
+## Tailwind build pipeline
+This app no longer uses the Tailwind CDN. Build the CSS locally:
+
+1. Install dependencies:
+   npm install
+2. Build CSS (one-off):
+   npm run build:css
+3. Dev watch mode:
+   npm run dev:css
+
+The compiled file is `assets/tailwind.css` and is referenced by `index.html`.
+
+## PDF text extractor (optional)
+You can extract text from a PDF locally and paste it into the PDF import panel:
+
+- Plain text:
+  npm run pdf:extract -- "path/to/file.pdf" > output.txt
+
+- JSON:
+  node scripts/extract_pdf.js "path/to/file.pdf" --json > output.json

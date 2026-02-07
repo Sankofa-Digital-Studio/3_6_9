@@ -774,6 +774,34 @@ function renderLessonBank(){
 }
 
 
+
+function generateAssessmentTemplates(text){
+  if(!text) return [];
+  const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  const picks = [];
+
+  const markers = lines.filter(l => /^Q\d+\b|^Question\b|^\d+\./i.test(l));
+  (markers.length ? markers : lines).slice(0, 6).forEach((line, i)=>{
+    picks.push({
+      id: `tpl_${i+1}`,
+      prompt: line,
+      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"]
+    });
+  });
+
+  if(!picks.length){
+    picks.push({
+      id: "tpl_1",
+      prompt: "Solve using correct step order.",
+      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"]
+    });
+  }
+
+  return picks;
+}
+
+
+
 function renderImportList(){
   if(!pdfImportList) return;
   const items = getImports();
@@ -787,7 +815,7 @@ function renderImportList(){
     row.className = 'panel rounded-xl p-3';
     row.innerHTML = `
       <div class="text-sm font-semibold">${item.title || 'Untitled'} <span class="chip text-xs px-2 py-1 rounded-full">${item.type}</span></div>
-      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} ? pages ${item.pages || '--'} ? ${item.topic || 'General'}</div>
+      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} | pages ${item.pages || '--'} | ${item.topic || 'General'}</div>
       <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
     `;
     pdfImportList.appendChild(row);
@@ -805,10 +833,12 @@ function renderAssessmentBank(){
   list.forEach(item=>{
     const row = document.createElement('div');
     row.className = 'panel rounded-xl p-3';
+    const templates = (item.templates || []).map(t=>`<div class="text-xs text-amber-100/70">- ${t.prompt}</div>`).join("");
     row.innerHTML = `
       <div class="text-sm font-semibold">${item.title || 'Assessment'}</div>
-      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} ? pages ${item.pages || '--'} ? ${item.topic || 'General'}</div>
+      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} | pages ${item.pages || '--'} | ${item.topic || 'General'}</div>
       <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
+      ${templates ? `<div class="text-xs text-amber-100/60 mt-2">Templates:</div><div class="grid gap-1 mt-1">${templates}</div>` : ``}
     `;
     assessmentList.appendChild(row);
   });
@@ -1873,6 +1903,7 @@ if(!currentPackId){
         renderLessonBank();
       } else {
         const locals = getLocalAssessments();
+        item.templates = generateAssessmentTemplates(item.extract);
         locals.unshift(item);
         setLocalAssessments(locals);
         renderAssessmentBank();
