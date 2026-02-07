@@ -77,6 +77,8 @@ let TOPICS = [];
 let CYCLES = [];
 let ERROR_MAP = [];
 let TOOLBOXES = [];
+let LESSONS = [];
+let TASKS = [];
 
 let studentId = "";
 let cycleId = "";
@@ -186,6 +188,26 @@ const analysisLoadBtn = $("analysisLoadBtn");
 const analysisSaveBtn = $("analysisSaveBtn");
 const analysisList = $("analysisList");
 const analysisLatest = $("analysisLatest");
+const focusExitBtn = $("focusExitBtn");
+const focusReviewBtn = $("focusReviewBtn");
+const suggestedTasksList = $("suggestedTasksList");
+const lessonFilter = $("lessonFilter");
+const lessonList = $("lessonList");
+const attendanceDate = $("attendanceDate");
+const attendanceList = $("attendanceList");
+const attendanceAllPresentBtn = $("attendanceAllPresentBtn");
+const attendanceClearBtn = $("attendanceClearBtn");
+const pdfFile = $("pdfFile");
+const pdfSource = $("pdfSource");
+const pdfPages = $("pdfPages");
+const pdfType = $("pdfType");
+const pdfTitle = $("pdfTitle");
+const pdfTopic = $("pdfTopic");
+const pdfExtract = $("pdfExtract");
+const pdfImportSaveBtn = $("pdfImportSaveBtn");
+const pdfImportClearBtn = $("pdfImportClearBtn");
+const pdfImportList = $("pdfImportList");
+const assessmentList = $("assessmentList");
 
 // --------- Storage keys ----------
 function LS_BASE(){
@@ -198,6 +220,11 @@ function LS_CBT(){ return `${LS_BASE()}__cbt`; }
 function LS_CONF(){ return `${LS_BASE()}__conf`; }
 function LS_PREFS(){ return `${LS_BASE()}__prefs`; }
 function LS_ANALYSIS(){ return `${LS_BASE()}__analysis`; }
+function LS_TASKS(){ return `${LS_BASE()}__tasks`; }
+function LS_ATTENDANCE(){ return `${LS_BASE()}__attendance`; }
+function LS_IMPORTS(){ return `${LS_BASE()}__imports`; }
+function LS_LESSONS_LOCAL(){ return `${LS_BASE()}__lessons_local`; }
+function LS_ASSESSMENTS_LOCAL(){ return `${LS_BASE()}__assessments_local`; }
 
 // --------- Local storage helpers ----------
 function loadJSON(key, fallback){
@@ -223,6 +250,52 @@ function addAnalysisItems(items){
   const cur = getAnalysisAll();
   const next = cur.concat(items || []);
   setAnalysisAll(next);
+}
+
+
+
+// --------- PDF Imports + local banks ----------
+function getImports(){ return loadJSON(LS_IMPORTS(), []); }
+function setImports(list){ saveJSON(LS_IMPORTS(), list); }
+function addImport(item){
+  const list = getImports();
+  list.unshift(item);
+  setImports(list);
+}
+function getLocalLessons(){ return loadJSON(LS_LESSONS_LOCAL(), []); }
+function setLocalLessons(list){ saveJSON(LS_LESSONS_LOCAL(), list); }
+function getLocalAssessments(){ return loadJSON(LS_ASSESSMENTS_LOCAL(), []); }
+function setLocalAssessments(list){ saveJSON(LS_ASSESSMENTS_LOCAL(), list); }
+
+// --------- Tasks (assignments) ----------
+function getTaskState(){ return loadJSON(LS_TASKS(), {}); }
+function setTaskState(obj){ saveJSON(LS_TASKS(), obj); }
+function setTaskAssigned(taskId, assigned){
+  const all = getTaskState();
+  all[taskId] = all[taskId] || { assigned:false, done:false, ts:null };
+  all[taskId].assigned = assigned;
+  all[taskId].ts = new Date().toISOString();
+  setTaskState(all);
+}
+function setTaskDone(taskId, done){
+  const all = getTaskState();
+  all[taskId] = all[taskId] || { assigned:false, done:false, ts:null };
+  all[taskId].done = done;
+  all[taskId].ts = new Date().toISOString();
+  setTaskState(all);
+}
+
+// --------- Attendance ----------
+function getAttendanceAll(){ return loadJSON(LS_ATTENDANCE(), {}); }
+function setAttendanceAll(obj){ saveJSON(LS_ATTENDANCE(), obj); }
+function getAttendanceDay(dateStr){
+  const all = getAttendanceAll();
+  return all[dateStr] || {};
+}
+function setAttendanceDay(dateStr, day){
+  const all = getAttendanceAll();
+  all[dateStr] = day;
+  setAttendanceAll(all);
 }
 
 // --------- Confidence draft (auto-save) ----------
@@ -279,6 +352,8 @@ function setMode(mode){
       : "Lecturer: set the correct order, then save.";
   updateErrorMapVisibility();
   renderLatestAnalysis();
+  renderSuggestedTasks();
+  renderLessonBank();
 }
 
 function requestLecturerAccess(){
@@ -587,6 +662,187 @@ function makeCard(step){
   }
 
   return div;
+}
+
+
+// --------- Suggested tasks + lesson bank ----------
+function topErrorPatterns(limit=3){
+  const stats = getStats();
+  const counts = {};
+  Object.values(stats.topics || {}).forEach(t=>{
+    Object.entries(t.errors || {}).forEach(([k,v])=>{ counts[k] = (counts[k]||0) + v; });
+  });
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0, limit).map(([k])=>k);
+}
+
+function weakTopics(){
+  const weak = [];
+  TOPICS.forEach(t=>{
+    const acc = computeBadgesForTopic(t.topicId).accuracy.pct;
+    if(acc !== null && acc < 70) weak.push(t.topicId);
+  });
+  return weak;
+}
+
+function buildSuggestedTasks(){
+  const patterns = topErrorPatterns(3);
+  const weak = weakTopics();
+
+  const scored = (TASKS || []).map(task=>{
+    let score = 0;
+    if(task.patternKey && patterns.includes(task.patternKey)) score += 3;
+    if(task.topicId && weak.includes(task.topicId)) score += 2;
+    if(task.core === true) score += 1;
+    return { task, score };
+  });
+
+  let list = scored.filter(s=>s.score>0).sort((a,b)=>b.score-a.score).map(s=>s.task);
+  if(list.length < 3){
+    const baseline = (TASKS || []).filter(t=>t.core).slice(0,3);
+    list = list.concat(baseline.filter(t=>!list.find(x=>x.id===t.id)));
+  }
+  return list.slice(0,5);
+}
+
+function renderSuggestedTasks(){
+  if(!suggestedTasksList) return;
+  const list = buildSuggestedTasks();
+  const state = getTaskState();
+  if(!list.length){
+    suggestedTasksList.innerHTML = '<div class="text-xs text-amber-100/60">No task suggestions yet.</div>';
+    return;
+  }
+
+  suggestedTasksList.innerHTML = '';
+  list.forEach(task=>{
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    const s = state[task.id] || { assigned:false, done:false };
+    const status = s.done ? 'Done' : (s.assigned ? 'Assigned' : 'Suggested');
+
+    const cbt = task.cbt ? `CBT: ${task.cbt.thought} | Evidence: ${task.cbt.evidence} | Reframe: ${task.cbt.reframe} | Next: ${task.cbt.next}` : "";
+    row.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-sm font-semibold">${task.title}</div>
+          <div class="text-xs text-amber-100/60">${task.why || ''}</div>
+        </div>
+        <div class="chip text-xs px-3 py-1 rounded-full">${status}</div>
+      </div>
+      <div class="text-xs text-amber-100/70 mt-2">${(task.steps||[]).join(' ? ')}</div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" data-task-assign="${task.id}" type="button">Assign</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" data-task-done="${task.id}" type="button">Mark done</button>
+      </div>
+    `;
+    suggestedTasksList.appendChild(row);
+  });
+}
+
+function renderLessonBank(){
+  if(!lessonList || !lessonFilter) return;
+  const categories = ['All'].concat([...new Set(((LESSONS||[]).concat(getLocalLessons())).map(l=>l.category))]);
+  if(!lessonFilter.options.length){
+    lessonFilter.innerHTML = '';
+    categories.forEach(c=>{
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      lessonFilter.appendChild(opt);
+    });
+  }
+
+  const active = lessonFilter.value || 'All';
+  const list = (LESSONS||[]).filter(l => active === 'All' || l.category === active);
+  lessonList.innerHTML = '';
+
+  list.forEach(lesson=>{
+    const div = document.createElement('div');
+    div.className = 'panel rounded-xl p-3';
+    const steps = (lesson.steps || []).map(s=>`<div class="text-xs text-amber-100/70">${s}</div>`).join('');
+    const practice = (lesson.practice || []).map(p=>`<div class="text-xs text-amber-100/60">? ${p}</div>`).join('');
+
+    div.innerHTML = `
+      <div class="text-sm font-semibold">${lesson.title}</div>
+      <div class="text-xs text-amber-100/60">${lesson.summary || ''}</div>
+      <div class="grid gap-1 mt-2">${steps}</div>
+      <div class="text-xs text-amber-100/70 mt-2">Exam-style practice:</div>
+      <div class="grid gap-1 mt-1">${practice}</div>
+    `;
+    lessonList.appendChild(div);
+  });
+}
+
+
+function renderImportList(){
+  if(!pdfImportList) return;
+  const items = getImports();
+  if(!items.length){
+    pdfImportList.innerHTML = '<div class="text-xs text-amber-100/60">No imports yet.</div>';
+    return;
+  }
+  pdfImportList.innerHTML = '';
+  items.slice(0,8).forEach(item=>{
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    row.innerHTML = `
+      <div class="text-sm font-semibold">${item.title || 'Untitled'} <span class="chip text-xs px-2 py-1 rounded-full">${item.type}</span></div>
+      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} ? pages ${item.pages || '--'} ? ${item.topic || 'General'}</div>
+      <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
+    `;
+    pdfImportList.appendChild(row);
+  });
+}
+
+function renderAssessmentBank(){
+  if(!assessmentList) return;
+  const list = getLocalAssessments();
+  if(!list.length){
+    assessmentList.innerHTML = '<div class="text-xs text-amber-100/60">No assessments yet.</div>';
+    return;
+  }
+  assessmentList.innerHTML = '';
+  list.forEach(item=>{
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    row.innerHTML = `
+      <div class="text-sm font-semibold">${item.title || 'Assessment'}</div>
+      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} ? pages ${item.pages || '--'} ? ${item.topic || 'General'}</div>
+      <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
+    `;
+    assessmentList.appendChild(row);
+  });
+}
+
+function renderAttendance(){
+  if(!attendanceList || !attendanceDate) return;
+  const dateStr = attendanceDate.value;
+  if(!dateStr){
+    attendanceList.innerHTML = '<div class="text-xs text-amber-100/60">Select a date.</div>';
+    return;
+  }
+
+  const day = getAttendanceDay(dateStr);
+  attendanceList.innerHTML = '';
+
+  STUDENTS.forEach(s=>{
+    const entry = day[s.id] || { status: 'absent', note: '' };
+    const row = document.createElement('div');
+    row.className = 'panel rounded-xl p-3';
+    const cbt = task.cbt ? `CBT: ${task.cbt.thought} | Evidence: ${task.cbt.evidence} | Reframe: ${task.cbt.reframe} | Next: ${task.cbt.next}` : "";
+    row.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-sm font-semibold">${s.studentName}</div>
+        <select class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" data-attendance-status="${s.id}">
+          <option value="present" ${entry.status==='present'?'selected':''}>Present</option>
+          <option value="late" ${entry.status==='late'?'selected':''}>Late</option>
+          <option value="absent" ${entry.status==='absent'?'selected':''}>Absent</option>
+        </select>
+      </div>
+      <input class="w-full mt-2 rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" data-attendance-note="${s.id}" placeholder="Note..." value="${entry.note || ''}" />
+    `;
+    attendanceList.appendChild(row);
+  });
 }
 
 // --------- Render: Student feedback ----------
@@ -1324,7 +1580,7 @@ function fillCycleSelect(){
 
 // --------- Load all data ----------
 async function loadAllData(){
-  const studentFiles = ["rorisang","mamello","neo_modise","neo_magadlela"];
+  const studentFiles = ["rorisang","mamello","neo_modise","neo_magadlela","boitumelo","eric","katlego dlamini","katlego l","keletso","picachu","rea","rethabile","sibusiso","siya"];
   const topicFiles = ["algebra_core_pack","logs_pack_01","kmethod_pack_01","exponentials_pack_01","cycle_closure_100"];
   const cycleFiles = ["cycle_demo_v1"];
 
@@ -1347,6 +1603,8 @@ async function loadAllData(){
   CYCLES = await loadList("Cycle", cycleFiles, "./data/cycles/");
   ERROR_MAP = await fetchJSON("./data/error_map.json");
   TOOLBOXES = await fetchJSON("./data/toolbox_library.json");
+  LESSONS = await fetchJSON("./data/lesson_bank.json");
+  TASKS = await fetchJSON("./data/tasks_bank.json");
 }
 
 
@@ -1386,6 +1644,8 @@ function renderTopLabels(){
   renderStreak();
   renderDashboard();
   renderLatestAnalysis();
+  renderSuggestedTasks();
+  renderLessonBank();
 }
 function renderDashboard(){
   const r = computeCycleReadiness();
@@ -1475,6 +1735,8 @@ if(!currentPackId){
       analysisStaging = [];
       renderAnalysisList();
       renderLatestAnalysis();
+  renderSuggestedTasks();
+  renderLessonBank();
     });
   }
 
@@ -1499,6 +1761,8 @@ if(!currentPackId){
     renderCycle();
     renderTopLabels();
     renderAnalysisList();
+    renderImportList();
+    renderAssessmentBank();
     if(currentPackId) openPack(currentPackId);
   });
 
@@ -1512,6 +1776,11 @@ if(!currentPackId){
   if(createCycleBtn){
     createCycleBtn.addEventListener("click", generateNextCyclePreview);
   }
+
+  if(lessonFilter){
+    lessonFilter.addEventListener("change", renderLessonBank);
+  }
+
 
   confBefore.addEventListener("input", ()=>{
     confBeforeVal.textContent = confBefore.value;
@@ -1538,7 +1807,110 @@ if(!currentPackId){
 
   saveCbtBtn.addEventListener("click", saveCbtNow);
   clearCbtBtn.addEventListener("click", clearCbt);
+
+  if(suggestedTasksList){
+    suggestedTasksList.addEventListener("click", (e)=>{
+      const assignId = e.target?.dataset?.taskAssign;
+      const doneId = e.target?.dataset?.taskDone;
+      if(assignId){
+        setTaskAssigned(assignId, true);
+        renderSuggestedTasks();
+      }
+      if(doneId){
+        setTaskDone(doneId, true);
+        renderSuggestedTasks();
+      }
+    });
+  }
+
+  if(attendanceDate){
+    attendanceDate.addEventListener("change", renderAttendance);
+  }
+  if(attendanceAllPresentBtn){
+    attendanceAllPresentBtn.addEventListener("click", ()=>{
+      if(!attendanceDate?.value) return;
+      const day = getAttendanceDay(attendanceDate.value);
+      STUDENTS.forEach(s=>{ day[s.id] = { status:"present", note: day[s.id]?.note || "" }; });
+      setAttendanceDay(attendanceDate.value, day);
+      renderAttendance();
+    });
+  }
+  if(attendanceClearBtn){
+    attendanceClearBtn.addEventListener("click", ()=>{
+      if(!attendanceDate?.value) return;
+      setAttendanceDay(attendanceDate.value, {});
+      renderAttendance();
+    });
+  }
+
+  if(pdfImportSaveBtn){
+    pdfImportSaveBtn.addEventListener("click", ()=>{
+      const type = pdfType?.value || "lesson";
+      const item = {
+        id: `import_${Date.now()}`,
+        type,
+        title: pdfTitle?.value?.trim() || "Untitled",
+        topic: pdfTopic?.value?.trim() || "General",
+        source: pdfSource?.value?.trim() || (pdfFile?.files?.[0]?.name || "PDF"),
+        pages: pdfPages?.value?.trim() || "--",
+        extract: pdfExtract?.value?.trim() || "",
+        fileName: pdfFile?.files?.[0]?.name || "",
+        fileSize: pdfFile?.files?.[0]?.size || 0,
+        ts: new Date().toISOString()
+      };
+      addImport(item);
+      if(type === "lesson"){
+        const locals = getLocalLessons();
+        locals.unshift({
+          id: item.id,
+          category: item.topic,
+          title: item.title,
+          summary: item.source + " p." + item.pages,
+          steps: item.extract ? [item.extract] : [],
+          practice: []
+        });
+        setLocalLessons(locals);
+        renderLessonBank();
+      } else {
+        const locals = getLocalAssessments();
+        locals.unshift(item);
+        setLocalAssessments(locals);
+        renderAssessmentBank();
+      }
+      renderImportList();
+    });
+  }
+
+  if(pdfImportClearBtn){
+    pdfImportClearBtn.addEventListener("click", ()=>{
+      if(pdfFile) pdfFile.value = "";
+      if(pdfSource) pdfSource.value = "";
+      if(pdfPages) pdfPages.value = "";
+      if(pdfTitle) pdfTitle.value = "";
+      if(pdfTopic) pdfTopic.value = "";
+      if(pdfExtract) pdfExtract.value = "";
+    });
+  }
+
+  if(attendanceList){
+    attendanceList.addEventListener("change", (e)=>{
+      const statusId = e.target?.dataset?.attendanceStatus;
+      const noteId = e.target?.dataset?.attendanceNote;
+      if(!attendanceDate?.value) return;
+      const day = getAttendanceDay(attendanceDate.value);
+      if(statusId){
+        day[statusId] = day[statusId] || { status:"absent", note:"" };
+        day[statusId].status = e.target.value;
+      }
+      if(noteId){
+        day[noteId] = day[noteId] || { status:"absent", note:"" };
+        day[noteId].note = e.target.value;
+      }
+      setAttendanceDay(attendanceDate.value, day);
+    });
+  }
 }
+
 
 // --------- Boot ----------
 async function boot(){
