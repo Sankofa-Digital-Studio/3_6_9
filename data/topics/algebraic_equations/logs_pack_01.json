@@ -11,7 +11,7 @@
       "steps": [
         { "k": "domain", "t": "Check domain: 3x > 0 and x - 1 > 0 -> x > 1." },
         { "k": "combine", "t": "Use log law: log(a) - log(b) = log(a/b) -> log(3x/(x-1)) = 1." },
-        { "k": "exp", "t": "Convert to exponent form: 3x/(x-1) = 10^1 = 10." },
+        { "k": "exp", "t": "Convert to exponent form: 3x/(x-1) = 10<sup>1</sup> = 10." },
         { "k": "solve", "t": "Solve: 3x = 10x - 10 -> 7x = 10 -> x = 10/7." },
         { "k": "check", "t": "Check domain: 10/7 > 1, valid." }
       ],
@@ -27,7 +27,7 @@
         { "k": "domain", "t": "Domain: x > 0 and x - 3 > 0 -> x > 3." },
         { "k": "combine", "t": "log(x) + log(x-3) = log(x(x-3)) -> log(x(x-3)) = 1." },
         { "k": "exp", "t": "Exponent form: x(x-3) = 10." },
-        { "k": "solve", "t": "x^2 - 3x - 10 = 0 -> (x-5)(x+2)=0 -> x=5 or x=-2." },
+        { "k": "solve", "t": "x<sup>2</sup> - 3x - 10 = 0 -> (x-5)(x+2)=0 -> x=5 or x=-2." },
         { "k": "check", "t": "Domain check: x > 3 -> x=5 valid; x=-2 invalid." }
       ],
       "defaultOrder": ["domain","combine","exp","solve","check"]

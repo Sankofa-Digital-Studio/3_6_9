@@ -7,6 +7,7 @@ Local-first HTML+CSS+JS app:
 - 3 badges: Accuracy / Stability / Confidence
 - Lecturer mode: same URL with &lecturer=1 (local password)
 - Local storage per student (no backend)
+- v0.2 UI uses Tailwind CDN + minimal custom CSS
 
 ## Run locally
 Because fetch() cannot read local files from file:// in many browsers, use a tiny local server:
@@ -28,6 +29,12 @@ Open: http://localhost:8080
 ## Lecturer password (local build)
 SANKOFA2026
 Change in app.js -> LOCAL_LECTURER_PASSWORD
+
+## AI pipeline
+See AI_PIPELINE.md for the minimal Supabase + AI analysis pipeline, prompt template, and scaling notes.
+
+## Tests
+See TESTCASE.md for Cypress setup and e2e steps.
 
 ## Git progression (recommended commits)
 1) chore: scaffold ui + splash

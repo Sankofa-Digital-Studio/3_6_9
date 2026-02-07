@@ -1,0 +1,100 @@
+{
+  "topicId": "cycle_closure_100",
+  "topicTitle": "Cycle Closure 100 (Exam Style)",
+  "questions": [
+    {
+      "id": "C1",
+      "marks": 10,
+      "patternKey": "algebra_simplify",
+      "problem": "Simplify and state domain: (3x<sup>2</sup> - 9x) / (6x)",
+      "domain": "x != 0",
+      "answer": "(x - 3)/2, with x != 0",
+      "steps": [
+        { "k": "domain", "t": "State domain from denominator: x != 0." },
+        { "k": "factor", "t": "Factor numerator: 3x<sup>2</sup> - 9x = 3x(x-3)." },
+        { "k": "cancel", "t": "Cancel common factor: [3x(x-3)]/(6x) = (x-3)/2." },
+        { "k": "check", "t": "Restate domain: x != 0." }
+      ],
+      "defaultOrder": ["domain","factor","cancel","check"]
+    },
+    {
+      "id": "C2",
+      "marks": 15,
+      "patternKey": "log_laws",
+      "problem": "Solve for x: log(x) + log(x-3) = 1",
+      "domain": "x > 3",
+      "answer": "x = 5",
+      "steps": [
+        { "k": "domain", "t": "Domain: x>0 and x-3>0 -> x>3." },
+        { "k": "combine", "t": "Combine: log(x(x-3)) = 1." },
+        { "k": "swap", "t": "Swap: x(x-3) = 10." },
+        { "k": "solve", "t": "Solve: x<sup>2</sup> - 3x - 10 = 0 -> (x-5)(x+2)=0." },
+        { "k": "check", "t": "Check domain and select valid solution." }
+      ],
+      "defaultOrder": ["domain","combine","swap","solve","check"]
+    },
+    {
+      "id": "C3",
+      "marks": 15,
+      "patternKey": "exp_log_take",
+      "problem": "Solve for x: 3<sup>x</sup> = 50 (leave in log form)",
+      "domain": "All real numbers",
+      "answer": "x = log(50)/log(3)",
+      "steps": [
+        { "k": "logs", "t": "Take logs both sides: log(3<sup>x</sup>) = log(50)." },
+        { "k": "power", "t": "Use power law: x·log(3) = log(50)." },
+        { "k": "isolate", "t": "Isolate x: x = log(50)/log(3)." },
+        { "k": "check", "t": "Estimate to check reasonableness (between 3<sup>3</sup> and 3<sup>4</sup>)." }
+      ],
+      "defaultOrder": ["logs","power","isolate","check"]
+    },
+    {
+      "id": "C4",
+      "marks": 20,
+      "patternKey": "kmethod_middle_term",
+      "problem": "Solve for x: 4x<sup>2</sup> + 7x - 2 = 0 (use splitting the middle term)",
+      "domain": "All real numbers",
+      "answer": "x = 1/4 or x = -2",
+      "steps": [
+        { "k": "identify", "t": "Identify a=4, b=7, c=-2." },
+        { "k": "ac", "t": "Compute ac = -8." },
+        { "k": "split", "t": "Find m+n=7 and mn=-8 -> 8 and -1." },
+        { "k": "rewrite", "t": "Rewrite: 4x<sup>2</sup> + 8x - x - 2 = 0." },
+        { "k": "group", "t": "Group: (4x<sup>2</sup>+8x) + (-x-2) = 0." },
+        { "k": "factor", "t": "Factor: 4x(x+2) -1(x+2) = 0." },
+        { "k": "solve", "t": "(x+2)(4x-1)=0 -> x=-2 or x=1/4." },
+        { "k": "check", "t": "Check by substitution." }
+      ],
+      "defaultOrder": ["identify","ac","split","rewrite","group","factor","solve","check"]
+    },
+    {
+      "id": "C5",
+      "marks": 20,
+      "patternKey": "function_composition_order",
+      "problem": "Given f(x)=2x+1 and g(x)=log(x). Find g(f(4)).",
+      "domain": "f(4) > 0",
+      "answer": "log(9)",
+      "steps": [
+        { "k": "inside", "t": "Compute inside first: f(4) = 2(4)+1 = 9." },
+        { "k": "outer", "t": "Apply g: g(9) = log(9)." },
+        { "k": "domain", "t": "Check domain: 9 > 0, valid." }
+      ],
+      "defaultOrder": ["inside","outer","domain"]
+    },
+    {
+      "id": "C6",
+      "marks": 20,
+      "patternKey": "fraction_lcm",
+      "problem": "Solve for x: (x-1)/3 + (x+2)/6 = 4",
+      "domain": "All real numbers",
+      "answer": "x = 8",
+      "steps": [
+        { "k": "lcm", "t": "LCM of 3 and 6 is 6. Multiply every term by 6." },
+        { "k": "expand", "t": "Simplify: 2(x-1) + (x+2) = 24." },
+        { "k": "solve", "t": "Solve: 2x-2 + x + 2 = 24 -> 3x = 24 -> x=8." },
+        { "k": "check", "t": "Check by substitution." }
+      ],
+      "defaultOrder": ["lcm","expand","solve","check"]
+    }
+  ]
+}

@@ -3,250 +3,335 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>NSC Maths Wizard</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>NSC Maths Wizard v0.2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--amber:#d4a017;--amber-2:#a87810;--ink:#f3efe6;--muted:#c9c4b7;--panel:rgba(255,255,255,.06);--line:rgba(212,160,23,.28)}
+    body{background:radial-gradient(1100px 800px at 10% -10%, rgba(212,160,23,.18), transparent 60%),radial-gradient(900px 700px at 90% 0%, rgba(212,160,23,.10), transparent 60%),linear-gradient(180deg,#070708,#0a0b0c);color:var(--ink)}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(to right, rgba(212,160,23,.035) 1px, transparent 1px),linear-gradient(to bottom, rgba(212,160,23,.03) 1px, transparent 1px);background-size:64px 64px;mask-image: radial-gradient(900px 550px at 30% 0%, #000 55%, transparent 100%);opacity:.8}
+    .chip{border:1px solid var(--line);background:rgba(15,15,17,.55);color:var(--muted)}
+    .panel{border:1px solid var(--line);background:var(--panel)}
+    .cardStep{user-select:none;margin:.5rem 0;padding:.6rem;border-radius:.9rem;border:1px solid var(--line);background:rgba(18,18,22,.75);display:flex;gap:.6rem;align-items:flex-start}
+    .cardStep.tap{cursor:pointer}
+    .cardStep.drag{cursor:grab}
+    .idx{width:26px;height:26px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(212,160,23,.14);outline:1px solid rgba(212,160,23,.22);font-weight:900;font-size:12px;flex:0 0 auto}
+    .reorder{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+    .reBtn{border:1px solid var(--line);background:rgba(6,6,8,.45);color:var(--ink);padding:.35rem .6rem;border-radius:.7rem;font-weight:900;font-size:12px;cursor:pointer}
+    .badge{border-radius:999px;padding:.35rem .6rem;font-size:11px;font-weight:900;border:1px solid var(--line);background:rgba(10,10,12,.55)}
+    .badge.good{border-color:rgba(46,125,50,.35);background:rgba(46,125,50,.12)}
+    .badge.mid{border-color:rgba(212,160,23,.35);background:rgba(212,160,23,.12)}
+    .badge.bad{border-color:rgba(178,59,43,.35);background:rgba(178,59,43,.12)}
+    .status{border:1px solid var(--line);background:rgba(6,6,8,.45);color:var(--muted)}
+    .status.good{border-color:rgba(46,125,50,.30);background:rgba(46,125,50,.10)}
+    .status.bad{border-color:rgba(178,59,43,.30);background:rgba(178,59,43,.12)}
+    .zone{border:1px dashed rgba(212,160,23,.28);border-radius:.9rem;padding:.6rem;background:rgba(6,6,8,.35);min-height:140px}
+    .pill{padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line);background:rgba(6,6,8,.45);color:var(--muted);font-size:11px;cursor:pointer}
+    .pill.active{background:rgba(212,160,23,.16);color:var(--ink);outline:1px solid rgba(212,160,23,.28)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+    .problem{border:1px solid rgba(212,160,23,.22);background:rgba(6,6,8,.55)}
+    .hidden{display:none !important}
+
+    #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 20% 10%, rgba(212,160,23,.24), transparent 60%),radial-gradient(900px 600px at 80% 20%, rgba(212,160,23,.14), transparent 65%),#050608}
+    .splashWrap{width:min(860px,92vw);border:1px solid rgba(212,160,23,.18);background:rgba(15,15,20,.55);border-radius:26px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.52)}
+    .sankofaMark{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg, rgba(212,160,23,.95), rgba(58,43,10,.75));position:relative}
+    .sankofaMark::after{content:"S";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-size:22px;font-weight:900;color:rgba(5,5,5,.8)}
+    .bar{margin-top:14px;height:12px;border-radius:999px;border:1px solid rgba(212,160,23,.18);background:rgba(6,6,8,.50);overflow:hidden}
+    .barFill{height:100%;width:0%;background:linear-gradient(90deg, rgba(212,160,23,.85), rgba(58,43,10,.85));animation:fill3 3s linear forwards}
+    @keyframes fill3{to{width:100%}}
+    .spinner{width:44px;height:44px;border-radius:999px;border:4px solid rgba(212,160,23,.18);border-top-color:rgba(212,160,23,.85);border-right-color:rgba(58,43,10,.85);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    body.focus-on .panel.slim, body.focus-on #errorMapPanel, body.focus-on #cbtPanel, body.focus-on #review, body.focus-on #org, body.focus-on #cycle, body.focus-on #start{display:none !important}
+    body.focus-on #practice{display:block !important}
+    body.mode-student .ghost{display:none}
+  </style>
 </head>
 
-<body>
-  <!-- Splash -->
+<body class="mode-student focus-off">
   <div id="splash" aria-label="Loading">
     <div class="splashWrap">
-      <div class="splashTop">
-        <div class="brandMini">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
           <div class="sankofaMark" aria-hidden="true"></div>
           <div>
-            <h2 class="splashTitle">Sankofa Maths • Wizard</h2>
-            <p class="splashSub" id="splashLine">Preparing calm, correct steps…</p>
+            <h2 class="text-base font-semibold">Sankofa Maths Wizard</h2>
+            <p class="text-sm text-amber-100/70" id="splashLine">Preparing calm, correct steps...</p>
           </div>
         </div>
-        <div class="chip">Loading: <b id="splashSeconds">3s</b></div>
+        <div class="chip px-3 py-1 rounded-full text-xs">Loading: <b id="splashSeconds">3s</b></div>
       </div>
-
-      <div class="mathStream" aria-hidden="true">
-        <div class="streamRow">
-          <span>Domain</span><span>•</span><span>One Log</span><span>•</span><span>Exponent Form</span><span>•</span><span>Solve</span><span>•</span><span>Check</span>
+      <div class="mt-3 border border-dashed border-amber-200/30 rounded-2xl p-3 bg-black/30">
+        <div class="flex flex-wrap gap-2 text-xs mono text-amber-100/80">
+          <span>Domain</span><span>�</span><span>Rule</span><span>�</span><span>Solve</span><span>�</span><span>Check</span>
         </div>
       </div>
-
       <div class="bar"><div class="barFill"></div></div>
-
-      <div class="splashFooter">
-        <div class="tiny"><b>Sankofa:</b> go back, fix the method, move forward stronger.</div>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-100/70">
+        <div><b>Sankofa:</b> go back, fix the method, move forward stronger.</div>
         <div class="spinner" aria-hidden="true"></div>
       </div>
     </div>
   </div>
 
-  <header>
-    <div class="wrap top">
-      <div class="brand">
-        <div class="mark" aria-hidden="true"></div>
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-black/60 border-b border-amber-200/20">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-800 shadow"></div>
         <div>
-          <h1 id="pageTitle">NSC Wizard</h1>
-          <div class="sub" id="pageSub">Local build • Organogram • Cycles • Badges</div>
+          <h1 class="text-sm font-semibold">NSC Wizard</h1>
+          <div class="text-xs text-amber-100/70">v0.2 � calm steps � exam-ready</div>
         </div>
       </div>
 
-      <div class="toolbar">
-        <span class="chip">Student: <b id="studentLabel">—</b></span>
-        <span class="chip">View: <b id="viewLabel">Organogram</b></span>
-        <span class="chip">Mode: <b id="modeLabel">Student</b></span>
-        <span class="chip">Input: <b id="inputLabel">—</b></span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="chip text-xs px-3 py-1 rounded-full">Student: <b id="studentLabel">--</b></span>
+        <span class="chip text-xs px-3 py-1 rounded-full">View: <b id="viewLabel">Start</b></span>
+        <span class="chip text-xs px-3 py-1 rounded-full">Mode: <b id="modeLabel">Student</b></span>
+        <span class="chip text-xs px-3 py-1 rounded-full">Input: <b id="inputLabel">--</b></span>
+        <span class="chip text-xs px-3 py-1 rounded-full">Streak: <b id="streakLabel">--</b></span>
 
-        <button class="btn" id="navOrgBtn" type="button">Organogram</button>
-        <button class="btn" id="navCycleBtn" type="button">Cycle</button>
-        <button class="btn" id="navPackBtn" type="button">Pack</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="navStartBtn" type="button">Start</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="navPracticeBtn" type="button">Practice</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="navReviewBtn" type="button">Review</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="navOrgBtn" type="button">Organogram</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="navCycleBtn" type="button">Cycle</button>
 
-        <button class="btn" id="toggleInputBtn" type="button">Tap/Drag</button>
-        <button class="btn" id="toggleModeBtn" type="button">Lecturer</button>
-        <button class="btn" id="exportBtn" type="button">Export</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="focusToggleBtn" type="button">Focus</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="toggleModeBtn" type="button">Lecturer</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="exportBtn" type="button">Export</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="wrap">
-
-      <!-- Controls -->
-      <section class="panel">
-        <div class="grid2">
-          <div class="mini">
-            <label>Student</label>
-            <select title="sel_student" id="studentSelect"></select>
-            <div class="hint mono">Tip: use URL like <span class="kbd">?student=rorisang</span></div>
-          </div>
-
-          <div class="mini">
-            <label>Cycle</label>
-            <select title="sel_cycle" id="cycleSelect"></select>
-            <div class="hint mono">Tip: use URL like <span class="kbd">?cycle=cycle_demo_v1</span></div>
-          </div>
+  <main class="max-w-5xl mx-auto px-4 py-5">
+    <section class="panel slim rounded-xl p-4">
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="panel rounded-xl p-3">
+          <label class="text-xs text-amber-100/70">Student</label>
+          <select id="studentSelect" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
+          <div class="text-xs text-amber-100/60 mt-2">Tip: use URL like <span class="mono">?student=rorisang</span></div>
         </div>
-
-        <div class="row" style="margin-top:12px;">
-          <span class="chip">Pack: <b id="packLabel">—</b></span>
-          <span class="chip">Cycle: <b id="cycleLabel">—</b></span>
-          <span class="chip">Readiness: <b id="readinessLabel">—</b></span>
-          <span class="chip">Streak: <b id="streakLabel">--</b></span>
-          <span class="chip">Patterns: <b id="patternLabel">—</b></span>
+        <div class="panel rounded-xl p-3">
+          <label class="text-xs text-amber-100/70">Cycle</label>
+          <select id="cycleSelect" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
+          <div class="text-xs text-amber-100/60 mt-2">Tip: use URL like <span class="mono">?cycle=cycle_demo_v1</span></div>
         </div>
+      </div>
 
-        <div class="hint" id="globalHint"></div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <span class="chip text-xs px-3 py-1 rounded-full">Pack: <b id="packLabel">--</b></span>
+        <span class="chip text-xs px-3 py-1 rounded-full">Cycle: <b id="cycleLabel">--</b></span>
+        <span class="chip text-xs px-3 py-1 rounded-full">Readiness: <b id="readinessLabel">--</b></span>
+        <span class="chip text-xs px-3 py-1 rounded-full">Patterns: <b id="patternLabel">--</b></span>
+      </div>
+
+      <div class="text-xs text-amber-100/70 mt-2" id="globalHint"></div>
+    </section>
+
+    <section class="view mt-4" id="start">
+      <section class="panel rounded-2xl p-4">
+        <h2 class="text-lg font-semibold" id="feedbackTitle">--</h2>
+        <p class="text-sm text-amber-100/70" id="feedbackIntro">--</p>
+        <div class="panel rounded-xl p-3 mt-3" id="didRightBox"></div>
+        <div class="panel rounded-xl p-3 mt-3" id="hesitatedBox"></div>
+        <div class="panel rounded-xl p-3 mt-3" id="whyBox"></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="startPracticeBtn" type="button">Start practice</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="startClosureBtn" type="button">Cycle closure (100 marks)</button>
+        </div>
+        <div class="text-xs text-amber-100/70 mt-2 mono" id="mantraLine"></div>
       </section>
 
-      <!-- Student Feedback panel -->
-      <section class="hero" id="feedback">
-        <h2 id="feedbackTitle">—</h2>
-        <p id="feedbackIntro">—</p>
-        <div class="callout" id="didRightBox"></div>
-        <div class="rulebox" id="hesitatedBox"></div>
-        <div class="callout" id="whyBox"></div>
-        <div class="anchorRow">
-          <a class="btn" href="#org">See the organogram</a>
-          <a class="btn" href="#wizard">Start practice</a>
-          <a class="btn" href="#cbt">CBT</a>
+      <section class="panel rounded-2xl p-4 mt-4">
+        <h3 class="text-xs uppercase tracking-widest text-amber-200">Mini dashboard</h3>
+        <div class="grid md:grid-cols-3 gap-3 mt-2">
+          <div class="panel rounded-xl p-3"><div class="text-xs text-amber-100/60">Accuracy</div><div class="text-xl font-bold" id="dashAccuracy">--</div></div>
+          <div class="panel rounded-xl p-3"><div class="text-xs text-amber-100/60">Stability</div><div class="text-xl font-bold" id="dashStability">--</div></div>
+          <div class="panel rounded-xl p-3"><div class="text-xs text-amber-100/60">Confidence</div><div class="text-xl font-bold" id="dashConfidence">--</div></div>
         </div>
-        <div class="hint mono" id="mantraLine"></div>
+        <div class="text-xs text-amber-100/60 mt-2">We reinforce order and steps. Calm method beats panic.</div>
       </section>
 
-      <!-- ORGANOGRAM VIEW -->
-      <section class="wizard" id="org">
-        <div class="wizTop">
+      <section class="panel rounded-2xl p-4 mt-4" id="analysisPanel">
+        <h3 class="text-xs uppercase tracking-widest text-amber-200">Latest analysis</h3>
+        <div class="text-sm text-amber-100/70 mt-2" id="analysisLatest">No analysis yet.</div>
+      </section>
+    </section>
+
+    <section class="view hidden mt-4" id="practice">
+      <section class="panel rounded-2xl p-4" id="pack">
+        <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 style="margin:0 0 6px;">Organogram • Algebra is the spine</h3>
-            <div class="mono">Tap a node to open its pack. Badges show readiness.</div>
+            <h3 class="text-base font-semibold" id="wizardTitle">Pack Practice</h3>
+            <div class="text-xs text-amber-100/70" id="wizardSub">Build step order -> check -> reflect -> repeat</div>
           </div>
-          <div class="meter">
-            <span class="tag">Accuracy</span>
-            <span class="tag">Stability</span>
-            <span class="tag">Confidence</span>
-          </div>
+          <div class="flex flex-wrap gap-2" id="stepbar"></div>
         </div>
 
-        <div class="tree" id="tree"></div>
-      </section>
+        <div class="problem rounded-xl p-3 mt-3" id="problem"></div>
+        <div class="text-xs text-amber-100/70 mt-2" id="domainHint"></div>
 
-      <!-- CYCLE VIEW -->
-      <section class="wizard hidden" id="cycle">
-        <div class="wizTop">
-          <div>
-            <h3 style="margin:0 0 6px;">Cycle • Playlist route</h3>
-            <div class="mono">This is your exam-ready pipeline: packs → patterns → next cycle.</div>
-          </div>
-        </div>
-
-        <div class="cycleGrid" id="cycleGrid"></div>
-
-        <div class="row">
-          <button class="btn" id="createCycleBtn" type="button">Create next cycle</button>
-        </div>
-        <div class="callout" id="nextCycleBox" style="margin-top:12px;"></div>
-
-        <div class="callout" id="cycleAdvice" style="margin-top:12px;"></div>
-      </section>
-
-      <!-- PACK VIEW (Wizard) -->
-      <section class="wizard hidden" id="pack">
-        <div class="wizTop">
-          <div>
-            <h3 id="wizardTitle" style="margin:0 0 6px;">Pack Practice</h3>
-            <div class="mono" id="wizardSub">Build step order → check → reflect → repeat</div>
-          </div>
-          <div class="stepbar" id="stepbar"></div>
-        </div>
-
-        <div class="problem" id="problem"></div>
-        <div class="hint" id="domainHint"></div>
-
-        <div class="grid2" style="margin-top:12px;">
-          <div class="mini">
-            <label for="confBefore">Confidence BEFORE (0–10)</label>
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div class="panel rounded-xl p-3">
+            <label class="text-xs text-amber-100/60">Confidence BEFORE (0-10)</label>
             <input id="confBefore" type="range" min="0" max="10" step="1" />
-            <div class="mono">Selected: <span id="confBeforeVal">—</span>/10</div>
+            <div class="text-xs text-amber-100/60 mt-1">Selected: <span id="confBeforeVal">--</span>/10</div>
           </div>
-          <div class="mini">
-            <label for="confAfter">Confidence AFTER (0–10)</label>
+          <div class="panel rounded-xl p-3">
+            <label class="text-xs text-amber-100/60">Confidence AFTER (0-10)</label>
             <input id="confAfter" type="range" min="0" max="10" step="1" />
-            <div class="mono">Selected: <span id="confAfterVal">—</span>/10</div>
+            <div class="text-xs text-amber-100/60 mt-1">Selected: <span id="confAfterVal">--</span>/10</div>
           </div>
         </div>
 
-        <div class="grid2" style="margin-top:12px;">
-          <div class="mini">
-            <div class="mono">Badges (this pack)</div>
-            <div class="badgeRow" id="packBadges"></div>
-            <div class="hint" id="inputHint"></div>
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div class="panel rounded-xl p-3">
+            <div class="text-xs text-amber-100/60">Badges (this pack)</div>
+            <div class="flex flex-wrap gap-2 mt-2" id="packBadges"></div>
+            <div class="text-xs text-amber-100/70 mt-2" id="inputHint"></div>
           </div>
-          <div class="mini">
-            <div class="mono">Most common pattern</div>
-            <div class="big" id="packPattern">—</div>
-            <div class="hint mono">We fix patterns, not personalities.</div>
+          <div class="panel rounded-xl p-3">
+            <div class="text-xs text-amber-100/60">Most common pattern</div>
+            <div class="text-2xl font-bold" id="packPattern">--</div>
+            <div class="text-xs text-amber-100/60 mt-2">We fix patterns, not personalities.</div>
           </div>
         </div>
 
-        <div class="zones">
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
           <div class="zone">
-            <h4>Step Cards Bank</h4>
+            <h4 class="text-xs uppercase tracking-widest text-amber-100/70">Step Cards Bank</h4>
             <div id="bank"></div>
-            <div class="hint" id="bankHelp"></div>
+            <div class="text-xs text-amber-100/70" id="bankHelp"></div>
           </div>
-
           <div class="zone">
-            <h4>Answer Path</h4>
+            <h4 class="text-xs uppercase tracking-widest text-amber-100/70">Answer Path</h4>
             <div id="path"></div>
-            <div class="hint" id="modeHint"></div>
+            <div class="text-xs text-amber-100/70" id="modeHint"></div>
           </div>
         </div>
 
-        <div class="row">
-          <button class="btn" id="checkBtn" type="button">Check order</button>
-          <button class="btn" id="revealBtn" type="button">Reveal</button>
-          <button class="btn" id="saveOrderBtn" type="button" style="display:none;">Save lecturer order</button>
-          <button class="btn" id="resetQBtn" type="button">Reset Q</button>
-          <button class="btn" id="cbtResetBtn" type="button">CBT reset</button>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="checkBtn" type="button">Check order</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="revealBtn" type="button">Reveal</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="saveOrderBtn" type="button" style="display:none;">Save lecturer order</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="resetQBtn" type="button">Reset Q</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="cbtResetBtn" type="button">CBT reset</button>
         </div>
 
-        <div class="status" id="statusBox">Pick a pack from the organogram or cycle playlist.</div>
-
-        <section class="wizard" style="margin-top:12px;" id="cbt">
-          <h3 style="margin:0 0 8px;">CBT Micro-Prompts (after errors)</h3>
-          <div class="grid2">
-            <div>
-              <label for="cbtThought">1) Thought</label>
-              <textarea id="cbtThought"></textarea>
-            </div>
-            <div>
-              <label for="cbtEvidence">2) Evidence for/against</label>
-              <textarea id="cbtEvidence"></textarea>
-            </div>
-          </div>
-          <div class="grid2" style="margin-top:12px;">
-            <div>
-              <label for="cbtReframe">3) Reframe</label>
-              <textarea id="cbtReframe"></textarea>
-            </div>
-            <div>
-              <label for="cbtNext">4) Next action</label>
-              <textarea id="cbtNext"></textarea>
-            </div>
-          </div>
-          <div class="row">
-            <button class="btn" id="saveCbtBtn" type="button">Save CBT</button>
-            <button class="btn" id="clearCbtBtn" type="button">Clear</button>
-          </div>
-          <div class="hint mono">Local-only for now (per student). Later we can publish to Supabase.</div>
-        </section>
+        <div class="status rounded-xl p-3 mt-3" id="statusBox">Pick a pack from Start or Cycle.</div>
       </section>
 
-      <footer class="foot">
-        <div class="mono">Local build v0.1 • Sankofa vibe • No backend • Git-friendly evolution</div>
-      </footer>
+      <section class="panel rounded-2xl p-4 mt-4" id="errorMapPanel">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="text-xs uppercase tracking-widest text-amber-200">Error map (pattern fix)</h3>
+          <label class="text-xs text-amber-100/60"><input type="checkbox" id="errorMapShare" class="mr-1"> Share with student</label>
+        </div>
+        <div class="text-sm text-amber-100/70 mt-2" id="errorMapBody">No error selected yet.</div>
+        <div class="grid gap-2 mt-2" id="errorMapSteps"></div>
+        <div class="grid gap-2 mt-2" id="errorMapTools"></div>
+      </section>
 
-    </div>
+      <details class="panel rounded-2xl p-4 mt-4" id="cbtPanel">
+        <summary class="text-xs uppercase tracking-widest text-amber-200">CBT micro-prompts (after errors)</summary>
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="text-xs text-amber-100/60">1) Thought</label>
+            <textarea id="cbtThought" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+          </div>
+          <div>
+            <label class="text-xs text-amber-100/60">2) Evidence for/against</label>
+            <textarea id="cbtEvidence" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="text-xs text-amber-100/60">3) Reframe</label>
+            <textarea id="cbtReframe" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+          </div>
+          <div>
+            <label class="text-xs text-amber-100/60">4) Next action</label>
+            <textarea id="cbtNext" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="saveCbtBtn" type="button">Save CBT</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="clearCbtBtn" type="button">Clear</button>
+        </div>
+        <div class="text-xs text-amber-100/60 mt-2">Local-only per student. Later we can publish to Supabase.</div>
+      </details>
+    </section>
+
+    <section class="view hidden mt-4" id="review">
+      <section class="panel rounded-2xl p-4">
+        <h3 class="text-xs uppercase tracking-widest text-amber-200">Cycle readiness</h3>
+        <div class="text-2xl font-bold" id="readinessBig">--</div>
+        <div class="text-sm text-amber-100/70 mt-2" id="cycleAdvice"></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="createCycleBtn" type="button">Create next cycle</button>
+        </div>
+        <div class="panel rounded-xl p-3 mt-3" id="nextCycleBox"></div>
+      </section>
+
+      <section class="panel rounded-2xl p-4 mt-4">
+        <h3 class="text-xs uppercase tracking-widest text-amber-200">Cycle closure (100 marks)</h3>
+        <div class="text-xs text-amber-100/60 mt-2">Exam-style set. Each question has a step order to reinforce method.</div>
+        <div id="cycleClosureBox" class="grid gap-2 mt-3"></div>
+      </section>
+
+      <section class="panel rounded-2xl p-4 mt-4" id="analysisIngest">
+        <h3 class="text-xs uppercase tracking-widest text-amber-200">Analysis ingest</h3>
+        <div class="text-xs text-amber-100/60 mt-2">Paste JSON, upload a JSON file, or link to a JSON endpoint.</div>
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="text-xs text-amber-100/60">Paste analysis JSON</label>
+            <textarea id="analysisText" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+          </div>
+          <div>
+            <label class="text-xs text-amber-100/60">Upload JSON file</label>
+            <input id="analysisFile" type="file" accept="application/json" class="w-full mt-1 text-xs" />
+            <label class="text-xs text-amber-100/60 mt-3 block">Link to JSON</label>
+            <input id="analysisLink" type="url" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="analysisLoadBtn" type="button">Load analysis</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="analysisSaveBtn" type="button">Save analysis</button>
+        </div>
+        <div class="text-xs text-amber-100/60 mt-2">Format: array of {studentId, cycleId, questionId, analysis, score, tags, visible, ts}</div>
+        <div class="panel rounded-xl p-3 mt-3" id="analysisList"></div>
+      </section>
+    </section>
+
+    <section class="view hidden mt-4" id="org">
+      <div class="panel rounded-2xl p-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 class="text-base font-semibold">Organogram � Algebra is the spine</h3>
+            <div class="text-xs text-amber-100/70">Tap a node to open its pack. Badges show readiness.</div>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs text-amber-100/60">
+            <span class="px-3 py-1 rounded-full border border-amber-200/20">Accuracy</span>
+            <span class="px-3 py-1 rounded-full border border-amber-200/20">Stability</span>
+            <span class="px-3 py-1 rounded-full border border-amber-200/20">Confidence</span>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3 mt-3" id="tree"></div>
+      </div>
+    </section>
+
+    <section class="view hidden mt-4" id="cycle">
+      <div class="panel rounded-2xl p-4">
+        <div>
+          <h3 class="text-base font-semibold">Cycle � Playlist route</h3>
+          <div class="text-xs text-amber-100/70">Packs -> patterns -> next cycle.</div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3 mt-3" id="cycleGrid"></div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-amber-100/60 mt-6 border-t border-amber-200/10 pt-3">Local build v0.2 � Sankofa vibe � No backend � Offline-ready</footer>
   </main>
 
   <script type="module" src="./app.js"></script>
 </body>
 </html>
-
-
