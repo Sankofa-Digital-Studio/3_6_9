@@ -38,44 +38,69 @@
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-800 shadow"></div>
         <div>
-          <h1 class="text-sm font-semibold">NSC Wizard</h1>
-          <div class="text-xs text-amber-100/70">v0.2 � calm steps � exam-ready</div>
+          <h1 class="text-sm font-semibold">NSC Math Wizard</h1>
+          <div class="text-xs text-amber-100/70">v0.3 calm steps 🎲 exam-ready</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="chip text-xs px-3 py-1 rounded-full">Student: <b id="studentLabel">--</b></span>
-        <span class="chip text-xs px-3 py-1 rounded-full">View: <b id="viewLabel">Start</b></span>
-        <span class="chip text-xs px-3 py-1 rounded-full">Mode: <b id="modeLabel">Student</b></span>
-        <span class="chip text-xs px-3 py-1 rounded-full">Input: <b id="inputLabel">--</b></span>
-        <span class="chip text-xs px-3 py-1 rounded-full">Streak: <b id="streakLabel">--</b></span>
+      <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="menuBtn" type="button" aria-label="Open menu">
+        <span class="sr-only">Menu</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
 
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="navStartBtn" type="button">Start</button>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="navPracticeBtn" type="button">Practice</button>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="navReviewBtn" type="button">Review</button>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="navOrgBtn" type="button">Organogram</button>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="navCycleBtn" type="button">Cycle</button>
-
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="focusToggleBtn" type="button">Focus</button>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="toggleModeBtn" type="button">Lecturer</button>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="exportBtn" type="button">Export</button>
+    <div class="max-w-5xl mx-auto px-4 pb-4">
+      <div class="quoteBox p-3 flex items-center justify-between gap-3" id="quoteBox">
+        <div class="text-xs text-amber-100/70">"There is only one thing that I dread: not to be worthy of my sufferings." - Fyodor Dostoevsky</div>
+        <button class="px-2 py-2 rounded-full border border-amber-200/30 text-xs" id="quoteInfoBtn" type="button" aria-label="Teacher's desk">❕</button>
       </div>
     </div>
   </header>
 
+  <div id="menuOverlay" class="menuOverlay hidden" aria-hidden="true">
+    <div class="menuScrim" id="menuScrim"></div>
+    <aside class="menuPanel" role="dialog" aria-modal="true">
+      <div class="menuHeader">
+        <div class="text-sm font-semibold">Menu</div>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mathClose" id="menuCloseBtn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 3h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="menuList">
+        <button class="menuItem" id="navStartBtn" type="button" data-view="dashboard"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="currentColor"/></svg><span>Dashboard</span></span> <span class="chev">></span></button>
+        <button class="menuItem" id="navPracticeBtn" type="button" data-view="practice"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 17V7l6-3 6 3v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Practice</span></span> <span class="chev">></span></button>
+        <button class="menuItem" id="navReviewBtn" type="button" data-view="review"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 12h10M7 8h10M7 16h6" stroke="currentColor" stroke-width="2"/></svg><span>Review</span></span> <span class="chev">></span></button>
+        <button class="menuItem ghost" id="navOrgBtn" type="button" data-view="org"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M6 21v-6h12v6M6 15h12M6 9h12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Organogram</span></span> <span class="chev">></span></button>
+        <button class="menuItem ghost" id="navCycleBtn" type="button" data-view="cycle"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.1 3.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3 7h5V2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Cycle</span></span> <span class="chev">></span></button>
+        <button class="menuItem" id="focusToggleBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Focus</span></span> <span class="chev">></span></button>
+        <button class="menuItem" id="menuProfileBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 21c2-4 14-4 16 0" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Profile</span></span> <span class="chev">></span></button>
+        <button class="menuItem" id="menuTutorialBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 9h8M8 13h6" stroke="currentColor" stroke-width="2"/></svg><span>Tutorial</span></span> <span class="chev">></span></button>
+        <button class="menuItem" id="menuTeacherBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M6 7v10M18 7v10M6 17h12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Teacher's Desk</span></span> <span class="chev">></span></button>
+        <button class="menuItem ghost" id="toggleModeBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4H5zM4 10h16v10H4z" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Lecturer</span></span> <span class="chev">></span></button>
+        <button class="menuItem ghost" id="exportBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 15v6h16v-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Export</span></span> <span class="chev">></span></button>
+      </div>
+    </aside>
+  </div>
+
+    <div class="hidden" aria-hidden="true">
+    <span id="studentLabel"></span>
+    <span id="viewLabel"></span>
+    <span id="modeLabel"></span>
+    <span id="inputLabel"></span>
+    <span id="streakLabel"></span>
+  </div>
+
   <main class="max-w-5xl mx-auto px-4 py-5">
     <section class="panel slim rounded-xl p-4">
       <div class="grid md:grid-cols-2 gap-3">
-        <div class="panel rounded-xl p-3">
+        <div class="panel rounded-xl p-3 ghost">
           <label class="text-xs text-amber-100/70">Student</label>
           <select title="select_student" id="studentSelect" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
-          <div class="text-xs text-amber-100/60 mt-2">Tip: use URL like <span class="mono">?student=rorisang</span></div>
+          <div class="text-xs text-amber-100/60 mt-2">Tip: use URL like <span class="mono">>student=rorisang</span></div>
         </div>
         <div class="panel rounded-xl p-3">
           <label class="text-xs text-amber-100/70">Cycle</label>
           <select title="select_title" id="cycleSelect" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
-          <div class="text-xs text-amber-100/60 mt-2">Tip: use URL like <span class="mono">?cycle=cycle_demo_v1</span></div>
-        </div>
+                  </div>
       </div>
 
       <div class="flex flex-wrap gap-2 mt-3">
@@ -88,16 +113,24 @@
       <div class="text-xs text-amber-100/70 mt-2" id="globalHint"></div>
     </section>
 
-    <section class="view mt-4" id="start">
+    <section class="view mt-4" id="dashboard">
       <section class="panel rounded-2xl p-4">
-        <h2 class="text-lg font-semibold" id="feedbackTitle">--</h2>
+        <div class="flex items-center justify-between gap-2"><h2 class="text-lg font-semibold" id="feedbackTitle">--</h2><button class="px-2 py-2 rounded-full border border-amber-200/30 text-xs" id="profileBtn" type="button" aria-label="Edit profile">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M6.5 17.5l1.4-1.4M16.1 7.9l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button></div>
         <p class="text-sm text-amber-100/70" id="feedbackIntro">--</p>
+        <div class="text-xs text-amber-100/60 mt-2" id="feedbackMeta">Source: -- > File: --</div>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="archiveFeedbackBtn" type="button">Archive feedback</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="viewArchiveBtn" type="button">View archive</button>
+        </div>
         <div class="panel rounded-xl p-3 mt-3" id="didRightBox"></div>
         <div class="panel rounded-xl p-3 mt-3" id="hesitatedBox"></div>
+        <div class="panel rounded-xl p-3 mt-3" id="attendanceLock" style="display:none;"></div>
         <div class="panel rounded-xl p-3 mt-3" id="whyBox"></div>
         <div class="flex flex-wrap gap-2 mt-3">
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="startPracticeBtn" type="button">Start practice</button>
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="startClosureBtn" type="button">Cycle closure (100 marks)</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="dashboardPracticeBtn" type="button">Start practice</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="dashboardClosureBtn" type="button">Cycle closure (100 marks)</button>
         </div>
         <div class="text-xs text-amber-100/70 mt-2 mono" id="mantraLine"></div>
       </section>
@@ -342,17 +375,17 @@
           <div class="panel rounded-xl p-3">
             <div class="text-xs text-amber-100/60">Tone anchors</div>
             <div class="text-sm mt-2">
-              ?Method over speed.?<br>
-              ?We fix steps, not people.?<br>
-              ?One rule at a time.?<br>
-              ?Check the last mile.?
+              >Method over speed.><br>
+              >We fix steps, not people.><br>
+              >One rule at a time.><br>
+              >Check the last mile.>
             </div>
           </div>
         </div>
         <div class="panel rounded-xl p-3 mt-3">
           <div class="text-xs text-amber-100/60">Marking checklist</div>
           <div class="text-sm mt-2">
-            Domain/restrictions stated? ? Rule used correctly? ? Substitution returned? ? Final answer checked?
+            Domain/restrictions stated> > Rule used correctly> > Substitution returned> > Final answer checked>
           </div>
         </div>
       </section>
@@ -399,6 +432,18 @@
 
     <footer class="text-xs text-amber-100/60 mt-6 border-t border-amber-200/10 pt-3">Local build v0.2 � Sankofa vibe � No backend � Offline-ready</footer>
   </main>
+
+    <div id="modalOverlay" class="modalOverlay hidden" aria-hidden="true">
+    <div class="modalScrim"></div>
+    <div class="modalPanel" role="dialog" aria-modal="true">
+      <div class="modalHeader">
+        <div class="text-sm font-semibold" id="modalTitle">Modal</div>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mathClose" id="modalCloseBtn" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+    </div>
+  </div>
 
   <script type="module" src="./app.js"></script>
 </body>
