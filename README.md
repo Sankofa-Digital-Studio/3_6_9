@@ -1,4 +1,4 @@
-# NSC Wizard Local (v0.6)
+# NSC Wizard Local (v0.7)
 
 Local-first HTML+CSS+JS app with optional serverless helpers:
 - Organogram (Algebra spine -> Paper 1/2)
@@ -46,7 +46,7 @@ See TESTCASE.md for Cypress setup and e2e steps.
 Next evolution: Supabase publishing for feedback + persistence across devices.
 
 ## PDF import
-Lecturer mode includes a PDF import panel. Because there is no PDF parsing library in v0.2, you should copy/paste extracted text (from your PDF viewer or a separate extractor). Imports are stored locally and can be promoted to the Lesson Bank or Assessment Bank.
+Lecturer mode includes a PDF import panel. Because there is no PDF parsing library in v0.7, you should copy/paste extracted text (from your PDF viewer or a separate extractor). Imports are stored locally and can be promoted to the Lesson Bank or Assessment Bank.
 
 ## Tailwind build pipeline
 This app no longer uses the Tailwind CDN. Build the CSS locally:
@@ -85,5 +85,7 @@ All serverless routes live in `api/` (Vercel):
 - `POST /api/feedback-archive-save` -> archive feedback (lecturer token)
 - `GET /api/feedback-archive-list?student_code=...` -> list archive (student or lecturer token)
 - `GET/POST/DELETE /api/feedback-sources` -> manage feedback sources (lecturer token)
+- `POST /api/error-log` -> store client error logs
+
 
 
