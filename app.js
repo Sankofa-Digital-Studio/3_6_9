@@ -299,13 +299,44 @@ function setLocalAssessments(list){ saveJSON(LS_ASSESSMENTS_LOCAL(), list); }
 function getProfile(){ return loadJSON(LS_PROFILE(), {}); }
 function setProfile(p){ saveJSON(LS_PROFILE(), p); }
 
-// --------- Feedback archive ----------
-function getFeedbackArchive(){ return loadJSON(LS_FEEDBACK_ARCHIVE(), []); }
-function setFeedbackArchive(list){ saveJSON(LS_FEEDBACK_ARCHIVE(), list); }
-function addFeedbackArchive(item){
-  const list = getFeedbackArchive();
-  list.unshift(item);
-  setFeedbackArchive(list);
+// --------- Feedback archive (remote) ----------
+async function saveFeedbackArchiveRemote(item){
+  const token = getLecturerToken();
+  if(!token){
+    alert("Lecturer access required to archive feedback.");
+    return null;
+  }
+  const resp = await fetch("/api/feedback-archive-save", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-lecturer-token": token
+    },
+    body: JSON.stringify({
+      student_code: item.studentId,
+      title: item.title,
+      intro: item.intro,
+      did_right_html: item.didRightHtml,
+      hesitated_html: item.hesitatedHtml,
+      why_html: item.whyHtml,
+      source_label: item.sourceLabel,
+      source_file: item.sourceFile
+    })
+  });
+  if(!resp.ok) throw new Error("Archive save failed");
+  const data = await resp.json();
+  return data.archive || null;
+}
+
+async function loadFeedbackArchiveRemote(studentCode){
+  const token = getLecturerToken();
+  const qs = new URLSearchParams({ student_code: studentCode });
+  const resp = await fetch(`/api/feedback-archive-list?${qs.toString()}`, {
+    headers: token ? { "x-lecturer-token": token } : {}
+  });
+  if(!resp.ok) throw new Error("Archive load failed");
+  const data = await resp.json();
+  return Array.isArray(data.archive) ? data.archive : [];
 }
 
 function getTodayKey(){
@@ -341,6 +372,24 @@ function renderFeedbackSourceSelect(){
   });
   const cur = getSelectedFeedbackSource();
   if(cur?.index !== undefined) feedbackSourceSelect.value = String(cur.index);
+}
+
+async function refreshFeedbackSources(){
+  const token = getLecturerToken();
+  if(!token) return;
+  try{
+    const resp = await fetch("/api/feedback-sources", {
+      headers: { "x-lecturer-token": token }
+    });
+    if(!resp.ok) return;
+    const data = await resp.json();
+    if(Array.isArray(data.sources)){
+      FEEDBACK_SOURCES = data.sources.map(s=>({ label: s.label, file: s.file }));
+      renderFeedbackSourceSelect();
+    }
+  } catch {
+    // keep local list
+  }
 }
 
 // --------- Tasks (assignments) ----------
@@ -431,6 +480,7 @@ function setMode(mode){
   renderSuggestedTasks();
   renderLessonBank();
   updateAttendanceLock();
+  if(MODE === "lecturer") refreshFeedbackSources();
 }
 
 function requestLecturerAccess(){
@@ -2033,33 +2083,46 @@ if(!currentPackId){
   exportBtn.addEventListener("click", exportProgress);
 
   if(archiveFeedbackBtn){
-    archiveFeedbackBtn.addEventListener("click", ()=>{
+    archiveFeedbackBtn.addEventListener("click", async ()=>{
       const s = getStudentById(studentId);
       const F = s?.feedback || {};
-      addFeedbackArchive({
-        ts: new Date().toISOString(),
-        studentId,
-        title: F.title || "",
-        intro: F.intro || "",
-        didRightHtml: F.didRightHtml || "",
-        hesitatedHtml: F.hesitatedHtml || "",
-        whyHtml: F.whyHtml || "",
-        sourceLabel: F.sourceLabel || "",
-        sourceFile: F.sourceFile || ""
-      });
-      alert("Feedback archived.");
+      try{
+        await saveFeedbackArchiveRemote({
+          ts: new Date().toISOString(),
+          studentId,
+          title: F.title || "",
+          intro: F.intro || "",
+          didRightHtml: F.didRightHtml || "",
+          hesitatedHtml: F.hesitatedHtml || "",
+          whyHtml: F.whyHtml || "",
+          sourceLabel: F.sourceLabel || "",
+          sourceFile: F.sourceFile || ""
+        });
+        alert("Feedback archived.");
+      } catch {
+        alert("Archive failed. Check server connection.");
+      }
     });
   }
 
   if(viewArchiveBtn){
-    viewArchiveBtn.addEventListener("click", ()=>{
-      const list = getFeedbackArchive().filter(x=>x.studentId === studentId);
-      if(!list.length){
-        openModal("Feedback archive", "No archived feedback yet.");
-        return;
+    viewArchiveBtn.addEventListener("click", async ()=>{
+      try{
+        const list = await loadFeedbackArchiveRemote(studentId);
+        if(!list.length){
+          openModal("Feedback archive", "No archived feedback yet.");
+          return;
+        }
+        const html = list.map(item=>{
+          const ts = item.created_at || item.ts || "";
+          const title = item.title || "";
+          const intro = item.intro || "";
+          return `<div class="panel rounded-xl p-3"><div class="text-xs text-amber-100/60">${ts}</div><div class="text-sm font-semibold">${title}</div><div class="text-xs text-amber-100/70">${intro}</div></div>`;
+        }).join("");
+        openModal("Feedback archive", html);
+      } catch {
+        openModal("Feedback archive", "Archive load failed.");
       }
-      const html = list.map(item=>`<div class="panel rounded-xl p-3"><div class="text-xs text-amber-100/60">${item.ts}</div><div class="text-sm font-semibold">${item.title}</div><div class="text-xs text-amber-100/70">${item.intro}</div></div>`).join("");
-      openModal("Feedback archive", html);
     });
   }
 
