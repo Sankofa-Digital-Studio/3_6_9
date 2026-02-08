@@ -48,6 +48,59 @@
     .spinner{width:44px;height:44px;border-radius:999px;border:4px solid rgba(212,160,23,.18);border-top-color:rgba(212,160,23,.85);border-right-color:rgba(58,43,10,.85);animation:spin 1s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
 
-    body.focus-on .panel.slim, body.focus-on #errorMapPanel, body.focus-on #cbtPanel, body.focus-on #review, body.focus-on #org, body.focus-on #cycle, body.focus-on #start{display:none !important}
+    body.focus-on .panel.slim, body.focus-on #errorMapPanel, body.focus-on #cbtPanel, body.focus-on #review, body.focus-on #org, body.focus-on #cycle, body.focus-on #dashboard{display:none !important}
     body.focus-on #practice{display:block !important}
     body.mode-student .ghost{display:none}
+
+
+    .menuOverlay{position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .2s ease}
+    .menuOverlay.hidden{display:none}
+    .menuOverlay.open{opacity:1;pointer-events:auto}
+    .menuScrim{position:absolute;inset:0;background:rgba(4,4,6,.65);backdrop-filter:blur(2px)}
+    .menuPanel{position:relative;width:min(60vw,360px);height:100%;background:rgba(10,10,12,.98);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;transform:translateX(100%);transition:transform .25s ease}
+    .menuHeader{display:flex;align-items:center;justify-content:space-between}
+    .menuList{display:flex;flex-direction:column;gap:8px;overflow:auto;padding-right:4px}
+    .menuItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(18,18,22,.75);color:var(--ink);text-align:left}
+    .menuItem.active{background:rgba(212,160,23,.16);outline:1px solid rgba(212,160,23,.28)}
+    .menuItem .chev{color:var(--amber)}
+
+    .modalOverlay{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center}
+    .modalOverlay.hidden{display:none}
+    .modalScrim{position:absolute;inset:0;background:rgba(4,4,6,.7);backdrop-filter:blur(2px)}
+    .modalPanel{position:relative;width:min(92vw,720px);max-height:80vh;overflow:auto;background:rgba(12,12,14,.98);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+    .modalHeader{display:flex;align-items:center;justify-content:space-between}
+    .modalBody{margin-top:10px;color:var(--muted);font-size:14px}
+    body.modal-open{overflow:hidden}
+
+    .menuOverlay.open .menuPanel{transform:translateX(0)}
+
+    #quoteBox{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+
+    .quoteBox{border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+    .icon{width:18px;height:18px}
+    .mathClose{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .mathClose .icon{animation:spinMath 3s linear infinite;}
+    @keyframes spinMath{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+    .menuOverlay{position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .menuOverlay.hidden{display:none}
+    .menuOverlay.open{opacity:1;pointer-events:auto}
+    .menuPanel{position:relative;width:min(60vw,360px);height:100%;background:rgba(10,10,12,.98);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;transform:translateX(100%);transition:transform .35s ease}
+    .menuOverlay.open .menuPanel{transform:translateX(0)}
+
+    .menuItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(18,18,22,.75);color:var(--ink);text-align:left}
+    .menuItem .chev{color:var(--amber)}
+    .menuItem.active{background:rgba(212,160,23,.16);outline:1px solid rgba(212,160,23,.28)}
+
+    .menuItem .label{display:flex;align-items:center;gap:10px}
+
+    .modalOverlay{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center}
+    .modalOverlay.hidden{display:none}
+    .modalScrim{position:absolute;inset:0;background:rgba(4,4,6,.7);backdrop-filter:blur(2px)}
+    .modalPanel{position:relative;width:min(92vw,720px);max-height:80vh;overflow:auto;background:rgba(12,12,14,.98);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+    .modalHeader{display:flex;align-items:center;justify-content:space-between}
+    .modalBody{margin-top:10px;color:var(--muted);font-size:14px}
+    body.modal-open{overflow:hidden}
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
