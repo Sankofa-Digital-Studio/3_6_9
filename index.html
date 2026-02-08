@@ -124,6 +124,14 @@
           <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="archiveFeedbackBtn" type="button">Archive feedback</button>
           <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="viewArchiveBtn" type="button">View archive</button>
         </div>
+        <div class="panel rounded-xl p-3 mt-3 ghost" id="feedbackSourcePanel">
+          <div class="text-xs text-amber-100/60">Feedback source</div>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <select title="sel_feedback_source" id="feedbackSourceSelect" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2"></select>
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="applyFeedbackSourceBtn" type="button">Apply</button>
+          </div>
+        </div>
+
         <div class="panel rounded-xl p-3 mt-3" id="didRightBox"></div>
         <div class="panel rounded-xl p-3 mt-3" id="hesitatedBox"></div>
         <div class="panel rounded-xl p-3 mt-3" id="attendanceLock" style="display:none;"></div>

@@ -30,3 +30,4 @@ node_modules/
 dist
 # vite cache
 .vite
+.vercel
