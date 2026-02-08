@@ -117,14 +117,27 @@ You can import analysis from other tools with this JSON format:
 
 ---
 
-## 6) When to Move to Pro
+## 6) Current App Endpoint (Analysis Ingest)
+The app already ships with a serverless endpoint you can call after running AI elsewhere:
+- `POST /api/analysis-ingest` (lecturer token)
+
+Payload:
+```
+{ "items": [ ...analysis objects... ] }
+```
+
+This writes into the `analysis` table and keeps the UI in sync.
+
+---
+## 7) When to Move to Pro
 - More than ~1,000 AI analyses per month
 - Large submissions (long text or images)
 - Need always-on functions (no project sleep)
 
 ---
 
-## 7) Security Rules
+## 8) Security Rules
 - Never put API keys in the browser.
 - Only Edge Functions call OpenAI.
 - Log minimal student data.
+

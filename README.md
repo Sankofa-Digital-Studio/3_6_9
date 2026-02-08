@@ -1,13 +1,13 @@
-# NSC Wizard Local (v0.5)
+# NSC Wizard Local (v0.6)
 
-Local-first HTML+CSS+JS app:
+Local-first HTML+CSS+JS app with optional serverless helpers:
 - Organogram (Algebra spine -> Paper 1/2)
 - Topic packs (JSON)
 - Cycle playlist (JSON)
 - 3 badges: Accuracy / Stability / Confidence
-- Lecturer mode: same URL with &lecturer=1 (local password)
-- Local storage per student (no backend)
-- v0.2 UI uses Tailwind CDN + minimal custom CSS
+- Lecturer mode: same URL with &lecturer=1 (password + server token)
+- Local storage for student progress (optional serverless persistence for feedback/archive)
+- Tailwind build pipeline (compiled CSS)
 
 ## Run locally
 Because fetch() cannot read local files from file:// in many browsers, use a tiny local server:
@@ -45,10 +45,6 @@ See TESTCASE.md for Cypress setup and e2e steps.
 
 Next evolution: Supabase publishing for feedback + persistence across devices.
 
-## Production note (Tailwind CDN)
-This build uses the Tailwind CDN for speed in v0.2. Browsers warn that `cdn.tailwindcss.com` is not for production.
-For production, install Tailwind via PostCSS or the Tailwind CLI and build a static CSS file.
-
 ## PDF import
 Lecturer mode includes a PDF import panel. Because there is no PDF parsing library in v0.2, you should copy/paste extracted text (from your PDF viewer or a separate extractor). Imports are stored locally and can be promoted to the Lesson Bank or Assessment Bank.
 
@@ -74,8 +70,20 @@ You can extract text from a PDF locally and paste it into the PDF import panel:
   node scripts/extract_pdf.js "path/to/file.pdf" --json > output.json
 
 ## Serverless (Vercel) + Supabase env vars
-Set these in Vercel Project Settings → Environment Variables:
+Set these in Vercel Project Settings -> Environment Variables:
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `LECTURER_PASSWORD`
 - `LECTURER_JWT_SECRET` (optional; defaults to password)
+
+## Serverless endpoints
+All serverless routes live in `api/` (Vercel):
+- `POST /api/lecturer-auth` -> returns lecturer token
+- `GET /api/feedback-get` -> fetch feedback for a student
+- `POST /api/feedback-save` -> save feedback for a student (lecturer token)
+- `POST /api/analysis-ingest` -> save analysis items (lecturer token)
+- `POST /api/feedback-archive-save` -> archive feedback (lecturer token)
+- `GET /api/feedback-archive-list?student_code=...` -> list archive (student or lecturer token)
+- `GET/POST/DELETE /api/feedback-sources` -> manage feedback sources (lecturer token)
+
+
