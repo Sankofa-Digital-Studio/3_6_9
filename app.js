@@ -245,6 +245,7 @@ function LS_ATTENDANCE(){ return `${LS_BASE()}__attendance`; }
 function LS_PROFILE(){ return `${LS_BASE()}__profile`; }
 function LS_FEEDBACK_ARCHIVE(){ return `${LS_BASE()}__feedback_archive`; }
 function LS_ATTENDANCE_CODE(){ return `nscwiz_attendance_code`; }
+function LS_LECTURER_TOKEN(){ return `nscwiz_lecturer_token`; }
 function LS_IMPORTS(){ return `${LS_BASE()}__imports`; }
 function LS_LESSONS_LOCAL(){ return `${LS_BASE()}__lessons_local`; }
 function LS_ASSESSMENTS_LOCAL(){ return `${LS_BASE()}__assessments_local`; }
@@ -257,6 +258,9 @@ function loadJSON(key, fallback){
 function saveJSON(key, value){
   localStorage.setItem(key, JSON.stringify(value));
 }
+
+function getLecturerToken(){ return localStorage.getItem(LS_LECTURER_TOKEN()) || ""; }
+function setLecturerToken(token){ localStorage.setItem(LS_LECTURER_TOKEN(), token); }
 
 // --------- Preferences ----------
 function getPrefs(){
@@ -430,11 +434,29 @@ function setMode(mode){
 }
 
 function requestLecturerAccess(){
-  const attempt = prompt("Lecturer mode is locked (local build). Enter password:");
+  const attempt = prompt("Lecturer mode is locked. Enter password:");
   if(attempt === null) return false;
-  if(attempt === LOCAL_LECTURER_PASSWORD) return true;
-  alert("Incorrect password.");
-  return false;
+
+  // Try server auth first
+  return fetch("/api/lecturer-auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password: attempt })
+  })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+      if(data?.token){
+        setLecturerToken(data.token);
+        return true;
+      }
+      return false;
+    })
+    .catch(() => {
+      // fallback for local-only dev
+      if(attempt === LOCAL_LECTURER_PASSWORD) return true;
+      alert("Incorrect password.");
+      return false;
+    });
 }
 
 
@@ -1062,6 +1084,31 @@ function renderStudentFeedback(){
   hesitatedBox.innerHTML = F.hesitatedHtml || "<strong>Where you hesitated</strong><br>Pressure leads to shortcuts. We fix that.";
   whyBox.innerHTML = F.whyHtml || "<strong>Wizard path</strong><br><span class='kbd'>Domain -> Rule -> Solve -> Check</span>";
   mantraLine.textContent = F.mantra || "Mantra: method > panic.";
+}
+
+async function loadRemoteFeedback(){
+  try{
+    const qs = new URLSearchParams({ student_code: studentId, cycle_id: cycleId || "" });
+    const res = await fetch(`/api/feedback-get?${qs.toString()}`);
+    if(!res.ok) return;
+    const data = await res.json();
+    if(data?.feedback){
+      const s = getStudentById(studentId);
+      if(s){
+        s.feedback = {
+          title: data.feedback.title || s.feedback?.title,
+          intro: data.feedback.intro || s.feedback?.intro,
+          didRightHtml: data.feedback.did_right_html || s.feedback?.didRightHtml,
+          hesitatedHtml: data.feedback.hesitated_html || s.feedback?.hesitatedHtml,
+          whyHtml: data.feedback.why_html || s.feedback?.whyHtml,
+          sourceLabel: data.feedback.source_label || s.feedback?.sourceLabel,
+          sourceFile: data.feedback.source_file || s.feedback?.sourceFile,
+          mantra: s.feedback?.mantra || ""
+        };
+        renderStudentFeedback();
+      }
+    }
+  } catch {}
 }
 
 // --------- Render: Organogram ----------
@@ -1955,6 +2002,17 @@ if(!currentPackId){
         return;
       }
       addAnalysisItems(analysisStaging);
+      const token = getLecturerToken();
+      if(token){
+        fetch("/api/analysis-ingest", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-lecturer-token": token
+          },
+          body: JSON.stringify({ items: analysisStaging })
+        }).catch(()=>{});
+      }
       analysisStaging = [];
       renderAnalysisList();
       renderLatestAnalysis();
@@ -1963,11 +2021,10 @@ if(!currentPackId){
     });
   }
 
-  toggleModeBtn.addEventListener("click", ()=>{
+  toggleModeBtn.addEventListener("click", async ()=>{
     if(MODE==="student"){
-      if(requestLecturerAccess()){
-        setMode("lecturer");
-      }
+      const ok = await requestLecturerAccess();
+      if(ok) setMode("lecturer");
     } else {
       setMode("student");
     }
@@ -2131,6 +2188,7 @@ if(!currentPackId){
     renderTopLabels();
     renderAnalysisList();
     renderFeedbackSourceSelect();
+    loadRemoteFeedback();
     renderImportList();
     renderAssessmentBank();
     if(currentPackId) openPack(currentPackId);
@@ -2336,6 +2394,7 @@ async function boot(){
   renderTopLabels();
   renderAnalysisList();
   renderFeedbackSourceSelect();
+  loadRemoteFeedback();
 
   const prefs = getPrefs();
   document.body.classList.toggle("focus-on", prefs.focus);

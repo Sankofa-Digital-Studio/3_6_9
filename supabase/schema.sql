@@ -1,0 +1,196 @@
+-- Supabase schema + RLS scaffold for NSC Wizard
+-- Run in Supabase SQL editor (Database > SQL Editor)
+
+-- Enable extensions
+create extension if not exists "uuid-ossp";
+
+-- =========================
+-- Core tables
+-- =========================
+
+create table if not exists public.students (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text unique not null,
+  display_name text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.cycles (
+  id uuid primary key default uuid_generate_v4(),
+  cycle_id text unique not null,
+  name text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.topics (
+  id uuid primary key default uuid_generate_v4(),
+  topic_id text unique not null,
+  title text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.questions (
+  id uuid primary key default uuid_generate_v4(),
+  topic_id uuid references public.topics(id) on delete cascade,
+  question_code text not null,
+  prompt text not null,
+  step_order jsonb not null,
+  answer text,
+  created_at timestamptz default now()
+);
+
+-- =========================
+-- Feedback + analysis
+-- =========================
+
+create table if not exists public.feedback (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text not null,
+  cycle_id text,
+  topic_id text,
+  question_id text,
+  title text,
+  intro text,
+  did_right_html text,
+  hesitated_html text,
+  why_html text,
+  source_label text,
+  source_file text,
+  visible boolean default true,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.analysis (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text not null,
+  cycle_id text,
+  question_id text,
+  analysis text,
+  score numeric,
+  tags jsonb,
+  visible boolean default true,
+  created_at timestamptz default now()
+);
+
+-- =========================
+-- Submissions + attendance
+-- =========================
+
+create table if not exists public.submissions (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text not null,
+  cycle_id text,
+  topic_id text,
+  question_id text,
+  order_submitted jsonb,
+  correct boolean,
+  confidence_before int,
+  confidence_after int,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.attendance_sessions (
+  id uuid primary key default uuid_generate_v4(),
+  session_date date not null,
+  code text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.attendance_marks (
+  id uuid primary key default uuid_generate_v4(),
+  session_date date not null,
+  student_code text not null,
+  status text not null check (status in ('present','late','absent')),
+  created_at timestamptz default now()
+);
+
+-- =========================
+-- Attendance code rotation
+-- =========================
+
+-- Generates a new code and upserts today's session
+create or replace function public.rotate_attendance_code()
+returns text
+language plpgsql
+security definer
+as $$
+declare
+  today date := current_date;
+  new_code text := upper(substr(md5(gen_random_uuid()::text), 1, 6));
+begin
+  insert into public.attendance_sessions (session_date, code)
+  values (today, new_code)
+  on conflict (session_date)
+  do update set code = excluded.code;
+
+  return new_code;
+end;
+$$;
+
+-- Optional: run daily via Supabase Scheduled Functions/cron
+
+-- =========================
+-- RLS
+-- =========================
+
+alter table public.students enable row level security;
+alter table public.cycles enable row level security;
+alter table public.topics enable row level security;
+alter table public.questions enable row level security;
+alter table public.feedback enable row level security;
+alter table public.analysis enable row level security;
+alter table public.submissions enable row level security;
+alter table public.attendance_sessions enable row level security;
+alter table public.attendance_marks enable row level security;
+
+-- NOTE:
+-- This scaffold expects a custom JWT claim: {"student_code": "..."} for student-side access.
+-- Configure this in Supabase Auth or use a backend to mint JWTs with the claim.
+-- Service role bypasses RLS.
+
+-- Students (read-only for own code)
+create policy "students_read_own"
+on public.students
+for select
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+-- Feedback + analysis: read only visible + own code
+create policy "feedback_read_visible_own"
+on public.feedback
+for select
+using (
+  visible = true
+  and student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code')
+);
+
+create policy "analysis_read_visible_own"
+on public.analysis
+for select
+using (
+  visible = true
+  and student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code')
+);
+
+-- Submissions: student can insert + read own
+create policy "submissions_insert_own"
+on public.submissions
+for insert
+with check (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "submissions_read_own"
+on public.submissions
+for select
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+-- Attendance: student can mark own for a date (insert)
+create policy "attendance_mark_own"
+on public.attendance_marks
+for insert
+with check (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "attendance_read_own"
+on public.attendance_marks
+for select
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+-- Lecturer/admin policies should be done with service role or separate JWT with role claim.
