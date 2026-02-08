@@ -79,6 +79,7 @@ let ERROR_MAP = [];
 let TOOLBOXES = [];
 let LESSONS = [];
 let TASKS = [];
+let FEEDBACK_SOURCES = [];
 
 let studentId = "";
 let cycleId = "";
@@ -205,6 +206,8 @@ const archiveFeedbackBtn = $("archiveFeedbackBtn");
 const viewArchiveBtn = $("viewArchiveBtn");
 const feedbackMeta = $("feedbackMeta");
 const attendanceLock = $("attendanceLock");
+const feedbackSourceSelect = $("feedbackSourceSelect");
+const applyFeedbackSourceBtn = $("applyFeedbackSourceBtn");
 const focusExitBtn = $("focusExitBtn");
 const focusReviewBtn = $("focusReviewBtn");
 const suggestedTasksList = $("suggestedTasksList");
@@ -310,6 +313,30 @@ function getAttendanceCode(){
 }
 function setAttendanceCode(code){
   saveJSON(LS_ATTENDANCE_CODE(), { code, date:getTodayKey() });
+}
+
+// --------- Feedback source selector ----------
+function getSelectedFeedbackSource(){
+  return loadJSON(`${LS_BASE()}__feedback_source`, {});
+}
+function setSelectedFeedbackSource(src){
+  saveJSON(`${LS_BASE()}__feedback_source`, src);
+}
+function renderFeedbackSourceSelect(){
+  if(!feedbackSourceSelect) return;
+  feedbackSourceSelect.innerHTML = "";
+  const placeholder = document.createElement("option");
+  placeholder.value = "-1";
+  placeholder.textContent = "Select source...";
+  feedbackSourceSelect.appendChild(placeholder);
+  FEEDBACK_SOURCES.forEach((s, idx)=>{
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = s.label;
+    feedbackSourceSelect.appendChild(opt);
+  });
+  const cur = getSelectedFeedbackSource();
+  if(cur?.index !== undefined) feedbackSourceSelect.value = String(cur.index);
 }
 
 // --------- Tasks (assignments) ----------
@@ -1026,8 +1053,9 @@ function renderStudentFeedback(){
   feedbackTitle.textContent = F.title || `${s.studentName} - let us build method.`;
   feedbackIntro.textContent = F.intro || "We train the method so pressure cannot steal your marks.";
   if(feedbackMeta){
-    const src = F.sourceLabel || "--";
-    const file = F.sourceFile || "--";
+    const sel = getSelectedFeedbackSource();
+    const src = F.sourceLabel || sel?.label || "--";
+    const file = F.sourceFile || sel?.file || "--";
     feedbackMeta.textContent = `Source: ${src} · File: ${file}`;
   }
   didRightBox.innerHTML = F.didRightHtml || "<strong>What you did right</strong><br>Effort + structure.";
@@ -1780,6 +1808,7 @@ async function loadAllData(){
   TOOLBOXES = await fetchJSON("./data/toolbox_library.json");
   LESSONS = await fetchJSON("./data/lesson_bank.json");
   TASKS = await fetchJSON("./data/tasks_bank.json");
+  FEEDBACK_SOURCES = await fetchJSON("./data/feedback_sources.json");
 }
 
 
@@ -2101,6 +2130,7 @@ if(!currentPackId){
     renderCycle();
     renderTopLabels();
     renderAnalysisList();
+    renderFeedbackSourceSelect();
     renderImportList();
     renderAssessmentBank();
     if(currentPackId) openPack(currentPackId);
@@ -2258,6 +2288,22 @@ if(!currentPackId){
     });
   }
 
+  if(applyFeedbackSourceBtn){
+    applyFeedbackSourceBtn.addEventListener("click", ()=>{
+      const idx = parseInt(feedbackSourceSelect?.value || "-1", 10);
+      if(idx < 0 || !FEEDBACK_SOURCES[idx]) return;
+      const src = { index: idx, label: FEEDBACK_SOURCES[idx].label, file: FEEDBACK_SOURCES[idx].file };
+      setSelectedFeedbackSource(src);
+      const s = getStudentById(studentId);
+      if(s && s.feedback){
+        s.feedback.sourceLabel = src.label;
+        s.feedback.sourceFile = src.file;
+      }
+      renderStudentFeedback();
+      alert("Feedback source applied.");
+    });
+  }
+
   if(attendanceLock){
     attendanceLock.addEventListener("click", (e)=>{
       if(e.target?.id === "attendanceEnterBtn"){
@@ -2289,6 +2335,7 @@ async function boot(){
   renderCycle();
   renderTopLabels();
   renderAnalysisList();
+  renderFeedbackSourceSelect();
 
   const prefs = getPrefs();
   document.body.classList.toggle("focus-on", prefs.focus);
