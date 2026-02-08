@@ -1,4 +1,4 @@
-# NSC Wizard Local (v0.1)
+# NSC Wizard Local (v0.5)
 
 Local-first HTML+CSS+JS app:
 - Organogram (Algebra spine -> Paper 1/2)
@@ -27,7 +27,7 @@ Open: http://localhost:8080
 - ?lecturer=1  (then click Lecturer button)
 
 ## Lecturer password (local build)
-SANKOFA2026
+SANKOFA____
 Change in app.js -> LOCAL_LECTURER_PASSWORD
 
 ## AI pipeline
@@ -72,3 +72,10 @@ You can extract text from a PDF locally and paste it into the PDF import panel:
 
 - JSON:
   node scripts/extract_pdf.js "path/to/file.pdf" --json > output.json
+
+## Serverless (Vercel) + Supabase env vars
+Set these in Vercel Project Settings → Environment Variables:
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `LECTURER_PASSWORD`
+- `LECTURER_JWT_SECRET` (optional; defaults to password)
