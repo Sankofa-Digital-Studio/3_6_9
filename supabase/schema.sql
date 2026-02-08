@@ -128,6 +128,17 @@ create table if not exists public.feedback_archive (
   created_at timestamptz default now()
 );
 
+create table if not exists public.error_logs (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text,
+  title text,
+  detail text,
+  context text,
+  stack text,
+  url text,
+  created_at timestamptz default now()
+);
+
 -- =========================
 -- Attendance code rotation
 -- =========================
@@ -168,6 +179,7 @@ alter table public.attendance_sessions enable row level security;
 alter table public.attendance_marks enable row level security;
 alter table public.feedback_sources enable row level security;
 alter table public.feedback_archive enable row level security;
+alter table public.error_logs enable row level security;
 
 -- NOTE:
 -- This scaffold expects a custom JWT claim: {"student_code": "..."} for student-side access.

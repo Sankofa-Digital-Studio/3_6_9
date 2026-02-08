@@ -1,4 +1,4 @@
-// NSC Wizard Local v0.1
+// NSC Wizard Local v0.7
 // - Organogram tree (Algebra spine -> Paper 1/2)
 // - Topic packs (JSON)
 // - Cycle playlist (JSON)
@@ -89,6 +89,8 @@ let currentQuestionIndex = 0;
 let MODE = "student"; // student | lecturer
 let INPUT = "tap";    // tap | drag
 let VIEW = "dashboard";   // dashboard | practice | review | org | cycle
+let MODAL_LOCKED = false;
+const WHATSAPP_NUMBER = "27680101289";
 
 // DOM refs
 const splash = $("splash");
@@ -208,11 +210,14 @@ const feedbackMeta = $("feedbackMeta");
 const attendanceLock = $("attendanceLock");
 const feedbackSourceSelect = $("feedbackSourceSelect");
 const applyFeedbackSourceBtn = $("applyFeedbackSourceBtn");
+const manageFeedbackSourcesBtn = $("manageFeedbackSourcesBtn");
 const focusExitBtn = $("focusExitBtn");
 const focusReviewBtn = $("focusReviewBtn");
 const suggestedTasksList = $("suggestedTasksList");
 const lessonFilter = $("lessonFilter");
 const lessonList = $("lessonList");
+const scrollTopBtn = $("scrollTopBtn");
+const whatsappBtn = $("whatsappBtn");
 const attendanceDate = $("attendanceDate");
 const attendanceList = $("attendanceList");
 const attendanceAllPresentBtn = $("attendanceAllPresentBtn");
@@ -246,6 +251,8 @@ function LS_PROFILE(){ return `${LS_BASE()}__profile`; }
 function LS_FEEDBACK_ARCHIVE(){ return `${LS_BASE()}__feedback_archive`; }
 function LS_ATTENDANCE_CODE(){ return `nscwiz_attendance_code`; }
 function LS_LECTURER_TOKEN(){ return `nscwiz_lecturer_token`; }
+function LS_ACTIVE_STUDENT(){ return `nscwiz_active_student`; }
+function LS_REMEMBER(){ return `nscwiz_remember`; }
 function LS_IMPORTS(){ return `${LS_BASE()}__imports`; }
 function LS_LESSONS_LOCAL(){ return `${LS_BASE()}__lessons_local`; }
 function LS_ASSESSMENTS_LOCAL(){ return `${LS_BASE()}__assessments_local`; }
@@ -261,6 +268,10 @@ function saveJSON(key, value){
 
 function getLecturerToken(){ return localStorage.getItem(LS_LECTURER_TOKEN()) || ""; }
 function setLecturerToken(token){ localStorage.setItem(LS_LECTURER_TOKEN(), token); }
+function getRememberChoice(){ return localStorage.getItem(LS_REMEMBER()) !== "false"; }
+function setRememberChoice(val){ localStorage.setItem(LS_REMEMBER(), val ? "true" : "false"); }
+function getActiveStudent(){ return getRememberChoice() ? (localStorage.getItem(LS_ACTIVE_STUDENT()) || "") : ""; }
+function setActiveStudent(id){ if(id && getRememberChoice()) localStorage.setItem(LS_ACTIVE_STUDENT(), id); }
 
 // --------- Preferences ----------
 function getPrefs(){
@@ -521,6 +532,18 @@ function closeMenu(){
   menuOverlay.classList.remove("open");
   menuOverlay.classList.add("hidden");
   menuOverlay.setAttribute("aria-hidden","true");
+}
+function animateClose(btn, onDone){
+  const icon = btn?.querySelector?.(".icon");
+  if(!icon){
+    onDone();
+    return;
+  }
+  icon.classList.add("animate-bee-fly-away");
+  setTimeout(()=>{
+    icon.classList.remove("animate-bee-fly-away");
+    onDone();
+  }, 240);
 }
 function updateMenuActive(view){
   const items = document.querySelectorAll('.menuItem[data-view]');
@@ -1060,9 +1083,251 @@ function openModal(title, html){
   document.body.classList.add("modal-open");
 }
 function closeModal(){
+  if(MODAL_LOCKED) return;
   if(!modalOverlay) return;
   modalOverlay.classList.add("hidden");
   document.body.classList.remove("modal-open");
+}
+
+function showError(title, detail, context, stack){
+  const safeDetail = detail || "Something went wrong. Please try again.";
+  openModal(title || "Something broke", `
+    <div class="panel rounded-xl p-3">
+      <div class="text-sm font-semibold">What happened</div>
+      <div class="text-xs text-amber-100/70 mt-2">${safeDetail}</div>
+    </div>
+    <div class="panel rounded-xl p-3 mt-3">
+      <div class="text-xs text-amber-100/60">What you can do</div>
+      <div class="text-xs text-amber-100/70 mt-2">Reload the page. If it keeps happening, tell your lecturer the time and the action you took.</div>
+    </div>
+  `);
+  logErrorRemote({ title, detail, context, stack });
+}
+
+async function logErrorRemote({ title, detail, context, stack } = {}){
+  try{
+    await fetch("/api/error-log", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        student_code: studentId || null,
+        title: title || "Client error",
+        detail: detail || null,
+        context: context || null,
+        stack: stack || null,
+        url: location.href
+      })
+    });
+  } catch {
+    // ignore
+  }
+}
+
+function setupErrorHandlers(){
+  window.addEventListener("error", (e)=>{
+    const msg = e?.message || "Unhandled error";
+    const stack = e?.error?.stack || "";
+    showError("App error", msg, "window.error", stack);
+  });
+  window.addEventListener("unhandledrejection", (e)=>{
+    const msg = e?.reason?.message || e?.reason?.toString?.() || "Unhandled rejection";
+    const stack = e?.reason?.stack || "";
+    showError("App error", msg, "unhandledrejection", stack);
+  });
+}
+
+function openTeacherDesk(){
+  openModal("Teacher's Desk", `
+    <div class="panel rounded-xl p-3">
+      <div class="text-sm font-semibold">Why this quote matters</div>
+      <div class="text-xs text-amber-100/70 mt-2">It reminds us that struggle is not the enemy. The enemy is wasting the struggle by skipping the method.</div>
+    </div>
+    <div class="panel rounded-xl p-3 mt-3">
+      <div class="text-sm font-semibold">Letter from the teacher</div>
+      <div class="text-xs text-amber-100/70 mt-2">When you work slowly and correctly, you are worthy of your effort. You prove to yourself that pressure does not decide your marks ? your method does.</div>
+      <div class="text-xs text-amber-100/70 mt-2"><b>Question:</b> Which step do you skip when you feel rushed, and how will you fix it today?</div>
+    </div>
+  `);
+}
+
+function openProfile(){
+  const p = getProfile();
+  const prefs = getPrefs();
+  openModal("Edit Profile", `
+    <div class="tabs">
+      <button class="pill active" data-tab="profile">Profile</button>
+      <button class="pill" data-tab="prefs">Preferences</button>
+    </div>
+    <div class="grid gap-2 tabPanel" data-panel="profile">
+      <label class="text-xs text-amber-100/60">Name</label>
+      <input id="profileName" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.name || ''}" />
+      <label class="text-xs text-amber-100/60">Goal</label>
+      <input id="profileGoal" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.goal || ''}" />
+      <label class="text-xs text-amber-100/60">Tone reminder</label>
+      <input id="profileTone" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.tone || ''}" />
+      <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="profileSaveBtn" type="button">Save</button>
+    </div>
+    <div class="grid gap-2 tabPanel hidden" data-panel="prefs">
+      <label class="text-xs text-amber-100/60">Show tutorial on load</label>
+      <label class="text-xs text-amber-100/60 flex items-center gap-2">
+        <input id="prefShowTutorial" type="checkbox" ${prefs.showTutorial === false ? "" : "checked"}> Enable
+      </label>
+    </div>
+  `);
+
+  setTimeout(()=>{
+    document.querySelectorAll('.tabs .pill').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tabs .pill').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tabPanel').forEach(pnl=>pnl.classList.toggle('hidden', pnl.dataset.panel !== tab));
+      });
+    });
+    const saveBtn = document.getElementById('profileSaveBtn');
+    saveBtn?.addEventListener('click', ()=>{
+      const name = document.getElementById('profileName')?.value?.trim() || '';
+      const goal = document.getElementById('profileGoal')?.value?.trim() || '';
+      const tone = document.getElementById('profileTone')?.value?.trim() || '';
+      const pref = document.getElementById('prefShowTutorial');
+      const prefs = getPrefs();
+      if(pref) prefs.showTutorial = pref.checked;
+      setPrefs(prefs);
+      setProfile({ name, goal, tone });
+      renderStudentFeedback();
+      closeModal();
+    });
+  }, 0);
+}
+
+function openTutorial(){
+  const steps = [
+    { title: "Welcome", body: "This wizard trains method, not panic. Your job is to follow the steps every time." },
+    { title: "Dashboard: Cycle & Readiness", body: "Choose your cycle, then read the readiness, patterns, and feedback summary. This sets the direction for practice." },
+    { title: "Dashboard: Feedback Cards", body: "Read what you did right, where you hesitated, and why the method matters. This is your correction map." },
+    { title: "Dashboard: Tasks & Knowledge Bank", body: "Use suggested tasks first, then open lessons to build foundation and exam readiness." },
+    { title: "Practice", body: "Build the step order, check, reflect, and repeat. The order is the marks." },
+    { title: "Review", body: "See readiness, imported analysis, and cycle closure questions. This is exam-style consolidation." }
+  ];
+  let idx = 0;
+
+  function renderStep(){
+    const s = steps[idx];
+    openModal("Tutorial", `
+      <div class="panel rounded-xl p-3">
+        <div class="text-sm font-semibold">${s.title}</div>
+        <div class="text-xs text-amber-100/70 mt-2">${s.body}</div>
+      </div>
+      <div class="flex gap-2 mt-3">
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialPrev" type="button">Back</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialNext" type="button">Next</button>
+      </div>
+      <label class="text-xs text-amber-100/60 mt-3 flex items-center gap-2">
+        <input id="tutorialDisable" type="checkbox"> Don't show on next visit
+      </label>
+    `);
+
+    setTimeout(()=>{
+      document.getElementById('tutorialPrev')?.addEventListener('click', ()=>{ idx = Math.max(0, idx-1); renderStep(); });
+      document.getElementById('tutorialNext')?.addEventListener('click', ()=>{ idx = Math.min(steps.length-1, idx+1); renderStep(); });
+      document.getElementById('tutorialDisable')?.addEventListener('change', (e)=>{
+        const prefs = getPrefs();
+        prefs.showTutorial = !e.target.checked;
+        setPrefs(prefs);
+      });
+    }, 0);
+  }
+
+  renderStep();
+}
+
+function openFeedbackSourcesManager(){
+  const token = getLecturerToken();
+  if(!token){
+    alert("Lecturer access required.");
+    return;
+  }
+
+  function render(items){
+    const listHtml = items.length
+      ? items.map((s, i)=>`
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-amber-200/10">
+            <div class="text-xs">
+              <div class="font-semibold">${s.label}</div>
+              <div class="text-amber-100/60">${s.file}</div>
+            </div>
+            <button class="px-2 py-1 rounded-full border border-amber-200/30 text-xs" data-del="${i}" type="button">Remove</button>
+          </div>
+        `).join("")
+      : `<div class="text-xs text-amber-100/60">No sources yet.</div>`;
+
+    openModal("Manage Feedback Sources", `
+      <div class="panel rounded-xl p-3">
+        <div class="text-xs text-amber-100/70">These sources are stored remotely. Only lecturers can edit them.</div>
+        <div class="mt-3 grid gap-2">
+          ${listHtml}
+        </div>
+      </div>
+      <div class="panel rounded-xl p-3 mt-3">
+        <div class="text-xs text-amber-100/60">Add new source</div>
+        <div class="grid gap-2 mt-2">
+          <input id="srcLabel" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" placeholder="Label" />
+          <input id="srcFile" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" placeholder="File path (relative)" />
+          <div class="flex gap-2">
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="srcAddBtn" type="button">Add</button>
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="srcRefreshBtn" type="button">Refresh</button>
+          </div>
+        </div>
+      </div>
+    `);
+
+    setTimeout(()=>{
+      document.querySelectorAll('[data-del]').forEach(btn=>{
+        btn.addEventListener('click', async ()=>{
+          const idx = parseInt(btn.getAttribute('data-del'), 10);
+          const item = items[idx];
+          if(!item?.id) return;
+          await fetch("/api/feedback-sources", {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+              "x-lecturer-token": token
+            },
+            body: JSON.stringify({ id: item.id })
+          });
+          load();
+        });
+      });
+      document.getElementById('srcAddBtn')?.addEventListener('click', async ()=>{
+        const label = document.getElementById('srcLabel')?.value?.trim() || "";
+        const file = document.getElementById('srcFile')?.value?.trim() || "";
+        if(!label || !file) return;
+        await fetch("/api/feedback-sources", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-lecturer-token": token
+          },
+          body: JSON.stringify({ label, file })
+        });
+        load();
+      });
+      document.getElementById('srcRefreshBtn')?.addEventListener('click', load);
+    }, 0);
+  }
+
+  async function load(){
+    const resp = await fetch("/api/feedback-sources", {
+      headers: { "x-lecturer-token": token }
+    });
+    const data = await resp.json();
+    const items = Array.isArray(data.sources) ? data.sources : [];
+    FEEDBACK_SOURCES = items.map(s=>({ label: s.label, file: s.file }));
+    renderFeedbackSourceSelect();
+    render(items);
+  }
+
+  load();
 }
 
 // --------- Render: Student feedback ----------
@@ -1880,7 +2145,7 @@ function fillCycleSelect(){
 
 // --------- Load all data ----------
 async function loadAllData(){
-  const studentFiles = ["rorisang","mamello","neo_modise","neo_magadlela","boitumelo","eric","katlego dlamini","katlego l","keletso","picachu","rea","rethabile","sibusiso","siya"];
+  const studentFiles = ["rorisang_chaka","mamello","neo_modise","neo_magadlela","boitumelo","eric","katlego_dlamini","katleho_lebeko","keletso_thulo","picachu","rea","rethabile_betha","sibusiso","siya"];
   const topicFiles = ["algebra_core_pack","logs_pack_01","kmethod_pack_01","exponentials_pack_01","cycle_closure_100"];
   const cycleFiles = ["cycle_demo_v1"];
 
@@ -1911,7 +2176,7 @@ async function loadAllData(){
 
 // --------- URL init ----------
 function initFromURL(){
-  studentId = qparam("student") || "rorisang";
+  studentId = qparam("student") || getActiveStudent() || "";
   cycleId = qparam("cycle") || "cycle_demo_v1";
 
   // lecturer view: same url + &lecturer=1
@@ -1929,6 +2194,75 @@ function initFromURL(){
   } else {
     setView("dashboard");
   }
+}
+
+function ensureAccess(){
+  if(studentId){
+    setActiveStudent(studentId);
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve)=>{
+    if(splash) splash.style.display = "none";
+    MODAL_LOCKED = true;
+    if(modalCloseBtn) modalCloseBtn.classList.add("hidden");
+    const studentOptions = STUDENTS.map(s=>`<option value="${s.id}">${s.studentName}</option>`).join("");
+    openModal("Welcome", `
+      <div class="panel rounded-xl p-3">
+        <div class="text-sm font-semibold">Choose your role</div>
+        <div class="text-xs text-amber-100/70 mt-2">This keeps student data private. Select your name to continue.</div>
+        <div class="text-xs text-amber-100/60 mt-2">If you want an explicit login screen instead of the modal, say the word and I’ll convert it.</div>
+      </div>
+      <div class="panel rounded-xl p-3 mt-3">
+        <div class="text-xs text-amber-100/60">Student</div>
+        <select id="accessStudentSelect" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2 mt-2">
+          <option value="">Select your name...</option>
+          ${studentOptions}
+        </select>
+        <label class="text-xs text-amber-100/60 mt-2 flex items-center gap-2">
+          <input id="accessRemember" type="checkbox" ${getRememberChoice() ? "checked" : ""}> Remember me
+        </label>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="accessStudentBtn" type="button">Continue as Student</button>
+      </div>
+      <div class="panel rounded-xl p-3 mt-3">
+        <div class="text-xs text-amber-100/60">Lecturer</div>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="accessLecturerBtn" type="button">Lecturer Sign In</button>
+      </div>
+    `);
+
+    setTimeout(()=>{
+      const studentSelect = document.getElementById("accessStudentSelect");
+      const rememberChk = document.getElementById("accessRemember");
+      document.getElementById("accessStudentBtn")?.addEventListener("click", ()=>{
+        const chosen = studentSelect?.value || "";
+        if(!chosen) return;
+        setRememberChoice(rememberChk?.checked !== false);
+        studentId = chosen;
+        setActiveStudent(studentId);
+        setMode("student");
+        MODAL_LOCKED = false;
+        if(modalCloseBtn) modalCloseBtn.classList.remove("hidden");
+        closeModal();
+        resolve();
+      });
+
+      document.getElementById("accessLecturerBtn")?.addEventListener("click", async ()=>{
+        const ok = await requestLecturerAccess();
+        if(!ok) return;
+        setMode("lecturer");
+        if(!studentSelect?.value){
+          studentSelect.value = STUDENTS[0]?.id || "";
+        }
+        setRememberChoice(rememberChk?.checked !== false);
+        studentId = studentSelect.value;
+        if(studentId) setActiveStudent(studentId);
+        MODAL_LOCKED = false;
+        if(modalCloseBtn) modalCloseBtn.classList.remove("hidden");
+        closeModal();
+        resolve();
+      });
+    }, 0);
+  });
 }
 
 // --------- Global header labels ----------
@@ -1958,16 +2292,47 @@ function renderDashboard(){
 
 // --------- Splash ----------
 async function runSplash(){
+  if(!splash) return;
+  splash.style.display = "flex";
   const seconds = 3;
-  splashSecondsEl.textContent = `${seconds}s`;
-  await sleep(seconds*1000);
+  const totalMs = seconds * 1000;
+  const messages = [
+    "Loading calm steps...",
+    "Warming up your method...",
+    "Aligning order and focus..."
+  ];
+
+  const splashMessage = $("splashMessage");
+  const splashBarFill = $("splashBarFill");
+  const start = Date.now();
+  let idx = 0;
+
+  if(splashSecondsEl) splashSecondsEl.textContent = `${seconds}s`;
+  if(splashMessage) splashMessage.textContent = messages[0];
+
+  const interval = setInterval(()=>{
+    idx = (idx + 1) % messages.length;
+    if(splashMessage) splashMessage.textContent = messages[idx];
+    const elapsed = Date.now() - start;
+    const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+    if(splashBarFill) splashBarFill.style.width = `${pct}%`;
+    if(splashSecondsEl){
+      const remain = Math.max(0, seconds - Math.floor(elapsed / 1000));
+      splashSecondsEl.textContent = `${remain}s`;
+    }
+  }, 900);
+
+  await sleep(totalMs);
+  clearInterval(interval);
+  splash.classList.add("splashFade");
+  await sleep(600);
   splash.style.display = "none";
 }
 
 // --------- Wire events ----------
 function wireUI(){
   if(menuBtn) menuBtn.addEventListener("click", openMenu);
-  if(menuCloseBtn) menuCloseBtn.addEventListener("click", closeMenu);
+  if(menuCloseBtn) menuCloseBtn.addEventListener("click", ()=>animateClose(menuCloseBtn, closeMenu));
   if(menuScrim) menuScrim.addEventListener("click", closeMenu);
 
   if(navStartBtn) navStartBtn.addEventListener("click", ()=>{ setView("dashboard"); closeMenu(); });
@@ -2126,117 +2491,12 @@ if(!currentPackId){
     });
   }
 
-  function openTeacherDesk(){
-    openModal("Teacher's Desk", `
-      <div class="panel rounded-xl p-3">
-        <div class="text-sm font-semibold">Why this quote matters</div>
-        <div class="text-xs text-amber-100/70 mt-2">It reminds us that struggle is not the enemy. The enemy is wasting the struggle by skipping the method.</div>
-      </div>
-      <div class="panel rounded-xl p-3 mt-3">
-        <div class="text-sm font-semibold">Letter from the teacher</div>
-        <div class="text-xs text-amber-100/70 mt-2">When you work slowly and correctly, you are worthy of your effort. You prove to yourself that pressure does not decide your marks ? your method does.</div>
-        <div class="text-xs text-amber-100/70 mt-2"><b>Question:</b> Which step do you skip when you feel rushed, and how will you fix it today?</div>
-      </div>
-    `);
-  }
-
-  function openProfile(){
-    const p = getProfile();
-    const prefs = getPrefs();
-    openModal("Edit Profile", `
-      <div class="tabs">
-        <button class="pill active" data-tab="profile">Profile</button>
-        <button class="pill" data-tab="prefs">Preferences</button>
-      </div>
-      <div class="grid gap-2 tabPanel" data-panel="profile">
-        <label class="text-xs text-amber-100/60">Name</label>
-        <input id="profileName" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.name || ''}" />
-        <label class="text-xs text-amber-100/60">Goal</label>
-        <input id="profileGoal" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.goal || ''}" />
-        <label class="text-xs text-amber-100/60">Tone reminder</label>
-        <input id="profileTone" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.tone || ''}" />
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="profileSaveBtn" type="button">Save</button>
-      </div>
-      <div class="grid gap-2 tabPanel hidden" data-panel="prefs">
-        <label class="text-xs text-amber-100/60">Show tutorial on load</label>
-        <label class="text-xs text-amber-100/60 flex items-center gap-2">
-          <input id="prefShowTutorial" type="checkbox" ${prefs.showTutorial === false ? "" : "checked"}> Enable
-        </label>
-      </div>
-    `);
-
-    setTimeout(()=>{
-      document.querySelectorAll('.tabs .pill').forEach(btn=>{
-        btn.addEventListener('click', ()=>{
-          document.querySelectorAll('.tabs .pill').forEach(b=>b.classList.remove('active'));
-          btn.classList.add('active');
-          const tab = btn.dataset.tab;
-          document.querySelectorAll('.tabPanel').forEach(pnl=>pnl.classList.toggle('hidden', pnl.dataset.panel !== tab));
-        });
-      });
-      const saveBtn = document.getElementById('profileSaveBtn');
-      saveBtn?.addEventListener('click', ()=>{
-        const name = document.getElementById('profileName')?.value?.trim() || '';
-        const goal = document.getElementById('profileGoal')?.value?.trim() || '';
-        const tone = document.getElementById('profileTone')?.value?.trim() || '';
-        const pref = document.getElementById('prefShowTutorial');
-        const prefs = getPrefs();
-        if(pref) prefs.showTutorial = pref.checked;
-        setPrefs(prefs);
-        setProfile({ name, goal, tone });
-        renderStudentFeedback();
-        closeModal();
-      });
-    }, 0);
-  }
-
-  function openTutorial(){
-    const steps = [
-      { title: "Welcome", body: "This wizard trains method, not panic. Your job is to follow the steps every time." },
-      { title: "Dashboard: Cycle & Readiness", body: "Choose your cycle, then read the readiness, patterns, and feedback summary. This sets the direction for practice." },
-      { title: "Dashboard: Feedback Cards", body: "Read what you did right, where you hesitated, and why the method matters. This is your correction map." },
-      { title: "Dashboard: Tasks & Knowledge Bank", body: "Use suggested tasks first, then open lessons to build foundation and exam readiness." },
-      { title: "Practice", body: "Build the step order, check, reflect, and repeat. The order is the marks." },
-      { title: "Review", body: "See readiness, imported analysis, and cycle closure questions. This is exam-style consolidation." }
-    ];
-    let idx = 0;
-
-    function renderStep(){
-      const s = steps[idx];
-      openModal("Tutorial", `
-        <div class="panel rounded-xl p-3">
-          <div class="text-sm font-semibold">${s.title}</div>
-          <div class="text-xs text-amber-100/70 mt-2">${s.body}</div>
-        </div>
-        <div class="flex gap-2 mt-3">
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialPrev" type="button">Back</button>
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialNext" type="button">Next</button>
-        </div>
-        <label class="text-xs text-amber-100/60 mt-3 flex items-center gap-2">
-          <input id="tutorialDisable" type="checkbox"> Don't show on next visit
-        </label>
-      `);
-
-      setTimeout(()=>{
-        document.getElementById('tutorialPrev')?.addEventListener('click', ()=>{ idx = Math.max(0, idx-1); renderStep(); });
-        document.getElementById('tutorialNext')?.addEventListener('click', ()=>{ idx = Math.min(steps.length-1, idx+1); renderStep(); });
-        document.getElementById('tutorialDisable')?.addEventListener('change', (e)=>{
-          const prefs = getPrefs();
-          prefs.showTutorial = !e.target.checked;
-          setPrefs(prefs);
-        });
-      }, 0);
-    }
-
-    renderStep();
-  }
-
   if(quoteInfoBtn) quoteInfoBtn.addEventListener('click', openTeacherDesk);
   if(menuTeacherBtn) menuTeacherBtn.addEventListener('click', ()=>{ openTeacherDesk(); closeMenu(); });
   if(menuProfileBtn) menuProfileBtn.addEventListener('click', ()=>{ openProfile(); closeMenu(); });
   if(profileBtn) profileBtn.addEventListener('click', openProfile);
   if(menuTutorialBtn) menuTutorialBtn.addEventListener('click', ()=>{ openTutorial(); closeMenu(); });
-  if(modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+  if(modalCloseBtn) modalCloseBtn.addEventListener('click', ()=>animateClose(modalCloseBtn, closeModal));
   if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target?.classList.contains('modalScrim')) closeModal(); });
 
 
@@ -2425,6 +2685,10 @@ if(!currentPackId){
     });
   }
 
+  if(manageFeedbackSourcesBtn){
+    manageFeedbackSourcesBtn.addEventListener("click", openFeedbackSourcesManager);
+  }
+
   if(attendanceLock){
     attendanceLock.addEventListener("click", (e)=>{
       if(e.target?.id === "attendanceEnterBtn"){
@@ -2432,13 +2696,42 @@ if(!currentPackId){
       }
     });
   }
+
+  if(scrollTopBtn){
+    const onScroll = ()=>{
+      scrollTopBtn.classList.toggle("hidden", window.scrollY < 500);
+    };
+    window.addEventListener("scroll", onScroll);
+    onScroll();
+    scrollTopBtn.addEventListener("click", ()=>{
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  if(whatsappBtn){
+    const digits = (WHATSAPP_NUMBER || "").replace(/\D/g, "");
+    if(digits && digits !== "REPLACE_ME"){
+      whatsappBtn.href = `https://wa.me/${digits}`;
+    } else {
+      whatsappBtn.href = "#";
+      whatsappBtn.title = "Set WHATSAPP_NUMBER in app.js";
+    }
+  }
 }
 
 
 // --------- Boot ----------
 async function boot(){
+  setupErrorHandlers();
   initFromURL();
-  await loadAllData();
+  try{
+    await loadAllData();
+  } catch (err){
+    showError("Data load failed", err?.message || "One or more data files could not be loaded.", "loadAllData", err?.stack);
+    if(splash) splash.style.display = "none";
+    return;
+  }
+  await ensureAccess();
 
   if(!getStudentById(studentId)) studentId = STUDENTS[0].id;
   if(!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
@@ -2450,7 +2743,7 @@ async function boot(){
   fillCycleSelect();
 
   renderStudentFeedback();
-  setMode("student");
+  setMode(MODE);
 
   renderTree();
   renderCycle();
@@ -2473,7 +2766,15 @@ async function boot(){
   }
 
   wireUI();
-  await runSplash();
+  if(splash){
+    setTimeout(()=>{ splash.style.display = "none"; }, 6000);
+  }
+  try{
+    await runSplash();
+  } catch (err){
+    showError("Splash error", err?.message || "Splash failed to load.");
+    if(splash) splash.style.display = "none";
+  }
   const prefs2 = getPrefs();
   if(prefs2.showTutorial !== false){
     openTutorial();
@@ -2485,6 +2786,7 @@ boot().catch(err=>{
   console.error(err);
   alert("Failed to boot app. Open console for details.");
 });
+
 
 
 
