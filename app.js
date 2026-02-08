@@ -87,7 +87,7 @@ let currentQuestionIndex = 0;
 
 let MODE = "student"; // student | lecturer
 let INPUT = "tap";    // tap | drag
-let VIEW = "start";   // start | practice | review | org | cycle
+let VIEW = "dashboard";   // dashboard | practice | review | org | cycle
 
 // DOM refs
 const splash = $("splash");
@@ -134,7 +134,7 @@ const nextCycleBox = $("nextCycleBox");
 const readinessBig = $("readinessBig");
 const cycleClosureBox = $("cycleClosureBox");
 
-const startSection = $("start");
+const startSection = $("dashboard");
 const practiceSection = $("practice");
 const reviewSection = $("review");
 const packSection = $("pack");
@@ -176,8 +176,8 @@ const errorMapBody = $("errorMapBody");
 const errorMapSteps = $("errorMapSteps");
 const errorMapTools = $("errorMapTools");
 const errorMapShare = $("errorMapShare");
-const startPracticeBtn = $("startPracticeBtn");
-const startClosureBtn = $("startClosureBtn");
+const startPracticeBtn = $("dashboardPracticeBtn");
+const startClosureBtn = $("dashboardClosureBtn");
 const dashAccuracy = $("dashAccuracy");
 const dashStability = $("dashStability");
 const dashConfidence = $("dashConfidence");
@@ -188,6 +188,23 @@ const analysisLoadBtn = $("analysisLoadBtn");
 const analysisSaveBtn = $("analysisSaveBtn");
 const analysisList = $("analysisList");
 const analysisLatest = $("analysisLatest");
+const menuBtn = $("menuBtn");
+const menuOverlay = $("menuOverlay");
+const menuCloseBtn = $("menuCloseBtn");
+const menuScrim = $("menuScrim");
+const menuProfileBtn = $("menuProfileBtn");
+const menuTutorialBtn = $("menuTutorialBtn");
+const menuTeacherBtn = $("menuTeacherBtn");
+const quoteInfoBtn = $("quoteInfoBtn");
+const profileBtn = $("profileBtn");
+const modalOverlay = $("modalOverlay");
+const modalCloseBtn = $("modalCloseBtn");
+const modalTitle = $("modalTitle");
+const modalBody = $("modalBody");
+const archiveFeedbackBtn = $("archiveFeedbackBtn");
+const viewArchiveBtn = $("viewArchiveBtn");
+const feedbackMeta = $("feedbackMeta");
+const attendanceLock = $("attendanceLock");
 const focusExitBtn = $("focusExitBtn");
 const focusReviewBtn = $("focusReviewBtn");
 const suggestedTasksList = $("suggestedTasksList");
@@ -222,6 +239,9 @@ function LS_PREFS(){ return `${LS_BASE()}__prefs`; }
 function LS_ANALYSIS(){ return `${LS_BASE()}__analysis`; }
 function LS_TASKS(){ return `${LS_BASE()}__tasks`; }
 function LS_ATTENDANCE(){ return `${LS_BASE()}__attendance`; }
+function LS_PROFILE(){ return `${LS_BASE()}__profile`; }
+function LS_FEEDBACK_ARCHIVE(){ return `${LS_BASE()}__feedback_archive`; }
+function LS_ATTENDANCE_CODE(){ return `nscwiz_attendance_code`; }
 function LS_IMPORTS(){ return `${LS_BASE()}__imports`; }
 function LS_LESSONS_LOCAL(){ return `${LS_BASE()}__lessons_local`; }
 function LS_ASSESSMENTS_LOCAL(){ return `${LS_BASE()}__assessments_local`; }
@@ -266,6 +286,31 @@ function getLocalLessons(){ return loadJSON(LS_LESSONS_LOCAL(), []); }
 function setLocalLessons(list){ saveJSON(LS_LESSONS_LOCAL(), list); }
 function getLocalAssessments(){ return loadJSON(LS_ASSESSMENTS_LOCAL(), []); }
 function setLocalAssessments(list){ saveJSON(LS_ASSESSMENTS_LOCAL(), list); }
+
+
+// --------- Profile ----------
+function getProfile(){ return loadJSON(LS_PROFILE(), {}); }
+function setProfile(p){ saveJSON(LS_PROFILE(), p); }
+
+// --------- Feedback archive ----------
+function getFeedbackArchive(){ return loadJSON(LS_FEEDBACK_ARCHIVE(), []); }
+function setFeedbackArchive(list){ saveJSON(LS_FEEDBACK_ARCHIVE(), list); }
+function addFeedbackArchive(item){
+  const list = getFeedbackArchive();
+  list.unshift(item);
+  setFeedbackArchive(list);
+}
+
+function getTodayKey(){
+  return new Date().toISOString().slice(0,10);
+}
+
+function getAttendanceCode(){
+  return loadJSON(LS_ATTENDANCE_CODE(), { code:"", date:getTodayKey() });
+}
+function setAttendanceCode(code){
+  saveJSON(LS_ATTENDANCE_CODE(), { code, date:getTodayKey() });
+}
 
 // --------- Tasks (assignments) ----------
 function getTaskState(){ return loadJSON(LS_TASKS(), {}); }
@@ -354,6 +399,7 @@ function setMode(mode){
   renderLatestAnalysis();
   renderSuggestedTasks();
   renderLessonBank();
+  updateAttendanceLock();
 }
 
 function requestLecturerAccess(){
@@ -364,18 +410,36 @@ function requestLecturerAccess(){
   return false;
 }
 
+
+function openMenu(){
+  if(!menuOverlay) return;
+  menuOverlay.classList.remove("hidden");
+  menuOverlay.classList.add("open");
+  menuOverlay.setAttribute("aria-hidden","false");
+}
+function closeMenu(){
+  if(!menuOverlay) return;
+  menuOverlay.classList.remove("open");
+  menuOverlay.classList.add("hidden");
+  menuOverlay.setAttribute("aria-hidden","true");
+}
+function updateMenuActive(view){
+  const items = document.querySelectorAll('.menuItem[data-view]');
+  items.forEach(i=> i.classList.toggle('active', i.dataset.view === view));
+}
+
 // --------- View ----------
 function setView(view){
   VIEW = view;
   viewLabel.textContent =
-    (VIEW==="start") ? "Start" :
+    (VIEW==="dashboard") ? "Dashboard" :
     (VIEW==="practice") ? "Practice" :
     (VIEW==="review") ? "Review" :
     (VIEW==="org") ? "Organogram" :
     (VIEW==="cycle") ? "Cycle" :
-    "Start";
+    "Dashboard";
 
-  startSection.classList.toggle("hidden", VIEW!=="start");
+  startSection.classList.toggle("hidden", VIEW!=="dashboard");
   practiceSection.classList.toggle("hidden", VIEW!=="practice");
   reviewSection.classList.toggle("hidden", VIEW!=="review");
   orgSection.classList.toggle("hidden", VIEW!=="org");
@@ -853,7 +917,20 @@ function renderAttendance(){
   }
 
   const day = getAttendanceDay(dateStr);
-  attendanceList.innerHTML = '';
+  const codeObj = getAttendanceCode();
+  if(MODE === "lecturer"){
+    attendanceList.innerHTML = `
+      <div class="panel rounded-xl p-3">
+        <div class="text-xs text-amber-100/60">Today's attendance code</div>
+        <div class="flex gap-2 mt-2">
+          <input id="attendanceCodeInput" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" value="${codeObj.code || ''}" />
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceCodeSaveBtn" type="button">Save</button>
+        </div>
+      </div>
+    `;
+  } else {
+    attendanceList.innerHTML = '';
+  }
 
   STUDENTS.forEach(s=>{
     const entry = day[s.id] || { status: 'absent', note: '' };
@@ -875,16 +952,84 @@ function renderAttendance(){
   });
 }
 
+
+function openModal(title, html){
+  if(!modalOverlay || !modalTitle || !modalBody) return;
+  modalTitle.textContent = title;
+  modalBody.innerHTML = html;
+  modalOverlay.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+}
+function closeModal(){
+  if(!modalOverlay) return;
+  modalOverlay.classList.add("hidden");
+  document.body.classList.remove("modal-open");
+}
+
 // --------- Render: Student feedback ----------
+function updateAttendanceLock(){
+  if(!attendanceLock) return;
+  if(MODE !== "student"){
+    attendanceLock.style.display = "none";
+    return;
+  }
+  const today = getTodayKey();
+  const day = getAttendanceDay(today);
+  const status = day?.[studentId]?.status;
+  if(status === "present" || status === "late"){
+    attendanceLock.style.display = "none";
+    if(startPracticeBtn) startPracticeBtn.disabled = false;
+    if(startClosureBtn) startClosureBtn.disabled = false;
+    return;
+  }
+  attendanceLock.style.display = "block";
+  attendanceLock.innerHTML = `<strong>Attendance required:</strong> Ask your lecturer for today’s code and mark attendance before practice.
+  <div class="flex gap-2 mt-2"><button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceEnterBtn" type="button">Enter code</button></div>`;
+  if(startPracticeBtn) startPracticeBtn.disabled = true;
+  if(startClosureBtn) startClosureBtn.disabled = true;
+}
+
+function openAttendancePrompt(){
+  const codeObj = getAttendanceCode();
+  openModal("Attendance check", `
+    <div class="panel rounded-xl p-3">
+      <div class="text-xs text-amber-100/70">Enter the code shown by your lecturer. This is a local check (no backend).</div>
+      <input id="attendanceCodeEntry" class="w-full mt-2 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="Code" />
+      <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="attendanceSubmitBtn" type="button">Confirm</button>
+    </div>
+  `);
+  setTimeout(()=>{
+    document.getElementById("attendanceSubmitBtn")?.addEventListener("click", ()=>{
+      const entered = document.getElementById("attendanceCodeEntry")?.value?.trim() || "";
+      if(!codeObj.code || entered !== codeObj.code){
+        alert("Incorrect code.");
+        return;
+      }
+      const day = getAttendanceDay(getTodayKey());
+      day[studentId] = { status:"present", note:"" };
+      setAttendanceDay(getTodayKey(), day);
+      updateAttendanceLock();
+      closeModal();
+    });
+  }, 0);
+}
+
 function renderStudentFeedback(){
   const s = getStudentById(studentId);
   if(!s) return;
+  const p = getProfile();
+  const displayName = p.name || s.studentName;
 
-  studentLabel.textContent = s.studentName;
+  studentLabel.textContent = displayName;
 
   const F = s.feedback || {};
   feedbackTitle.textContent = F.title || `${s.studentName} - let us build method.`;
   feedbackIntro.textContent = F.intro || "We train the method so pressure cannot steal your marks.";
+  if(feedbackMeta){
+    const src = F.sourceLabel || "--";
+    const file = F.sourceFile || "--";
+    feedbackMeta.textContent = `Source: ${src} · File: ${file}`;
+  }
   didRightBox.innerHTML = F.didRightHtml || "<strong>What you did right</strong><br>Effort + structure.";
   hesitatedBox.innerHTML = F.hesitatedHtml || "<strong>Where you hesitated</strong><br>Pressure leads to shortcuts. We fix that.";
   whyBox.innerHTML = F.whyHtml || "<strong>Wizard path</strong><br><span class='kbd'>Domain -> Rule -> Solve -> Check</span>";
@@ -1388,7 +1533,7 @@ function loadQuestion(){
   const topic = getTopicById(currentPackId);
   if(!topic) {
     statusBox.className="status";
-    statusBox.textContent = "Pick a pack from Start or Cycle first.";
+    statusBox.textContent = "Pick a pack from Dashboard or Cycle first.";
     return;
   }
 
@@ -1656,7 +1801,7 @@ function initFromURL(){
     currentPackId = topic;
     setView("practice");
   } else {
-    setView("start");
+    setView("dashboard");
   }
 }
 
@@ -1695,11 +1840,15 @@ async function runSplash(){
 
 // --------- Wire events ----------
 function wireUI(){
-  if(navStartBtn) navStartBtn.addEventListener("click", ()=> setView("start"));
-  if(navPracticeBtn) navPracticeBtn.addEventListener("click", ()=> setView("practice"));
-  if(navReviewBtn) navReviewBtn.addEventListener("click", ()=> setView("review"));
-  if(navOrgBtn) navOrgBtn.addEventListener("click", ()=> setView("org"));
-  if(navCycleBtn) navCycleBtn.addEventListener("click", ()=> setView("cycle"));
+  if(menuBtn) menuBtn.addEventListener("click", openMenu);
+  if(menuCloseBtn) menuCloseBtn.addEventListener("click", closeMenu);
+  if(menuScrim) menuScrim.addEventListener("click", closeMenu);
+
+  if(navStartBtn) navStartBtn.addEventListener("click", ()=>{ setView("dashboard"); closeMenu(); });
+  if(navPracticeBtn) navPracticeBtn.addEventListener("click", ()=>{ setView("practice"); closeMenu(); });
+  if(navReviewBtn) navReviewBtn.addEventListener("click", ()=>{ setView("review"); closeMenu(); });
+  if(navOrgBtn) navOrgBtn.addEventListener("click", ()=>{ setView("org"); closeMenu(); });
+  if(navCycleBtn) navCycleBtn.addEventListener("click", ()=>{ setView("cycle"); closeMenu(); });
 
   if(startPracticeBtn) startPracticeBtn.addEventListener("click", ()=>{
 if(!currentPackId){
@@ -1714,6 +1863,20 @@ if(!currentPackId){
     setView("practice");
   });
 
+  if(focusExitBtn){
+    focusExitBtn.addEventListener("click", ()=>{
+      const prefs = getPrefs();
+      prefs.focus = false;
+      setPrefs(prefs);
+      document.body.classList.remove("focus-on");
+      document.body.classList.add("focus-off");
+    });
+  }
+
+  if(focusReviewBtn){
+    focusReviewBtn.addEventListener("click", ()=> setView("review"));
+  }
+
   if(focusToggleBtn){
     focusToggleBtn.addEventListener("click", ()=>{
       const prefs = getPrefs();
@@ -1722,6 +1885,7 @@ if(!currentPackId){
       document.body.classList.toggle("focus-on", prefs.focus);
       document.body.classList.toggle("focus-off", !prefs.focus);
       if(prefs.focus) setView("practice");
+      closeMenu();
     });
   }
 
@@ -1782,11 +1946,157 @@ if(!currentPackId){
 
   exportBtn.addEventListener("click", exportProgress);
 
+  if(archiveFeedbackBtn){
+    archiveFeedbackBtn.addEventListener("click", ()=>{
+      const s = getStudentById(studentId);
+      const F = s?.feedback || {};
+      addFeedbackArchive({
+        ts: new Date().toISOString(),
+        studentId,
+        title: F.title || "",
+        intro: F.intro || "",
+        didRightHtml: F.didRightHtml || "",
+        hesitatedHtml: F.hesitatedHtml || "",
+        whyHtml: F.whyHtml || "",
+        sourceLabel: F.sourceLabel || "",
+        sourceFile: F.sourceFile || ""
+      });
+      alert("Feedback archived.");
+    });
+  }
+
+  if(viewArchiveBtn){
+    viewArchiveBtn.addEventListener("click", ()=>{
+      const list = getFeedbackArchive().filter(x=>x.studentId === studentId);
+      if(!list.length){
+        openModal("Feedback archive", "No archived feedback yet.");
+        return;
+      }
+      const html = list.map(item=>`<div class="panel rounded-xl p-3"><div class="text-xs text-amber-100/60">${item.ts}</div><div class="text-sm font-semibold">${item.title}</div><div class="text-xs text-amber-100/70">${item.intro}</div></div>`).join("");
+      openModal("Feedback archive", html);
+    });
+  }
+
+  function openTeacherDesk(){
+    openModal("Teacher's Desk", `
+      <div class="panel rounded-xl p-3">
+        <div class="text-sm font-semibold">Why this quote matters</div>
+        <div class="text-xs text-amber-100/70 mt-2">It reminds us that struggle is not the enemy. The enemy is wasting the struggle by skipping the method.</div>
+      </div>
+      <div class="panel rounded-xl p-3 mt-3">
+        <div class="text-sm font-semibold">Letter from the teacher</div>
+        <div class="text-xs text-amber-100/70 mt-2">When you work slowly and correctly, you are worthy of your effort. You prove to yourself that pressure does not decide your marks ? your method does.</div>
+        <div class="text-xs text-amber-100/70 mt-2"><b>Question:</b> Which step do you skip when you feel rushed, and how will you fix it today?</div>
+      </div>
+    `);
+  }
+
+  function openProfile(){
+    const p = getProfile();
+    const prefs = getPrefs();
+    openModal("Edit Profile", `
+      <div class="tabs">
+        <button class="pill active" data-tab="profile">Profile</button>
+        <button class="pill" data-tab="prefs">Preferences</button>
+      </div>
+      <div class="grid gap-2 tabPanel" data-panel="profile">
+        <label class="text-xs text-amber-100/60">Name</label>
+        <input id="profileName" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.name || ''}" />
+        <label class="text-xs text-amber-100/60">Goal</label>
+        <input id="profileGoal" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.goal || ''}" />
+        <label class="text-xs text-amber-100/60">Tone reminder</label>
+        <input id="profileTone" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.tone || ''}" />
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="profileSaveBtn" type="button">Save</button>
+      </div>
+      <div class="grid gap-2 tabPanel hidden" data-panel="prefs">
+        <label class="text-xs text-amber-100/60">Show tutorial on load</label>
+        <label class="text-xs text-amber-100/60 flex items-center gap-2">
+          <input id="prefShowTutorial" type="checkbox" ${prefs.showTutorial === false ? "" : "checked"}> Enable
+        </label>
+      </div>
+    `);
+
+    setTimeout(()=>{
+      document.querySelectorAll('.tabs .pill').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          document.querySelectorAll('.tabs .pill').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.tabPanel').forEach(pnl=>pnl.classList.toggle('hidden', pnl.dataset.panel !== tab));
+        });
+      });
+      const saveBtn = document.getElementById('profileSaveBtn');
+      saveBtn?.addEventListener('click', ()=>{
+        const name = document.getElementById('profileName')?.value?.trim() || '';
+        const goal = document.getElementById('profileGoal')?.value?.trim() || '';
+        const tone = document.getElementById('profileTone')?.value?.trim() || '';
+        const pref = document.getElementById('prefShowTutorial');
+        const prefs = getPrefs();
+        if(pref) prefs.showTutorial = pref.checked;
+        setPrefs(prefs);
+        setProfile({ name, goal, tone });
+        renderStudentFeedback();
+        closeModal();
+      });
+    }, 0);
+  }
+
+  function openTutorial(){
+    const steps = [
+      { title: "Welcome", body: "This wizard trains method, not panic. Your job is to follow the steps every time." },
+      { title: "Dashboard: Cycle & Readiness", body: "Choose your cycle, then read the readiness, patterns, and feedback summary. This sets the direction for practice." },
+      { title: "Dashboard: Feedback Cards", body: "Read what you did right, where you hesitated, and why the method matters. This is your correction map." },
+      { title: "Dashboard: Tasks & Knowledge Bank", body: "Use suggested tasks first, then open lessons to build foundation and exam readiness." },
+      { title: "Practice", body: "Build the step order, check, reflect, and repeat. The order is the marks." },
+      { title: "Review", body: "See readiness, imported analysis, and cycle closure questions. This is exam-style consolidation." }
+    ];
+    let idx = 0;
+
+    function renderStep(){
+      const s = steps[idx];
+      openModal("Tutorial", `
+        <div class="panel rounded-xl p-3">
+          <div class="text-sm font-semibold">${s.title}</div>
+          <div class="text-xs text-amber-100/70 mt-2">${s.body}</div>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialPrev" type="button">Back</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialNext" type="button">Next</button>
+        </div>
+        <label class="text-xs text-amber-100/60 mt-3 flex items-center gap-2">
+          <input id="tutorialDisable" type="checkbox"> Don't show on next visit
+        </label>
+      `);
+
+      setTimeout(()=>{
+        document.getElementById('tutorialPrev')?.addEventListener('click', ()=>{ idx = Math.max(0, idx-1); renderStep(); });
+        document.getElementById('tutorialNext')?.addEventListener('click', ()=>{ idx = Math.min(steps.length-1, idx+1); renderStep(); });
+        document.getElementById('tutorialDisable')?.addEventListener('change', (e)=>{
+          const prefs = getPrefs();
+          prefs.showTutorial = !e.target.checked;
+          setPrefs(prefs);
+        });
+      }, 0);
+    }
+
+    renderStep();
+  }
+
+  if(quoteInfoBtn) quoteInfoBtn.addEventListener('click', openTeacherDesk);
+  if(menuTeacherBtn) menuTeacherBtn.addEventListener('click', ()=>{ openTeacherDesk(); closeMenu(); });
+  if(menuProfileBtn) menuProfileBtn.addEventListener('click', ()=>{ openProfile(); closeMenu(); });
+  if(profileBtn) profileBtn.addEventListener('click', openProfile);
+  if(menuTutorialBtn) menuTutorialBtn.addEventListener('click', ()=>{ openTutorial(); closeMenu(); });
+  if(modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+  if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target?.classList.contains('modalScrim')) closeModal(); });
+
+
   studentSelect.addEventListener("change", ()=>{
     studentId = studentSelect.value;
     INPUT = getInputMode();
     updateInputUI();
     renderStudentFeedback();
+    updateAttendanceLock();
     renderTree();
     renderCycle();
     renderTopLabels();
@@ -1924,6 +2234,13 @@ if(!currentPackId){
   }
 
   if(attendanceList){
+    attendanceList.addEventListener("click", (e)=>{
+      if(e.target?.id === "attendanceCodeSaveBtn"){
+        const val = document.getElementById("attendanceCodeInput")?.value?.trim() || "";
+        setAttendanceCode(val);
+        alert("Attendance code saved.");
+      }
+    });
     attendanceList.addEventListener("change", (e)=>{
       const statusId = e.target?.dataset?.attendanceStatus;
       const noteId = e.target?.dataset?.attendanceNote;
@@ -1938,6 +2255,14 @@ if(!currentPackId){
         day[noteId].note = e.target.value;
       }
       setAttendanceDay(attendanceDate.value, day);
+    });
+  }
+
+  if(attendanceLock){
+    attendanceLock.addEventListener("click", (e)=>{
+      if(e.target?.id === "attendanceEnterBtn"){
+        openAttendancePrompt();
+      }
     });
   }
 }
@@ -1975,11 +2300,16 @@ async function boot(){
     openPack(currentPackId);
     setView("practice");
   } else {
-    setView("start");
+    setView("dashboard");
   }
 
   wireUI();
   await runSplash();
+  const prefs2 = getPrefs();
+  if(prefs2.showTutorial !== false){
+    openTutorial();
+  }
+  updateAttendanceLock();
 }
 
 boot().catch(err=>{
