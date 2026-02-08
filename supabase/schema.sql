@@ -105,6 +105,30 @@ create table if not exists public.attendance_marks (
 );
 
 -- =========================
+-- Feedback sources + archive
+-- =========================
+
+create table if not exists public.feedback_sources (
+  id uuid primary key default uuid_generate_v4(),
+  label text not null,
+  file text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.feedback_archive (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text not null,
+  title text,
+  intro text,
+  did_right_html text,
+  hesitated_html text,
+  why_html text,
+  source_label text,
+  source_file text,
+  created_at timestamptz default now()
+);
+
+-- =========================
 -- Attendance code rotation
 -- =========================
 
@@ -142,6 +166,8 @@ alter table public.analysis enable row level security;
 alter table public.submissions enable row level security;
 alter table public.attendance_sessions enable row level security;
 alter table public.attendance_marks enable row level security;
+alter table public.feedback_sources enable row level security;
+alter table public.feedback_archive enable row level security;
 
 -- NOTE:
 -- This scaffold expects a custom JWT claim: {"student_code": "..."} for student-side access.
@@ -190,6 +216,18 @@ with check (student_code = (current_setting('request.jwt.claims', true)::jsonb -
 
 create policy "attendance_read_own"
 on public.attendance_marks
+for select
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+-- feedback_sources: read for all (public), write only via service role
+create policy "feedback_sources_read_all"
+on public.feedback_sources
+for select
+using (true);
+
+-- feedback_archive: read only own (requires student_code claim)
+create policy "feedback_archive_read_own"
+on public.feedback_archive
 for select
 using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
 
