@@ -3,73 +3,90 @@
 // - Topic packs (JSON)
 // - Cycle playlist (JSON)
 // - 3 badges: Accuracy / Stability / Confidence
-// - Lecturer mode: same URL with &lecturer=1 (local password check)
+// - Lecturer mode: same URL with &lecturer=1 (server token auth)
 // - Local storage persistence per student
 
-const $ = (id) => document.getElementById(id);
-
-function qparam(name){
-  const u = new URL(window.location.href);
-  return u.searchParams.get(name);
-}
-
-function isTouchDevice(){
-  return (("ontouchstart" in window) || navigator.maxTouchPoints > 0);
-}
-
-function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
-
-function safeJSONParse(str, fallback){
-  try{ return JSON.parse(str); } catch { return fallback; }
-}
-
-async function fetchJSON(path){
-  const res = await fetch(path, { cache: "no-store" });
-
-  // If status is not OK, read body text so we can see server message
-  if(!res.ok){
-    const body = await res.text().catch(()=> "");
-    throw new Error(
-      `Failed to load JSON: ${path}\n` +
-      `Status: ${res.status} ${res.statusText}\n` +
-      `Body (first 200 chars): ${body.slice(0,200)}`
-    );
-  }
-
-  // Read raw text first so we can detect empty or HTML
-  const text = await res.text();
-
-  if(!text.trim()){
-    throw new Error(`Empty JSON file (0 bytes or not saved): ${path}`);
-  }
-
-  // If server returned HTML (common for mis-paths), catch it early
-  const ct = res.headers.get("content-type") || "";
-  const looksLikeHTML = text.trim().startsWith("<!doctype") || text.trim().startsWith("<html");
-  if(looksLikeHTML || ct.includes("text/html")){
-    throw new Error(
-      `Expected JSON but got HTML for: ${path}\n` +
-      `This usually means the file path is wrong or the server is returning index.html.\n` +
-      `HTML (first 200 chars): ${text.slice(0,200)}`
-    );
-  }
-
-  try{
-    return JSON.parse(text);
-  } catch(err){
-    throw new Error(
-      `Invalid JSON in: ${path}\n` +
-      `Parse error: ${err.message}\n` +
-      `Content (first 200 chars): ${text.slice(0,200)}`
-    );
-  }
-}
-
+import { $, qparam, isTouchDevice, sleep, safeJSONParse } from "./src/modules/core.js";
+import { fetchJSON } from "./src/modules/api.js";
+import { openModal, closeModal, showError, setModalLocked } from "./src/ui/modal.js";
+import { session, initFromURL, ensureAccess } from "./src/state/session.js";
+import { runSplash } from "./src/ui/splash.js";
+import { openMenu, closeMenu, updateMenuActive, animateClose } from "./src/ui/menu.js";
+import { setupScrollToTop, setupWhatsApp } from "./src/ui/widgets.js";
+import { openTutorial } from "./src/ui/tutorial.js";
+import { openTeacherDesk } from "./src/ui/teacher-desk.js";
+import { bindArchiveHandlers } from "./src/features/feedback/archive.js";
+import {
+  renderFeedbackSourceSelect,
+  refreshFeedbackSources,
+  bindFeedbackSourceApply,
+  bindFeedbackSourceManager
+} from "./src/features/feedback/feedback.js";
+import {
+  getAttendanceDay as getAttendanceDayMod,
+  setAttendanceDay as setAttendanceDayMod,
+  getAttendanceAll as getAttendanceAllMod,
+  setAttendanceAll as setAttendanceAllMod,
+  getAttendanceCode as getAttendanceCodeMod,
+  setAttendanceCode as setAttendanceCodeMod,
+  updateAttendanceLock as updateAttendanceLockMod,
+  openAttendancePrompt as openAttendancePromptMod,
+  renderAttendance as renderAttendanceMod,
+  bindAttendanceEvents
+} from "./src/features/attendance/attendance.js";
+import {
+  renderAnalysisList as renderAnalysisListMod,
+  renderLatestAnalysis as renderLatestAnalysisMod,
+  bindAnalysisEvents
+} from "./src/features/analysis/analysis.js";
+import {
+  openPack as openPackMod,
+  loadQuestion as loadQuestionMod,
+  checkOrder as checkOrderMod,
+  reveal as revealMod,
+  saveLecturerOrder as saveLecturerOrderMod,
+  cbtReset as cbtResetMod,
+  saveCbtNow as saveCbtNowMod,
+  clearCbt as clearCbtMod,
+  renderPackBadges as renderPackBadgesMod,
+  renderStreak as renderStreakMod,
+  renderStepbar as renderStepbarMod
+} from "./src/features/wizard/wizard.js";
+import {
+  renderCycle as renderCycleMod,
+  renderCycleClosure as renderCycleClosureMod,
+  generateNextCyclePreview as generateNextCyclePreviewMod
+} from "./src/features/cycle/cycle.js";
+import {
+  renderImportList as renderImportListMod,
+  renderAssessmentBank as renderAssessmentBankMod
+} from "./src/features/imports/imports.js";
+import {
+  loadJSON,
+  saveJSON,
+  LS_BASE,
+  LS_INPUT,
+  LS_ORDERS,
+  LS_STATS,
+  LS_CBT,
+  LS_CONF,
+  LS_PREFS,
+  LS_ANALYSIS,
+  LS_TASKS,
+  LS_ATTENDANCE,
+  LS_PROFILE,
+  LS_ATTENDANCE_CODE,
+  LS_LECTURER_TOKEN,
+  LS_ACTIVE_STUDENT,
+  LS_REMEMBER,
+  LS_IMPORTS,
+  LS_LESSONS_LOCAL,
+  LS_ASSESSMENTS_LOCAL
+} from "./src/modules/storage.js";
 
 // --------- Local “Security” note ---------
 // This is intentionally local-only for Phase 1 visual build.
 // For real security later, we move lecturer auth to server/API + env var.
-const LOCAL_LECTURER_PASSWORD = "SANKOFA2026";
 
 // ---------- Global state ----------
 let STUDENTS = [];
@@ -89,12 +106,14 @@ let currentQuestionIndex = 0;
 let MODE = "student"; // student | lecturer
 let INPUT = "tap";    // tap | drag
 let VIEW = "dashboard";   // dashboard | practice | review | org | cycle
-let MODAL_LOCKED = false;
+// modal lock is managed by src/ui/modal.js
 const WHATSAPP_NUMBER = "27680101289";
 
 // DOM refs
 const splash = $("splash");
 const splashSecondsEl = $("splashSeconds");
+const splashMessage = $("splashMessage");
+const splashBarFill = $("splashBarFill");
 
 const studentLabel = $("studentLabel");
 const viewLabel = $("viewLabel");
@@ -204,6 +223,10 @@ const modalOverlay = $("modalOverlay");
 const modalCloseBtn = $("modalCloseBtn");
 const modalTitle = $("modalTitle");
 const modalBody = $("modalBody");
+const modalDom = { modalOverlay, modalTitle, modalBody, modalCloseBtn };
+const accessDom = { ...modalDom, splash };
+const splashDom = { splash, splashSecondsEl, splashMessage, splashBarFill };
+const menuDom = { menuOverlay, menuCloseBtn, menuScrim };
 const archiveFeedbackBtn = $("archiveFeedbackBtn");
 const viewArchiveBtn = $("viewArchiveBtn");
 const feedbackMeta = $("feedbackMeta");
@@ -235,177 +258,44 @@ const pdfImportList = $("pdfImportList");
 const assessmentList = $("assessmentList");
 
 // --------- Storage keys ----------
-function LS_BASE(){
-  return `nscwiz_local__${studentId || "anon"}`;
-}
-function LS_INPUT(){ return `${LS_BASE()}__input`; }
-function LS_ORDERS(){ return `${LS_BASE()}__orders`; }
-function LS_STATS(){ return `${LS_BASE()}__stats`; }
-function LS_CBT(){ return `${LS_BASE()}__cbt`; }
-function LS_CONF(){ return `${LS_BASE()}__conf`; }
-function LS_PREFS(){ return `${LS_BASE()}__prefs`; }
-function LS_ANALYSIS(){ return `${LS_BASE()}__analysis`; }
-function LS_TASKS(){ return `${LS_BASE()}__tasks`; }
-function LS_ATTENDANCE(){ return `${LS_BASE()}__attendance`; }
-function LS_PROFILE(){ return `${LS_BASE()}__profile`; }
-function LS_FEEDBACK_ARCHIVE(){ return `${LS_BASE()}__feedback_archive`; }
-function LS_ATTENDANCE_CODE(){ return `nscwiz_attendance_code`; }
-function LS_LECTURER_TOKEN(){ return `nscwiz_lecturer_token`; }
-function LS_ACTIVE_STUDENT(){ return `nscwiz_active_student`; }
-function LS_REMEMBER(){ return `nscwiz_remember`; }
-function LS_IMPORTS(){ return `${LS_BASE()}__imports`; }
-function LS_LESSONS_LOCAL(){ return `${LS_BASE()}__lessons_local`; }
-function LS_ASSESSMENTS_LOCAL(){ return `${LS_BASE()}__assessments_local`; }
-
-// --------- Local storage helpers ----------
-function loadJSON(key, fallback){
-  const raw = localStorage.getItem(key);
-  return raw ? safeJSONParse(raw, fallback) : fallback;
-}
-function saveJSON(key, value){
-  localStorage.setItem(key, JSON.stringify(value));
-}
+// use LS_BASE from storage module (requires studentId)
 
 function getLecturerToken(){ return localStorage.getItem(LS_LECTURER_TOKEN()) || ""; }
 function setLecturerToken(token){ localStorage.setItem(LS_LECTURER_TOKEN(), token); }
-function getRememberChoice(){ return localStorage.getItem(LS_REMEMBER()) !== "false"; }
-function setRememberChoice(val){ localStorage.setItem(LS_REMEMBER(), val ? "true" : "false"); }
-function getActiveStudent(){ return getRememberChoice() ? (localStorage.getItem(LS_ACTIVE_STUDENT()) || "") : ""; }
-function setActiveStudent(id){ if(id && getRememberChoice()) localStorage.setItem(LS_ACTIVE_STUDENT(), id); }
-
 // --------- Preferences ----------
 function getPrefs(){
-  return loadJSON(LS_PREFS(), { shareErrorMap:false, focus:false });
+  return loadJSON(LS_PREFS(studentId), { shareErrorMap:false, focus:false });
 }
 function setPrefs(prefs){
-  saveJSON(LS_PREFS(), prefs);
+  saveJSON(LS_PREFS(studentId), prefs);
 }
-
-// --------- Analysis storage ----------
-function getAnalysisAll(){ return loadJSON(LS_ANALYSIS(), []); }
-function setAnalysisAll(list){ saveJSON(LS_ANALYSIS(), list); }
-function addAnalysisItems(items){
-  const cur = getAnalysisAll();
-  const next = cur.concat(items || []);
-  setAnalysisAll(next);
-}
-
-
 
 // --------- PDF Imports + local banks ----------
-function getImports(){ return loadJSON(LS_IMPORTS(), []); }
-function setImports(list){ saveJSON(LS_IMPORTS(), list); }
+function getImports(){ return loadJSON(LS_IMPORTS(studentId), []); }
+function setImports(list){ saveJSON(LS_IMPORTS(studentId), list); }
 function addImport(item){
   const list = getImports();
   list.unshift(item);
   setImports(list);
 }
-function getLocalLessons(){ return loadJSON(LS_LESSONS_LOCAL(), []); }
-function setLocalLessons(list){ saveJSON(LS_LESSONS_LOCAL(), list); }
-function getLocalAssessments(){ return loadJSON(LS_ASSESSMENTS_LOCAL(), []); }
-function setLocalAssessments(list){ saveJSON(LS_ASSESSMENTS_LOCAL(), list); }
+function getLocalLessons(){ return loadJSON(LS_LESSONS_LOCAL(studentId), []); }
+function setLocalLessons(list){ saveJSON(LS_LESSONS_LOCAL(studentId), list); }
+function getLocalAssessments(){ return loadJSON(LS_ASSESSMENTS_LOCAL(studentId), []); }
+function setLocalAssessments(list){ saveJSON(LS_ASSESSMENTS_LOCAL(studentId), list); }
 
 
 // --------- Profile ----------
-function getProfile(){ return loadJSON(LS_PROFILE(), {}); }
-function setProfile(p){ saveJSON(LS_PROFILE(), p); }
-
-// --------- Feedback archive (remote) ----------
-async function saveFeedbackArchiveRemote(item){
-  const token = getLecturerToken();
-  if(!token){
-    alert("Lecturer access required to archive feedback.");
-    return null;
-  }
-  const resp = await fetch("/api/feedback-archive-save", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-lecturer-token": token
-    },
-    body: JSON.stringify({
-      student_code: item.studentId,
-      title: item.title,
-      intro: item.intro,
-      did_right_html: item.didRightHtml,
-      hesitated_html: item.hesitatedHtml,
-      why_html: item.whyHtml,
-      source_label: item.sourceLabel,
-      source_file: item.sourceFile
-    })
-  });
-  if(!resp.ok) throw new Error("Archive save failed");
-  const data = await resp.json();
-  return data.archive || null;
-}
-
-async function loadFeedbackArchiveRemote(studentCode){
-  const token = getLecturerToken();
-  const qs = new URLSearchParams({ student_code: studentCode });
-  const resp = await fetch(`/api/feedback-archive-list?${qs.toString()}`, {
-    headers: token ? { "x-lecturer-token": token } : {}
-  });
-  if(!resp.ok) throw new Error("Archive load failed");
-  const data = await resp.json();
-  return Array.isArray(data.archive) ? data.archive : [];
-}
+function getProfile(){ return loadJSON(LS_PROFILE(studentId), {}); }
+function setProfile(p){ saveJSON(LS_PROFILE(studentId), p); }
 
 function getTodayKey(){
   return new Date().toISOString().slice(0,10);
 }
 
-function getAttendanceCode(){
-  return loadJSON(LS_ATTENDANCE_CODE(), { code:"", date:getTodayKey() });
-}
-function setAttendanceCode(code){
-  saveJSON(LS_ATTENDANCE_CODE(), { code, date:getTodayKey() });
-}
-
-// --------- Feedback source selector ----------
-function getSelectedFeedbackSource(){
-  return loadJSON(`${LS_BASE()}__feedback_source`, {});
-}
-function setSelectedFeedbackSource(src){
-  saveJSON(`${LS_BASE()}__feedback_source`, src);
-}
-function renderFeedbackSourceSelect(){
-  if(!feedbackSourceSelect) return;
-  feedbackSourceSelect.innerHTML = "";
-  const placeholder = document.createElement("option");
-  placeholder.value = "-1";
-  placeholder.textContent = "Select source...";
-  feedbackSourceSelect.appendChild(placeholder);
-  FEEDBACK_SOURCES.forEach((s, idx)=>{
-    const opt = document.createElement("option");
-    opt.value = String(idx);
-    opt.textContent = s.label;
-    feedbackSourceSelect.appendChild(opt);
-  });
-  const cur = getSelectedFeedbackSource();
-  if(cur?.index !== undefined) feedbackSourceSelect.value = String(cur.index);
-}
-
-async function refreshFeedbackSources(){
-  const token = getLecturerToken();
-  if(!token) return;
-  try{
-    const resp = await fetch("/api/feedback-sources", {
-      headers: { "x-lecturer-token": token }
-    });
-    if(!resp.ok) return;
-    const data = await resp.json();
-    if(Array.isArray(data.sources)){
-      FEEDBACK_SOURCES = data.sources.map(s=>({ label: s.label, file: s.file }));
-      renderFeedbackSourceSelect();
-    }
-  } catch {
-    // keep local list
-  }
-}
 
 // --------- Tasks (assignments) ----------
-function getTaskState(){ return loadJSON(LS_TASKS(), {}); }
-function setTaskState(obj){ saveJSON(LS_TASKS(), obj); }
+function getTaskState(){ return loadJSON(LS_TASKS(studentId), {}); }
+function setTaskState(obj){ saveJSON(LS_TASKS(studentId), obj); }
 function setTaskAssigned(taskId, assigned){
   const all = getTaskState();
   all[taskId] = all[taskId] || { assigned:false, done:false, ts:null };
@@ -421,22 +311,9 @@ function setTaskDone(taskId, done){
   setTaskState(all);
 }
 
-// --------- Attendance ----------
-function getAttendanceAll(){ return loadJSON(LS_ATTENDANCE(), {}); }
-function setAttendanceAll(obj){ saveJSON(LS_ATTENDANCE(), obj); }
-function getAttendanceDay(dateStr){
-  const all = getAttendanceAll();
-  return all[dateStr] || {};
-}
-function setAttendanceDay(dateStr, day){
-  const all = getAttendanceAll();
-  all[dateStr] = day;
-  setAttendanceAll(all);
-}
-
 // --------- Confidence draft (auto-save) ----------
-function getConfDrafts(){ return loadJSON(LS_CONF(), {}); }
-function setConfDrafts(obj){ saveJSON(LS_CONF(), obj); }
+function getConfDrafts(){ return loadJSON(LS_CONF(studentId), {}); }
+function setConfDrafts(obj){ saveJSON(LS_CONF(studentId), obj); }
 function loadConfDraft(topicId, qid){
   const all = getConfDrafts();
   return all[`${topicId}__${qid}`] || null;
@@ -476,6 +353,54 @@ function updateInputUI(){
   }
 }
 
+function getAnalysisCtx(){
+  return {
+    analysisText,
+    analysisFile,
+    analysisLink,
+    analysisLoadBtn,
+    analysisSaveBtn,
+    analysisList,
+    analysisLatest,
+    loadJSON,
+    saveJSON,
+    LS_ANALYSIS,
+    safeJSONParse,
+    studentId: ()=>studentId,
+    cycleId: ()=>cycleId,
+    MODE: ()=>MODE,
+    getToken: getLecturerToken,
+    onRemoteStatus: setAnalysisRemoteStatus
+  };
+}
+
+function setAnalysisRemoteStatus(ok, message){
+  if(!analysisList) return;
+  const row = document.createElement("div");
+  row.className = `text-xs mb-2 ${ok ? "text-emerald-300" : "text-amber-200"}`;
+  row.textContent = message;
+  analysisList.prepend(row);
+}
+
+function renderAnalysisList(){
+  renderAnalysisListMod({
+    analysisList,
+    loadJSON,
+    LS_ANALYSIS,
+    studentId: ()=>studentId
+  });
+}
+
+function renderLatestAnalysis(){
+  renderLatestAnalysisMod({
+    analysisLatest,
+    loadJSON,
+    LS_ANALYSIS,
+    studentId: ()=>studentId,
+    MODE: ()=>MODE
+  });
+}
+
 // --------- Mode ----------
 function setMode(mode){
   MODE = mode;
@@ -490,15 +415,14 @@ function setMode(mode){
   renderLatestAnalysis();
   renderSuggestedTasks();
   renderLessonBank();
-  updateAttendanceLock();
-  if(MODE === "lecturer") refreshFeedbackSources();
+  updateAttendanceLockMod({ MODE, attendanceLock, startPracticeBtn, startClosureBtn, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), studentId });
+  if(MODE === "lecturer") refreshFeedbackSources(FEEDBACK_SOURCES, ()=>renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId), getLecturerToken);
 }
 
 function requestLecturerAccess(){
   const attempt = prompt("Lecturer mode is locked. Enter password:");
   if(attempt === null) return false;
 
-  // Try server auth first
   return fetch("/api/lecturer-auth", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -513,42 +437,11 @@ function requestLecturerAccess(){
       return false;
     })
     .catch(() => {
-      // fallback for local-only dev
-      if(attempt === LOCAL_LECTURER_PASSWORD) return true;
-      alert("Incorrect password.");
+      alert("Lecturer sign-in failed. Check server auth configuration.");
       return false;
     });
 }
 
-
-function openMenu(){
-  if(!menuOverlay) return;
-  menuOverlay.classList.remove("hidden");
-  menuOverlay.classList.add("open");
-  menuOverlay.setAttribute("aria-hidden","false");
-}
-function closeMenu(){
-  if(!menuOverlay) return;
-  menuOverlay.classList.remove("open");
-  menuOverlay.classList.add("hidden");
-  menuOverlay.setAttribute("aria-hidden","true");
-}
-function animateClose(btn, onDone){
-  const icon = btn?.querySelector?.(".icon");
-  if(!icon){
-    onDone();
-    return;
-  }
-  icon.classList.add("animate-bee-fly-away");
-  setTimeout(()=>{
-    icon.classList.remove("animate-bee-fly-away");
-    onDone();
-  }, 240);
-}
-function updateMenuActive(view){
-  const items = document.querySelectorAll('.menuItem[data-view]');
-  items.forEach(i=> i.classList.toggle('active', i.dataset.view === view));
-}
 
 // --------- View ----------
 function setView(view){
@@ -566,6 +459,7 @@ function setView(view){
   reviewSection.classList.toggle("hidden", VIEW!=="review");
   orgSection.classList.toggle("hidden", VIEW!=="org");
   cycleSection.classList.toggle("hidden", VIEW!=="cycle");
+  updateMenuActive(VIEW);
 }
 
 // --------- Data lookup ----------
@@ -575,14 +469,14 @@ function getTopicById(id){ return TOPICS.find(t=>t.topicId===id); }
 
 // --------- Stats model (local) ----------
 function getStats(){
-  return loadJSON(LS_STATS(), {
+  return loadJSON(LS_STATS(studentId), {
     // per topicId -> per questionId -> attempts/correct/conf arrays
     topics: {},
     streak: 0,
     lastWasCorrect: null
   });
 }
-function setStats(stats){ saveJSON(LS_STATS(), stats); }
+function setStats(stats){ saveJSON(LS_STATS(studentId), stats); }
 
 function topicStats(topicId){
   const stats = getStats();
@@ -696,8 +590,8 @@ function mostCommonPattern(topicId){
 }
 
 // --------- Lecturer orders for a question ----------
-function getOrders(){ return loadJSON(LS_ORDERS(), {}); }
-function setOrders(o){ saveJSON(LS_ORDERS(), o); }
+function getOrders(){ return loadJSON(LS_ORDERS(studentId), {}); }
+function setOrders(o){ saveJSON(LS_ORDERS(studentId), o); }
 function getCorrectOrder(topicId, q){
   const orders = getOrders();
   const key = `${topicId}__${q.id}`;
@@ -711,8 +605,8 @@ function saveCorrectOrder(topicId, q, orderArr){
 }
 
 // --------- CBT notes ----------
-function getCbtAll(){ return loadJSON(LS_CBT(), {}); }
-function setCbtAll(obj){ saveJSON(LS_CBT(), obj); }
+function getCbtAll(){ return loadJSON(LS_CBT(studentId), {}); }
+function setCbtAll(obj){ saveJSON(LS_CBT(studentId), obj); }
 function loadCbt(topicId, qid){
   const all = getCbtAll();
   return all[`${topicId}__${qid}`] || {};
@@ -988,172 +882,42 @@ function generateAssessmentTemplates(text){
 
 
 
+function getImportsCtx(){
+  return {
+    pdfImportList,
+    assessmentList,
+    getImports,
+    getLocalAssessments
+  };
+}
+
 function renderImportList(){
-  if(!pdfImportList) return;
-  const items = getImports();
-  if(!items.length){
-    pdfImportList.innerHTML = '<div class="text-xs text-amber-100/60">No imports yet.</div>';
-    return;
-  }
-  pdfImportList.innerHTML = '';
-  items.slice(0,8).forEach(item=>{
-    const row = document.createElement('div');
-    row.className = 'panel rounded-xl p-3';
-    row.innerHTML = `
-      <div class="text-sm font-semibold">${item.title || 'Untitled'} <span class="chip text-xs px-2 py-1 rounded-full">${item.type}</span></div>
-      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} | pages ${item.pages || '--'} | ${item.topic || 'General'}</div>
-      <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
-    `;
-    pdfImportList.appendChild(row);
-  });
+  renderImportListMod(getImportsCtx());
 }
 
 function renderAssessmentBank(){
-  if(!assessmentList) return;
-  const list = getLocalAssessments();
-  if(!list.length){
-    assessmentList.innerHTML = '<div class="text-xs text-amber-100/60">No assessments yet.</div>';
-    return;
-  }
-  assessmentList.innerHTML = '';
-  list.forEach(item=>{
-    const row = document.createElement('div');
-    row.className = 'panel rounded-xl p-3';
-    const templates = (item.templates || []).map(t=>`<div class="text-xs text-amber-100/70">- ${t.prompt}</div>`).join("");
-    row.innerHTML = `
-      <div class="text-sm font-semibold">${item.title || 'Assessment'}</div>
-      <div class="text-xs text-amber-100/60">${item.source || 'PDF'} | pages ${item.pages || '--'} | ${item.topic || 'General'}</div>
-      <div class="text-xs text-amber-100/70 mt-2">${(item.extract || '').slice(0,160)}${(item.extract || '').length>160?'...':''}</div>
-      ${templates ? `<div class="text-xs text-amber-100/60 mt-2">Templates:</div><div class="grid gap-1 mt-1">${templates}</div>` : ``}
-    `;
-    assessmentList.appendChild(row);
-  });
-}
-
-function renderAttendance(){
-  if(!attendanceList || !attendanceDate) return;
-  const dateStr = attendanceDate.value;
-  if(!dateStr){
-    attendanceList.innerHTML = '<div class="text-xs text-amber-100/60">Select a date.</div>';
-    return;
-  }
-
-  const day = getAttendanceDay(dateStr);
-  const codeObj = getAttendanceCode();
-  if(MODE === "lecturer"){
-    attendanceList.innerHTML = `
-      <div class="panel rounded-xl p-3">
-        <div class="text-xs text-amber-100/60">Today's attendance code</div>
-        <div class="flex gap-2 mt-2">
-          <input id="attendanceCodeInput" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" value="${codeObj.code || ''}" />
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceCodeSaveBtn" type="button">Save</button>
-        </div>
-      </div>
-    `;
-  } else {
-    attendanceList.innerHTML = '';
-  }
-
-  STUDENTS.forEach(s=>{
-    const entry = day[s.id] || { status: 'absent', note: '' };
-    const row = document.createElement('div');
-    row.className = 'panel rounded-xl p-3';
-    const cbt = task.cbt ? `CBT: ${task.cbt.thought} | Evidence: ${task.cbt.evidence} | Reframe: ${task.cbt.reframe} | Next: ${task.cbt.next}` : "";
-    row.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-sm font-semibold">${s.studentName}</div>
-        <select class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" data-attendance-status="${s.id}">
-          <option value="present" ${entry.status==='present'?'selected':''}>Present</option>
-          <option value="late" ${entry.status==='late'?'selected':''}>Late</option>
-          <option value="absent" ${entry.status==='absent'?'selected':''}>Absent</option>
-        </select>
-      </div>
-      <input class="w-full mt-2 rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" data-attendance-note="${s.id}" placeholder="Note..." value="${entry.note || ''}" />
-    `;
-    attendanceList.appendChild(row);
-  });
+  renderAssessmentBankMod(getImportsCtx());
 }
 
 
-function openModal(title, html){
-  if(!modalOverlay || !modalTitle || !modalBody) return;
-  modalTitle.textContent = title;
-  modalBody.innerHTML = html;
-  modalOverlay.classList.remove("hidden");
-  document.body.classList.add("modal-open");
-}
-function closeModal(){
-  if(MODAL_LOCKED) return;
-  if(!modalOverlay) return;
-  modalOverlay.classList.add("hidden");
-  document.body.classList.remove("modal-open");
-}
-
-function showError(title, detail, context, stack){
-  const safeDetail = detail || "Something went wrong. Please try again.";
-  openModal(title || "Something broke", `
-    <div class="panel rounded-xl p-3">
-      <div class="text-sm font-semibold">What happened</div>
-      <div class="text-xs text-amber-100/70 mt-2">${safeDetail}</div>
-    </div>
-    <div class="panel rounded-xl p-3 mt-3">
-      <div class="text-xs text-amber-100/60">What you can do</div>
-      <div class="text-xs text-amber-100/70 mt-2">Reload the page. If it keeps happening, tell your lecturer the time and the action you took.</div>
-    </div>
-  `);
-  logErrorRemote({ title, detail, context, stack });
-}
-
-async function logErrorRemote({ title, detail, context, stack } = {}){
-  try{
-    await fetch("/api/error-log", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        student_code: studentId || null,
-        title: title || "Client error",
-        detail: detail || null,
-        context: context || null,
-        stack: stack || null,
-        url: location.href
-      })
-    });
-  } catch {
-    // ignore
-  }
-}
 
 function setupErrorHandlers(){
   window.addEventListener("error", (e)=>{
     const msg = e?.message || "Unhandled error";
     const stack = e?.error?.stack || "";
-    showError("App error", msg, "window.error", stack);
+    showError(modalDom, "App error", msg, "window.error", stack, studentId);
   });
   window.addEventListener("unhandledrejection", (e)=>{
     const msg = e?.reason?.message || e?.reason?.toString?.() || "Unhandled rejection";
     const stack = e?.reason?.stack || "";
-    showError("App error", msg, "unhandledrejection", stack);
+    showError(modalDom, "App error", msg, "unhandledrejection", stack, studentId);
   });
-}
-
-function openTeacherDesk(){
-  openModal("Teacher's Desk", `
-    <div class="panel rounded-xl p-3">
-      <div class="text-sm font-semibold">Why this quote matters</div>
-      <div class="text-xs text-amber-100/70 mt-2">It reminds us that struggle is not the enemy. The enemy is wasting the struggle by skipping the method.</div>
-    </div>
-    <div class="panel rounded-xl p-3 mt-3">
-      <div class="text-sm font-semibold">Letter from the teacher</div>
-      <div class="text-xs text-amber-100/70 mt-2">When you work slowly and correctly, you are worthy of your effort. You prove to yourself that pressure does not decide your marks ? your method does.</div>
-      <div class="text-xs text-amber-100/70 mt-2"><b>Question:</b> Which step do you skip when you feel rushed, and how will you fix it today?</div>
-    </div>
-  `);
 }
 
 function openProfile(){
   const p = getProfile();
   const prefs = getPrefs();
-  openModal("Edit Profile", `
+  openModal(modalDom, "Edit Profile", `
     <div class="tabs">
       <button class="pill active" data-tab="profile">Profile</button>
       <button class="pill" data-tab="prefs">Preferences</button>
@@ -1195,50 +959,9 @@ function openProfile(){
       setPrefs(prefs);
       setProfile({ name, goal, tone });
       renderStudentFeedback();
-      closeModal();
+      closeModal(modalDom);
     });
   }, 0);
-}
-
-function openTutorial(){
-  const steps = [
-    { title: "Welcome", body: "This wizard trains method, not panic. Your job is to follow the steps every time." },
-    { title: "Dashboard: Cycle & Readiness", body: "Choose your cycle, then read the readiness, patterns, and feedback summary. This sets the direction for practice." },
-    { title: "Dashboard: Feedback Cards", body: "Read what you did right, where you hesitated, and why the method matters. This is your correction map." },
-    { title: "Dashboard: Tasks & Knowledge Bank", body: "Use suggested tasks first, then open lessons to build foundation and exam readiness." },
-    { title: "Practice", body: "Build the step order, check, reflect, and repeat. The order is the marks." },
-    { title: "Review", body: "See readiness, imported analysis, and cycle closure questions. This is exam-style consolidation." }
-  ];
-  let idx = 0;
-
-  function renderStep(){
-    const s = steps[idx];
-    openModal("Tutorial", `
-      <div class="panel rounded-xl p-3">
-        <div class="text-sm font-semibold">${s.title}</div>
-        <div class="text-xs text-amber-100/70 mt-2">${s.body}</div>
-      </div>
-      <div class="flex gap-2 mt-3">
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialPrev" type="button">Back</button>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="tutorialNext" type="button">Next</button>
-      </div>
-      <label class="text-xs text-amber-100/60 mt-3 flex items-center gap-2">
-        <input id="tutorialDisable" type="checkbox"> Don't show on next visit
-      </label>
-    `);
-
-    setTimeout(()=>{
-      document.getElementById('tutorialPrev')?.addEventListener('click', ()=>{ idx = Math.max(0, idx-1); renderStep(); });
-      document.getElementById('tutorialNext')?.addEventListener('click', ()=>{ idx = Math.min(steps.length-1, idx+1); renderStep(); });
-      document.getElementById('tutorialDisable')?.addEventListener('change', (e)=>{
-        const prefs = getPrefs();
-        prefs.showTutorial = !e.target.checked;
-        setPrefs(prefs);
-      });
-    }, 0);
-  }
-
-  renderStep();
 }
 
 function openFeedbackSourcesManager(){
@@ -1261,7 +984,7 @@ function openFeedbackSourcesManager(){
         `).join("")
       : `<div class="text-xs text-amber-100/60">No sources yet.</div>`;
 
-    openModal("Manage Feedback Sources", `
+    openModal(modalDom, "Manage Feedback Sources", `
       <div class="panel rounded-xl p-3">
         <div class="text-xs text-amber-100/70">These sources are stored remotely. Only lecturers can edit them.</div>
         <div class="mt-3 grid gap-2">
@@ -1323,7 +1046,7 @@ function openFeedbackSourcesManager(){
     const data = await resp.json();
     const items = Array.isArray(data.sources) ? data.sources : [];
     FEEDBACK_SOURCES = items.map(s=>({ label: s.label, file: s.file }));
-    renderFeedbackSourceSelect();
+    renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId);
     render(items);
   }
 
@@ -1331,52 +1054,6 @@ function openFeedbackSourcesManager(){
 }
 
 // --------- Render: Student feedback ----------
-function updateAttendanceLock(){
-  if(!attendanceLock) return;
-  if(MODE !== "student"){
-    attendanceLock.style.display = "none";
-    return;
-  }
-  const today = getTodayKey();
-  const day = getAttendanceDay(today);
-  const status = day?.[studentId]?.status;
-  if(status === "present" || status === "late"){
-    attendanceLock.style.display = "none";
-    if(startPracticeBtn) startPracticeBtn.disabled = false;
-    if(startClosureBtn) startClosureBtn.disabled = false;
-    return;
-  }
-  attendanceLock.style.display = "block";
-  attendanceLock.innerHTML = `<strong>Attendance required:</strong> Ask your lecturer for today’s code and mark attendance before practice.
-  <div class="flex gap-2 mt-2"><button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceEnterBtn" type="button">Enter code</button></div>`;
-  if(startPracticeBtn) startPracticeBtn.disabled = true;
-  if(startClosureBtn) startClosureBtn.disabled = true;
-}
-
-function openAttendancePrompt(){
-  const codeObj = getAttendanceCode();
-  openModal("Attendance check", `
-    <div class="panel rounded-xl p-3">
-      <div class="text-xs text-amber-100/70">Enter the code shown by your lecturer. This is a local check (no backend).</div>
-      <input id="attendanceCodeEntry" class="w-full mt-2 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="Code" />
-      <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="attendanceSubmitBtn" type="button">Confirm</button>
-    </div>
-  `);
-  setTimeout(()=>{
-    document.getElementById("attendanceSubmitBtn")?.addEventListener("click", ()=>{
-      const entered = document.getElementById("attendanceCodeEntry")?.value?.trim() || "";
-      if(!codeObj.code || entered !== codeObj.code){
-        alert("Incorrect code.");
-        return;
-      }
-      const day = getAttendanceDay(getTodayKey());
-      day[studentId] = { status:"present", note:"" };
-      setAttendanceDay(getTodayKey(), day);
-      updateAttendanceLock();
-      closeModal();
-    });
-  }, 0);
-}
 
 function renderStudentFeedback(){
   const s = getStudentById(studentId);
@@ -1404,7 +1081,10 @@ function renderStudentFeedback(){
 async function loadRemoteFeedback(){
   try{
     const qs = new URLSearchParams({ student_code: studentId, cycle_id: cycleId || "" });
-    const res = await fetch(`/api/feedback-get?${qs.toString()}`);
+    const headers = { "x-student-code": studentId };
+    const token = getLecturerToken();
+    if(token) headers["x-lecturer-token"] = token;
+    const res = await fetch(`/api/feedback-get?${qs.toString()}`, { headers });
     if(!res.ok) return;
     const data = await res.json();
     if(data?.feedback){
@@ -1668,409 +1348,133 @@ function renderErrorMap(patternKey){
   });
 }
 
-// --------- Analysis ingest + display ----------
-let analysisStaging = [];
-
-function normalizeAnalysisItem(item){
+function getCycleCtx(){
   return {
-    studentId: item.studentId || studentId,
-    cycleId: item.cycleId || cycleId,
-    questionId: item.questionId || "",
-    analysis: item.analysis || "",
-    score: (item.score ?? null),
-    tags: item.tags || [],
-    visible: (item.visible ?? false),
-    ts: item.ts || new Date().toISOString()
+    getStats,
+    getCycleById,
+    getTopicById,
+    cycleId,
+    cycleGrid,
+    nextCycleBox,
+    cycleClosureBox,
+    computeCycleReadiness,
+    computeBadgesForTopic,
+    renderBadge,
+    openPack,
+    setView,
+    readinessLabel,
+    patternLabel,
+    readinessBig,
+    cycleAdvice,
+    renderDashboard
   };
 }
 
-function renderAnalysisList(){
-  if(!analysisList) return;
-  const all = getAnalysisAll().filter(a=>a.studentId === studentId);
-  if(!all.length){
-    analysisList.innerHTML = "<div class=\"text-xs\">No analysis stored for this student yet. See AI_PIPELINE.md for prompt guidance and analysis standards.</div>";
-    return;
-  }
-  analysisList.innerHTML = "";
-  all.slice().reverse().forEach((a, idx)=>{
-    const div = document.createElement("div");
-    div.className = "panel rounded-xl p-3 mb-2";
-    div.innerHTML = `<div class="text-xs text-amber-100/60">${a.ts} | Q: ${a.questionId || "--"} | Score: ${a.score ?? "--"}</div>` +
-      `<div class="text-sm mt-1">${a.analysis}</div>` +
-      `<div class="text-xs text-amber-100/60 mt-2">Tags: ${(a.tags || []).join(", ") || "--"}</div>`;
-    analysisList.appendChild(div);
-  });
-}
-
-function renderLatestAnalysis(){
-  if(!analysisLatest) return;
-  const all = getAnalysisAll().filter(a=>a.studentId === studentId);
-  const visible = (MODE === "lecturer") ? all : all.filter(a=>a.visible);
-  if(!visible.length){
-    analysisLatest.textContent = "No analysis yet.";
-    return;
-  }
-  const a = visible[visible.length - 1];
-  analysisLatest.innerHTML = `<b>Latest:</b> ${a.analysis} <span class="text-xs text-amber-100/60">(Score: ${a.score ?? "--"})</span>`;
-}
-
-async function loadAnalysisFromLink(url){
-  const res = await fetch(url, { cache: "no-store" });
-  if(!res.ok) throw new Error("Failed to load analysis link.");
-  const data = await res.json();
-  return Array.isArray(data) ? data : [data];
-}
-
-function parseAnalysisText(text){
-  const data = safeJSONParse(text, null);
-  if(!data) throw new Error("Invalid JSON.");
-  return Array.isArray(data) ? data : [data];
-}
-
-function getTopPatternsForCycle(cycle, limit=3){
-  const stats = getStats();
-  const counts = {};
-  (cycle?.packs || []).forEach(p=>{
-    const t = stats.topics[p.topicId];
-    if(!t?.errors) return;
-    for(const [k,v] of Object.entries(t.errors)){
-      counts[k] = (counts[k] || 0) + v;
-    }
-  });
-  return Object.entries(counts)
-    .sort((a,b)=>b[1]-a[1])
-    .slice(0, limit);
-}
-
 function generateNextCyclePreview(){
-  const c = getCycleById(cycleId);
-  if(!c){
-    nextCycleBox.innerHTML = "<strong>Next cycle draft:</strong><br>Pick a cycle first.";
-    return;
-  }
-
-  const readiness = computeCycleReadiness();
-  const top = getTopPatternsForCycle(c, 3);
-  const focus = top.length ? top.map(([k,v])=>`${k} (${v})`).join(", ") : "No pattern data yet";
-
-  let difficulty = "Hold level and repeat clean method.";
-  if(readiness.score !== null){
-    if(readiness.score >= 80) difficulty = "Increase difficulty: add combos + time pressure.";
-    else if(readiness.score >= 65) difficulty = "Slight increase: add 1 mixed-step question per pack.";
-  }
-
-  nextCycleBox.innerHTML =
-    `<strong>Next cycle draft</strong><br>` +
-    `Focus patterns: <span class="mono">${focus}</span><br>` +
-    `Difficulty: ${difficulty}<br>` +
-    `Packs: ${(c.packs || []).map(p=>p.topicId).join(", ") || "—"}`;
+  generateNextCyclePreviewMod(getCycleCtx());
 }
 
 function renderCycleClosure(){
-  if(!cycleClosureBox) return;
-  const closure = getTopicById("cycle_closure_100");
-  if(!closure){
-    cycleClosureBox.innerHTML = "Cycle closure pack not found.";
-    return;
-  }
-  cycleClosureBox.innerHTML = "";
-  (closure.questions || []).forEach((q, idx)=>{
-    const div = document.createElement("div");
-    div.className = "qCard";
-    const order = (q.defaultOrder || []).join(" -> ");
-    div.innerHTML = `<div class="qTitle">Q${idx+1} (${q.marks} marks): ${q.problem}</div>` +
-      `<div class="mono">Order: ${order}</div>`;
-    cycleClosureBox.appendChild(div);
-  });
+  renderCycleClosureMod(getCycleCtx());
 }
+
 function renderCycle(){
-  cycleGrid.innerHTML = "";
-  if(nextCycleBox) nextCycleBox.innerHTML = "";
-  const c = getCycleById(cycleId);
-  if(!c){
-    cycleGrid.innerHTML = `<div class="mono">No cycle loaded.</div>`;
-    return;
-  }
-
-  (c.packs || []).forEach(p=>{
-    const t = getTopicById(p.topicId);
-    if(!t) return;
-
-    const b = computeBadgesForTopic(p.topicId);
-
-    const card = document.createElement("div");
-    card.className = "cycleCard";
-
-    const h = document.createElement("h4");
-    h.textContent = `${t.topicTitle}`;
-
-    const desc = document.createElement("div");
-    desc.className = "mono";
-    desc.textContent = p.goal || "Goal: accuracy + stability + confidence lift";
-
-    const badgeRow = document.createElement("div");
-    badgeRow.className = "badgeRow";
-    badgeRow.appendChild(renderBadge(b.accuracy.label, b.accuracy.level));
-    badgeRow.appendChild(renderBadge(b.stability.label, b.stability.level));
-    badgeRow.appendChild(renderBadge(b.confidence.label, b.confidence.level));
-
-    const open = document.createElement("button");
-    open.type="button";
-    open.className="btn";
-    open.textContent="Open pack";
-    open.onclick = ()=>{
-      openPack(p.topicId);
-      setView("pack");
-    };
-
-    card.appendChild(h);
-    card.appendChild(desc);
-    card.appendChild(badgeRow);
-    card.appendChild(open);
-
-    cycleGrid.appendChild(card);
-  });
-
-  const r = computeCycleReadiness();
-  readinessLabel.textContent = r.label;
-  patternLabel.textContent = r.patterns;
-  if(readinessBig) readinessBig.textContent = r.label;
-  cycleAdvice.innerHTML = `<strong>Cycle advice:</strong><br>${r.advice}`;
-  renderDashboard();
-  renderCycleClosure();
+  renderCycleMod(getCycleCtx());
 }
 
 // --------- Pack/Wizard load ----------
+function getWizardCtx(){
+  return {
+    getCurrentPackId: ()=>currentPackId,
+    setCurrentPackId: (v)=>{ currentPackId = v; },
+    getCurrentQuestionIndex: ()=>currentQuestionIndex,
+    setCurrentQuestionIndex: (v)=>{ currentQuestionIndex = v; },
+    getTopicById,
+    getStats,
+    loadConfDraft,
+    loadCbt,
+    saveCbt,
+    packLabel,
+    packBadges,
+    packPattern,
+    globalHint,
+    stepbar,
+    bankEl,
+    pathEl,
+    problemEl,
+    domainHintEl,
+    confBefore,
+    confAfter,
+    confBeforeVal,
+    confAfterVal,
+    cbtThought,
+    cbtEvidence,
+    cbtReframe,
+    cbtNext,
+    statusBox,
+    streakLabel,
+    updateInputUI,
+    setupDropZonesOnce,
+    seededShuffle,
+    makeCard,
+    renderErrorMap,
+    refreshIndices,
+    renderBadge,
+    computeBadgesForTopic,
+    mostCommonPattern,
+    currentPathKeys,
+    getCorrectOrder,
+    recordAttempt,
+    saveCorrectOrder,
+    renderDashboard,
+    renderTree,
+    renderCycle,
+    loadQuestion: () => loadQuestion(),
+    renderStepbar: (topic) => renderStepbarMod(getWizardCtx(), topic)
+  };
+}
+
 function renderStepbar(topic){
-  stepbar.innerHTML = "";
-  topic.questions.forEach((q, idx)=>{
-    const b = document.createElement("button");
-    b.type="button";
-    b.className = "pill" + (idx===currentQuestionIndex ? " active" : "");
-    b.textContent = q.id;
-    b.onclick = ()=>{
-      currentQuestionIndex = idx;
-      loadQuestion();
-    };
-    stepbar.appendChild(b);
-  });
-}
-
-function loadConfidence(topicId, qid){
-  const stats = getStats();
-  const t = stats.topics[topicId];
-  const item = t?.conf?.[qid];
-  const arrB = item?.before || [];
-  const arrA = item?.after || [];
-
-  const draft = loadConfDraft(topicId, qid);
-  const lastB = (draft?.before ?? (arrB.length ? arrB[arrB.length-1] : 5));
-  const lastA = (draft?.after ?? (arrA.length ? arrA[arrA.length-1] : 5));
-
-  confBefore.value = lastB;
-  confAfter.value = lastA;
-  confBeforeVal.textContent = String(lastB);
-  confAfterVal.textContent = String(lastA);
-}
-
-function loadCbtToUI(topicId, qid){
-  const note = loadCbt(topicId, qid);
-  cbtThought.value = note.thought || "";
-  cbtEvidence.value = note.evidence || "";
-  cbtReframe.value = note.reframe || "";
-  cbtNext.value = note.next || "";
-}
-
-function openPack(topicId){
-  currentPackId = topicId;
-  currentQuestionIndex = 0;
-
-  const topic = getTopicById(currentPackId);
-  if(!topic) return;
-
-  packLabel.textContent = topic.topicTitle;
-  renderPackBadges();
-  renderStreak();
-  renderDashboard();
-  renderStepbar(topic);
-  loadQuestion();
-
-  globalHint.innerHTML =
-    `<span class="kbd">Algebra is the spine</span> - this pack is one branch. Master it and other branches get easier.`;
+  renderStepbarMod(getWizardCtx(), topic);
 }
 
 function renderPackBadges(){
-  packBadges.innerHTML = "";
-  if(!currentPackId){
-    packBadges.innerHTML = `<span class="mono">--</span>`;
-    return;
-  }
-
-  const b = computeBadgesForTopic(currentPackId);
-  packBadges.appendChild(renderBadge(b.accuracy.label, b.accuracy.level));
-  packBadges.appendChild(renderBadge(b.stability.label, b.stability.level));
-  packBadges.appendChild(renderBadge(b.confidence.label, b.confidence.level));
-
-  packPattern.textContent = mostCommonPattern(currentPackId);
+  renderPackBadgesMod(getWizardCtx());
 }
 
 function renderStreak(){
-  const stats = getStats();
-  streakLabel.textContent = (stats.streak === null || typeof stats.streak === "undefined") ? "--" : String(stats.streak);
+  renderStreakMod(getWizardCtx());
+}
+
+function openPack(topicId){
+  openPackMod(getWizardCtx(), topicId);
 }
 
 function loadQuestion(){
-  const topic = getTopicById(currentPackId);
-  if(!topic) {
-    statusBox.className="status";
-    statusBox.textContent = "Pick a pack from Dashboard or Cycle first.";
-    return;
-  }
-
-  updateInputUI();
-  setupDropZonesOnce();
-
-  bankEl.innerHTML = "";
-  pathEl.innerHTML = "";
-
-  const q = topic.questions[currentQuestionIndex];
-
-  problemEl.innerHTML = q.problem;
-  domainHintEl.innerHTML = `<span class="mono">Domain hint:</span> ${q.domain}`;
-
-  // shuffle steps in bank
-  seededShuffle([...q.steps], `${topic.topicId}_${q.id}`).forEach(s => bankEl.appendChild(makeCard(s)));
-
-  loadConfidence(topic.topicId, q.id);
-  loadCbtToUI(topic.topicId, q.id);
-  renderErrorMap(q.patternKey);
-
-  statusBox.className="status";
-  statusBox.textContent = `Question ${q.id} loaded. Build your order. ✅`;
-
-  renderStepbar(topic);
-  refreshIndices();
-}
-
-// --------- Check / Reveal / Save lecturer order ----------
-function autoCbtNudge(){
-  if(!cbtThought.value.trim()) cbtThought.value = "I feel pressure and want to rush.";
-  if(!cbtEvidence.value.trim()) cbtEvidence.value = "FOR: I’ve made mistakes under stress. AGAINST: I improve with steps.";
-  if(!cbtReframe.value.trim()) cbtReframe.value = "This is method-order, not intelligence. Follow the path.";
-  if(!cbtNext.value.trim()) cbtNext.value = "Domain → One rule → Solve → Check.";
-}
-
-function explainOrder(q, order){
-  const map = {}; q.steps.forEach(s => map[s.k] = s.t);
-  return order.map((k,i)=>`${i+1}. ${map[k] || `[${k}]`}`).join("\n");
+  loadQuestionMod(getWizardCtx());
 }
 
 function checkOrder(){
-  const topic = getTopicById(currentPackId);
-  if(!topic) return;
-
-  const q = topic.questions[currentQuestionIndex];
-  const user = currentPathKeys();
-  const correct = getCorrectOrder(topic.topicId, q);
-
-  const confB = parseInt(confBefore.value,10);
-  const confA = parseInt(confAfter.value,10);
-
-  if(user.length === 0){
-    statusBox.className="status bad";
-    statusBox.textContent="Put at least one step in Answer Path 🙂";
-    return;
-  }
-
-  const exact = (user.length === correct.length) && user.every((k,i)=>k===correct[i]);
-
-  if(exact){
-    statusBox.className="status good";
-    statusBox.innerHTML = `<strong style="color:var(--leaf)">Perfect ✅</strong> Answer: <span class="mono">${q.answer}</span>`;
-    recordAttempt(topic.topicId, q.id, true, confB, confA, null);
-    renderPackBadges();
-    renderStreak();
-  renderDashboard();
-    renderTree();
-    renderCycle();
-    return;
-  }
-
-  // wrong: record most likely pattern for this question (from JSON)
-  const pat = q.patternKey || "method_rush";
-  statusBox.className="status bad";
-  statusBox.innerHTML = `<strong style="color:var(--gold)">Not exact yet.</strong> CBT reset + rebuild.`;
-  autoCbtNudge();
-  recordAttempt(topic.topicId, q.id, false, confB, confA, pat);
-  renderErrorMap(pat);
-
-  renderPackBadges();
-    renderStreak();
-  renderDashboard();
-  renderTree();
-  renderCycle();
+  checkOrderMod(getWizardCtx());
 }
 
 function reveal(){
-  const topic = getTopicById(currentPackId);
-  if(!topic) return;
-
-  const q = topic.questions[currentQuestionIndex];
-  const correct = getCorrectOrder(topic.topicId, q);
-  const text = explainOrder(q, correct);
-
-  statusBox.className="status";
-  statusBox.innerHTML =
-    `<strong>Correct order:</strong>` +
-    `<pre class="problem" style="margin-top:10px;">${text.replace(/</g,"&lt;")}</pre>` +
-    `<div class="mono" style="margin-top:8px;">Final answer: ${q.answer}</div>`;
+  revealMod(getWizardCtx());
 }
 
 function saveLecturerOrder(){
-  const topic = getTopicById(currentPackId);
-  if(!topic) return;
-
-  const q = topic.questions[currentQuestionIndex];
-  const keys = currentPathKeys();
-  const allKeys = q.steps.map(s=>s.k);
-  const set = new Set(keys);
-
-  const ok = (keys.length===allKeys.length) && (set.size===keys.length) && allKeys.every(k=>set.has(k));
-  if(!ok){
-    statusBox.className="status bad";
-    statusBox.innerHTML="Save failed. Path must contain <strong>all</strong> steps exactly once.";
-    return;
-  }
-
-  saveCorrectOrder(topic.topicId, q, keys);
-  statusBox.className="status good";
-  statusBox.innerHTML=`<strong style="color:var(--leaf)">Saved ✅</strong> Lecturer order stored.`;
+  saveLecturerOrderMod(getWizardCtx());
 }
 
 // --------- CBT actions ----------
 function cbtReset(){
-  statusBox.className="status";
-  statusBox.innerHTML = `<strong>CBT reset ✅</strong> Next step only: <span class="kbd">DOMAIN</span>.`;
-  autoCbtNudge();
+  cbtResetMod(getWizardCtx());
 }
 function saveCbtNow(){
-  const topic = getTopicById(currentPackId);
-  if(!topic) return;
-
-  const q = topic.questions[currentQuestionIndex];
-  saveCbt(topic.topicId, q.id, {
-    thought: cbtThought.value.trim(),
-    evidence: cbtEvidence.value.trim(),
-    reframe: cbtReframe.value.trim(),
-    next: cbtNext.value.trim(),
-    ts: new Date().toISOString()
-  });
-
-  statusBox.className="status good";
-  statusBox.innerHTML = `<strong style="color:var(--leaf)">CBT saved ✅</strong>`;
+  saveCbtNowMod(getWizardCtx());
 }
 function clearCbt(){
-  cbtThought.value=""; cbtEvidence.value=""; cbtReframe.value=""; cbtNext.value="";
+  clearCbtMod(getWizardCtx());
 }
 
 // --------- Export ----------
@@ -2175,96 +1579,6 @@ async function loadAllData(){
 
 
 // --------- URL init ----------
-function initFromURL(){
-  studentId = qparam("student") || getActiveStudent() || "";
-  cycleId = qparam("cycle") || "cycle_demo_v1";
-
-  // lecturer view: same url + &lecturer=1
-  if(qparam("lecturer") === "1"){
-    // don’t force prompt on load (annoying). Let them click Lecturer button.
-    // but we can hint:
-    globalHint.innerHTML = `Lecturer flag detected in URL. Click <span class="kbd">Lecturer</span> to unlock.`;
-  }
-
-  // pack direct open
-  const topic = qparam("topic");
-  if(topic){
-    currentPackId = topic;
-    setView("practice");
-  } else {
-    setView("dashboard");
-  }
-}
-
-function ensureAccess(){
-  if(studentId){
-    setActiveStudent(studentId);
-    return Promise.resolve();
-  }
-
-  return new Promise((resolve)=>{
-    if(splash) splash.style.display = "none";
-    MODAL_LOCKED = true;
-    if(modalCloseBtn) modalCloseBtn.classList.add("hidden");
-    const studentOptions = STUDENTS.map(s=>`<option value="${s.id}">${s.studentName}</option>`).join("");
-    openModal("Welcome", `
-      <div class="panel rounded-xl p-3">
-        <div class="text-sm font-semibold">Choose your role</div>
-        <div class="text-xs text-amber-100/70 mt-2">This keeps student data private. Select your name to continue.</div>
-        <div class="text-xs text-amber-100/60 mt-2">If you want an explicit login screen instead of the modal, say the word and I’ll convert it.</div>
-      </div>
-      <div class="panel rounded-xl p-3 mt-3">
-        <div class="text-xs text-amber-100/60">Student</div>
-        <select id="accessStudentSelect" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2 mt-2">
-          <option value="">Select your name...</option>
-          ${studentOptions}
-        </select>
-        <label class="text-xs text-amber-100/60 mt-2 flex items-center gap-2">
-          <input id="accessRemember" type="checkbox" ${getRememberChoice() ? "checked" : ""}> Remember me
-        </label>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="accessStudentBtn" type="button">Continue as Student</button>
-      </div>
-      <div class="panel rounded-xl p-3 mt-3">
-        <div class="text-xs text-amber-100/60">Lecturer</div>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="accessLecturerBtn" type="button">Lecturer Sign In</button>
-      </div>
-    `);
-
-    setTimeout(()=>{
-      const studentSelect = document.getElementById("accessStudentSelect");
-      const rememberChk = document.getElementById("accessRemember");
-      document.getElementById("accessStudentBtn")?.addEventListener("click", ()=>{
-        const chosen = studentSelect?.value || "";
-        if(!chosen) return;
-        setRememberChoice(rememberChk?.checked !== false);
-        studentId = chosen;
-        setActiveStudent(studentId);
-        setMode("student");
-        MODAL_LOCKED = false;
-        if(modalCloseBtn) modalCloseBtn.classList.remove("hidden");
-        closeModal();
-        resolve();
-      });
-
-      document.getElementById("accessLecturerBtn")?.addEventListener("click", async ()=>{
-        const ok = await requestLecturerAccess();
-        if(!ok) return;
-        setMode("lecturer");
-        if(!studentSelect?.value){
-          studentSelect.value = STUDENTS[0]?.id || "";
-        }
-        setRememberChoice(rememberChk?.checked !== false);
-        studentId = studentSelect.value;
-        if(studentId) setActiveStudent(studentId);
-        MODAL_LOCKED = false;
-        if(modalCloseBtn) modalCloseBtn.classList.remove("hidden");
-        closeModal();
-        resolve();
-      });
-    }, 0);
-  });
-}
-
 // --------- Global header labels ----------
 function renderTopLabels(){
   const c = getCycleById(cycleId);
@@ -2291,55 +1605,17 @@ function renderDashboard(){
 
 
 // --------- Splash ----------
-async function runSplash(){
-  if(!splash) return;
-  splash.style.display = "flex";
-  const seconds = 3;
-  const totalMs = seconds * 1000;
-  const messages = [
-    "Loading calm steps...",
-    "Warming up your method...",
-    "Aligning order and focus..."
-  ];
-
-  const splashMessage = $("splashMessage");
-  const splashBarFill = $("splashBarFill");
-  const start = Date.now();
-  let idx = 0;
-
-  if(splashSecondsEl) splashSecondsEl.textContent = `${seconds}s`;
-  if(splashMessage) splashMessage.textContent = messages[0];
-
-  const interval = setInterval(()=>{
-    idx = (idx + 1) % messages.length;
-    if(splashMessage) splashMessage.textContent = messages[idx];
-    const elapsed = Date.now() - start;
-    const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
-    if(splashBarFill) splashBarFill.style.width = `${pct}%`;
-    if(splashSecondsEl){
-      const remain = Math.max(0, seconds - Math.floor(elapsed / 1000));
-      splashSecondsEl.textContent = `${remain}s`;
-    }
-  }, 900);
-
-  await sleep(totalMs);
-  clearInterval(interval);
-  splash.classList.add("splashFade");
-  await sleep(600);
-  splash.style.display = "none";
-}
-
 // --------- Wire events ----------
 function wireUI(){
-  if(menuBtn) menuBtn.addEventListener("click", openMenu);
-  if(menuCloseBtn) menuCloseBtn.addEventListener("click", ()=>animateClose(menuCloseBtn, closeMenu));
-  if(menuScrim) menuScrim.addEventListener("click", closeMenu);
+  if(menuBtn) menuBtn.addEventListener("click", ()=>openMenu(menuDom));
+  if(menuCloseBtn) menuCloseBtn.addEventListener("click", ()=>animateClose(menuCloseBtn, ()=>closeMenu(menuDom)));
+  if(menuScrim) menuScrim.addEventListener("click", ()=>closeMenu(menuDom));
 
-  if(navStartBtn) navStartBtn.addEventListener("click", ()=>{ setView("dashboard"); closeMenu(); });
-  if(navPracticeBtn) navPracticeBtn.addEventListener("click", ()=>{ setView("practice"); closeMenu(); });
-  if(navReviewBtn) navReviewBtn.addEventListener("click", ()=>{ setView("review"); closeMenu(); });
-  if(navOrgBtn) navOrgBtn.addEventListener("click", ()=>{ setView("org"); closeMenu(); });
-  if(navCycleBtn) navCycleBtn.addEventListener("click", ()=>{ setView("cycle"); closeMenu(); });
+  if(navStartBtn) navStartBtn.addEventListener("click", ()=>{ setView("dashboard"); closeMenu(menuDom); });
+  if(navPracticeBtn) navPracticeBtn.addEventListener("click", ()=>{ setView("practice"); closeMenu(menuDom); });
+  if(navReviewBtn) navReviewBtn.addEventListener("click", ()=>{ setView("review"); closeMenu(menuDom); });
+  if(navOrgBtn) navOrgBtn.addEventListener("click", ()=>{ setView("org"); closeMenu(menuDom); });
+  if(navCycleBtn) navCycleBtn.addEventListener("click", ()=>{ setView("cycle"); closeMenu(menuDom); });
 
   if(startPracticeBtn) startPracticeBtn.addEventListener("click", ()=>{
 if(!currentPackId){
@@ -2376,7 +1652,7 @@ if(!currentPackId){
       document.body.classList.toggle("focus-on", prefs.focus);
       document.body.classList.toggle("focus-off", !prefs.focus);
       if(prefs.focus) setView("practice");
-      closeMenu();
+      closeMenu(menuDom);
     });
   }
 
@@ -2389,52 +1665,13 @@ if(!currentPackId){
     });
   }
 
-  if(analysisLoadBtn){
-    analysisLoadBtn.addEventListener("click", async ()=>{
-      try{
-        if(analysisLink?.value){
-          analysisStaging = (await loadAnalysisFromLink(analysisLink.value.trim())).map(normalizeAnalysisItem);
-        } else if(analysisFile?.files?.length){
-          const text = await analysisFile.files[0].text();
-          analysisStaging = parseAnalysisText(text).map(normalizeAnalysisItem);
-        } else if(analysisText?.value?.trim()){
-          analysisStaging = parseAnalysisText(analysisText.value.trim()).map(normalizeAnalysisItem);
-        } else {
-          alert("Provide analysis JSON, file, or link.");
-          return;
-        }
-        analysisList.innerHTML = `<div class="text-xs">Loaded ${analysisStaging.length} analysis item(s). Click Save analysis to store.</div>`;
-      } catch(e){
-        alert("Failed to load analysis: " + e.message);
-      }
-    });
-  }
-
-  if(analysisSaveBtn){
-    analysisSaveBtn.addEventListener("click", ()=>{
-      if(!analysisStaging.length){
-        alert("Nothing loaded yet.");
-        return;
-      }
-      addAnalysisItems(analysisStaging);
-      const token = getLecturerToken();
-      if(token){
-        fetch("/api/analysis-ingest", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-lecturer-token": token
-          },
-          body: JSON.stringify({ items: analysisStaging })
-        }).catch(()=>{});
-      }
-      analysisStaging = [];
-      renderAnalysisList();
-      renderLatestAnalysis();
-  renderSuggestedTasks();
-  renderLessonBank();
-    });
-  }
+  bindAnalysisEvents({
+    ...getAnalysisCtx(),
+    onSaved: ()=>{
+      renderSuggestedTasks();
+      renderLessonBank();
+    }
+  });
 
   toggleModeBtn.addEventListener("click", async ()=>{
     if(MODE==="student"){
@@ -2447,57 +1684,13 @@ if(!currentPackId){
 
   exportBtn.addEventListener("click", exportProgress);
 
-  if(archiveFeedbackBtn){
-    archiveFeedbackBtn.addEventListener("click", async ()=>{
-      const s = getStudentById(studentId);
-      const F = s?.feedback || {};
-      try{
-        await saveFeedbackArchiveRemote({
-          ts: new Date().toISOString(),
-          studentId,
-          title: F.title || "",
-          intro: F.intro || "",
-          didRightHtml: F.didRightHtml || "",
-          hesitatedHtml: F.hesitatedHtml || "",
-          whyHtml: F.whyHtml || "",
-          sourceLabel: F.sourceLabel || "",
-          sourceFile: F.sourceFile || ""
-        });
-        alert("Feedback archived.");
-      } catch {
-        alert("Archive failed. Check server connection.");
-      }
-    });
-  }
-
-  if(viewArchiveBtn){
-    viewArchiveBtn.addEventListener("click", async ()=>{
-      try{
-        const list = await loadFeedbackArchiveRemote(studentId);
-        if(!list.length){
-          openModal("Feedback archive", "No archived feedback yet.");
-          return;
-        }
-        const html = list.map(item=>{
-          const ts = item.created_at || item.ts || "";
-          const title = item.title || "";
-          const intro = item.intro || "";
-          return `<div class="panel rounded-xl p-3"><div class="text-xs text-amber-100/60">${ts}</div><div class="text-sm font-semibold">${title}</div><div class="text-xs text-amber-100/70">${intro}</div></div>`;
-        }).join("");
-        openModal("Feedback archive", html);
-      } catch {
-        openModal("Feedback archive", "Archive load failed.");
-      }
-    });
-  }
-
-  if(quoteInfoBtn) quoteInfoBtn.addEventListener('click', openTeacherDesk);
-  if(menuTeacherBtn) menuTeacherBtn.addEventListener('click', ()=>{ openTeacherDesk(); closeMenu(); });
-  if(menuProfileBtn) menuProfileBtn.addEventListener('click', ()=>{ openProfile(); closeMenu(); });
+  if(quoteInfoBtn) quoteInfoBtn.addEventListener('click', ()=>openTeacherDesk(modalDom));
+  if(menuTeacherBtn) menuTeacherBtn.addEventListener('click', ()=>{ openTeacherDesk(modalDom); closeMenu(menuDom); });
+  if(menuProfileBtn) menuProfileBtn.addEventListener('click', ()=>{ openProfile(); closeMenu(menuDom); });
   if(profileBtn) profileBtn.addEventListener('click', openProfile);
-  if(menuTutorialBtn) menuTutorialBtn.addEventListener('click', ()=>{ openTutorial(); closeMenu(); });
+  if(menuTutorialBtn) menuTutorialBtn.addEventListener('click', ()=>{ openTutorial(modalDom, getPrefs, setPrefs); closeMenu(menuDom); });
   if(modalCloseBtn) modalCloseBtn.addEventListener('click', ()=>animateClose(modalCloseBtn, closeModal));
-  if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target?.classList.contains('modalScrim')) closeModal(); });
+  if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target?.classList.contains('modalScrim')) closeModal(modalDom); });
 
 
   studentSelect.addEventListener("change", ()=>{
@@ -2505,12 +1698,12 @@ if(!currentPackId){
     INPUT = getInputMode();
     updateInputUI();
     renderStudentFeedback();
-    updateAttendanceLock();
+    updateAttendanceLockMod({ MODE, attendanceLock, startPracticeBtn, startClosureBtn, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), studentId });
     renderTree();
     renderCycle();
     renderTopLabels();
     renderAnalysisList();
-    renderFeedbackSourceSelect();
+    renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId);
     loadRemoteFeedback();
     renderImportList();
     renderAssessmentBank();
@@ -2574,148 +1767,59 @@ if(!currentPackId){
     });
   }
 
-  if(attendanceDate){
-    attendanceDate.addEventListener("change", renderAttendance);
-  }
-  if(attendanceAllPresentBtn){
-    attendanceAllPresentBtn.addEventListener("click", ()=>{
-      if(!attendanceDate?.value) return;
-      const day = getAttendanceDay(attendanceDate.value);
-      STUDENTS.forEach(s=>{ day[s.id] = { status:"present", note: day[s.id]?.note || "" }; });
-      setAttendanceDay(attendanceDate.value, day);
-      renderAttendance();
-    });
-  }
-  if(attendanceClearBtn){
-    attendanceClearBtn.addEventListener("click", ()=>{
-      if(!attendanceDate?.value) return;
-      setAttendanceDay(attendanceDate.value, {});
-      renderAttendance();
-    });
-  }
+  bindFeedbackSourceApply({
+    applyBtn: applyFeedbackSourceBtn,
+    selectEl: feedbackSourceSelect,
+    FEEDBACK_SOURCES,
+    renderStudentFeedback,
+    loadJSON,
+    saveJSON,
+    LS_BASE,
+    studentId: () => studentId,
+    getStudentById
+  });
 
-  if(pdfImportSaveBtn){
-    pdfImportSaveBtn.addEventListener("click", ()=>{
-      const type = pdfType?.value || "lesson";
-      const item = {
-        id: `import_${Date.now()}`,
-        type,
-        title: pdfTitle?.value?.trim() || "Untitled",
-        topic: pdfTopic?.value?.trim() || "General",
-        source: pdfSource?.value?.trim() || (pdfFile?.files?.[0]?.name || "PDF"),
-        pages: pdfPages?.value?.trim() || "--",
-        extract: pdfExtract?.value?.trim() || "",
-        fileName: pdfFile?.files?.[0]?.name || "",
-        fileSize: pdfFile?.files?.[0]?.size || 0,
-        ts: new Date().toISOString()
-      };
-      addImport(item);
-      if(type === "lesson"){
-        const locals = getLocalLessons();
-        locals.unshift({
-          id: item.id,
-          category: item.topic,
-          title: item.title,
-          summary: item.source + " p." + item.pages,
-          steps: item.extract ? [item.extract] : [],
-          practice: []
-        });
-        setLocalLessons(locals);
-        renderLessonBank();
-      } else {
-        const locals = getLocalAssessments();
-        item.templates = generateAssessmentTemplates(item.extract);
-        locals.unshift(item);
-        setLocalAssessments(locals);
-        renderAssessmentBank();
-      }
-      renderImportList();
-    });
-  }
+  bindFeedbackSourceManager(manageFeedbackSourcesBtn, openFeedbackSourcesManager);
 
-  if(pdfImportClearBtn){
-    pdfImportClearBtn.addEventListener("click", ()=>{
-      if(pdfFile) pdfFile.value = "";
-      if(pdfSource) pdfSource.value = "";
-      if(pdfPages) pdfPages.value = "";
-      if(pdfTitle) pdfTitle.value = "";
-      if(pdfTopic) pdfTopic.value = "";
-      if(pdfExtract) pdfExtract.value = "";
-    });
-  }
-
-  if(attendanceList){
-    attendanceList.addEventListener("click", (e)=>{
-      if(e.target?.id === "attendanceCodeSaveBtn"){
-        const val = document.getElementById("attendanceCodeInput")?.value?.trim() || "";
-        setAttendanceCode(val);
-        alert("Attendance code saved.");
-      }
-    });
-    attendanceList.addEventListener("change", (e)=>{
-      const statusId = e.target?.dataset?.attendanceStatus;
-      const noteId = e.target?.dataset?.attendanceNote;
-      if(!attendanceDate?.value) return;
-      const day = getAttendanceDay(attendanceDate.value);
-      if(statusId){
-        day[statusId] = day[statusId] || { status:"absent", note:"" };
-        day[statusId].status = e.target.value;
-      }
-      if(noteId){
-        day[noteId] = day[noteId] || { status:"absent", note:"" };
-        day[noteId].note = e.target.value;
-      }
-      setAttendanceDay(attendanceDate.value, day);
-    });
-  }
-
-  if(applyFeedbackSourceBtn){
-    applyFeedbackSourceBtn.addEventListener("click", ()=>{
-      const idx = parseInt(feedbackSourceSelect?.value || "-1", 10);
-      if(idx < 0 || !FEEDBACK_SOURCES[idx]) return;
-      const src = { index: idx, label: FEEDBACK_SOURCES[idx].label, file: FEEDBACK_SOURCES[idx].file };
-      setSelectedFeedbackSource(src);
-      const s = getStudentById(studentId);
-      if(s && s.feedback){
-        s.feedback.sourceLabel = src.label;
-        s.feedback.sourceFile = src.file;
-      }
-      renderStudentFeedback();
-      alert("Feedback source applied.");
-    });
-  }
-
-  if(manageFeedbackSourcesBtn){
-    manageFeedbackSourcesBtn.addEventListener("click", openFeedbackSourcesManager);
-  }
+  bindArchiveHandlers({
+    archiveFeedbackBtn,
+    viewArchiveBtn,
+    getStudentById,
+    getStudentId: () => studentId,
+    getToken: getLecturerToken,
+    modalDom,
+    openModal
+  });
 
   if(attendanceLock){
     attendanceLock.addEventListener("click", (e)=>{
       if(e.target?.id === "attendanceEnterBtn"){
-        openAttendancePrompt();
+        openAttendancePromptMod({ openModal, closeModal, modalDom, loadJSON, saveJSON, LS_ATTENDANCE, LS_ATTENDANCE_CODE, studentId });
       }
     });
   }
-
+  bindAttendanceEvents({
+    attendanceDate,
+    attendanceAllPresentBtn,
+    attendanceClearBtn,
+    attendanceList,
+    STUDENTS,
+    loadJSON,
+    saveJSON,
+    LS_ATTENDANCE,
+    LS_ATTENDANCE_CODE,
+    studentId: () => studentId,
+    getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d),
+    setAttendanceDay: (d, day)=>setAttendanceDayMod(saveJSON, LS_ATTENDANCE, studentId, d, day),
+    renderAttendance: ()=>renderAttendanceMod({ MODE, attendanceDate, attendanceList, STUDENTS, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), getTodayKey: getTodayKey, studentId }),
+    LS_ATTENDANCE_CODE
+  });
   if(scrollTopBtn){
-    const onScroll = ()=>{
-      scrollTopBtn.classList.toggle("hidden", window.scrollY < 500);
-    };
-    window.addEventListener("scroll", onScroll);
-    onScroll();
-    scrollTopBtn.addEventListener("click", ()=>{
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    setupScrollToTop(scrollTopBtn);
   }
 
   if(whatsappBtn){
-    const digits = (WHATSAPP_NUMBER || "").replace(/\D/g, "");
-    if(digits && digits !== "REPLACE_ME"){
-      whatsappBtn.href = `https://wa.me/${digits}`;
-    } else {
-      whatsappBtn.href = "#";
-      whatsappBtn.title = "Set WHATSAPP_NUMBER in app.js";
-    }
+    setupWhatsApp(whatsappBtn, WHATSAPP_NUMBER);
   }
 }
 
@@ -2724,14 +1828,26 @@ if(!currentPackId){
 async function boot(){
   setupErrorHandlers();
   initFromURL();
+  studentId = session.studentId || studentId;
+  cycleId = session.cycleId || cycleId;
+
+  let bootWatchdog = setTimeout(()=>{
+    if(splash && splash.style.display !== "none"){
+      splash.style.display = "none";
+      showError(modalDom, "Startup taking too long", "The app is still loading.", "boot.watchdog", "", studentId);
+    }
+  }, 12000);
   try{
     await loadAllData();
   } catch (err){
-    showError("Data load failed", err?.message || "One or more data files could not be loaded.", "loadAllData", err?.stack);
+    showError(modalDom, "Data load failed", err?.message || "One or more data files could not be loaded.", "loadAllData", err?.stack, studentId);
     if(splash) splash.style.display = "none";
+    clearTimeout(bootWatchdog);
     return;
   }
-  await ensureAccess();
+  await ensureAccess({ dom: accessDom, students: STUDENTS, requestLecturerAccess, setMode });
+  studentId = session.studentId || studentId;
+  cycleId = session.cycleId || cycleId;
 
   if(!getStudentById(studentId)) studentId = STUDENTS[0].id;
   if(!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
@@ -2749,7 +1865,7 @@ async function boot(){
   renderCycle();
   renderTopLabels();
   renderAnalysisList();
-  renderFeedbackSourceSelect();
+  renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId);
   loadRemoteFeedback();
 
   const prefs = getPrefs();
@@ -2770,22 +1886,38 @@ async function boot(){
     setTimeout(()=>{ splash.style.display = "none"; }, 6000);
   }
   try{
-    await runSplash();
+    await runSplash(splashDom);
   } catch (err){
-    showError("Splash error", err?.message || "Splash failed to load.");
+    showError(modalDom, "Splash error", err?.message || "Splash failed to load.", "runSplash", err?.stack, studentId);
     if(splash) splash.style.display = "none";
   }
   const prefs2 = getPrefs();
   if(prefs2.showTutorial !== false){
-    openTutorial();
+    openTutorial(modalDom, getPrefs, setPrefs);
   }
-  updateAttendanceLock();
+  updateAttendanceLockMod({ MODE, attendanceLock, startPracticeBtn, startClosureBtn, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), studentId });
+  clearTimeout(bootWatchdog);
 }
 
 boot().catch(err=>{
   console.error(err);
-  alert("Failed to boot app. Open console for details.");
+  if(splash) splash.style.display = "none";
+  showError(modalDom, "Startup failed", err?.message || "The app failed to boot.", "boot.catch", err?.stack, studentId);
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
