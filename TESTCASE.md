@@ -1,58 +1,24 @@
-# TESTCASE.md
+# TESTCASE
 
-## Purpose
-This file teaches the next developer how to run and extend tests for NSC Wizard v0.2.
+## E2E inventory (`cypress/e2e/app.cy.js`)
+1. `lands on dashboard after access`
+2. `shows practice entry points`
+3. `shows review entry points`
+4. `uses correct form semantics for controls`
+5. `keeps essential accessibility attributes on navigation and dialog`
+6. `applies core design tokens from CSS variables`
 
----
+## UI standards enforced by tests
+- `label[for]` exists for key controls.
+- Every non-hidden `input/select/textarea` has non-empty `name`.
+- File/url/date/range attributes are correct where expected.
+- Skip link and dialog/menu ARIA attributes are present.
+- Core CSS design tokens exist on `:root`.
 
-## Prerequisites
-1. Node.js 18+ installed.
-2. A local static server (VS Code Live Server or `python -m http.server 8080`).
+## Run sequence
+1. `python -m http.server 8080`
+2. `npm run test:e2e`
 
----
-
-## Setup
-1. Install dependencies:
-   - `npm install`
-2. Start a local server in the project root:
-   - `python -m http.server 8080`
-   - OR use VS Code Live Server on `index.html`
-
----
-
-## Run Tests
-- Headless: `npm run test:e2e`
-- Interactive: `npm run test:e2e:open`
-
----
-
-## Test Coverage (Current)
-- Start view loads and shows core UI.
-- Start Practice button opens Practice view and loads a question.
-- Review view opens and shows cycle closure list.
-
----
-
-## Standards for New Tests
-1. Keep tests short and deterministic.
-2. Avoid brittle selectors; prefer IDs (`#startPracticeBtn`).
-3. One behavior per test.
-4. Each test must reset state by visiting `/` first.
-5. Never rely on real network calls.
-
----
-
-## Recommended Next Tests
-1. Lecturer mode unlocks and Save Order appears.
-2. Error map panel shows for lecturer.
-3. Analysis ingest saves and displays entries.
-4. Focus mode hides non-practice panels.
-
----
-
-## Troubleshooting
-- If Cypress cannot connect:
-  - Confirm the server is running on `http://localhost:8080`.
-  - Update `baseUrl` in `cypress.config.js` if using another port.
-- If tests fail due to data:
-  - Ensure JSON packs exist in `data/topics/algebraic_equations/`.
+## If Cypress fails to launch
+- Do not call `cypress run` directly.
+- Use the wrapper command (`npm run test:e2e`) so `ELECTRON_RUN_AS_NODE` is sanitized.

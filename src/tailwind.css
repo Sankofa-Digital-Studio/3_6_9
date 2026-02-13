@@ -139,3 +139,118 @@
 
 
 
+
+.splashPhi{font-size:96px;font-weight:700;color:rgba(245,158,11,.9);text-shadow:0 0 18px rgba(245,158,11,.25)}
+
+/* Modern baseline accessibility + visual rhythm */
+:root{
+  --font-main: "Avenir Next", "Segoe UI Variable", "Segoe UI", "Trebuchet MS", sans-serif;
+  --font-display: "Bahnschrift", "Avenir Next", "Segoe UI", sans-serif;
+  --color-bg-base: #0a0b0d;
+  --color-surface-1: rgba(18, 18, 22, .55);
+  --color-surface-2: rgba(18, 18, 22, .75);
+  --color-surface-3: rgba(6, 6, 8, .45);
+  --color-border-subtle: rgba(212, 160, 23, .22);
+  --color-border-strong: rgba(212, 160, 23, .28);
+  --color-text-main: #f3efe6;
+  --color-text-muted: #c9c4b7;
+  --color-accent: #d4a017;
+  --radius-md: .7rem;
+  --radius-lg: .9rem;
+  --focus-ring: 0 0 0 3px rgba(245, 158, 11, .35);
+  --card-elevated: 0 16px 32px rgba(0,0,0,.36);
+}
+
+.app-shell{
+  font-family: var(--font-main);
+  letter-spacing: .01em;
+}
+
+h1,h2,h3,h4{
+  font-family: var(--font-display);
+}
+
+.panel{
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-1);
+  box-shadow: var(--card-elevated);
+}
+
+.chip{
+  border-color: var(--color-border-strong);
+  background: rgba(15, 15, 17, .45);
+  color: var(--color-text-muted);
+}
+
+.cardStep{
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-lg);
+}
+
+.reBtn,.status,.pill{
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-3);
+  color: var(--color-text-main);
+}
+
+.status{
+  color: var(--color-text-muted);
+}
+
+.zone{
+  border-color: var(--color-border-strong);
+}
+
+.problem{
+  border-color: var(--color-border-subtle);
+}
+
+.skip-link{
+  position: absolute;
+  left: 12px;
+  top: -120px;
+  z-index: 100;
+  padding: .6rem .85rem;
+  border-radius: .6rem;
+  border: 1px solid rgba(245,158,11,.45);
+  background: rgba(9,9,11,.92);
+  color: #fff;
+  font-size: 12px;
+  transition: top .2s ease;
+}
+
+.skip-link:focus{
+  top: 12px;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+summary:focus-visible{
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+input,select,textarea{
+  border-color: rgba(245,158,11,.24);
+}
+
+input::placeholder, textarea::placeholder{
+  color: rgba(243,239,230,.55);
+}
+
+.menuOverlay.open .menuPanel{
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -7,13 +7,17 @@ module.exports = async function handler(req, res) {
 
   const token = (req.headers["x-lecturer-token"] || "").toString();
   const secret = getEnv("LECTURER_JWT_SECRET", getEnv("LECTURER_PASSWORD"));
-  const ok = verifyJwt(token, secret);
+  const lecturer = verifyJwt(token, secret);
+  const claimedStudent = (req.headers["x-student-code"] || "").toString();
 
   const url = new URL(req.url, "http://localhost");
   const studentCode = url.searchParams.get("student_code") || "";
   const limit = Math.min(parseInt(url.searchParams.get("limit") || "50", 10), 200);
 
-  if (!ok && !studentCode) {
+  if (!lecturer && !studentCode) {
+    return json(res, 401, { error: "Unauthorized" });
+  }
+  if (!lecturer && claimedStudent !== studentCode) {
     return json(res, 401, { error: "Unauthorized" });
   }
 

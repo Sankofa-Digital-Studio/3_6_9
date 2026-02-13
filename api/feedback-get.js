@@ -1,18 +1,27 @@
-const { json, supabaseFetch } = require("./_utils");
+const { json, getEnv, verifyJwt, supabaseFetch } = require("./_utils");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
     return json(res, 405, { error: "Method not allowed" });
   }
 
+  const token = (req.headers["x-lecturer-token"] || "").toString();
+  const secret = getEnv("LECTURER_JWT_SECRET", getEnv("LECTURER_PASSWORD"));
+  const lecturer = verifyJwt(token, secret);
+  const claimedStudent = (req.headers["x-student-code"] || "").toString();
+
   const { student_code, cycle_id } = req.query || {};
   if (!student_code) {
     return json(res, 400, { error: "student_code required" });
+  }
+  if (!lecturer && claimedStudent !== student_code) {
+    return json(res, 401, { error: "Unauthorized" });
   }
 
   const params = new URLSearchParams();
   params.set("student_code", `eq.${student_code}`);
   if (cycle_id) params.set("cycle_id", `eq.${cycle_id}`);
+  if (!lecturer) params.set("visible", "eq.true");
   params.set("order", "created_at.desc");
   params.set("limit", "1");
 
