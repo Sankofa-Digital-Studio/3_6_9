@@ -2,8 +2,8 @@
   "name": "nsc-wizard",
   "private": true,
   "scripts": {
-    "test:e2e": "cypress run",
-    "test:e2e:open": "cypress open",
+    "test:e2e": "node scripts/run-cypress.js run",
+    "test:e2e:open": "node scripts/run-cypress.js open",
     "build:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --minify",
     "dev:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --watch",
     "pdf:extract": "node scripts/extract_pdf.js",

@@ -96,6 +96,9 @@ create table if not exists public.attendance_sessions (
   created_at timestamptz default now()
 );
 
+create unique index if not exists attendance_sessions_session_date_idx
+on public.attendance_sessions(session_date);
+
 create table if not exists public.attendance_marks (
   id uuid primary key default uuid_generate_v4(),
   session_date date not null,
