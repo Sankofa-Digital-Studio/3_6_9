@@ -106,6 +106,56 @@ import {
 // This is intentionally local-only for Phase 1 visual build.
 // For real security later, we move lecturer auth to server/API + env var.
 
+// Local static servers (for example `python -m http.server`) do not implement Vercel `/api/*` routes.
+// To keep local UI work quiet, stub `/api/*` calls unless we're likely running `vercel dev`.
+(() => {
+  if (typeof window === "undefined" || typeof window.fetch !== "function") return;
+
+  const loc = window.location;
+  const host = loc?.hostname || "";
+  const port = loc?.port || "";
+  const proto = loc?.protocol || "";
+
+  const isLocalHost = host === "localhost" || host === "127.0.0.1";
+  const apiLikelyAvailable = !isLocalHost || port === "3000" || port === "3001";
+  const isFileProto = proto === "file:";
+
+  if (!isFileProto && apiLikelyAvailable) return;
+
+  const realFetch = window.fetch.bind(window);
+  window.__NSC_API_STUBBED__ = true;
+
+  window.fetch = async (input, init) => {
+    try {
+      const reqUrl =
+        typeof input === "string"
+          ? input
+          : input && typeof input.url === "string"
+            ? input.url
+            : "";
+
+      const isApi =
+        reqUrl.startsWith("/api/") ||
+        (loc?.origin && reqUrl.startsWith(`${loc.origin}/api/`));
+
+      if (!isApi) return realFetch(input, init);
+
+      // Return stable JSON shapes for endpoints the UI expects.
+      let body = { ok: false, stubbed: true, path: reqUrl };
+      if (reqUrl.includes("/api/feedback-sources")) body = { ok: false, sources: [] };
+      if (reqUrl.includes("/api/feedback-get")) body = { ok: false, feedback: null };
+
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    } catch {
+      // If the stub itself fails, fall back to the real fetch.
+      return realFetch(input, init);
+    }
+  };
+})();
+
 // ---------- Global state ----------
 let STUDENTS = [];
 let TOPICS = [];
@@ -283,6 +333,27 @@ const pdfImportClearBtn = $("pdfImportClearBtn");
 const pdfImportList = $("pdfImportList");
 const assessmentList = $("assessmentList");
 
+// Review (lecturer-only) feedback workflow panel
+const feedbackWorkflowPanel = $("feedbackWorkflowPanel");
+const fbWfStateLabel = $("fbWfStateLabel");
+const fbWfTargetLabel = $("fbWfTargetLabel");
+const fbWfSaveDraftBtn = $("fbWfSaveDraftBtn");
+const fbWfSaveReviewBtn = $("fbWfSaveReviewBtn");
+const fbWfPublishBtn = $("fbWfPublishBtn");
+const fbWfLoadCloudBtn = $("fbWfLoadCloudBtn");
+const fbWfLoadDraftBtn = $("fbWfLoadDraftBtn");
+const fbWfPreviewBtn = $("fbWfPreviewBtn");
+const fbWfClearBtn = $("fbWfClearBtn");
+const fbWfTitle = $("fbWfTitle");
+const fbWfIntro = $("fbWfIntro");
+const fbWfSourceLabel = $("fbWfSourceLabel");
+const fbWfSourceFile = $("fbWfSourceFile");
+const fbWfDidRight = $("fbWfDidRight");
+const fbWfHesitated = $("fbWfHesitated");
+const fbWfWhy = $("fbWfWhy");
+const fbWfPreview = $("fbWfPreview");
+const fbWfStatus = $("fbWfStatus");
+
 // --------- Storage keys ----------
 // use LS_BASE from storage module (requires studentId)
 
@@ -297,6 +368,256 @@ function getStudentToken() {
 }
 function setStudentToken(token) {
   localStorage.setItem(LS_STUDENT_TOKEN(), token);
+}
+
+// --------- Lecturer: Draft -> Review -> Publish (Feedback) ----------
+const LS_FEEDBACK_DRAFT = (sid, cid) =>
+  `${LS_BASE(sid)}__feedback_draft__${cid || "no_cycle"}`;
+
+function fbWfTargetText() {
+  const c = getCycleById(cycleId);
+  const student = getStudentById(studentId);
+  const sName = student?.studentName || studentId || "--";
+  const cName = c?.name || cycleId || "--";
+  return `${sName} / ${cName}`;
+}
+
+function fbWfSetState(state) {
+  if (!fbWfStateLabel) return;
+  fbWfStateLabel.textContent = state || "DRAFT";
+}
+
+function fbWfSetStatus(msg, ok) {
+  if (!fbWfStatus) return;
+  fbWfStatus.textContent = msg || "";
+  fbWfStatus.className = `text-xs mt-2 ${ok ? "text-emerald-300" : "text-amber-200"}`;
+}
+
+function fbWfReadForm() {
+  return {
+    title: (fbWfTitle?.value || "").trim(),
+    intro: (fbWfIntro?.value || "").trim(),
+    did_right_html: (fbWfDidRight?.value || "").trim(),
+    hesitated_html: (fbWfHesitated?.value || "").trim(),
+    why_html: (fbWfWhy?.value || "").trim(),
+    source_label: (fbWfSourceLabel?.value || "").trim(),
+    source_file: (fbWfSourceFile?.value || "").trim(),
+  };
+}
+
+function fbWfWriteForm(data = {}) {
+  if (fbWfTitle) fbWfTitle.value = data.title || "";
+  if (fbWfIntro) fbWfIntro.value = data.intro || "";
+  if (fbWfDidRight) fbWfDidRight.value = data.did_right_html || "";
+  if (fbWfHesitated) fbWfHesitated.value = data.hesitated_html || "";
+  if (fbWfWhy) fbWfWhy.value = data.why_html || "";
+  if (fbWfSourceLabel) fbWfSourceLabel.value = data.source_label || "";
+  if (fbWfSourceFile) fbWfSourceFile.value = data.source_file || "";
+  fbWfRenderPreview();
+}
+
+function fbWfRenderPreview() {
+  if (!fbWfPreview) return;
+  const d = fbWfReadForm();
+  const title = d.title || "--";
+  const intro = d.intro || "";
+  const did = d.did_right_html || "<strong>What you did right</strong><br>--";
+  const hes = d.hesitated_html || "<strong>Where you hesitated</strong><br>--";
+  const why = d.why_html || "<strong>Wizard path</strong><br>--";
+  const src = d.source_label || "--";
+  const file = d.source_file || "--";
+  fbWfPreview.innerHTML = `
+    <div class="text-xs text-amber-100/60">Preview (student will see this)</div>
+    <div class="text-sm font-semibold mt-2">${title}</div>
+    <div class="text-xs text-amber-100/70 mt-1">${intro}</div>
+    <div class="text-xs text-amber-100/60 mt-2">Source: ${src} | File: ${file}</div>
+    <div class="panel rounded-xl p-3 mt-3 ghost">${did}</div>
+    <div class="panel rounded-xl p-3 mt-3 ghost">${hes}</div>
+    <div class="panel rounded-xl p-3 mt-3 ghost">${why}</div>
+  `;
+}
+
+async function fbWfSaveToCloud(visible) {
+  const token = getLecturerToken();
+  if (!token) {
+    fbWfSetStatus("Lecturer token missing. Sign in (Lecturer) first.", false);
+    return null;
+  }
+  const d = fbWfReadForm();
+  if (!studentId) {
+    fbWfSetStatus("No student selected.", false);
+    return null;
+  }
+  fbWfSetStatus("Saving to cloud...", true);
+  try {
+    const resp = await fetch("/api/feedback-save", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-lecturer-token": token,
+      },
+      body: JSON.stringify({
+        student_code: studentId,
+        cycle_id: cycleId || null,
+        title: d.title || null,
+        intro: d.intro || null,
+        did_right_html: d.did_right_html || null,
+        hesitated_html: d.hesitated_html || null,
+        why_html: d.why_html || null,
+        source_label: d.source_label || null,
+        source_file: d.source_file || null,
+        visible: !!visible,
+      }),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data?.ok) {
+      throw new Error(data?.error || data?.detail || `HTTP ${resp.status}`);
+    }
+    fbWfSetStatus(visible ? "Published." : "Saved for review (hidden from students).", true);
+    return data.feedback || null;
+  } catch (err) {
+    fbWfSetStatus(`Cloud save failed: ${err?.message || "unknown error"}`, false);
+    return null;
+  }
+}
+
+async function fbWfLoadFromCloud() {
+  const token = getLecturerToken();
+  if (!token) {
+    fbWfSetStatus("Lecturer token missing. Sign in (Lecturer) first.", false);
+    return;
+  }
+  if (!studentId) {
+    fbWfSetStatus("No student selected.", false);
+    return;
+  }
+  fbWfSetStatus("Loading from cloud...", true);
+  try {
+    const qs = new URLSearchParams({
+      student_code: studentId,
+      cycle_id: cycleId || "",
+    });
+    const resp = await fetch(`/api/feedback-get?${qs.toString()}`, {
+      headers: { "x-lecturer-token": token },
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data?.error || data?.detail || `HTTP ${resp.status}`);
+    const f = data?.feedback || null;
+    if (!f) {
+      fbWfSetStatus("No feedback found in cloud for this student/cycle.", false);
+      return;
+    }
+    fbWfWriteForm({
+      title: f.title || "",
+      intro: f.intro || "",
+      did_right_html: f.did_right_html || "",
+      hesitated_html: f.hesitated_html || "",
+      why_html: f.why_html || "",
+      source_label: f.source_label || "",
+      source_file: f.source_file || "",
+    });
+    fbWfSetStatus(f.visible ? "Loaded (published)." : "Loaded (not published).", true);
+  } catch (err) {
+    fbWfSetStatus(`Cloud load failed: ${err?.message || "unknown error"}`, false);
+  }
+}
+
+function fbWfSaveDraft() {
+  if (!studentId) {
+    fbWfSetStatus("No student selected.", false);
+    return;
+  }
+  const d = fbWfReadForm();
+  saveJSON(LS_FEEDBACK_DRAFT(studentId, cycleId), {
+    ...d,
+    _meta: { ts: new Date().toISOString(), studentId, cycleId: cycleId || null },
+  });
+  fbWfSetState("DRAFT");
+  fbWfSetStatus("Draft saved locally.", true);
+}
+
+function fbWfLoadDraft() {
+  if (!studentId) {
+    fbWfSetStatus("No student selected.", false);
+    return;
+  }
+  const d = loadJSON(LS_FEEDBACK_DRAFT(studentId, cycleId), null);
+  if (!d) {
+    fbWfSetStatus("No local draft found for this student/cycle.", false);
+    return;
+  }
+  fbWfWriteForm(d);
+  fbWfSetState("DRAFT");
+  fbWfSetStatus("Draft loaded.", true);
+}
+
+function fbWfClear() {
+  fbWfWriteForm({
+    title: "",
+    intro: "",
+    did_right_html: "",
+    hesitated_html: "",
+    why_html: "",
+    source_label: "",
+    source_file: "",
+  });
+  fbWfSetState("DRAFT");
+  fbWfSetStatus("Cleared.", true);
+}
+
+function fbWfPreviewOnDashboard() {
+  const s = getStudentById(studentId);
+  if (!s) {
+    fbWfSetStatus("No student selected.", false);
+    return;
+  }
+  const d = fbWfReadForm();
+  s.feedback = {
+    ...(s.feedback || {}),
+    title: d.title || s.feedback?.title,
+    intro: d.intro || s.feedback?.intro,
+    didRightHtml: d.did_right_html || s.feedback?.didRightHtml,
+    hesitatedHtml: d.hesitated_html || s.feedback?.hesitatedHtml,
+    whyHtml: d.why_html || s.feedback?.whyHtml,
+    sourceLabel: d.source_label || s.feedback?.sourceLabel,
+    sourceFile: d.source_file || s.feedback?.sourceFile,
+  };
+  renderStudentFeedback();
+  setView("dashboard");
+  fbWfSetStatus("Preview applied to dashboard (local).", true);
+}
+
+function updateFeedbackWorkflowTarget() {
+  if (fbWfTargetLabel) fbWfTargetLabel.textContent = fbWfTargetText();
+  if (feedbackWorkflowPanel) fbWfRenderPreview();
+}
+
+function bindFeedbackWorkflowPanel() {
+  if (!feedbackWorkflowPanel) return;
+
+  updateFeedbackWorkflowTarget();
+  fbWfSetState("DRAFT");
+
+  // Live preview updates
+  [fbWfTitle, fbWfIntro, fbWfDidRight, fbWfHesitated, fbWfWhy, fbWfSourceLabel, fbWfSourceFile].forEach((el) => {
+    if (!el) return;
+    el.addEventListener("input", () => fbWfRenderPreview());
+  });
+
+  fbWfSaveDraftBtn?.addEventListener("click", fbWfSaveDraft);
+  fbWfLoadDraftBtn?.addEventListener("click", fbWfLoadDraft);
+  fbWfClearBtn?.addEventListener("click", fbWfClear);
+  fbWfLoadCloudBtn?.addEventListener("click", fbWfLoadFromCloud);
+
+  fbWfSaveReviewBtn?.addEventListener("click", async () => {
+    fbWfSetState("REVIEW");
+    await fbWfSaveToCloud(false);
+  });
+  fbWfPublishBtn?.addEventListener("click", async () => {
+    fbWfSetState("PUBLISH");
+    await fbWfSaveToCloud(true);
+  });
+  fbWfPreviewBtn?.addEventListener("click", fbWfPreviewOnDashboard);
 }
 
 // --------- Theme ----------
@@ -545,6 +866,7 @@ function setMode(mode) {
         ),
       getLecturerToken,
     );
+  updateFeedbackWorkflowTarget();
 }
 
 function requestLecturerAccess() {
@@ -2167,6 +2489,7 @@ if (menuThemeBtn)
       studentId,
     );
     loadRemoteFeedback();
+    updateFeedbackWorkflowTarget();
     renderImportList();
     renderAssessmentBank();
     if (currentPackId) openPack(currentPackId);
@@ -2177,6 +2500,7 @@ if (menuThemeBtn)
     renderTree();
     renderCycle();
     renderTopLabels();
+    updateFeedbackWorkflowTarget();
   });
 
   if (createCycleBtn) {
@@ -2266,6 +2590,8 @@ if (menuThemeBtn)
     modalDom,
     openModal,
   });
+
+  bindFeedbackWorkflowPanel();
 
   if (attendanceLock) {
     attendanceLock.addEventListener("click", (e) => {
