@@ -1,36 +1,35 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>NSC Maths Wizard v0.2</title>
+  <meta name="description" content="NSC Math Wizard: focused algebra practice with guided review, cycle planning, and lecturer workflows." />
+  <title>NSC Maths Wizard v0.7</title>
   <link rel="stylesheet" href="./assets/tailwind.css" />
 </head>
 
-<body class="mode-student focus-off">
+<body class="mode-student focus-off bg-honeycomb app-shell">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
   <div id="splash" aria-label="Loading">
-    <div class="splashWrap">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="sankofaMark" aria-hidden="true"></div>
-          <div>
-            <h2 class="text-base font-semibold">Sankofa Maths Wizard</h2>
-            <p class="text-sm text-amber-100/70" id="splashLine">Preparing calm, correct steps...</p>
-          </div>
-        </div>
-        <div class="chip px-3 py-1 rounded-full text-xs">Loading: <b id="splashSeconds">3s</b></div>
+    <div class="splashCore">
+      <div class="splashLogo">
+        <div class="splashGlow" aria-hidden="true"></div>
+        <svg class="splashHex" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 6 L90 28 L90 72 L50 94 L10 72 L10 28 Z" fill="none" stroke="currentColor" stroke-width="4" />
+        </svg>
+        <!-- bee icon removed -->
+        <div class="splashPhi" aria-hidden="true">&phi;</div>
       </div>
-      <div class="mt-3 border border-dashed border-amber-200/30 rounded-2xl p-3 bg-black/30">
-        <div class="flex flex-wrap gap-2 text-xs mono text-amber-100/80">
-          <span>Domain</span><span>�</span><span>Rule</span><span>�</span><span>Solve</span><span>�</span><span>Check</span>
-        </div>
-      </div>
-      <div class="bar"><div class="barFill"></div></div>
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-100/70">
-        <div><b>Sankofa:</b> go back, fix the method, move forward stronger.</div>
-        <div class="spinner" aria-hidden="true"></div>
+
+      <div class="splashText">
+        <p class="splashBrand">NSC Maths Wizard</p>
+        <p class="splashTag">Calm steps. Exam-ready.</p>
+        <div class="splashMessage" id="splashMessage">Preparing your method...</div>
+        <div class="splashBar"><div class="splashBarFill" id="splashBarFill"></div></div>
+        <div class="splashHint">Loading: <b id="splashSeconds">3s</b></div>
       </div>
     </div>
+    <span class="sr-only">The application is preparing your experience.</span>
   </div>
 
   <header class="sticky top-0 z-30 backdrop-blur-md bg-black/60 border-b border-amber-200/20">
@@ -39,11 +38,11 @@
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-800 shadow"></div>
         <div>
           <h1 class="text-sm font-semibold">NSC Math Wizard</h1>
-          <div class="text-xs text-amber-100/70">v0.3 calm steps 🎲 exam-ready</div>
+          <div class="text-xs text-amber-100/70">v0.7 calm steps / exam-ready</div>
         </div>
       </div>
 
-      <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="menuBtn" type="button" aria-label="Open menu">
+      <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="menuBtn" type="button" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false">
         <span class="sr-only">Menu</span>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -51,18 +50,20 @@
 
     <div class="max-w-5xl mx-auto px-4 pb-4">
       <div class="quoteBox p-3 flex items-center justify-between gap-3" id="quoteBox">
-        <div class="text-xs text-amber-100/70">"There is only one thing that I dread: not to be worthy of my sufferings." - Fyodor Dostoevsky</div>
-        <button class="px-2 py-2 rounded-full border border-amber-200/30 text-xs" id="quoteInfoBtn" type="button" aria-label="Teacher's desk">❕</button>
+        <div class="text-xs text-amber-100/70">"There is only one thing that I dread: not to be worthy of my sufferings." - Fyodor Dostoevsky
+           <button class="px-2 py-2 rounded-full border border-amber-200/30 text-xs mathClose" id="quoteInfoBtn" type="button" aria-label="Teacher's desk"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+       
       </div>
     </div>
   </header>
 
   <div id="menuOverlay" class="menuOverlay hidden" aria-hidden="true">
     <div class="menuScrim" id="menuScrim"></div>
-    <aside class="menuPanel" role="dialog" aria-modal="true">
+    <aside class="menuPanel" role="dialog" aria-modal="true" aria-label="Primary navigation menu">
       <div class="menuHeader">
         <div class="text-sm font-semibold">Menu</div>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mathClose" id="menuCloseBtn" type="button">
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mathClose" id="menuCloseBtn" type="button" aria-label="Close menu">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 3h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
       <div class="menuList">
@@ -89,17 +90,17 @@
     <span id="streakLabel"></span>
   </div>
 
-  <main class="max-w-5xl mx-auto px-4 py-5">
+  <main id="mainContent" tabindex="-1" class="max-w-5xl mx-auto px-4 py-5">
     <section class="panel slim rounded-xl p-4">
       <div class="grid md:grid-cols-2 gap-3">
         <div class="panel rounded-xl p-3 ghost">
-          <label class="text-xs text-amber-100/70">Student</label>
-          <select title="select_student" id="studentSelect" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
-          <div class="text-xs text-amber-100/60 mt-2">Tip: use URL like <span class="mono">>student=rorisang</span></div>
+          <label class="text-xs text-amber-100/70" for="studentSelect">Student</label>
+          <select title="select_student" id="studentSelect" name="student" aria-label="Student selector" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
+          <div class="text-xs text-amber-100/60 mt-2">Tip: use URL like <span class="mono">?student=rorisang</span></div>
         </div>
         <div class="panel rounded-xl p-3">
-          <label class="text-xs text-amber-100/70">Cycle</label>
-          <select title="select_title" id="cycleSelect" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
+          <label class="text-xs text-amber-100/70" for="cycleSelect">Cycle</label>
+          <select title="select_title" id="cycleSelect" name="cycle" aria-label="Cycle selector" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></select>
                   </div>
       </div>
 
@@ -125,10 +126,11 @@
           <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="viewArchiveBtn" type="button">View archive</button>
         </div>
         <div class="panel rounded-xl p-3 mt-3 ghost" id="feedbackSourcePanel">
-          <div class="text-xs text-amber-100/60">Feedback source</div>
+          <label class="text-xs text-amber-100/60" for="feedbackSourceSelect">Feedback source</label>
           <div class="flex flex-wrap gap-2 mt-2">
-            <select title="sel_feedback_source" id="feedbackSourceSelect" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2"></select>
+            <select title="sel_feedback_source" id="feedbackSourceSelect" name="feedback_source" aria-label="Feedback source selector" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2"></select>
             <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="applyFeedbackSourceBtn" type="button">Apply</button>
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="manageFeedbackSourcesBtn" type="button">Manage sources</button>
           </div>
         </div>
 
@@ -167,7 +169,8 @@
       <section class="panel rounded-2xl p-4 mt-4" id="lessonBankPanel">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs uppercase tracking-widest text-amber-200">Knowledge bank</h3>
-          <select title="filter_lesson" id="lessonFilter" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2"></select>
+          <label class="sr-only" for="lessonFilter">Knowledge bank topic filter</label>
+          <select title="filter_lesson" id="lessonFilter" name="lesson_filter" aria-label="Knowledge bank topic filter" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2"></select>
         </div>
         <div class="text-xs text-amber-100/60 mt-2">Deep lessons to build foundation: Number patterns, sequences & series, finance, functions, probability.</div>
         <div class="grid gap-2 mt-3" id="lessonList"></div>
@@ -196,13 +199,13 @@
 
         <div class="grid md:grid-cols-2 gap-3 mt-3">
           <div class="panel rounded-xl p-3">
-            <label class="text-xs text-amber-100/60">Confidence BEFORE (0-10)</label>
-            <input title="confidence_bfre" id="confBefore" type="range" min="0" max="10" step="1" />
+            <label class="text-xs text-amber-100/60" for="confBefore">Confidence BEFORE (0-10)</label>
+            <input title="confidence_bfre" id="confBefore" name="confidence_before" type="range" min="0" max="10" step="1" aria-label="Confidence before solving" />
             <div class="text-xs text-amber-100/60 mt-1">Selected: <span id="confBeforeVal">--</span>/10</div>
           </div>
           <div class="panel rounded-xl p-3">
-            <label class="text-xs text-amber-100/60">Confidence AFTER (0-10)</label>
-            <input title="confident_after" id="confAfter" type="range" min="0" max="10" step="1" />
+            <label class="text-xs text-amber-100/60" for="confAfter">Confidence AFTER (0-10)</label>
+            <input title="confident_after" id="confAfter" name="confidence_after" type="range" min="0" max="10" step="1" aria-label="Confidence after solving" />
             <div class="text-xs text-amber-100/60 mt-1">Selected: <span id="confAfterVal">--</span>/10</div>
           </div>
         </div>
@@ -247,7 +250,7 @@
       <section class="panel rounded-2xl p-4 mt-4" id="errorMapPanel">
         <div class="flex items-center justify-between gap-3">
           <h3 class="text-xs uppercase tracking-widest text-amber-200">Error map (pattern fix)</h3>
-          <label class="text-xs text-amber-100/60"><input type="checkbox" id="errorMapShare" class="mr-1"> Share with student</label>
+          <label class="text-xs text-amber-100/60" for="errorMapShare"><input type="checkbox" id="errorMapShare" name="error_map_share" class="mr-1"> Share with student</label>
         </div>
         <div class="text-sm text-amber-100/70 mt-2" id="errorMapBody">No error selected yet.</div>
         <div class="grid gap-2 mt-2" id="errorMapSteps"></div>
@@ -258,22 +261,22 @@
         <summary class="text-xs uppercase tracking-widest text-amber-200">CBT micro-prompts (after errors)</summary>
         <div class="grid md:grid-cols-2 gap-3 mt-3">
           <div>
-            <label class="text-xs text-amber-100/60">1) Thought</label>
-            <textarea id="cbtThought" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+            <label class="text-xs text-amber-100/60" for="cbtThought">1) Thought</label>
+            <textarea id="cbtThought" name="cbt_thought" aria-label="CBT thought" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
           </div>
           <div>
-            <label class="text-xs text-amber-100/60">2) Evidence for/against</label>
-            <textarea id="cbtEvidence" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+            <label class="text-xs text-amber-100/60" for="cbtEvidence">2) Evidence for/against</label>
+            <textarea id="cbtEvidence" name="cbt_evidence" aria-label="CBT evidence for or against the thought" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
           </div>
         </div>
         <div class="grid md:grid-cols-2 gap-3 mt-3">
           <div>
-            <label class="text-xs text-amber-100/60">3) Reframe</label>
-            <textarea id="cbtReframe" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+            <label class="text-xs text-amber-100/60" for="cbtReframe">3) Reframe</label>
+            <textarea id="cbtReframe" name="cbt_reframe" aria-label="CBT reframe" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
           </div>
           <div>
-            <label class="text-xs text-amber-100/60">4) Next action</label>
-            <textarea id="cbtNext" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+            <label class="text-xs text-amber-100/60" for="cbtNext">4) Next action</label>
+            <textarea id="cbtNext" name="cbt_next_action" aria-label="CBT next action" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
           </div>
         </div>
         <div class="flex flex-wrap gap-2 mt-3">
@@ -306,14 +309,14 @@
         <div class="text-xs text-amber-100/60 mt-2">Paste JSON, upload a JSON file, or link to a JSON endpoint.</div>
         <div class="grid md:grid-cols-2 gap-3 mt-3">
           <div>
-            <label class="text-xs text-amber-100/60">Paste analysis JSON</label>
-            <textarea title="analyze_json" id="analysisText" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+            <label class="text-xs text-amber-100/60" for="analysisText">Paste analysis JSON</label>
+            <textarea title="analyze_json" id="analysisText" name="analysis_json" aria-label="Analysis JSON payload" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
           </div>
           <div>
-            <label class="text-xs text-amber-100/60">Upload JSON file</label>
-            <input title="json_upload" id="analysisFile" type="file" accept="application/json" class="w-full mt-1 text-xs" />
-            <label class="text-xs text-amber-100/60 mt-3 block">Link to JSON</label>
-            <input id="analysisLink" type="url" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="https://..." />
+            <label class="text-xs text-amber-100/60" for="analysisFile">Upload JSON file</label>
+            <input title="json_upload" id="analysisFile" name="analysis_file" type="file" accept="application/json" aria-label="Analysis JSON file upload" class="w-full mt-1 text-xs" />
+            <label class="text-xs text-amber-100/60 mt-3 block" for="analysisLink">Link to JSON</label>
+            <input id="analysisLink" name="analysis_link" type="url" autocomplete="url" aria-label="Analysis JSON URL" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="https://..." />
           </div>
         </div>
         <div class="flex flex-wrap gap-2 mt-3">
@@ -329,28 +332,28 @@
         <div class="text-xs text-amber-100/60 mt-2">Attach a PDF, paste extracted text, then save to the local bank. No uploads.</div>
         <div class="grid md:grid-cols-2 gap-3 mt-3">
           <div>
-            <label class="text-xs text-amber-100/60">PDF file</label>
-            <input title="pdf_file" id="pdfFile" type="file" accept="application/pdf" class="w-full mt-1 text-xs" />
-            <label class="text-xs text-amber-100/60 mt-3 block">Source label</label>
-            <input id="pdfSource" type="text" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. May-June 2025 P1" />
-            <label class="text-xs text-amber-100/60 mt-3 block">Page range</label>
-            <input id="pdfPages" type="text" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. 12-15" />
+            <label class="text-xs text-amber-100/60" for="pdfFile">PDF file</label>
+            <input title="pdf_file" id="pdfFile" name="pdf_file" type="file" accept="application/pdf" aria-label="PDF file upload" class="w-full mt-1 text-xs" />
+            <label class="text-xs text-amber-100/60 mt-3 block" for="pdfSource">Source label</label>
+            <input id="pdfSource" name="pdf_source" type="text" autocomplete="off" aria-label="PDF source label" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. May-June 2025 P1" />
+            <label class="text-xs text-amber-100/60 mt-3 block" for="pdfPages">Page range</label>
+            <input id="pdfPages" name="pdf_pages" type="text" inputmode="numeric" autocomplete="off" aria-label="PDF page range" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. 12-15" />
           </div>
           <div>
-            <label class="text-xs text-amber-100/60">Type</label>
-            <select title="pdf_type" id="pdfType" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2">
+            <label class="text-xs text-amber-100/60" for="pdfType">Type</label>
+            <select title="pdf_type" id="pdfType" name="pdf_type" aria-label="Import type" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2">
               <option value="lesson">Lesson</option>
               <option value="assessment">Assessment</option>
             </select>
-            <label class="text-xs text-amber-100/60 mt-3 block">Title</label>
-            <input id="pdfTitle" type="text" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. Sequences Q2" />
-            <label class="text-xs text-amber-100/60 mt-3 block">Topic</label>
-            <input id="pdfTopic" type="text" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. Sequences & Series" />
+            <label class="text-xs text-amber-100/60 mt-3 block" for="pdfTitle">Title</label>
+            <input id="pdfTitle" name="pdf_title" type="text" autocomplete="off" aria-label="PDF title" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. Sequences Q2" />
+            <label class="text-xs text-amber-100/60 mt-3 block" for="pdfTopic">Topic</label>
+            <input id="pdfTopic" name="pdf_topic" type="text" autocomplete="off" aria-label="PDF topic" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. Sequences and Series" />
           </div>
         </div>
         <div class="mt-3">
-          <label class="text-xs text-amber-100/60">Paste extracted text (from PDF)</label>
-          <textarea title="pdf_extraction" id="pdfExtract" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" rows="6"></textarea>
+          <label class="text-xs text-amber-100/60" for="pdfExtract">Paste extracted text (from PDF)</label>
+          <textarea title="pdf_extraction" id="pdfExtract" name="pdf_extract" aria-label="Extracted text from PDF" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" rows="6"></textarea>
         </div>
         <div class="flex flex-wrap gap-2 mt-3">
           <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="pdfImportSaveBtn" type="button">Save import</button>
@@ -383,17 +386,17 @@
           <div class="panel rounded-xl p-3">
             <div class="text-xs text-amber-100/60">Tone anchors</div>
             <div class="text-sm mt-2">
-              >Method over speed.><br>
-              >We fix steps, not people.><br>
-              >One rule at a time.><br>
-              >Check the last mile.>
+              Method over speed.<br>
+              We fix steps, not people.<br>
+              One rule at a time.<br>
+              Check the last mile.
             </div>
           </div>
         </div>
         <div class="panel rounded-xl p-3 mt-3">
           <div class="text-xs text-amber-100/60">Marking checklist</div>
           <div class="text-sm mt-2">
-            Domain/restrictions stated> > Rule used correctly> > Substitution returned> > Final answer checked>
+            Domain/restrictions stated -> rule used correctly -> substitution returned -> final answer checked.
           </div>
         </div>
       </section>
@@ -401,7 +404,7 @@
       <section class="panel rounded-2xl p-4 mt-4 ghost" id="attendancePanel">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs uppercase tracking-widest text-amber-200">Class register</h3>
-          <input title="student_attendance" id="attendanceDate" type="date" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" />
+          <input title="student_attendance" id="attendanceDate" name="attendance_date" type="date" aria-label="Attendance date" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" />
         </div>
         <div class="flex flex-wrap gap-2 mt-3">
           <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceAllPresentBtn" type="button">All present</button>
@@ -415,7 +418,7 @@
       <div class="panel rounded-2xl p-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 class="text-base font-semibold">Organogram � Algebra is the spine</h3>
+            <h3 class="text-base font-semibold">Organogram - Algebra is the spine</h3>
             <div class="text-xs text-amber-100/70">Tap a node to open its pack. Badges show readiness.</div>
           </div>
           <div class="flex flex-wrap gap-2 text-xs text-amber-100/60">
@@ -431,28 +434,46 @@
     <section class="view hidden mt-4" id="cycle">
       <div class="panel rounded-2xl p-4">
         <div>
-          <h3 class="text-base font-semibold">Cycle � Playlist route</h3>
+          <h3 class="text-base font-semibold">Cycle - Playlist route</h3>
           <div class="text-xs text-amber-100/70">Packs -> patterns -> next cycle.</div>
         </div>
         <div class="grid md:grid-cols-2 gap-3 mt-3" id="cycleGrid"></div>
       </div>
     </section>
 
-    <footer class="text-xs text-amber-100/60 mt-6 border-t border-amber-200/10 pt-3">Local build v0.2 � Sankofa vibe � No backend � Offline-ready</footer>
+    <footer class="text-xs text-amber-100/60 mt-6 border-t border-amber-200/10 pt-3">Local build v0.7 | Sankofa vibe | No backend | Offline-ready</footer>
   </main>
+
+  <button id="scrollTopBtn" class="fixed bottom-6 left-6 z-40 bg-white/10 hover:bg-amber-500 text-white hover:text-black p-3 rounded-full shadow-lg backdrop-blur-md border border-white/20 transition-all duration-300 hidden" type="button" aria-label="Scroll to top">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l6 6M12 5L6 11M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-3 md:p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center group" aria-label="WhatsApp">
+    <svg class="w-6 h-6 md:w-7 md:h-7" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M20.5 3.5A11 11 0 0 0 3.8 17.7L3 21l3.4-.9A11 11 0 1 0 20.5 3.5zm-8.4 16a9 9 0 0 1-4.6-1.3l-.3-.2-2 .5.5-2-.2-.3a9 9 0 1 1 6.6 3.3zm5.2-6.6c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4-.1-.1-.7-1.6-.9-2.2-.2-.6-.4-.5-.7-.5h-.6c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.1 1.6 2.4 4 3.4 2.4 1 2.4.7 2.8.7.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.2-1 0-.1-.3-.2-.6-.3z"/>
+    </svg>
+    <span class="hidden md:block absolute right-full mr-4 bg-white text-black px-3 py-1 rounded text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">Chat on WhatsApp</span>
+  </a>
 
     <div id="modalOverlay" class="modalOverlay hidden" aria-hidden="true">
     <div class="modalScrim"></div>
-    <div class="modalPanel" role="dialog" aria-modal="true">
+    <div class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modalHeader">
         <div class="text-sm font-semibold" id="modalTitle">Modal</div>
-        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mathClose" id="modalCloseBtn" type="button">
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mathClose" id="modalCloseBtn" type="button" aria-label="Close dialog">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
       <div class="modalBody" id="modalBody"></div>
     </div>
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
