@@ -46,6 +46,17 @@ describe("NSC Wizard v0.7.3", () => {
       win.document.body.classList.remove("modal-open");
     });
     cy.get("#dashboard", { timeout: 15000 }).should("exist");
+
+    // Catch async boot errors that might fire after initial DOM appears.
+    cy.wait(600);
+    cy.window().then((win) => {
+      const err = win.__NSC_LAST_ERROR__;
+      if (err) {
+        throw new Error(`App threw during boot: ${err.kind}: ${err.msg}\n${err.stack || ""}`);
+      }
+    });
+
+    // Boot should proceed without an exception; no need to depend on a global ready flag.
   });
 
   it("lands on dashboard after access", () => {
@@ -64,6 +75,79 @@ describe("NSC Wizard v0.7.3", () => {
     cy.get("#navReviewBtn").should("exist");
     cy.get("#review").should("exist");
     cy.get("#cycleClosureBox").should("exist");
+  });
+
+  it("segments review into lanes on mobile (no feature removal)", () => {
+    cy.viewport(390, 844);
+
+    cy.window().then((win) => {
+      win.document.getElementById("navReviewBtn")?.click();
+    });
+    // Ensure the view state toggled to review (visibility can vary during transitions).
+    cy.get("#review").should("not.have.class", "hidden");
+    cy.get("#reviewSegBar").should("be.visible");
+
+    // Default segment: readiness.
+    cy.get("[data-review-seg-view='readiness']").should("be.visible");
+    cy.get("[data-review-seg-view='closure']").should("not.be.visible");
+    cy.get("[data-review-seg-view='analysis']").should("not.be.visible");
+
+    cy.contains("#reviewSegBar button", "Closure").click();
+    cy.get("[data-review-seg-view='closure']").should("be.visible");
+    cy.get("#cycleClosureBox").should("be.visible");
+
+    cy.contains("#reviewSegBar button", "Analysis").click();
+    cy.get("[data-review-seg-view='analysis']").should("be.visible");
+    cy.get("#analysisIngest").should("be.visible");
+  });
+
+  it("hides lecturer/import segments in student mode", () => {
+    cy.window().then((win) => {
+      win.document.getElementById("navReviewBtn")?.click();
+    });
+    cy.get("#review").should("not.have.class", "hidden");
+
+    // Buttons exist in DOM but are hidden via CSS in student mode.
+    cy.contains("#reviewSegBar button", "Lecturer").should("not.be.visible");
+    cy.contains("#reviewSegBar button", "Imports").should("not.be.visible");
+  });
+
+  it("persists lecturer feedback draft workflow state locally (timeline updates)", () => {
+    // Simulate lecturer UI without server auth (Cypress runs against static server).
+    cy.window().then((win) => {
+      win.document.body.classList.remove("mode-student");
+    });
+
+    cy.window().then((win) => {
+      win.document.getElementById("navReviewBtn")?.click();
+    });
+    cy.get("#review").should("not.have.class", "hidden");
+    cy.contains("#reviewSegBar button", "Lecturer").click();
+
+    cy.get("#feedbackWorkflowPanel").should("be.visible");
+    cy.get("#fbWfDraftTs").should("have.text", "--");
+
+    cy.get("#fbWfTitle").clear().type("Cycle feedback draft");
+    cy.get("#fbWfIntro").clear().type("Calm steps. One rule at a time.");
+    cy.get("#fbWfSaveDraftBtn").click();
+
+    cy.get("#fbWfDraftTs").should(($el) => {
+      expect($el.text().trim()).not.to.equal("--");
+    });
+
+    cy.reload();
+    cy.window().then((win) => {
+      win.document.body.classList.remove("mode-student");
+    });
+
+    cy.window().then((win) => {
+      win.document.getElementById("navReviewBtn")?.click();
+    });
+    cy.get("#review").should("not.have.class", "hidden");
+    cy.contains("#reviewSegBar button", "Lecturer").click();
+    cy.get("#fbWfDraftTs").should(($el) => {
+      expect($el.text().trim()).not.to.equal("--");
+    });
   });
 
   it("uses correct form semantics for controls", () => {

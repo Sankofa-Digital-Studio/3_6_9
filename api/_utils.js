@@ -4,6 +4,26 @@ function getEnv(name, fallback = "") {
   return process.env[name] || fallback;
 }
 
+function getSupabaseUrl() {
+  // Allow common variants so deployments don't break on naming differences.
+  return (
+    getEnv("SUPABASE_URL") ||
+    getEnv("VITE_SUPABASE_URL") ||
+    getEnv("NEXT_PUBLIC_SUPABASE_URL") ||
+    ""
+  );
+}
+
+function getSupabaseServiceKey() {
+  // Prefer the official name. Some setups store this as "secret key".
+  return (
+    getEnv("SUPABASE_SERVICE_ROLE_KEY") ||
+    getEnv("SUPABASE_SECRET_KEY") ||
+    getEnv("SUPABASE_SERVICE_KEY") ||
+    ""
+  );
+}
+
 function json(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
@@ -70,8 +90,8 @@ function verifyJwt(token, secret) {
 }
 
 async function supabaseFetch(path, options = {}) {
-  const url = `${getEnv("SUPABASE_URL")}${path}`;
-  const key = getEnv("SUPABASE_SERVICE_ROLE_KEY");
+  const url = `${getSupabaseUrl()}${path}`;
+  const key = getSupabaseServiceKey();
   const headers = {
     apikey: key,
     Authorization: `Bearer ${key}`,
@@ -83,6 +103,8 @@ async function supabaseFetch(path, options = {}) {
 
 module.exports = {
   getEnv,
+  getSupabaseUrl,
+  getSupabaseServiceKey,
   json,
   readBody,
   signJwt,

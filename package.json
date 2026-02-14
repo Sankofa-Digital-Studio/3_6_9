@@ -7,19 +7,21 @@
     "build:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --minify",
     "dev:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --watch",
     "pdf:extract": "node scripts/extract_pdf.js",
-    "local":"python -m http.server 8080",
+    "local": "python -m http.server 8080",
     "vercel-build": "npm run build:css",
     "vercel-dev": "vercel dev",
-    "vercel-deploy": "vercel deploy", 
-    "vercel-deploy-prod": "vercel deploy --prod"
+    "vercel-deploy": "vercel deploy",
+    "vercel-deploy-prod": "vercel deploy --prod",
+    "supabase": "supabase start"
   },
   "devDependencies": {
+    "autoprefixer": "^10.4.19",
     "cypress": "^13.15.0",
-    "tailwindcss": "^3.4.17",
     "postcss": "^8.4.38",
-    "autoprefixer": "^10.4.19"
+    "tailwindcss": "^3.4.17"
   },
   "dependencies": {
-    "pdf-parse": "^1.1.1"
+    "pdf-parse": "^1.1.1",
+    "supabase": "^2.76.8"
   }
 }
