@@ -333,6 +333,57 @@
         <div class="panel rounded-xl p-3 mt-3" id="analysisList"></div>
       </section>
 
+      <section class="panel rounded-2xl p-4 mt-4 ghost" id="feedbackWorkflowPanel">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs uppercase tracking-widest text-amber-200">Feedback workflow</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip text-xs px-3 py-1 rounded-full">State: <b id="fbWfStateLabel">DRAFT</b></span>
+            <span class="chip text-xs px-3 py-1 rounded-full">Target: <b id="fbWfTargetLabel">--</b></span>
+          </div>
+        </div>
+        <div class="text-xs text-amber-100/60 mt-2">Write feedback, preview it, then publish it to the student dashboard. Review saves are hidden from students until you publish.</div>
+
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="fbWfSaveDraftBtn" type="button">Save draft</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="fbWfSaveReviewBtn" type="button">Save for review</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="fbWfPublishBtn" type="button">Publish</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="fbWfLoadCloudBtn" type="button">Load cloud</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="fbWfLoadDraftBtn" type="button">Load draft</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="fbWfPreviewBtn" type="button">Preview on dashboard</button>
+          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" id="fbWfClearBtn" type="button">Clear</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="text-xs text-amber-100/60" for="fbWfTitle">Title</label>
+            <input id="fbWfTitle" name="fb_title" type="text" autocomplete="off" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. Calm steps for Quadratics" />
+
+            <label class="text-xs text-amber-100/60 mt-3 block" for="fbWfIntro">Intro (1-2 lines)</label>
+            <textarea id="fbWfIntro" name="fb_intro" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" rows="3" placeholder="Short direction for this cycle..."></textarea>
+
+            <label class="text-xs text-amber-100/60 mt-3 block" for="fbWfSourceLabel">Source label</label>
+            <input id="fbWfSourceLabel" name="fb_source_label" type="text" autocomplete="off" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. Cycle 2 feedback" />
+
+            <label class="text-xs text-amber-100/60 mt-3 block" for="fbWfSourceFile">Source file</label>
+            <input id="fbWfSourceFile" name="fb_source_file" type="text" autocomplete="off" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="e.g. cycles/cycle_02.json" />
+          </div>
+
+          <div>
+            <label class="text-xs text-amber-100/60" for="fbWfDidRight">What you did right (HTML allowed)</label>
+            <textarea id="fbWfDidRight" name="fb_did_right_html" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" rows="4" placeholder="<strong>What you did right</strong><br>..."></textarea>
+
+            <label class="text-xs text-amber-100/60 mt-3 block" for="fbWfHesitated">Where you hesitated (HTML allowed)</label>
+            <textarea id="fbWfHesitated" name="fb_hesitated_html" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" rows="4" placeholder="<strong>Where you hesitated</strong><br>..."></textarea>
+
+            <label class="text-xs text-amber-100/60 mt-3 block" for="fbWfWhy">Wizard path (HTML allowed)</label>
+            <textarea id="fbWfWhy" name="fb_why_html" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" rows="4" placeholder="<strong>Wizard path</strong><br>..."></textarea>
+          </div>
+        </div>
+
+        <div class="panel rounded-xl p-3 mt-3 ghost" id="fbWfPreview"></div>
+        <div class="text-xs text-amber-100/60 mt-2" id="fbWfStatus">Ready.</div>
+      </section>
+
             <section class="panel rounded-2xl p-4 mt-4 ghost" id="pdfImportPanel">
         <h3 class="text-xs uppercase tracking-widest text-amber-200">PDF import (lesson/assessment)</h3>
         <div class="text-xs text-amber-100/60 mt-2">Attach a PDF, paste extracted text, then save to the local bank. No uploads.</div>

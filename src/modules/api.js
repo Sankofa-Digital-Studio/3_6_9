@@ -37,11 +37,15 @@ export async function fetchJSON(path){
 export async function logErrorRemote(payload = {}){
   try{
     // Local static servers (for example python -m http.server) do not implement API routes.
-    const isLocalStatic =
-      typeof window !== "undefined" &&
-      window.location?.hostname === "localhost" &&
-      window.location?.port === "8080";
-    if(isLocalStatic) return;
+    const loc = (typeof window !== "undefined") ? window.location : null;
+    const host = loc?.hostname || "";
+    const port = loc?.port || "";
+    const proto = loc?.protocol || "";
+    const isLocalHost = host === "localhost" || host === "127.0.0.1";
+
+    // Default: only assume API exists on local when running `vercel dev` (typically 3000/3001).
+    const apiLikelyAvailable = !isLocalHost || port === "3000" || port === "3001";
+    if (proto === "file:" || !apiLikelyAvailable) return;
 
     await fetch("/api/error-log", {
       method: "POST",
