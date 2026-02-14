@@ -6,9 +6,16 @@ module.exports = async function handler(req, res) {
   }
 
   const token = (req.headers["x-lecturer-token"] || "").toString();
-  const secret = getEnv("LECTURER_JWT_SECRET", getEnv("LECTURER_PASSWORD"));
-  const lecturer = verifyJwt(token, secret);
-  const claimedStudent = (req.headers["x-student-code"] || "").toString();
+  const lecturerSecret = getEnv("LECTURER_JWT_SECRET", getEnv("LECTURER_PASSWORD"));
+  const lecturer = verifyJwt(token, lecturerSecret);
+
+  const studentToken = (req.headers["x-student-token"] || "").toString();
+  const studentSecret =
+    getEnv("STUDENT_JWT_SECRET") ||
+    getEnv("LECTURER_JWT_SECRET") ||
+    getEnv("LECTURER_PASSWORD");
+  const student = verifyJwt(studentToken, studentSecret);
+  const claimedStudent = student?.student_code || "";
 
   const url = new URL(req.url, "http://localhost");
   const studentCode = url.searchParams.get("student_code") || "";
@@ -17,7 +24,7 @@ module.exports = async function handler(req, res) {
   if (!lecturer && !studentCode) {
     return json(res, 401, { error: "Unauthorized" });
   }
-  if (!lecturer && claimedStudent !== studentCode) {
+  if (!lecturer && (!student || student.role !== "student" || claimedStudent !== studentCode)) {
     return json(res, 401, { error: "Unauthorized" });
   }
 

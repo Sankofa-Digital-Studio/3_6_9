@@ -36,6 +36,13 @@ export async function fetchJSON(path){
 
 export async function logErrorRemote(payload = {}){
   try{
+    // Local static servers (for example python -m http.server) do not implement API routes.
+    const isLocalStatic =
+      typeof window !== "undefined" &&
+      window.location?.hostname === "localhost" &&
+      window.location?.port === "8080";
+    if(isLocalStatic) return;
+
     await fetch("/api/error-log", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

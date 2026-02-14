@@ -4,6 +4,15 @@ export async function runSplash(dom){
   const splash = dom.splash;
   if(!splash) return;
   splash.style.display = "flex";
+  const holdBtn = dom.splashHoldBtn;
+  let hold = false;
+  if(holdBtn){
+    holdBtn.addEventListener("click", ()=>{
+      hold = !hold;
+      holdBtn.setAttribute("aria-pressed", hold ? "true" : "false");
+      holdBtn.textContent = hold ? "Release" : "Hold";
+    });
+  }
   const seconds = 3;
   const totalMs = seconds * 1000;
   const messages = [
@@ -36,6 +45,9 @@ export async function runSplash(dom){
   }, 900);
 
   await sleep(totalMs);
+  while(hold){
+    await sleep(200);
+  }
   clearInterval(interval);
   splash.classList.add("splashFade");
   await sleep(600);
