@@ -1,4 +1,4 @@
-const { getEnv, json, readBody, supabaseFetch } = require("./_utils");
+const { getSupabaseUrl, getSupabaseServiceKey, json, readBody, supabaseFetch } = require("./_utils");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -8,10 +8,9 @@ module.exports = async function handler(req, res) {
   try {
     // Error logging must never break the app experience. If the server isn't configured
     // (common in new Vercel environments), acknowledge and no-op.
-    const hasSupabase =
-      !!getEnv("SUPABASE_URL") && !!getEnv("SUPABASE_SERVICE_ROLE_KEY");
+    const hasSupabase = !!getSupabaseUrl() && !!getSupabaseServiceKey();
     if (!hasSupabase) {
-      console.warn("[api/error-log] Skipped: missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
+      console.warn("[api/error-log] Skipped: missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY (or equivalent env var)");
       return json(res, 200, { ok: false, skipped: true, reason: "server_not_configured" });
     }
 

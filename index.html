@@ -294,46 +294,64 @@
     </section>
 
     <section class="view hidden mt-4" id="review">
-      <section class="panel rounded-2xl p-4">
-        <h3 class="text-xs uppercase tracking-widest text-amber-200">Cycle readiness</h3>
-        <div class="text-2xl font-bold" id="readinessBig">--</div>
-        <div class="text-sm text-amber-100/70 mt-2" id="cycleAdvice"></div>
-        <div class="flex flex-wrap gap-2 mt-3">
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="createCycleBtn" type="button">Create next cycle</button>
+      <section class="panel slim rounded-xl p-3" id="reviewSegBar" aria-label="Review sections">
+        <div class="text-xs text-amber-100/60">Review</div>
+        <div class="flex gap-2 mt-2 overflow-x-auto" style="scrollbar-width: none;">
+          <button class="pill whitespace-nowrap active" type="button" data-review-seg-btn="readiness" aria-pressed="true">Readiness</button>
+          <button class="pill whitespace-nowrap" type="button" data-review-seg-btn="closure" aria-pressed="false">Closure</button>
+          <button class="pill whitespace-nowrap" type="button" data-review-seg-btn="analysis" aria-pressed="false">Analysis</button>
+          <button class="pill whitespace-nowrap seg-ghost" type="button" data-review-seg-btn="imports" aria-pressed="false">Imports</button>
+          <button class="pill whitespace-nowrap seg-ghost" type="button" data-review-seg-btn="lecturer" aria-pressed="false">Lecturer</button>
         </div>
-        <div class="panel rounded-xl p-3 mt-3" id="nextCycleBox"></div>
       </section>
 
-      <section class="panel rounded-2xl p-4 mt-4">
-        <h3 class="text-xs uppercase tracking-widest text-amber-200">Cycle closure (100 marks)</h3>
-        <div class="text-xs text-amber-100/60 mt-2">Exam-style set. Each question has a step order to reinforce method.</div>
-        <div id="cycleClosureBox" class="grid gap-2 mt-3"></div>
-      </section>
-
-      <section class="panel rounded-2xl p-4 mt-4" id="analysisIngest">
-        <h3 class="text-xs uppercase tracking-widest text-amber-200">Analysis ingest</h3>
-        <div class="text-xs text-amber-100/60 mt-2">Paste JSON, upload a JSON file, or link to a JSON endpoint.</div>
-        <div class="grid md:grid-cols-2 gap-3 mt-3">
-          <div>
-            <label class="text-xs text-amber-100/60" for="analysisText">Paste analysis JSON</label>
-            <textarea title="analyze_json" id="analysisText" name="analysis_json" aria-label="Analysis JSON payload" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+      <div class="mt-4" data-review-seg-view="readiness">
+        <section class="panel rounded-2xl p-4">
+          <h3 class="text-xs uppercase tracking-widest text-amber-200">Cycle readiness</h3>
+          <div class="text-2xl font-bold" id="readinessBig">--</div>
+          <div class="text-sm text-amber-100/70 mt-2" id="cycleAdvice"></div>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="createCycleBtn" type="button">Create next cycle</button>
           </div>
-          <div>
-            <label class="text-xs text-amber-100/60" for="analysisFile">Upload JSON file</label>
-            <input title="json_upload" id="analysisFile" name="analysis_file" type="file" accept="application/json" aria-label="Analysis JSON file upload" class="w-full mt-1 text-xs" />
-            <label class="text-xs text-amber-100/60 mt-3 block" for="analysisLink">Link to JSON</label>
-            <input id="analysisLink" name="analysis_link" type="url" autocomplete="url" aria-label="Analysis JSON URL" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="https://..." />
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2 mt-3">
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="analysisLoadBtn" type="button">Load analysis</button>
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="analysisSaveBtn" type="button">Save analysis</button>
-        </div>
-        <div class="text-xs text-amber-100/60 mt-2">Format: array of {studentId, cycleId, questionId, analysis, score, tags, visible, ts}</div>
-        <div class="panel rounded-xl p-3 mt-3" id="analysisList"></div>
-      </section>
+          <div class="panel rounded-xl p-3 mt-3" id="nextCycleBox"></div>
+        </section>
+      </div>
 
-      <section class="panel rounded-2xl p-4 mt-4 ghost" id="feedbackWorkflowPanel">
+      <div class="mt-4 hidden" data-review-seg-view="closure">
+        <section class="panel rounded-2xl p-4">
+          <h3 class="text-xs uppercase tracking-widest text-amber-200">Cycle closure (100 marks)</h3>
+          <div class="text-xs text-amber-100/60 mt-2">Exam-style set. Each question has a step order to reinforce method.</div>
+          <div id="cycleClosureBox" class="grid gap-2 mt-3"></div>
+        </section>
+      </div>
+
+      <div class="mt-4 hidden" data-review-seg-view="analysis">
+        <section class="panel rounded-2xl p-4" id="analysisIngest">
+          <h3 class="text-xs uppercase tracking-widest text-amber-200">Analysis ingest</h3>
+          <div class="text-xs text-amber-100/60 mt-2">Paste JSON, upload a JSON file, or link to a JSON endpoint.</div>
+          <div class="grid md:grid-cols-2 gap-3 mt-3">
+            <div>
+              <label class="text-xs text-amber-100/60" for="analysisText">Paste analysis JSON</label>
+              <textarea title="analyze_json" id="analysisText" name="analysis_json" aria-label="Analysis JSON payload" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2"></textarea>
+            </div>
+            <div>
+              <label class="text-xs text-amber-100/60" for="analysisFile">Upload JSON file</label>
+              <input title="json_upload" id="analysisFile" name="analysis_file" type="file" accept="application/json" aria-label="Analysis JSON file upload" class="w-full mt-1 text-xs" />
+              <label class="text-xs text-amber-100/60 mt-3 block" for="analysisLink">Link to JSON</label>
+              <input id="analysisLink" name="analysis_link" type="url" autocomplete="url" aria-label="Analysis JSON URL" class="w-full mt-1 rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="analysisLoadBtn" type="button">Load analysis</button>
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="analysisSaveBtn" type="button">Save analysis</button>
+          </div>
+          <div class="text-xs text-amber-100/60 mt-2">Format: array of {studentId, cycleId, questionId, analysis, score, tags, visible, ts}</div>
+          <div class="panel rounded-xl p-3 mt-3" id="analysisList"></div>
+        </section>
+      </div>
+
+      <div class="mt-4 hidden" data-review-seg-view="lecturer">
+        <section class="panel rounded-2xl p-4 ghost" id="feedbackWorkflowPanel">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs uppercase tracking-widest text-amber-200">Feedback workflow</h3>
           <div class="flex flex-wrap gap-2">
@@ -342,6 +360,14 @@
           </div>
         </div>
         <div class="text-xs text-amber-100/60 mt-2">Write feedback, preview it, then publish it to the student dashboard. Review saves are hidden from students until you publish.</div>
+
+        <div class="panel rounded-xl p-3 mt-3 ghost">
+          <div class="text-xs text-amber-100/60">Timeline</div>
+          <div class="text-xs text-amber-100/70 mt-2">Draft saved: <b id="fbWfDraftTs">--</b></div>
+          <div class="text-xs text-amber-100/70 mt-1">Review saved: <b id="fbWfReviewTs">--</b></div>
+          <div class="text-xs text-amber-100/70 mt-1">Published: <b id="fbWfPublishTs">--</b></div>
+          <div class="text-xs text-amber-100/70 mt-1">Cloud loaded: <b id="fbWfCloudLoadTs">--</b></div>
+        </div>
 
         <div class="flex flex-wrap gap-2 mt-3">
           <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="fbWfSaveDraftBtn" type="button">Save draft</button>
@@ -382,9 +408,56 @@
 
         <div class="panel rounded-xl p-3 mt-3 ghost" id="fbWfPreview"></div>
         <div class="text-xs text-amber-100/60 mt-2" id="fbWfStatus">Ready.</div>
-      </section>
+        </section>
 
-            <section class="panel rounded-2xl p-4 mt-4 ghost" id="pdfImportPanel">
+        <section class="panel rounded-2xl p-4 mt-4 ghost" id="lecturerGuidePanel">
+          <h3 class="text-xs uppercase tracking-widest text-amber-200">Lecturer quick guide</h3>
+          <div class="text-sm text-amber-100/70 mt-2">
+            You are not expected to be perfect. Your job is to keep the method consistent and the tone calm.
+          </div>
+          <div class="grid md:grid-cols-2 gap-3 mt-3">
+            <div class="panel rounded-xl p-3">
+              <div class="text-xs text-amber-100/60">Feedback formula</div>
+              <div class="text-sm mt-2">
+                1) Name the correct step<br>
+                2) Name the missing step<br>
+                3) Show the exact correction<br>
+                4) Assign one short task
+              </div>
+            </div>
+            <div class="panel rounded-xl p-3">
+              <div class="text-xs text-amber-100/60">Tone anchors</div>
+              <div class="text-sm mt-2">
+                Method over speed.<br>
+                We fix steps, not people.<br>
+                One rule at a time.<br>
+                Check the last mile.
+              </div>
+            </div>
+          </div>
+          <div class="panel rounded-xl p-3 mt-3">
+            <div class="text-xs text-amber-100/60">Marking checklist</div>
+            <div class="text-sm mt-2">
+              Domain/restrictions stated -> rule used correctly -> substitution returned -> final answer checked.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel rounded-2xl p-4 mt-4 ghost" id="attendancePanel">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs uppercase tracking-widest text-amber-200">Class register</h3>
+            <input title="student_attendance" id="attendanceDate" name="attendance_date" type="date" aria-label="Attendance date" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" />
+          </div>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceAllPresentBtn" type="button">All present</button>
+            <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceClearBtn" type="button">Clear day</button>
+          </div>
+          <div class="grid gap-2 mt-3" id="attendanceList"></div>
+        </section>
+      </div>
+
+      <div class="mt-4 hidden" data-review-seg-view="imports">
+        <section class="panel rounded-2xl p-4 ghost" id="pdfImportPanel">
         <h3 class="text-xs uppercase tracking-widest text-amber-200">PDF import (lesson/assessment)</h3>
         <div class="text-xs text-amber-100/60 mt-2">Attach a PDF, paste extracted text, then save to the local bank. No uploads.</div>
         <div class="grid md:grid-cols-2 gap-3 mt-3">
@@ -424,51 +497,7 @@
         <div class="text-xs text-amber-100/60 mt-2">Imported assessments from PDFs (local-only).</div>
         <div class="grid gap-2 mt-3" id="assessmentList"></div>
       </section>
-
-<section class="panel rounded-2xl p-4 mt-4 ghost" id="lecturerGuidePanel">
-        <h3 class="text-xs uppercase tracking-widest text-amber-200">Lecturer quick guide</h3>
-        <div class="text-sm text-amber-100/70 mt-2">
-          You are not expected to be perfect. Your job is to keep the method consistent and the tone calm.
-        </div>
-        <div class="grid md:grid-cols-2 gap-3 mt-3">
-          <div class="panel rounded-xl p-3">
-            <div class="text-xs text-amber-100/60">Feedback formula</div>
-            <div class="text-sm mt-2">
-              1) Name the correct step<br>
-              2) Name the missing step<br>
-              3) Show the exact correction<br>
-              4) Assign one short task
-            </div>
-          </div>
-          <div class="panel rounded-xl p-3">
-            <div class="text-xs text-amber-100/60">Tone anchors</div>
-            <div class="text-sm mt-2">
-              Method over speed.<br>
-              We fix steps, not people.<br>
-              One rule at a time.<br>
-              Check the last mile.
-            </div>
-          </div>
-        </div>
-        <div class="panel rounded-xl p-3 mt-3">
-          <div class="text-xs text-amber-100/60">Marking checklist</div>
-          <div class="text-sm mt-2">
-            Domain/restrictions stated -> rule used correctly -> substitution returned -> final answer checked.
-          </div>
-        </div>
-      </section>
-
-      <section class="panel rounded-2xl p-4 mt-4 ghost" id="attendancePanel">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-xs uppercase tracking-widest text-amber-200">Class register</h3>
-          <input title="student_attendance" id="attendanceDate" name="attendance_date" type="date" aria-label="Attendance date" class="rounded-xl bg-black/40 border border-amber-200/20 text-xs px-3 py-2" />
-        </div>
-        <div class="flex flex-wrap gap-2 mt-3">
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceAllPresentBtn" type="button">All present</button>
-          <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="attendanceClearBtn" type="button">Clear day</button>
-        </div>
-        <div class="grid gap-2 mt-3" id="attendanceList"></div>
-      </section>
+      </div>
     </section>
 
     <section class="view hidden mt-4" id="org">

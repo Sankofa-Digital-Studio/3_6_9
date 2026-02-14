@@ -224,6 +224,7 @@ const createCycleBtn = $("createCycleBtn");
 const nextCycleBox = $("nextCycleBox");
 const readinessBig = $("readinessBig");
 const cycleClosureBox = $("cycleClosureBox");
+const reviewSegBar = $("reviewSegBar");
 
 const startSection = $("dashboard");
 const practiceSection = $("practice");
@@ -353,6 +354,10 @@ const fbWfHesitated = $("fbWfHesitated");
 const fbWfWhy = $("fbWfWhy");
 const fbWfPreview = $("fbWfPreview");
 const fbWfStatus = $("fbWfStatus");
+const fbWfDraftTs = $("fbWfDraftTs");
+const fbWfReviewTs = $("fbWfReviewTs");
+const fbWfPublishTs = $("fbWfPublishTs");
+const fbWfCloudLoadTs = $("fbWfCloudLoadTs");
 
 // --------- Storage keys ----------
 // use LS_BASE from storage module (requires studentId)
@@ -373,6 +378,58 @@ function setStudentToken(token) {
 // --------- Lecturer: Draft -> Review -> Publish (Feedback) ----------
 const LS_FEEDBACK_DRAFT = (sid, cid) =>
   `${LS_BASE(sid)}__feedback_draft__${cid || "no_cycle"}`;
+const LS_FEEDBACK_WF_META = (sid, cid) =>
+  `${LS_BASE(sid)}__feedback_wf_meta__${cid || "no_cycle"}`;
+
+function fbWfFormatTs(ts) {
+  if (!ts) return "--";
+  try {
+    return new Date(ts).toLocaleString();
+  } catch {
+    return String(ts);
+  }
+}
+
+function fbWfLoadMeta() {
+  if (!studentId) {
+    return {
+      last_state: "DRAFT",
+      draft_ts: null,
+      review_ts: null,
+      publish_ts: null,
+      cloud_load_ts: null,
+    };
+  }
+  return loadJSON(LS_FEEDBACK_WF_META(studentId, cycleId), {
+    last_state: "DRAFT",
+    draft_ts: null,
+    review_ts: null,
+    publish_ts: null,
+    cloud_load_ts: null,
+  });
+}
+
+function fbWfSaveMeta(meta) {
+  if (!studentId) return;
+  saveJSON(LS_FEEDBACK_WF_META(studentId, cycleId), meta);
+}
+
+function fbWfRenderMeta(meta) {
+  if (fbWfDraftTs) fbWfDraftTs.textContent = fbWfFormatTs(meta?.draft_ts);
+  if (fbWfReviewTs) fbWfReviewTs.textContent = fbWfFormatTs(meta?.review_ts);
+  if (fbWfPublishTs) fbWfPublishTs.textContent = fbWfFormatTs(meta?.publish_ts);
+  if (fbWfCloudLoadTs)
+    fbWfCloudLoadTs.textContent = fbWfFormatTs(meta?.cloud_load_ts);
+}
+
+function fbWfSetState(state, { persist = true } = {}) {
+  if (fbWfStateLabel) fbWfStateLabel.textContent = state || "DRAFT";
+  if (!persist) return;
+  const meta = fbWfLoadMeta();
+  meta.last_state = state || "DRAFT";
+  fbWfSaveMeta(meta);
+  fbWfRenderMeta(meta);
+}
 
 function fbWfTargetText() {
   const c = getCycleById(cycleId);
@@ -380,11 +437,6 @@ function fbWfTargetText() {
   const sName = student?.studentName || studentId || "--";
   const cName = c?.name || cycleId || "--";
   return `${sName} / ${cName}`;
-}
-
-function fbWfSetState(state) {
-  if (!fbWfStateLabel) return;
-  fbWfStateLabel.textContent = state || "DRAFT";
 }
 
 function fbWfSetStatus(msg, ok) {
@@ -438,6 +490,10 @@ function fbWfRenderPreview() {
 }
 
 async function fbWfSaveToCloud(visible) {
+  if (typeof window !== "undefined" && window.__NSC_API_STUBBED__) {
+    fbWfSetStatus("Cloud is disabled on this server. Run `vercel dev` or deploy to Vercel.", false);
+    return null;
+  }
   const token = getLecturerToken();
   if (!token) {
     fbWfSetStatus("Lecturer token missing. Sign in (Lecturer) first.", false);
@@ -473,6 +529,16 @@ async function fbWfSaveToCloud(visible) {
     if (!resp.ok || !data?.ok) {
       throw new Error(data?.error || data?.detail || `HTTP ${resp.status}`);
     }
+
+    const meta = fbWfLoadMeta();
+    const now = new Date().toISOString();
+    meta.last_state = visible ? "PUBLISH" : "REVIEW";
+    if (visible) meta.publish_ts = now;
+    else meta.review_ts = now;
+    fbWfSaveMeta(meta);
+    fbWfRenderMeta(meta);
+    fbWfSetState(meta.last_state, { persist: false });
+
     fbWfSetStatus(visible ? "Published." : "Saved for review (hidden from students).", true);
     return data.feedback || null;
   } catch (err) {
@@ -482,6 +548,10 @@ async function fbWfSaveToCloud(visible) {
 }
 
 async function fbWfLoadFromCloud() {
+  if (typeof window !== "undefined" && window.__NSC_API_STUBBED__) {
+    fbWfSetStatus("Cloud is disabled on this server. Run `vercel dev` or deploy to Vercel.", false);
+    return;
+  }
   const token = getLecturerToken();
   if (!token) {
     fbWfSetStatus("Lecturer token missing. Sign in (Lecturer) first.", false);
@@ -516,6 +586,14 @@ async function fbWfLoadFromCloud() {
       source_label: f.source_label || "",
       source_file: f.source_file || "",
     });
+
+    const meta = fbWfLoadMeta();
+    meta.cloud_load_ts = new Date().toISOString();
+    meta.last_state = f.visible ? "PUBLISH" : "REVIEW";
+    fbWfSaveMeta(meta);
+    fbWfRenderMeta(meta);
+    fbWfSetState(meta.last_state, { persist: false });
+
     fbWfSetStatus(f.visible ? "Loaded (published)." : "Loaded (not published).", true);
   } catch (err) {
     fbWfSetStatus(`Cloud load failed: ${err?.message || "unknown error"}`, false);
@@ -528,11 +606,17 @@ function fbWfSaveDraft() {
     return;
   }
   const d = fbWfReadForm();
+  const now = new Date().toISOString();
   saveJSON(LS_FEEDBACK_DRAFT(studentId, cycleId), {
     ...d,
-    _meta: { ts: new Date().toISOString(), studentId, cycleId: cycleId || null },
+    _meta: { ts: now, studentId, cycleId: cycleId || null },
   });
-  fbWfSetState("DRAFT");
+  const meta = fbWfLoadMeta();
+  meta.draft_ts = now;
+  meta.last_state = "DRAFT";
+  fbWfSaveMeta(meta);
+  fbWfRenderMeta(meta);
+  fbWfSetState("DRAFT", { persist: false });
   fbWfSetStatus("Draft saved locally.", true);
 }
 
@@ -589,14 +673,30 @@ function fbWfPreviewOnDashboard() {
 
 function updateFeedbackWorkflowTarget() {
   if (fbWfTargetLabel) fbWfTargetLabel.textContent = fbWfTargetText();
-  if (feedbackWorkflowPanel) fbWfRenderPreview();
+  if (feedbackWorkflowPanel) {
+    const meta = fbWfLoadMeta();
+    fbWfRenderMeta(meta);
+    fbWfSetState(meta?.last_state || "DRAFT", { persist: false });
+    fbWfRenderPreview();
+  }
 }
 
 function bindFeedbackWorkflowPanel() {
   if (!feedbackWorkflowPanel) return;
 
   updateFeedbackWorkflowTarget();
-  fbWfSetState("DRAFT");
+
+  // On static servers we intentionally stub `/api/*`. Make that obvious here.
+  const apiStubbed = typeof window !== "undefined" && !!window.__NSC_API_STUBBED__;
+  if (apiStubbed) {
+    [fbWfLoadCloudBtn, fbWfSaveReviewBtn, fbWfPublishBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.setAttribute("disabled", "true");
+      btn.setAttribute("aria-disabled", "true");
+      btn.classList.add("opacity-50");
+    });
+    fbWfSetStatus("Cloud actions disabled on static servers. Run `vercel dev` to save/retrieve feedback.", false);
+  }
 
   // Live preview updates
   [fbWfTitle, fbWfIntro, fbWfDidRight, fbWfHesitated, fbWfWhy, fbWfSourceLabel, fbWfSourceFile].forEach((el) => {
@@ -867,6 +967,7 @@ function setMode(mode) {
       getLecturerToken,
     );
   updateFeedbackWorkflowTarget();
+  refreshReviewSegments();
 }
 
 function requestLecturerAccess() {
@@ -932,6 +1033,90 @@ function setView(view) {
   orgSection.classList.toggle("hidden", VIEW !== "org");
   cycleSection.classList.toggle("hidden", VIEW !== "cycle");
   updateMenuActive(VIEW);
+
+  if (VIEW === "review") refreshReviewSegments();
+}
+
+// --------- Review: Segmented layout ----------
+let REVIEW_SEG_SET = null;
+
+function isStudentModeUI() {
+  return document.body.classList.contains("mode-student");
+}
+
+function reviewSegKey() {
+  return `${LS_BASE(studentId)}__review_seg`;
+}
+
+function getReviewSegButtons() {
+  if (!reviewSegBar) return [];
+  return Array.from(reviewSegBar.querySelectorAll("[data-review-seg-btn]"));
+}
+
+function getReviewSegViews() {
+  if (!reviewSection) return [];
+  return Array.from(reviewSection.querySelectorAll("[data-review-seg-view]"));
+}
+
+function availableReviewSegs(btns) {
+  const student = isStudentModeUI();
+  return btns
+    .filter((b) => !(student && b.classList.contains("seg-ghost")))
+    .map((b) => b.getAttribute("data-review-seg-btn") || "")
+    .filter(Boolean);
+}
+
+function setReviewSeg(seg, { persist = true } = {}) {
+  const btns = getReviewSegButtons();
+  const views = getReviewSegViews();
+  if (!btns.length || !views.length) return;
+
+  const avail = availableReviewSegs(btns);
+  const next = avail.includes(seg) ? seg : (avail[0] || seg);
+
+  views.forEach((v) => {
+    const id = v.getAttribute("data-review-seg-view");
+    v.classList.toggle("hidden", id !== next);
+  });
+
+  btns.forEach((b) => {
+    const id = b.getAttribute("data-review-seg-btn");
+    const active = id === next;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+
+  if (persist && studentId) saveJSON(reviewSegKey(), next);
+  REVIEW_SEG_SET = (s, opts) => setReviewSeg(s, opts);
+}
+
+function bindReviewSegments() {
+  const btns = getReviewSegButtons();
+  if (!btns.length) return;
+
+  btns.forEach((b) => {
+    b.addEventListener("click", () => {
+      const seg = b.getAttribute("data-review-seg-btn") || "readiness";
+      setReviewSeg(seg, { persist: true });
+    });
+  });
+
+  refreshReviewSegments();
+}
+
+function refreshReviewSegments() {
+  if (!reviewSegBar) return;
+  if (!REVIEW_SEG_SET) {
+    const saved = loadJSON(reviewSegKey(), "readiness");
+    setReviewSeg(saved || "readiness", { persist: false });
+    return;
+  }
+
+  const btns = getReviewSegButtons();
+  const avail = availableReviewSegs(btns);
+  const saved = loadJSON(reviewSegKey(), "readiness");
+  const want = avail.includes(saved) ? saved : (avail[0] || "readiness");
+  REVIEW_SEG_SET(want, { persist: false });
 }
 
 // --------- Data lookup ----------
@@ -1469,12 +1654,24 @@ function setupErrorHandlers() {
   window.addEventListener("error", (e) => {
     const msg = e?.message || "Unhandled error";
     const stack = e?.error?.stack || "";
+    window.__NSC_LAST_ERROR__ = {
+      ts: new Date().toISOString(),
+      kind: "window.error",
+      msg,
+      stack,
+    };
     showError(modalDom, "App error", msg, "window.error", stack, studentId);
   });
   window.addEventListener("unhandledrejection", (e) => {
     const msg =
       e?.reason?.message || e?.reason?.toString?.() || "Unhandled rejection";
     const stack = e?.reason?.stack || "";
+    window.__NSC_LAST_ERROR__ = {
+      ts: new Date().toISOString(),
+      kind: "unhandledrejection",
+      msg,
+      stack,
+    };
     showError(
       modalDom,
       "App error",
@@ -2216,55 +2413,29 @@ async function loadAllData() {
     "rorisang_chaka",
     "mamello_mokhele",
     "neo_modise",
-    "olona_mplaayti",
     "boitumelo_phatlanyane",
     "nompumelo_masilela",
     "nomsa_dini",
     "katleho_lebeko",
     "reaoboka_hlohlolo",
     "matsoso",
-    "karaba_ledimo",
     "busisiwe_togo",
+    "karabo_ledimo",
+    "olona_plaayti",
   ];
+
+  // Declared before topicFiles because topicFiles includes cycle-closure packs derived from this list.
+  const cycleFiles = [
+    "cycle_demo_v1",
+  ];
+
   const topicFiles = [
     "algebra_core_pack",
     "logs_pack_01",
     "kmethod_pack_01",
     "exponentials_pack_01",
-    "finance_growth_decay_pack_01",
-    "statistics_pack_01",
-    "counting_and_probability_pack_01",
-    "differential_calculus_pack_01",
-    "inequalities_pack_01",
-    "euclidean_geometry_pack_01",
-    "fractions_pack_01",
-    "surds_pack_01",
-    `cycle_closure_${cycleFiles[0]}_150`,
-    `cycle_closure_${cycleFiles[1]}_150`,
-    `cycle_closure_${cycleFiles[2]}_150`,
-    `cycle_closure_${cycleFiles[3]}_150`,
-    `cycle_closure_${cycleFiles[4]}_150`,
-    `cycle_closure_${cycleFiles[5]}_150`,
-    `cycle_closure_${cycleFiles[6]}_150`,
-    `cycle_closure_${cycleFiles[7]}_150`,
-    `cycle_closure_${cycleFiles[8]}_150`,
-    `cycle_closure_${cycleFiles[9]}_150`,
-    `cycle_closure_${cycleFiles[10]}_150`,
-    `cycle_closure_${cycleFiles[11]}_150`,
-  ];
-  const cycleFiles = [
-    "cycle_alegebra_in_disguise_v1",
-    "number_patterns_sequences_and_series_v1",
-    "functions_and_graphs_v1",
-    "trigonometry_v1",
-    "analytic_geometry_v1",
-    "functions_v1",
-    "euclidean_geometry_v1",
-    "finance_v1",
-    "counting_and_probability_v1",
-    "differential_calculus_v1",
-    "inequalities_v1",
-    "statistics_v1",
+    "cycle_closure_100",
+    "overview",
   ];
 
   async function loadList(kind, files, basePath) {
@@ -2420,6 +2591,8 @@ function wireUI() {
     },
   });
 
+  bindReviewSegments();
+
   toggleModeBtn.addEventListener("click", async () => {
     if (MODE === "student") {
       const ok = await requestLecturerAccess();
@@ -2490,6 +2663,7 @@ if (menuThemeBtn)
     );
     loadRemoteFeedback();
     updateFeedbackWorkflowTarget();
+    refreshReviewSegments();
     renderImportList();
     renderAssessmentBank();
     if (currentPackId) openPack(currentPackId);
@@ -2501,6 +2675,7 @@ if (menuThemeBtn)
     renderCycle();
     renderTopLabels();
     updateFeedbackWorkflowTarget();
+    refreshReviewSegments();
   });
 
   if (createCycleBtn) {
