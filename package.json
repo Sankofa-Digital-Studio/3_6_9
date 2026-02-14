@@ -8,7 +8,7 @@
     "dev:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --watch",
     "pdf:extract": "node scripts/extract_pdf.js",
     "local":"python -m http.server 8080",
-    "vercel-build": "vercel build",
+    "vercel-build": "npm run build:css",
     "vercel-dev": "vercel dev",
     "vercel-deploy": "vercel deploy", 
     "vercel-deploy-prod": "vercel deploy --prod"
