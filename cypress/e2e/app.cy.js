@@ -1,4 +1,4 @@
-describe("NSC Wizard v0.7", () => {
+describe("NSC Wizard v0.7.3", () => {
   const labeledControls = [
     "studentSelect",
     "cycleSelect",
