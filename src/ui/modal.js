@@ -1,18 +1,30 @@
 import { logErrorRemote } from "../modules/api.js";
 
 let MODAL_LOCKED = false;
+let LAST_FOCUS = null;
 
 export function setModalLocked(val){
   MODAL_LOCKED = !!val;
 }
 
 export function openModal(dom, title, html){
-  const { modalOverlay, modalTitle, modalBody } = dom || {};
+  const { modalOverlay, modalTitle, modalBody, modalCloseBtn } = dom || {};
   if(!modalOverlay || !modalTitle || !modalBody) return;
+  LAST_FOCUS = document.activeElement;
   modalTitle.textContent = title;
   modalBody.innerHTML = html;
   modalOverlay.classList.remove("hidden");
+  modalOverlay.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
+
+  // Move focus inside the dialog (avoid focus on background or aria-hidden trees).
+  setTimeout(()=>{
+    const preferred = (modalCloseBtn && !modalCloseBtn.classList.contains("hidden")) ? modalCloseBtn : null;
+    const focusable = preferred || modalOverlay.querySelector(
+      'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+    );
+    focusable?.focus?.();
+  }, 0);
 }
 
 export function closeModal(dom){
@@ -20,7 +32,15 @@ export function closeModal(dom){
   const { modalOverlay } = dom || {};
   if(!modalOverlay) return;
   modalOverlay.classList.add("hidden");
+  modalOverlay.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
+
+  // Restore focus to the element that opened the dialog if possible.
+  const el = LAST_FOCUS;
+  LAST_FOCUS = null;
+  setTimeout(()=>{
+    el?.focus?.();
+  }, 0);
 }
 
 export function showError(dom, title, detail, context, stack, studentId){
