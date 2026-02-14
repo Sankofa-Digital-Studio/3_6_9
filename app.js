@@ -1,4 +1,4 @@
-// NSC Wizard Local v0.7
+// NSC Wizard Local v0.7.3
 // - Organogram tree (Algebra spine -> Paper 1/2)
 // - Topic packs (JSON)
 // - Cycle playlist (JSON)
@@ -6,21 +6,38 @@
 // - Lecturer mode: same URL with &lecturer=1 (server token auth)
 // - Local storage persistence per student
 
-import { $, qparam, isTouchDevice, sleep, safeJSONParse } from "./src/modules/core.js";
+import {
+  $,
+  qparam,
+  isTouchDevice,
+  sleep,
+  safeJSONParse,
+} from "./src/modules/core.js";
 import { fetchJSON } from "./src/modules/api.js";
-import { openModal, closeModal, showError, setModalLocked } from "./src/ui/modal.js";
+import {
+  openModal,
+  closeModal,
+  showError,
+  setModalLocked,
+} from "./src/ui/modal.js";
 import { session, initFromURL, ensureAccess } from "./src/state/session.js";
 import { runSplash } from "./src/ui/splash.js";
-import { openMenu, closeMenu, updateMenuActive, animateClose } from "./src/ui/menu.js";
+import {
+  openMenu,
+  closeMenu,
+  updateMenuActive,
+  animateClose,
+} from "./src/ui/menu.js";
 import { setupScrollToTop, setupWhatsApp } from "./src/ui/widgets.js";
 import { openTutorial } from "./src/ui/tutorial.js";
 import { openTeacherDesk } from "./src/ui/teacher-desk.js";
 import { bindArchiveHandlers } from "./src/features/feedback/archive.js";
 import {
+  getSelectedFeedbackSource,
   renderFeedbackSourceSelect,
   refreshFeedbackSources,
   bindFeedbackSourceApply,
-  bindFeedbackSourceManager
+  bindFeedbackSourceManager,
 } from "./src/features/feedback/feedback.js";
 import {
   getAttendanceDay as getAttendanceDayMod,
@@ -32,12 +49,12 @@ import {
   updateAttendanceLock as updateAttendanceLockMod,
   openAttendancePrompt as openAttendancePromptMod,
   renderAttendance as renderAttendanceMod,
-  bindAttendanceEvents
+  bindAttendanceEvents,
 } from "./src/features/attendance/attendance.js";
 import {
   renderAnalysisList as renderAnalysisListMod,
   renderLatestAnalysis as renderLatestAnalysisMod,
-  bindAnalysisEvents
+  bindAnalysisEvents,
 } from "./src/features/analysis/analysis.js";
 import {
   openPack as openPackMod,
@@ -50,16 +67,16 @@ import {
   clearCbt as clearCbtMod,
   renderPackBadges as renderPackBadgesMod,
   renderStreak as renderStreakMod,
-  renderStepbar as renderStepbarMod
+  renderStepbar as renderStepbarMod,
 } from "./src/features/wizard/wizard.js";
 import {
   renderCycle as renderCycleMod,
   renderCycleClosure as renderCycleClosureMod,
-  generateNextCyclePreview as generateNextCyclePreviewMod
+  generateNextCyclePreview as generateNextCyclePreviewMod,
 } from "./src/features/cycle/cycle.js";
 import {
   renderImportList as renderImportListMod,
-  renderAssessmentBank as renderAssessmentBankMod
+  renderAssessmentBank as renderAssessmentBankMod,
 } from "./src/features/imports/imports.js";
 import {
   loadJSON,
@@ -79,9 +96,10 @@ import {
   LS_LECTURER_TOKEN,
   LS_ACTIVE_STUDENT,
   LS_REMEMBER,
+  LS_STUDENT_TOKEN,
   LS_IMPORTS,
   LS_LESSONS_LOCAL,
-  LS_ASSESSMENTS_LOCAL
+  LS_ASSESSMENTS_LOCAL,
 } from "./src/modules/storage.js";
 
 // --------- Local “Security” note ---------
@@ -100,12 +118,12 @@ let FEEDBACK_SOURCES = [];
 
 let studentId = "";
 let cycleId = "";
-let currentPackId = "";  // topicId
+let currentPackId = ""; // topicId
 let currentQuestionIndex = 0;
 
 let MODE = "student"; // student | lecturer
-let INPUT = "tap";    // tap | drag
-let VIEW = "dashboard";   // dashboard | practice | review | org | cycle
+let INPUT = "tap"; // tap | drag
+let VIEW = "dashboard"; // dashboard | practice | review | org | cycle
 // modal lock is managed by src/ui/modal.js
 const WHATSAPP_NUMBER = "27680101289";
 
@@ -114,6 +132,7 @@ const splash = $("splash");
 const splashSecondsEl = $("splashSeconds");
 const splashMessage = $("splashMessage");
 const splashBarFill = $("splashBarFill");
+const splashHoldBtn = $("splashHoldBtn");
 
 const studentLabel = $("studentLabel");
 const viewLabel = $("viewLabel");
@@ -217,6 +236,7 @@ const menuScrim = $("menuScrim");
 const menuProfileBtn = $("menuProfileBtn");
 const menuTutorialBtn = $("menuTutorialBtn");
 const menuTeacherBtn = $("menuTeacherBtn");
+const menuThemeBtn = $("menuThemeBtn");
 const quoteInfoBtn = $("quoteInfoBtn");
 const profileBtn = $("profileBtn");
 const modalOverlay = $("modalOverlay");
@@ -225,7 +245,13 @@ const modalTitle = $("modalTitle");
 const modalBody = $("modalBody");
 const modalDom = { modalOverlay, modalTitle, modalBody, modalCloseBtn };
 const accessDom = { ...modalDom, splash };
-const splashDom = { splash, splashSecondsEl, splashMessage, splashBarFill };
+const splashDom = {
+  splash,
+  splashSecondsEl,
+  splashMessage,
+  splashBarFill,
+  splashHoldBtn,
+};
 const menuDom = { menuOverlay, menuCloseBtn, menuScrim };
 const archiveFeedbackBtn = $("archiveFeedbackBtn");
 const viewArchiveBtn = $("viewArchiveBtn");
@@ -260,100 +286,182 @@ const assessmentList = $("assessmentList");
 // --------- Storage keys ----------
 // use LS_BASE from storage module (requires studentId)
 
-function getLecturerToken(){ return localStorage.getItem(LS_LECTURER_TOKEN()) || ""; }
-function setLecturerToken(token){ localStorage.setItem(LS_LECTURER_TOKEN(), token); }
-// --------- Preferences ----------
-function getPrefs(){
-  return loadJSON(LS_PREFS(studentId), { shareErrorMap:false, focus:false });
+function getLecturerToken() {
+  return localStorage.getItem(LS_LECTURER_TOKEN()) || "";
 }
-function setPrefs(prefs){
+function setLecturerToken(token) {
+  localStorage.setItem(LS_LECTURER_TOKEN(), token);
+}
+function getStudentToken() {
+  return localStorage.getItem(LS_STUDENT_TOKEN()) || "";
+}
+function setStudentToken(token) {
+  localStorage.setItem(LS_STUDENT_TOKEN(), token);
+}
+
+// --------- Theme ----------
+const LS_THEME = "nscwiz_theme";
+function getTheme() {
+  return localStorage.getItem(LS_THEME) || "sankofa-amber";
+}
+function applyTheme(themeId) {
+  const id = themeId || "sankofa-amber";
+  document.documentElement.setAttribute("data-theme", id);
+  localStorage.setItem(LS_THEME, id);
+}
+function openThemePicker() {
+  const themes = [
+    { id: "sankofa-amber", label: "Sankofa Amber (default)" },
+    { id: "cobalt-ink", label: "Cobalt Ink" },
+    { id: "chalk-forest", label: "Chalk Forest" },
+  ];
+  const current = getTheme();
+  const rows = themes
+    .map((t) => {
+      const active = t.id === current ? "menuItem active" : "menuItem";
+      return `<button type="button" class="${active}" data-theme="${t.id}">
+        <span class="label"><span>${t.label}</span></span><span class="chev">></span>
+      </button>`;
+    })
+    .join("");
+
+  openModal(
+    modalDom,
+    "Theme",
+    `
+      <div class="text-xs text-amber-100/70">Select a palette (not dark/light). Stored locally on this device.</div>
+      <div class="grid gap-2 mt-3" id="themePicker">${rows}</div>
+    `
+  );
+
+  setTimeout(() => {
+    const box = document.getElementById("themePicker");
+    box?.addEventListener("click", (e) => {
+      const btn = e.target?.closest?.("button[data-theme]");
+      const t = btn?.getAttribute?.("data-theme") || "";
+      if (!t) return;
+      applyTheme(t);
+      closeModal(modalDom);
+    });
+  }, 0);
+}
+// --------- Preferences ----------
+function getPrefs() {
+  return loadJSON(LS_PREFS(studentId), { shareErrorMap: false, focus: false });
+}
+function setPrefs(prefs) {
   saveJSON(LS_PREFS(studentId), prefs);
 }
 
 // --------- PDF Imports + local banks ----------
-function getImports(){ return loadJSON(LS_IMPORTS(studentId), []); }
-function setImports(list){ saveJSON(LS_IMPORTS(studentId), list); }
-function addImport(item){
+function getImports() {
+  return loadJSON(LS_IMPORTS(studentId), []);
+}
+function setImports(list) {
+  saveJSON(LS_IMPORTS(studentId), list);
+}
+function addImport(item) {
   const list = getImports();
   list.unshift(item);
   setImports(list);
 }
-function getLocalLessons(){ return loadJSON(LS_LESSONS_LOCAL(studentId), []); }
-function setLocalLessons(list){ saveJSON(LS_LESSONS_LOCAL(studentId), list); }
-function getLocalAssessments(){ return loadJSON(LS_ASSESSMENTS_LOCAL(studentId), []); }
-function setLocalAssessments(list){ saveJSON(LS_ASSESSMENTS_LOCAL(studentId), list); }
-
-
-// --------- Profile ----------
-function getProfile(){ return loadJSON(LS_PROFILE(studentId), {}); }
-function setProfile(p){ saveJSON(LS_PROFILE(studentId), p); }
-
-function getTodayKey(){
-  return new Date().toISOString().slice(0,10);
+function getLocalLessons() {
+  return loadJSON(LS_LESSONS_LOCAL(studentId), []);
+}
+function setLocalLessons(list) {
+  saveJSON(LS_LESSONS_LOCAL(studentId), list);
+}
+function getLocalAssessments() {
+  return loadJSON(LS_ASSESSMENTS_LOCAL(studentId), []);
+}
+function setLocalAssessments(list) {
+  saveJSON(LS_ASSESSMENTS_LOCAL(studentId), list);
 }
 
+// --------- Profile ----------
+function getProfile() {
+  return loadJSON(LS_PROFILE(studentId), {});
+}
+function setProfile(p) {
+  saveJSON(LS_PROFILE(studentId), p);
+}
+
+function getTodayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
 
 // --------- Tasks (assignments) ----------
-function getTaskState(){ return loadJSON(LS_TASKS(studentId), {}); }
-function setTaskState(obj){ saveJSON(LS_TASKS(studentId), obj); }
-function setTaskAssigned(taskId, assigned){
+function getTaskState() {
+  return loadJSON(LS_TASKS(studentId), {});
+}
+function setTaskState(obj) {
+  saveJSON(LS_TASKS(studentId), obj);
+}
+function setTaskAssigned(taskId, assigned) {
   const all = getTaskState();
-  all[taskId] = all[taskId] || { assigned:false, done:false, ts:null };
+  all[taskId] = all[taskId] || { assigned: false, done: false, ts: null };
   all[taskId].assigned = assigned;
   all[taskId].ts = new Date().toISOString();
   setTaskState(all);
 }
-function setTaskDone(taskId, done){
+function setTaskDone(taskId, done) {
   const all = getTaskState();
-  all[taskId] = all[taskId] || { assigned:false, done:false, ts:null };
+  all[taskId] = all[taskId] || { assigned: false, done: false, ts: null };
   all[taskId].done = done;
   all[taskId].ts = new Date().toISOString();
   setTaskState(all);
 }
 
 // --------- Confidence draft (auto-save) ----------
-function getConfDrafts(){ return loadJSON(LS_CONF(studentId), {}); }
-function setConfDrafts(obj){ saveJSON(LS_CONF(studentId), obj); }
-function loadConfDraft(topicId, qid){
+function getConfDrafts() {
+  return loadJSON(LS_CONF(studentId), {});
+}
+function setConfDrafts(obj) {
+  saveJSON(LS_CONF(studentId), obj);
+}
+function loadConfDraft(topicId, qid) {
   const all = getConfDrafts();
   return all[`${topicId}__${qid}`] || null;
 }
-function saveConfDraft(topicId, qid, beforeVal, afterVal){
+function saveConfDraft(topicId, qid, beforeVal, afterVal) {
   const all = getConfDrafts();
   all[`${topicId}__${qid}`] = {
     before: beforeVal,
     after: afterVal,
-    ts: new Date().toISOString()
+    ts: new Date().toISOString(),
   };
   setConfDrafts(all);
 }
 
 // --------- Input mode ----------
-function defaultInputMode(){
+function defaultInputMode() {
   return isTouchDevice() ? "tap" : "drag";
 }
-function getInputMode(){
+function getInputMode() {
   const saved = localStorage.getItem(LS_INPUT());
-  return (saved === "tap" || saved === "drag") ? saved : defaultInputMode();
+  return saved === "tap" || saved === "drag" ? saved : defaultInputMode();
 }
-function setInputMode(mode){
+function setInputMode(mode) {
   localStorage.setItem(LS_INPUT(), mode);
   INPUT = mode;
   updateInputUI();
 }
 
-function updateInputUI(){
-  inputLabel.textContent = (INPUT==="tap") ? "Tap" : "Drag";
-  if(INPUT === "tap"){
-    inputHint.textContent = "Tap mode: tap card Bank <-> Path. Use Up/Down to reorder in Answer Path.";
+function updateInputUI() {
+  inputLabel.textContent = INPUT === "tap" ? "Tap" : "Drag";
+  if (INPUT === "tap") {
+    inputHint.textContent =
+      "Tap mode: tap card Bank <-> Path. Use Up/Down to reorder in Answer Path.";
     bankHelp.textContent = "Tap a step to move it. Tap again to send back.";
   } else {
-    inputHint.textContent = "Drag mode: drag into Answer Path. If mobile drop fails, switch to Tap.";
-    bankHelp.textContent = "Drag a step into Answer Path (tap mode is best on phones).";
+    inputHint.textContent =
+      "Drag mode: drag into Answer Path. If mobile drop fails, switch to Tap.";
+    bankHelp.textContent =
+      "Drag a step into Answer Path (tap mode is best on phones).";
   }
 }
 
-function getAnalysisCtx(){
+function getAnalysisCtx() {
   return {
     analysisText,
     analysisFile,
@@ -366,143 +474,210 @@ function getAnalysisCtx(){
     saveJSON,
     LS_ANALYSIS,
     safeJSONParse,
-    studentId: ()=>studentId,
-    cycleId: ()=>cycleId,
-    MODE: ()=>MODE,
+    studentId: () => studentId,
+    cycleId: () => cycleId,
+    MODE: () => MODE,
     getToken: getLecturerToken,
-    onRemoteStatus: setAnalysisRemoteStatus
+    onRemoteStatus: setAnalysisRemoteStatus,
   };
 }
 
-function setAnalysisRemoteStatus(ok, message){
-  if(!analysisList) return;
+function setAnalysisRemoteStatus(ok, message) {
+  if (!analysisList) return;
   const row = document.createElement("div");
   row.className = `text-xs mb-2 ${ok ? "text-emerald-300" : "text-amber-200"}`;
   row.textContent = message;
   analysisList.prepend(row);
 }
 
-function renderAnalysisList(){
+function renderAnalysisList() {
   renderAnalysisListMod({
     analysisList,
     loadJSON,
     LS_ANALYSIS,
-    studentId: ()=>studentId
+    studentId: () => studentId,
   });
 }
 
-function renderLatestAnalysis(){
+function renderLatestAnalysis() {
   renderLatestAnalysisMod({
     analysisLatest,
     loadJSON,
     LS_ANALYSIS,
-    studentId: ()=>studentId,
-    MODE: ()=>MODE
+    studentId: () => studentId,
+    MODE: () => MODE,
   });
 }
 
 // --------- Mode ----------
-function setMode(mode){
+function setMode(mode) {
   MODE = mode;
-  modeLabel.textContent = (MODE === "student") ? "Student" : "Lecturer";
+  modeLabel.textContent = MODE === "student" ? "Student" : "Lecturer";
   document.body.classList.toggle("mode-student", MODE === "student");
-  saveOrderBtn.style.display = (MODE === "lecturer") ? "inline-flex" : "none";
+  saveOrderBtn.style.display = MODE === "lecturer" ? "inline-flex" : "none";
   modeHint.textContent =
-    (MODE === "student")
+    MODE === "student"
       ? "Student: build your order, then check."
       : "Lecturer: set the correct order, then save.";
   updateErrorMapVisibility();
   renderLatestAnalysis();
   renderSuggestedTasks();
   renderLessonBank();
-  updateAttendanceLockMod({ MODE, attendanceLock, startPracticeBtn, startClosureBtn, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), studentId });
-  if(MODE === "lecturer") refreshFeedbackSources(FEEDBACK_SOURCES, ()=>renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId), getLecturerToken);
+  updateAttendanceLockMod({
+    MODE,
+    attendanceLock,
+    startPracticeBtn,
+    startClosureBtn,
+    getAttendanceDay: (d) =>
+      getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d),
+    studentId,
+  });
+  if (MODE === "lecturer")
+    refreshFeedbackSources(
+      FEEDBACK_SOURCES,
+      () =>
+        renderFeedbackSourceSelect(
+          feedbackSourceSelect,
+          FEEDBACK_SOURCES,
+          loadJSON,
+          LS_BASE,
+          studentId,
+        ),
+      getLecturerToken,
+    );
 }
 
-function requestLecturerAccess(){
+function requestLecturerAccess() {
   const attempt = prompt("Lecturer mode is locked. Enter password:");
-  if(attempt === null) return false;
+  if (attempt === null) return false;
+
+  if (location.hostname === "localhost" && location.port === "8080") {
+    alert(
+      "Lecturer sign-in requires API routes. Run `vercel dev` (recommended) or deploy to Vercel.",
+    );
+    return false;
+  }
 
   return fetch("/api/lecturer-auth", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ password: attempt })
+    body: JSON.stringify({ password: attempt }),
   })
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(data => {
-      if(data?.token){
+    .then(async (r) => {
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        throw new Error(data?.error || "Lecturer sign-in failed");
+      }
+      return data;
+    })
+    .then((data) => {
+      if (data?.token) {
         setLecturerToken(data.token);
         return true;
       }
       return false;
     })
-    .catch(() => {
-      alert("Lecturer sign-in failed. Check server auth configuration.");
+    .catch((err) => {
+      alert(
+        String(
+          err?.message ||
+            "Lecturer sign-in failed. Check server auth configuration.",
+        ),
+      );
       return false;
     });
 }
 
-
 // --------- View ----------
-function setView(view){
+function setView(view) {
   VIEW = view;
   viewLabel.textContent =
-    (VIEW==="dashboard") ? "Dashboard" :
-    (VIEW==="practice") ? "Practice" :
-    (VIEW==="review") ? "Review" :
-    (VIEW==="org") ? "Organogram" :
-    (VIEW==="cycle") ? "Cycle" :
-    "Dashboard";
+    VIEW === "dashboard"
+      ? "Dashboard"
+      : VIEW === "practice"
+        ? "Practice"
+        : VIEW === "review"
+          ? "Review"
+          : VIEW === "org"
+            ? "Organogram"
+            : VIEW === "cycle"
+              ? "Cycle"
+              : "Dashboard";
 
-  startSection.classList.toggle("hidden", VIEW!=="dashboard");
-  practiceSection.classList.toggle("hidden", VIEW!=="practice");
-  reviewSection.classList.toggle("hidden", VIEW!=="review");
-  orgSection.classList.toggle("hidden", VIEW!=="org");
-  cycleSection.classList.toggle("hidden", VIEW!=="cycle");
+  startSection.classList.toggle("hidden", VIEW !== "dashboard");
+  practiceSection.classList.toggle("hidden", VIEW !== "practice");
+  reviewSection.classList.toggle("hidden", VIEW !== "review");
+  orgSection.classList.toggle("hidden", VIEW !== "org");
+  cycleSection.classList.toggle("hidden", VIEW !== "cycle");
   updateMenuActive(VIEW);
 }
 
 // --------- Data lookup ----------
-function getStudentById(id){ return STUDENTS.find(s=>s.id===id); }
-function getCycleById(id){ return CYCLES.find(c=>c.cycleId===id); }
-function getTopicById(id){ return TOPICS.find(t=>t.topicId===id); }
+function getStudentById(id) {
+  return STUDENTS.find((s) => s.id === id);
+}
+function getCycleById(id) {
+  return CYCLES.find((c) => c.cycleId === id);
+}
+function getTopicById(id) {
+  return TOPICS.find((t) => t.topicId === id);
+}
 
 // --------- Stats model (local) ----------
-function getStats(){
+function getStats() {
   return loadJSON(LS_STATS(studentId), {
     // per topicId -> per questionId -> attempts/correct/conf arrays
     topics: {},
     streak: 0,
-    lastWasCorrect: null
+    lastWasCorrect: null,
   });
 }
-function setStats(stats){ saveJSON(LS_STATS(studentId), stats); }
+function setStats(stats) {
+  saveJSON(LS_STATS(studentId), stats);
+}
 
-function topicStats(topicId){
+function topicStats(topicId) {
   const stats = getStats();
-  stats.topics[topicId] = stats.topics[topicId] || { attempts:{}, correct:{}, conf:{} , errors:{} };
+  stats.topics[topicId] = stats.topics[topicId] || {
+    attempts: {},
+    correct: {},
+    conf: {},
+    errors: {},
+  };
   return stats;
 }
 
 // Record attempt + tag errors by patternKey
-function recordAttempt(topicId, questionId, wasCorrect, confB, confA, patternKey){
+function recordAttempt(
+  topicId,
+  questionId,
+  wasCorrect,
+  confB,
+  confA,
+  patternKey,
+) {
   const stats = getStats();
-  const t = stats.topics[topicId] || { attempts:{}, correct:{}, conf:{}, errors:{} };
+  const t = stats.topics[topicId] || {
+    attempts: {},
+    correct: {},
+    conf: {},
+    errors: {},
+  };
   stats.topics[topicId] = t;
 
   t.attempts[questionId] = (t.attempts[questionId] || 0) + 1;
-  if(wasCorrect) t.correct[questionId] = (t.correct[questionId] || 0) + 1;
+  if (wasCorrect) t.correct[questionId] = (t.correct[questionId] || 0) + 1;
 
-  t.conf[questionId] = t.conf[questionId] || { before:[], after:[] };
+  t.conf[questionId] = t.conf[questionId] || { before: [], after: [] };
   t.conf[questionId].before.push(confB);
   t.conf[questionId].after.push(confA);
 
-  if(!wasCorrect && patternKey){
+  if (!wasCorrect && patternKey) {
     t.errors[patternKey] = (t.errors[patternKey] || 0) + 1;
   }
 
-  if(wasCorrect){
-    stats.streak = (stats.lastWasCorrect === true) ? (stats.streak + 1) : 1;
+  if (wasCorrect) {
+    stats.streak = stats.lastWasCorrect === true ? stats.streak + 1 : 1;
     stats.lastWasCorrect = true;
   } else {
     stats.streak = 0;
@@ -513,91 +688,119 @@ function recordAttempt(topicId, questionId, wasCorrect, confB, confA, patternKey
 }
 
 // --------- 3 badges computation ----------
-function computeBadgesForTopic(topicId){
+function computeBadgesForTopic(topicId) {
   const stats = getStats();
   const t = stats.topics[topicId];
-  if(!t) return {
-    accuracy:{pct:null, level:"mid", label:"Accuracy: --"},
-    stability:{score:null, level:"mid", label:"Stability: --"},
-    confidence:{lift:null, level:"mid", label:"Confidence: --"},
-  };
+  if (!t)
+    return {
+      accuracy: { pct: null, level: "mid", label: "Accuracy: --" },
+      stability: { score: null, level: "mid", label: "Stability: --" },
+      confidence: { lift: null, level: "mid", label: "Confidence: --" },
+    };
 
-  let attempts=0, correct=0;
-  let sumB=0,countB=0, sumA=0,countA=0;
+  let attempts = 0,
+    correct = 0;
+  let sumB = 0,
+    countB = 0,
+    sumA = 0,
+    countA = 0;
 
-  Object.keys(t.attempts).forEach(qid=>{
+  Object.keys(t.attempts).forEach((qid) => {
     const a = t.attempts[qid] || 0;
     const c = t.correct[qid] || 0;
-    attempts += a; correct += c;
+    attempts += a;
+    correct += c;
 
     const arrB = t.conf[qid]?.before || [];
     const arrA = t.conf[qid]?.after || [];
-    arrB.forEach(v=>{sumB+=v;countB++;});
-    arrA.forEach(v=>{sumA+=v;countA++;});
+    arrB.forEach((v) => {
+      sumB += v;
+      countB++;
+    });
+    arrA.forEach((v) => {
+      sumA += v;
+      countA++;
+    });
   });
 
-  const pct = attempts ? Math.round((correct/attempts)*100) : null;
-  const avgB = countB ? (sumB/countB) : null;
-  const avgA = countA ? (sumA/countA) : null;
-  const lift = (avgB!==null && avgA!==null) ? (avgA-avgB) : null;
+  const pct = attempts ? Math.round((correct / attempts) * 100) : null;
+  const avgB = countB ? sumB / countB : null;
+  const avgA = countA ? sumA / countA : null;
+  const lift = avgB !== null && avgA !== null ? avgA - avgB : null;
 
   // Stability: use streak + attempts; quick heuristic:
   // - if attempts < 4 -> unknown
   // - else stability score ~ min(100, streak*20 + pct*0.6)
   let stabilityScore = null;
-  if(attempts >= 4 && pct !== null){
+  if (attempts >= 4 && pct !== null) {
     const streak = stats.streak || 0;
-    stabilityScore = Math.min(100, Math.round(streak*20 + pct*0.6));
+    stabilityScore = Math.min(100, Math.round(streak * 20 + pct * 0.6));
   }
 
   const accLevel =
-    (pct===null) ? "mid" :
-    (pct>=80) ? "good" :
-    (pct>=60) ? "mid" : "bad";
+    pct === null ? "mid" : pct >= 80 ? "good" : pct >= 60 ? "mid" : "bad";
 
   const stabLevel =
-    (stabilityScore===null) ? "mid" :
-    (stabilityScore>=75) ? "good" :
-    (stabilityScore>=50) ? "mid" : "bad";
+    stabilityScore === null
+      ? "mid"
+      : stabilityScore >= 75
+        ? "good"
+        : stabilityScore >= 50
+          ? "mid"
+          : "bad";
 
   const confLevel =
-    (lift===null) ? "mid" :
-    (lift>=1.0) ? "good" :
-    (lift>=0.2) ? "mid" : "bad";
+    lift === null ? "mid" : lift >= 1.0 ? "good" : lift >= 0.2 ? "mid" : "bad";
 
   return {
-    accuracy:{pct, level:accLevel, label:`Accuracy: ${pct===null?"—":pct+"%"}`},
-    stability:{score:stabilityScore, level:stabLevel, label:`Stability: ${stabilityScore===null?"—":stabilityScore}`},
-    confidence:{lift, level:confLevel, label:`Confidence: ${lift===null?"—":(lift>=0?"+":"")+lift.toFixed(1)}`},
+    accuracy: {
+      pct,
+      level: accLevel,
+      label: `Accuracy: ${pct === null ? "—" : pct + "%"}`,
+    },
+    stability: {
+      score: stabilityScore,
+      level: stabLevel,
+      label: `Stability: ${stabilityScore === null ? "—" : stabilityScore}`,
+    },
+    confidence: {
+      lift,
+      level: confLevel,
+      label: `Confidence: ${lift === null ? "—" : (lift >= 0 ? "+" : "") + lift.toFixed(1)}`,
+    },
   };
 }
 
-function renderBadge(label, level){
+function renderBadge(label, level) {
   const s = document.createElement("span");
   s.className = `badge ${level}`;
   s.textContent = label;
   return s;
 }
 
-function mostCommonPattern(topicId){
+function mostCommonPattern(topicId) {
   const stats = getStats();
   const t = stats.topics[topicId];
-  if(!t || !t.errors) return "--";
+  if (!t || !t.errors) return "--";
   const entries = Object.entries(t.errors);
-  if(!entries.length) return "--";
-  entries.sort((a,b)=>b[1]-a[1]);
+  if (!entries.length) return "--";
+  entries.sort((a, b) => b[1] - a[1]);
   return `${entries[0][0]} (${entries[0][1]})`;
 }
 
 // --------- Lecturer orders for a question ----------
-function getOrders(){ return loadJSON(LS_ORDERS(studentId), {}); }
-function setOrders(o){ saveJSON(LS_ORDERS(studentId), o); }
-function getCorrectOrder(topicId, q){
+function getOrders() {
+  return loadJSON(LS_ORDERS(studentId), {});
+}
+function setOrders(o) {
+  saveJSON(LS_ORDERS(studentId), o);
+}
+function getCorrectOrder(topicId, q) {
   const orders = getOrders();
   const key = `${topicId}__${q.id}`;
   return orders[key] || q.defaultOrder;
 }
-function saveCorrectOrder(topicId, q, orderArr){
+function saveCorrectOrder(topicId, q, orderArr) {
   const orders = getOrders();
   const key = `${topicId}__${q.id}`;
   orders[key] = orderArr;
@@ -605,13 +808,17 @@ function saveCorrectOrder(topicId, q, orderArr){
 }
 
 // --------- CBT notes ----------
-function getCbtAll(){ return loadJSON(LS_CBT(studentId), {}); }
-function setCbtAll(obj){ saveJSON(LS_CBT(studentId), obj); }
-function loadCbt(topicId, qid){
+function getCbtAll() {
+  return loadJSON(LS_CBT(studentId), {});
+}
+function setCbtAll(obj) {
+  saveJSON(LS_CBT(studentId), obj);
+}
+function loadCbt(topicId, qid) {
   const all = getCbtAll();
   return all[`${topicId}__${qid}`] || {};
 }
-function saveCbt(topicId, qid, note){
+function saveCbt(topicId, qid, note) {
   const all = getCbtAll();
   all[`${topicId}__${qid}`] = note;
   setCbtAll(all);
@@ -620,95 +827,111 @@ function saveCbt(topicId, qid, note){
 // --------- Wizard (drag/tap) ----------
 let dropZonesInit = false;
 
-function setupDropZonesOnce(){
-  if(dropZonesInit) return;
+function setupDropZonesOnce() {
+  if (dropZonesInit) return;
   setupDropZone(bankEl);
   setupDropZone(pathEl);
   dropZonesInit = true;
 }
 
-function setupDropZone(zoneEl){
-  zoneEl.addEventListener("dragover", (e)=>{
-    if(INPUT!=="drag") return;
+function setupDropZone(zoneEl) {
+  zoneEl.addEventListener("dragover", (e) => {
+    if (INPUT !== "drag") return;
     e.preventDefault();
-    zoneEl.style.outline="1px solid rgba(245,158,11,.35)";
+    zoneEl.style.outline = "1px solid rgba(245,158,11,.35)";
   });
-  zoneEl.addEventListener("dragleave", ()=> zoneEl.style.outline="none");
-  zoneEl.addEventListener("drop", (e)=>{
-    if(INPUT!=="drag") return;
+  zoneEl.addEventListener("dragleave", () => (zoneEl.style.outline = "none"));
+  zoneEl.addEventListener("drop", (e) => {
+    if (INPUT !== "drag") return;
     e.preventDefault();
-    zoneEl.style.outline="none";
+    zoneEl.style.outline = "none";
     const key = e.dataTransfer.getData("text/plain");
-    const el = document.querySelector(`.cardStep[data-key="${CSS.escape(key)}"]`);
-    if(!el) return;
+    const el = document.querySelector(
+      `.cardStep[data-key="${CSS.escape(key)}"]`,
+    );
+    if (!el) return;
     zoneEl.appendChild(el);
     refreshIndices();
   });
 }
 
-function currentPathKeys(){
-  return [...pathEl.querySelectorAll(".cardStep")].map(el => el.dataset.key);
+function currentPathKeys() {
+  return [...pathEl.querySelectorAll(".cardStep")].map((el) => el.dataset.key);
 }
-function refreshIndices(){
-  [...pathEl.querySelectorAll(".cardStep")].forEach((el, i) => el.querySelector(".idx").textContent = String(i+1));
-  [...bankEl.querySelectorAll(".cardStep")].forEach((el) => el.querySelector(".idx").textContent = (INPUT==="tap") ? "tap" : "↕");
+function refreshIndices() {
+  [...pathEl.querySelectorAll(".cardStep")].forEach(
+    (el, i) => (el.querySelector(".idx").textContent = String(i + 1)),
+  );
+  [...bankEl.querySelectorAll(".cardStep")].forEach(
+    (el) =>
+      (el.querySelector(".idx").textContent = INPUT === "tap" ? "tap" : "↕"),
+  );
 }
 
-function removeReorderControls(cardEl){
+function removeReorderControls(cardEl) {
   const r = cardEl.querySelector(".reorder");
-  if(r) r.remove();
+  if (r) r.remove();
 }
-function addReorderControls(cardEl){
-  if(cardEl.querySelector(".reorder")) return;
+function addReorderControls(cardEl) {
+  if (cardEl.querySelector(".reorder")) return;
   const box = document.createElement("div");
   box.className = "reorder";
 
   const up = document.createElement("button");
-  up.type="button"; up.className="reBtn"; up.textContent="↑";
+  up.type = "button";
+  up.className = "reBtn";
+  up.textContent = "↑";
 
   const down = document.createElement("button");
-  down.type="button"; down.className="reBtn"; down.textContent="↓";
+  down.type = "button";
+  down.className = "reBtn";
+  down.textContent = "↓";
 
-  up.addEventListener("click", (e)=>{
+  up.addEventListener("click", (e) => {
     e.stopPropagation();
     const prev = cardEl.previousElementSibling;
-    if(prev) pathEl.insertBefore(cardEl, prev);
+    if (prev) pathEl.insertBefore(cardEl, prev);
     refreshIndices();
   });
-  down.addEventListener("click", (e)=>{
+  down.addEventListener("click", (e) => {
     e.stopPropagation();
     const next = cardEl.nextElementSibling;
-    if(next) pathEl.insertBefore(next, cardEl);
+    if (next) pathEl.insertBefore(next, cardEl);
     refreshIndices();
   });
 
-  box.appendChild(up); box.appendChild(down);
+  box.appendChild(up);
+  box.appendChild(down);
   cardEl.appendChild(box);
 }
-function moveToPath(cardEl){
+function moveToPath(cardEl) {
   removeReorderControls(cardEl);
-  if(INPUT==="tap") addReorderControls(cardEl);
+  if (INPUT === "tap") addReorderControls(cardEl);
   pathEl.appendChild(cardEl);
   refreshIndices();
 }
-function moveToBank(cardEl){
+function moveToBank(cardEl) {
   removeReorderControls(cardEl);
   bankEl.appendChild(cardEl);
   refreshIndices();
 }
 
-function seededShuffle(arr, seedStr){
+function seededShuffle(arr, seedStr) {
   let seed = 0;
-  for (let i=0;i<seedStr.length;i++) seed = (seed*31 + seedStr.charCodeAt(i)) >>> 0;
-  function rand(){ seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; }
-  for(let i=arr.length-1;i>0;i--){
-    const j = Math.floor(rand()*(i+1));
+  for (let i = 0; i < seedStr.length; i++)
+    seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+  function rand() {
+    seed = (1664525 * seed + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
 }
 
-function makeCard(step){
+function makeCard(step) {
   const div = document.createElement("div");
   div.className = "cardStep";
   div.dataset.key = step.k;
@@ -721,22 +944,22 @@ function makeCard(step){
   div.appendChild(idx);
   div.appendChild(p);
 
-  if(INPUT==="drag"){
+  if (INPUT === "drag") {
     div.classList.add("drag");
     div.draggable = true;
-    div.addEventListener("dragstart", (e)=>{
-      if(INPUT!=="drag") return;
+    div.addEventListener("dragstart", (e) => {
+      if (INPUT !== "drag") return;
       e.dataTransfer.setData("text/plain", step.k);
       e.dataTransfer.effectAllowed = "move";
-      div.style.opacity="0.6";
+      div.style.opacity = "0.6";
     });
-    div.addEventListener("dragend", ()=> div.style.opacity="1");
+    div.addEventListener("dragend", () => (div.style.opacity = "1"));
   } else {
     div.classList.add("tap");
     div.draggable = false;
-    div.addEventListener("click", ()=>{
-      if(INPUT!=="tap") return;
-      if(bankEl.contains(div)) moveToPath(div);
+    div.addEventListener("click", () => {
+      if (INPUT !== "tap") return;
+      if (bankEl.contains(div)) moveToPath(div);
       else moveToBank(div);
     });
   }
@@ -744,72 +967,84 @@ function makeCard(step){
   return div;
 }
 
-
 // --------- Suggested tasks + lesson bank ----------
-function topErrorPatterns(limit=3){
+function topErrorPatterns(limit = 3) {
   const stats = getStats();
   const counts = {};
-  Object.values(stats.topics || {}).forEach(t=>{
-    Object.entries(t.errors || {}).forEach(([k,v])=>{ counts[k] = (counts[k]||0) + v; });
+  Object.values(stats.topics || {}).forEach((t) => {
+    Object.entries(t.errors || {}).forEach(([k, v]) => {
+      counts[k] = (counts[k] || 0) + v;
+    });
   });
-  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0, limit).map(([k])=>k);
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([k]) => k);
 }
 
-function weakTopics(){
+function weakTopics() {
   const weak = [];
-  TOPICS.forEach(t=>{
+  TOPICS.forEach((t) => {
     const acc = computeBadgesForTopic(t.topicId).accuracy.pct;
-    if(acc !== null && acc < 70) weak.push(t.topicId);
+    if (acc !== null && acc < 70) weak.push(t.topicId);
   });
   return weak;
 }
 
-function buildSuggestedTasks(){
+function buildSuggestedTasks() {
   const patterns = topErrorPatterns(3);
   const weak = weakTopics();
 
-  const scored = (TASKS || []).map(task=>{
+  const scored = (TASKS || []).map((task) => {
     let score = 0;
-    if(task.patternKey && patterns.includes(task.patternKey)) score += 3;
-    if(task.topicId && weak.includes(task.topicId)) score += 2;
-    if(task.core === true) score += 1;
+    if (task.patternKey && patterns.includes(task.patternKey)) score += 3;
+    if (task.topicId && weak.includes(task.topicId)) score += 2;
+    if (task.core === true) score += 1;
     return { task, score };
   });
 
-  let list = scored.filter(s=>s.score>0).sort((a,b)=>b.score-a.score).map(s=>s.task);
-  if(list.length < 3){
-    const baseline = (TASKS || []).filter(t=>t.core).slice(0,3);
-    list = list.concat(baseline.filter(t=>!list.find(x=>x.id===t.id)));
+  let list = scored
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((s) => s.task);
+  if (list.length < 3) {
+    const baseline = (TASKS || []).filter((t) => t.core).slice(0, 3);
+    list = list.concat(
+      baseline.filter((t) => !list.find((x) => x.id === t.id)),
+    );
   }
-  return list.slice(0,5);
+  return list.slice(0, 5);
 }
 
-function renderSuggestedTasks(){
-  if(!suggestedTasksList) return;
+function renderSuggestedTasks() {
+  if (!suggestedTasksList) return;
   const list = buildSuggestedTasks();
   const state = getTaskState();
-  if(!list.length){
-    suggestedTasksList.innerHTML = '<div class="text-xs text-amber-100/60">No task suggestions yet.</div>';
+  if (!list.length) {
+    suggestedTasksList.innerHTML =
+      '<div class="text-xs text-amber-100/60">No task suggestions yet.</div>';
     return;
   }
 
-  suggestedTasksList.innerHTML = '';
-  list.forEach(task=>{
-    const row = document.createElement('div');
-    row.className = 'panel rounded-xl p-3';
-    const s = state[task.id] || { assigned:false, done:false };
-    const status = s.done ? 'Done' : (s.assigned ? 'Assigned' : 'Suggested');
+  suggestedTasksList.innerHTML = "";
+  list.forEach((task) => {
+    const row = document.createElement("div");
+    row.className = "panel rounded-xl p-3";
+    const s = state[task.id] || { assigned: false, done: false };
+    const status = s.done ? "Done" : s.assigned ? "Assigned" : "Suggested";
 
-    const cbt = task.cbt ? `CBT: ${task.cbt.thought} | Evidence: ${task.cbt.evidence} | Reframe: ${task.cbt.reframe} | Next: ${task.cbt.next}` : "";
+    const cbt = task.cbt
+      ? `CBT: ${task.cbt.thought} | Evidence: ${task.cbt.evidence} | Reframe: ${task.cbt.reframe} | Next: ${task.cbt.next}`
+      : "";
     row.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="text-sm font-semibold">${task.title}</div>
-          <div class="text-xs text-amber-100/60">${task.why || ''}</div>
+          <div class="text-xs text-amber-100/60">${task.why || ""}</div>
         </div>
         <div class="chip text-xs px-3 py-1 rounded-full">${status}</div>
       </div>
-      <div class="text-xs text-amber-100/70 mt-2">${(task.steps||[]).join(' ? ')}</div>
+      <div class="text-xs text-amber-100/70 mt-2">${(task.steps || []).join(" ? ")}</div>
       <div class="flex flex-wrap gap-2 mt-3">
         <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs ghost" data-task-assign="${task.id}" type="button">Assign</button>
         <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" data-task-done="${task.id}" type="button">Mark done</button>
@@ -819,32 +1054,42 @@ function renderSuggestedTasks(){
   });
 }
 
-function renderLessonBank(){
-  if(!lessonList || !lessonFilter) return;
-  const categories = ['All'].concat([...new Set(((LESSONS||[]).concat(getLocalLessons())).map(l=>l.category))]);
-  if(!lessonFilter.options.length){
-    lessonFilter.innerHTML = '';
-    categories.forEach(c=>{
-      const opt = document.createElement('option');
+function renderLessonBank() {
+  if (!lessonList || !lessonFilter) return;
+  const categories = ["All"].concat([
+    ...new Set(
+      (LESSONS || []).concat(getLocalLessons()).map((l) => l.category),
+    ),
+  ]);
+  if (!lessonFilter.options.length) {
+    lessonFilter.innerHTML = "";
+    categories.forEach((c) => {
+      const opt = document.createElement("option");
       opt.value = c;
       opt.textContent = c;
       lessonFilter.appendChild(opt);
     });
   }
 
-  const active = lessonFilter.value || 'All';
-  const list = (LESSONS||[]).filter(l => active === 'All' || l.category === active);
-  lessonList.innerHTML = '';
+  const active = lessonFilter.value || "All";
+  const list = (LESSONS || []).filter(
+    (l) => active === "All" || l.category === active,
+  );
+  lessonList.innerHTML = "";
 
-  list.forEach(lesson=>{
-    const div = document.createElement('div');
-    div.className = 'panel rounded-xl p-3';
-    const steps = (lesson.steps || []).map(s=>`<div class="text-xs text-amber-100/70">${s}</div>`).join('');
-    const practice = (lesson.practice || []).map(p=>`<div class="text-xs text-amber-100/60">? ${p}</div>`).join('');
+  list.forEach((lesson) => {
+    const div = document.createElement("div");
+    div.className = "panel rounded-xl p-3";
+    const steps = (lesson.steps || [])
+      .map((s) => `<div class="text-xs text-amber-100/70">${s}</div>`)
+      .join("");
+    const practice = (lesson.practice || [])
+      .map((p) => `<div class="text-xs text-amber-100/60">? ${p}</div>`)
+      .join("");
 
     div.innerHTML = `
       <div class="text-sm font-semibold">${lesson.title}</div>
-      <div class="text-xs text-amber-100/60">${lesson.summary || ''}</div>
+      <div class="text-xs text-amber-100/60">${lesson.summary || ""}</div>
       <div class="grid gap-1 mt-2">${steps}</div>
       <div class="text-xs text-amber-100/70 mt-2">Exam-style practice:</div>
       <div class="grid gap-1 mt-1">${practice}</div>
@@ -853,82 +1098,90 @@ function renderLessonBank(){
   });
 }
 
-
-
-function generateAssessmentTemplates(text){
-  if(!text) return [];
-  const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+function generateAssessmentTemplates(text) {
+  if (!text) return [];
+  const lines = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
   const picks = [];
 
-  const markers = lines.filter(l => /^Q\d+\b|^Question\b|^\d+\./i.test(l));
-  (markers.length ? markers : lines).slice(0, 6).forEach((line, i)=>{
+  const markers = lines.filter((l) => /^Q\d+\b|^Question\b|^\d+\./i.test(l));
+  (markers.length ? markers : lines).slice(0, 6).forEach((line, i) => {
     picks.push({
-      id: `tpl_${i+1}`,
+      id: `tpl_${i + 1}`,
       prompt: line,
-      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"]
+      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"],
     });
   });
 
-  if(!picks.length){
+  if (!picks.length) {
     picks.push({
       id: "tpl_1",
       prompt: "Solve using correct step order.",
-      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"]
+      steps: ["Domain/Restrictions", "Rule/Method", "Solve", "Check"],
     });
   }
 
   return picks;
 }
 
-
-
-function getImportsCtx(){
+function getImportsCtx() {
   return {
     pdfImportList,
     assessmentList,
     getImports,
-    getLocalAssessments
+    getLocalAssessments,
   };
 }
 
-function renderImportList(){
+function renderImportList() {
   renderImportListMod(getImportsCtx());
 }
 
-function renderAssessmentBank(){
+function renderAssessmentBank() {
   renderAssessmentBankMod(getImportsCtx());
 }
 
-
-
-function setupErrorHandlers(){
-  window.addEventListener("error", (e)=>{
+function setupErrorHandlers() {
+  window.addEventListener("error", (e) => {
     const msg = e?.message || "Unhandled error";
     const stack = e?.error?.stack || "";
     showError(modalDom, "App error", msg, "window.error", stack, studentId);
   });
-  window.addEventListener("unhandledrejection", (e)=>{
-    const msg = e?.reason?.message || e?.reason?.toString?.() || "Unhandled rejection";
+  window.addEventListener("unhandledrejection", (e) => {
+    const msg =
+      e?.reason?.message || e?.reason?.toString?.() || "Unhandled rejection";
     const stack = e?.reason?.stack || "";
-    showError(modalDom, "App error", msg, "unhandledrejection", stack, studentId);
+    showError(
+      modalDom,
+      "App error",
+      msg,
+      "unhandledrejection",
+      stack,
+      studentId,
+    );
   });
 }
 
-function openProfile(){
+function openProfile() {
   const p = getProfile();
   const prefs = getPrefs();
-  openModal(modalDom, "Edit Profile", `
+  openModal(
+    modalDom,
+    "Edit Profile",
+    `
     <div class="tabs">
       <button class="pill active" data-tab="profile">Profile</button>
       <button class="pill" data-tab="prefs">Preferences</button>
     </div>
     <div class="grid gap-2 tabPanel" data-panel="profile">
       <label class="text-xs text-amber-100/60">Name</label>
-      <input id="profileName" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.name || ''}" />
+      <input id="profileName" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.name || ""}" />
       <label class="text-xs text-amber-100/60">Goal</label>
-      <input id="profileGoal" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.goal || ''}" />
+      <input id="profileGoal" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.goal || ""}" />
       <label class="text-xs text-amber-100/60">Tone reminder</label>
-      <input id="profileTone" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.tone || ''}" />
+      <input id="profileTone" class="w-full rounded-xl bg-black/40 border border-amber-200/20 text-sm px-3 py-2" value="${p.tone || ""}" />
       <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs mt-2" id="profileSaveBtn" type="button">Save</button>
     </div>
     <div class="grid gap-2 tabPanel hidden" data-panel="prefs">
@@ -937,25 +1190,32 @@ function openProfile(){
         <input id="prefShowTutorial" type="checkbox" ${prefs.showTutorial === false ? "" : "checked"}> Enable
       </label>
     </div>
-  `);
+  `,
+  );
 
-  setTimeout(()=>{
-    document.querySelectorAll('.tabs .pill').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        document.querySelectorAll('.tabs .pill').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
+  setTimeout(() => {
+    document.querySelectorAll(".tabs .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document
+          .querySelectorAll(".tabs .pill")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
         const tab = btn.dataset.tab;
-        document.querySelectorAll('.tabPanel').forEach(pnl=>pnl.classList.toggle('hidden', pnl.dataset.panel !== tab));
+        document
+          .querySelectorAll(".tabPanel")
+          .forEach((pnl) =>
+            pnl.classList.toggle("hidden", pnl.dataset.panel !== tab),
+          );
       });
     });
-    const saveBtn = document.getElementById('profileSaveBtn');
-    saveBtn?.addEventListener('click', ()=>{
-      const name = document.getElementById('profileName')?.value?.trim() || '';
-      const goal = document.getElementById('profileGoal')?.value?.trim() || '';
-      const tone = document.getElementById('profileTone')?.value?.trim() || '';
-      const pref = document.getElementById('prefShowTutorial');
+    const saveBtn = document.getElementById("profileSaveBtn");
+    saveBtn?.addEventListener("click", () => {
+      const name = document.getElementById("profileName")?.value?.trim() || "";
+      const goal = document.getElementById("profileGoal")?.value?.trim() || "";
+      const tone = document.getElementById("profileTone")?.value?.trim() || "";
+      const pref = document.getElementById("prefShowTutorial");
       const prefs = getPrefs();
-      if(pref) prefs.showTutorial = pref.checked;
+      if (pref) prefs.showTutorial = pref.checked;
       setPrefs(prefs);
       setProfile({ name, goal, tone });
       renderStudentFeedback();
@@ -964,16 +1224,18 @@ function openProfile(){
   }, 0);
 }
 
-function openFeedbackSourcesManager(){
+function openFeedbackSourcesManager() {
   const token = getLecturerToken();
-  if(!token){
+  if (!token) {
     alert("Lecturer access required.");
     return;
   }
 
-  function render(items){
+  function render(items) {
     const listHtml = items.length
-      ? items.map((s, i)=>`
+      ? items
+          .map(
+            (s, i) => `
           <div class="flex items-center justify-between gap-2 py-1 border-b border-amber-200/10">
             <div class="text-xs">
               <div class="font-semibold">${s.label}</div>
@@ -981,10 +1243,15 @@ function openFeedbackSourcesManager(){
             </div>
             <button class="px-2 py-1 rounded-full border border-amber-200/30 text-xs" data-del="${i}" type="button">Remove</button>
           </div>
-        `).join("")
+        `,
+          )
+          .join("")
       : `<div class="text-xs text-amber-100/60">No sources yet.</div>`;
 
-    openModal(modalDom, "Manage Feedback Sources", `
+    openModal(
+      modalDom,
+      "Manage Feedback Sources",
+      `
       <div class="panel rounded-xl p-3">
         <div class="text-xs text-amber-100/70">These sources are stored remotely. Only lecturers can edit them.</div>
         <div class="mt-3 grid gap-2">
@@ -1002,51 +1269,61 @@ function openFeedbackSourcesManager(){
           </div>
         </div>
       </div>
-    `);
+    `,
+    );
 
-    setTimeout(()=>{
-      document.querySelectorAll('[data-del]').forEach(btn=>{
-        btn.addEventListener('click', async ()=>{
-          const idx = parseInt(btn.getAttribute('data-del'), 10);
+    setTimeout(() => {
+      document.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = parseInt(btn.getAttribute("data-del"), 10);
           const item = items[idx];
-          if(!item?.id) return;
+          if (!item?.id) return;
           await fetch("/api/feedback-sources", {
             method: "DELETE",
             headers: {
               "Content-Type": "application/json",
-              "x-lecturer-token": token
+              "x-lecturer-token": token,
             },
-            body: JSON.stringify({ id: item.id })
+            body: JSON.stringify({ id: item.id }),
           });
           load();
         });
       });
-      document.getElementById('srcAddBtn')?.addEventListener('click', async ()=>{
-        const label = document.getElementById('srcLabel')?.value?.trim() || "";
-        const file = document.getElementById('srcFile')?.value?.trim() || "";
-        if(!label || !file) return;
-        await fetch("/api/feedback-sources", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-lecturer-token": token
-          },
-          body: JSON.stringify({ label, file })
+      document
+        .getElementById("srcAddBtn")
+        ?.addEventListener("click", async () => {
+          const label =
+            document.getElementById("srcLabel")?.value?.trim() || "";
+          const file = document.getElementById("srcFile")?.value?.trim() || "";
+          if (!label || !file) return;
+          await fetch("/api/feedback-sources", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-lecturer-token": token,
+            },
+            body: JSON.stringify({ label, file }),
+          });
+          load();
         });
-        load();
-      });
-      document.getElementById('srcRefreshBtn')?.addEventListener('click', load);
+      document.getElementById("srcRefreshBtn")?.addEventListener("click", load);
     }, 0);
   }
 
-  async function load(){
+  async function load() {
     const resp = await fetch("/api/feedback-sources", {
-      headers: { "x-lecturer-token": token }
+      headers: { "x-lecturer-token": token },
     });
     const data = await resp.json();
     const items = Array.isArray(data.sources) ? data.sources : [];
-    FEEDBACK_SOURCES = items.map(s=>({ label: s.label, file: s.file }));
-    renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId);
+    FEEDBACK_SOURCES = items.map((s) => ({ label: s.label, file: s.file }));
+    renderFeedbackSourceSelect(
+      feedbackSourceSelect,
+      FEEDBACK_SOURCES,
+      loadJSON,
+      LS_BASE,
+      studentId,
+    );
     render(items);
   }
 
@@ -1055,50 +1332,63 @@ function openFeedbackSourcesManager(){
 
 // --------- Render: Student feedback ----------
 
-function renderStudentFeedback(){
+function renderStudentFeedback() {
   const s = getStudentById(studentId);
-  if(!s) return;
+  if (!s) return;
   const p = getProfile();
   const displayName = p.name || s.studentName;
 
   studentLabel.textContent = displayName;
 
   const F = s.feedback || {};
-  feedbackTitle.textContent = F.title || `${s.studentName} - let us build method.`;
-  feedbackIntro.textContent = F.intro || "We train the method so pressure cannot steal your marks.";
-  if(feedbackMeta){
-    const sel = getSelectedFeedbackSource();
+  feedbackTitle.textContent =
+    F.title || `${s.studentName} - let us build method.`;
+  feedbackIntro.textContent =
+    F.intro || "We train the method so pressure cannot steal your marks.";
+  if (feedbackMeta) {
+    const sel = getSelectedFeedbackSource(loadJSON, LS_BASE, studentId);
     const src = F.sourceLabel || sel?.label || "--";
     const file = F.sourceFile || sel?.file || "--";
     feedbackMeta.textContent = `Source: ${src} · File: ${file}`;
   }
-  didRightBox.innerHTML = F.didRightHtml || "<strong>What you did right</strong><br>Effort + structure.";
-  hesitatedBox.innerHTML = F.hesitatedHtml || "<strong>Where you hesitated</strong><br>Pressure leads to shortcuts. We fix that.";
-  whyBox.innerHTML = F.whyHtml || "<strong>Wizard path</strong><br><span class='kbd'>Domain -> Rule -> Solve -> Check</span>";
+  didRightBox.innerHTML =
+    F.didRightHtml ||
+    "<strong>What you did right</strong><br>Effort + structure.";
+  hesitatedBox.innerHTML =
+    F.hesitatedHtml ||
+    "<strong>Where you hesitated</strong><br>Pressure leads to shortcuts. We fix that.";
+  whyBox.innerHTML =
+    F.whyHtml ||
+    "<strong>Wizard path</strong><br><span class='kbd'>Domain -> Rule -> Solve -> Check</span>";
   mantraLine.textContent = F.mantra || "Mantra: method > panic.";
 }
 
-async function loadRemoteFeedback(){
-  try{
-    const qs = new URLSearchParams({ student_code: studentId, cycle_id: cycleId || "" });
+async function loadRemoteFeedback() {
+  try {
+    const qs = new URLSearchParams({
+      student_code: studentId,
+      cycle_id: cycleId || "",
+    });
     const headers = { "x-student-code": studentId };
     const token = getLecturerToken();
-    if(token) headers["x-lecturer-token"] = token;
+    if (token) headers["x-lecturer-token"] = token;
     const res = await fetch(`/api/feedback-get?${qs.toString()}`, { headers });
-    if(!res.ok) return;
+    if (!res.ok) return;
     const data = await res.json();
-    if(data?.feedback){
+    if (data?.feedback) {
       const s = getStudentById(studentId);
-      if(s){
+      if (s) {
         s.feedback = {
           title: data.feedback.title || s.feedback?.title,
           intro: data.feedback.intro || s.feedback?.intro,
-          didRightHtml: data.feedback.did_right_html || s.feedback?.didRightHtml,
-          hesitatedHtml: data.feedback.hesitated_html || s.feedback?.hesitatedHtml,
+          didRightHtml:
+            data.feedback.did_right_html || s.feedback?.didRightHtml,
+          hesitatedHtml:
+            data.feedback.hesitated_html || s.feedback?.hesitatedHtml,
           whyHtml: data.feedback.why_html || s.feedback?.whyHtml,
           sourceLabel: data.feedback.source_label || s.feedback?.sourceLabel,
           sourceFile: data.feedback.source_file || s.feedback?.sourceFile,
-          mantra: s.feedback?.mantra || ""
+          mantra: s.feedback?.mantra || "",
         };
         renderStudentFeedback();
       }
@@ -1107,7 +1397,7 @@ async function loadRemoteFeedback(){
 }
 
 // --------- Render: Organogram ----------
-function buildOrganogramModel(){
+function buildOrganogramModel() {
   // Minimal, meaningful tree that proves “algebra is the spine”
   // Each node references a topic pack id.
   return [
@@ -1118,15 +1408,15 @@ function buildOrganogramModel(){
           title: "Algebra Core Skills",
           topicId: "algebra_core_pack",
           desc: "Manipulation, factorisation, substitution, solving — the engine behind BOTH papers.",
-          onCycle: false
+          onCycle: false,
         },
         {
           title: "K-method & Quadratics",
           topicId: "kmethod_pack_01",
           desc: "Factorisation & roots feed into functions, graphs, trig solving, and analytic geometry.",
-          onCycle: false
-        }
-      ]
+          onCycle: false,
+        },
+      ],
     },
     {
       branchTitle: "Paper 1 (Functions & Number)",
@@ -1135,15 +1425,15 @@ function buildOrganogramModel(){
           title: "Exponents & Exponential Equations",
           topicId: "exponentials_pack_01",
           desc: "Same algebra moves: rewrite → isolate → solve → check domain.",
-          onCycle: false
+          onCycle: false,
         },
         {
           title: "Logarithms",
           topicId: "logs_pack_01",
           desc: "Log laws are algebra laws in disguise. One log → exponent form → solve.",
-          onCycle: false
-        }
-      ]
+          onCycle: false,
+        },
+      ],
     },
     {
       branchTitle: "Paper 2 (Geometry & Trig)",
@@ -1152,24 +1442,24 @@ function buildOrganogramModel(){
           title: "Algebra inside Trig",
           topicId: "algebra_core_pack",
           desc: "Rearranging, simplifying, factorising, solving — trig proofs & equations live here.",
-          onCycle: false
-        }
-      ]
-    }
+          onCycle: false,
+        },
+      ],
+    },
   ];
 }
 
-function isTopicInCycle(topicId){
+function isTopicInCycle(topicId) {
   const c = getCycleById(cycleId);
-  if(!c) return false;
-  return (c.packs || []).some(p=>p.topicId === topicId);
+  if (!c) return false;
+  return (c.packs || []).some((p) => p.topicId === topicId);
 }
 
-function renderTree(){
+function renderTree() {
   treeEl.innerHTML = "";
 
   const model = buildOrganogramModel();
-  model.forEach(branch=>{
+  model.forEach((branch) => {
     const b = document.createElement("div");
     b.className = "branch";
 
@@ -1177,15 +1467,15 @@ function renderTree(){
     h.textContent = branch.branchTitle;
     b.appendChild(h);
 
-    branch.nodes.forEach(node=>{
+    branch.nodes.forEach((node) => {
       const t = getTopicById(node.topicId);
-      if(!t) return;
+      if (!t) return;
 
       const badges = computeBadgesForTopic(node.topicId);
 
       const card = document.createElement("div");
       card.className = "node";
-      card.onclick = ()=> {
+      card.onclick = () => {
         openPack(node.topicId);
         setView("pack");
       };
@@ -1207,9 +1497,15 @@ function renderTree(){
 
       const right = document.createElement("div");
       right.className = "nodeBadges";
-      right.appendChild(renderBadge(badges.accuracy.label, badges.accuracy.level));
-      right.appendChild(renderBadge(badges.stability.label, badges.stability.level));
-      right.appendChild(renderBadge(badges.confidence.label, badges.confidence.level));
+      right.appendChild(
+        renderBadge(badges.accuracy.label, badges.accuracy.level),
+      );
+      right.appendChild(
+        renderBadge(badges.stability.label, badges.stability.level),
+      );
+      right.appendChild(
+        renderBadge(badges.confidence.label, badges.confidence.level),
+      );
 
       top.appendChild(left);
       top.appendChild(right);
@@ -1222,8 +1518,11 @@ function renderTree(){
       pill.textContent = `Pack: ${t.topicTitle}`;
 
       const pill2 = document.createElement("span");
-      pill2.className = "pillMini " + (isTopicInCycle(node.topicId) ? "on" : "");
-      pill2.textContent = isTopicInCycle(node.topicId) ? "In current Cycle" : "Not in Cycle";
+      pill2.className =
+        "pillMini " + (isTopicInCycle(node.topicId) ? "on" : "");
+      pill2.textContent = isTopicInCycle(node.topicId)
+        ? "In current Cycle"
+        : "Not in Cycle";
 
       meta.appendChild(pill);
       meta.appendChild(pill2);
@@ -1239,9 +1538,10 @@ function renderTree(){
 }
 
 // --------- Render: Cycle view ----------
-function computeCycleReadiness(){
+function computeCycleReadiness() {
   const c = getCycleById(cycleId);
-  if(!c) return { score:null, label:"—", patterns:"—", advice:"Pick a cycle." };
+  if (!c)
+    return { score: null, label: "—", patterns: "—", advice: "Pick a cycle." };
 
   // Simple heuristic:
   // - Overall accuracy average across included topic packs
@@ -1249,79 +1549,110 @@ function computeCycleReadiness(){
   // - Confidence lift average
   // Convert into readiness % and a short label.
   const packs = c.packs || [];
-  if(!packs.length) return { score:null, label:"—", patterns:"—", advice:"Cycle has no packs." };
+  if (!packs.length)
+    return {
+      score: null,
+      label: "—",
+      patterns: "—",
+      advice: "Cycle has no packs.",
+    };
 
-  let accSum=0, accCount=0;
-  let stabSum=0, stabCount=0;
-  let confSum=0, confCount=0;
+  let accSum = 0,
+    accCount = 0;
+  let stabSum = 0,
+    stabCount = 0;
+  let confSum = 0,
+    confCount = 0;
 
   let patternCounts = {};
   const stats = getStats();
 
-  packs.forEach(p=>{
+  packs.forEach((p) => {
     const b = computeBadgesForTopic(p.topicId);
 
-    if(b.accuracy.pct !== null){ accSum += b.accuracy.pct; accCount++; }
-    if(b.stability.score !== null){ stabSum += b.stability.score; stabCount++; }
-    if(b.confidence.lift !== null){ confSum += b.confidence.lift; confCount++; }
+    if (b.accuracy.pct !== null) {
+      accSum += b.accuracy.pct;
+      accCount++;
+    }
+    if (b.stability.score !== null) {
+      stabSum += b.stability.score;
+      stabCount++;
+    }
+    if (b.confidence.lift !== null) {
+      confSum += b.confidence.lift;
+      confCount++;
+    }
 
     // gather patterns
     const t = stats.topics[p.topicId];
-    if(t?.errors){
-      for(const [k,v] of Object.entries(t.errors)){
+    if (t?.errors) {
+      for (const [k, v] of Object.entries(t.errors)) {
         patternCounts[k] = (patternCounts[k] || 0) + v;
       }
     }
   });
 
-  const accAvg = accCount ? (accSum/accCount) : null;
-  const stabAvg = stabCount ? (stabSum/stabCount) : null;
+  const accAvg = accCount ? accSum / accCount : null;
+  const stabAvg = stabCount ? stabSum / stabCount : null;
 
   // confidence lift mapped into 0..100 influence: lift 0 = 50, lift 1.5 = 90
-  const confAvg = confCount ? (confSum/confCount) : null;
-  const confScore = (confAvg===null) ? null : Math.max(0, Math.min(100, Math.round(50 + (confAvg*26.7))));
+  const confAvg = confCount ? confSum / confCount : null;
+  const confScore =
+    confAvg === null
+      ? null
+      : Math.max(0, Math.min(100, Math.round(50 + confAvg * 26.7)));
 
   let score = null;
-  if(accAvg!==null || stabAvg!==null || confScore!==null){
+  if (accAvg !== null || stabAvg !== null || confScore !== null) {
     const parts = [];
-    if(accAvg!==null) parts.push(accAvg);
-    if(stabAvg!==null) parts.push(stabAvg);
-    if(confScore!==null) parts.push(confScore);
-    score = Math.round(parts.reduce((a,b)=>a+b,0)/parts.length);
+    if (accAvg !== null) parts.push(accAvg);
+    if (stabAvg !== null) parts.push(stabAvg);
+    if (confScore !== null) parts.push(confScore);
+    score = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
   }
 
   const label =
-    (score===null) ? "—" :
-    (score>=80) ? `High (${score}%)` :
-    (score>=65) ? `Developing (${score}%)` :
-    `Not ready yet (${score}%)`;
+    score === null
+      ? "—"
+      : score >= 80
+        ? `High (${score}%)`
+        : score >= 65
+          ? `Developing (${score}%)`
+          : `Not ready yet (${score}%)`;
 
-  const patternsArr = Object.entries(patternCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const patterns = patternsArr.length ? patternsArr.map(([k,v])=>`${k}:${v}`).join(" | ") : "—";
+  const patternsArr = Object.entries(patternCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3);
+  const patterns = patternsArr.length
+    ? patternsArr.map(([k, v]) => `${k}:${v}`).join(" | ")
+    : "—";
 
   const advice =
-    (score===null) ? "Start practice inside the cycle packs." :
-    (score>=80) ? "You’re close to exam-ready. Next cycle should be harder combos + time pressure." :
-    (score>=65) ? "Build stability: repeat same pack until streak improves, then add combo questions." :
-    "We go back to core method. Reduce patterns first. One clean method beats 10 rushed tries.";
+    score === null
+      ? "Start practice inside the cycle packs."
+      : score >= 80
+        ? "You’re close to exam-ready. Next cycle should be harder combos + time pressure."
+        : score >= 65
+          ? "Build stability: repeat same pack until streak improves, then add combo questions."
+          : "We go back to core method. Reduce patterns first. One clean method beats 10 rushed tries.";
 
   return { score, label, patterns, advice, accAvg, stabAvg, confScore };
 }
 
 // --------- Error map ----------
-function findErrorPattern(key){
-  return ERROR_MAP.find(e=>e.key === key);
+function findErrorPattern(key) {
+  return ERROR_MAP.find((e) => e.key === key);
 }
-function updateErrorMapVisibility(){
-  if(!errorMapPanel) return;
+function updateErrorMapVisibility() {
+  if (!errorMapPanel) return;
   const prefs = getPrefs();
-  const canSee = (MODE === "lecturer") || prefs.shareErrorMap;
+  const canSee = MODE === "lecturer" || prefs.shareErrorMap;
   errorMapPanel.classList.toggle("hidden", !canSee);
 }
-function renderErrorMap(patternKey){
-  if(!errorMapBody) return;
+function renderErrorMap(patternKey) {
+  if (!errorMapBody) return;
   const p = findErrorPattern(patternKey);
-  if(!p){
+  if (!p) {
     errorMapBody.textContent = "No error map for this pattern yet.";
     errorMapSteps.innerHTML = "";
     errorMapTools.innerHTML = "";
@@ -1330,17 +1661,17 @@ function renderErrorMap(patternKey){
 
   errorMapBody.innerHTML = `<b>${p.label}</b><br>${p.summary}`;
   errorMapSteps.innerHTML = "";
-  (p.steps || []).forEach((s, i)=>{
+  (p.steps || []).forEach((s, i) => {
     const div = document.createElement("div");
     div.className = "stepItem";
-    div.innerHTML = `<b>Step ${i+1}:</b> ${s}`;
+    div.innerHTML = `<b>Step ${i + 1}:</b> ${s}`;
     errorMapSteps.appendChild(div);
   });
 
   errorMapTools.innerHTML = "";
-  (p.toolbox || []).forEach((tKey)=>{
-    const t = TOOLBOXES.find(tb=>tb.key===tKey);
-    if(!t) return;
+  (p.toolbox || []).forEach((tKey) => {
+    const t = TOOLBOXES.find((tb) => tb.key === tKey);
+    if (!t) return;
     const div = document.createElement("div");
     div.className = "toolItem";
     div.innerHTML = `<b>${t.name}</b><br>${t.use}<br><span class="mono">${t.formula}</span>`;
@@ -1348,7 +1679,7 @@ function renderErrorMap(patternKey){
   });
 }
 
-function getCycleCtx(){
+function getCycleCtx() {
   return {
     getStats,
     getCycleById,
@@ -1366,29 +1697,33 @@ function getCycleCtx(){
     patternLabel,
     readinessBig,
     cycleAdvice,
-    renderDashboard
+    renderDashboard,
   };
 }
 
-function generateNextCyclePreview(){
+function generateNextCyclePreview() {
   generateNextCyclePreviewMod(getCycleCtx());
 }
 
-function renderCycleClosure(){
+function renderCycleClosure() {
   renderCycleClosureMod(getCycleCtx());
 }
 
-function renderCycle(){
+function renderCycle() {
   renderCycleMod(getCycleCtx());
 }
 
 // --------- Pack/Wizard load ----------
-function getWizardCtx(){
+function getWizardCtx() {
   return {
-    getCurrentPackId: ()=>currentPackId,
-    setCurrentPackId: (v)=>{ currentPackId = v; },
-    getCurrentQuestionIndex: ()=>currentQuestionIndex,
-    setCurrentQuestionIndex: (v)=>{ currentQuestionIndex = v; },
+    getCurrentPackId: () => currentPackId,
+    setCurrentPackId: (v) => {
+      currentPackId = v;
+    },
+    getCurrentQuestionIndex: () => currentQuestionIndex,
+    setCurrentQuestionIndex: (v) => {
+      currentQuestionIndex = v;
+    },
     getTopicById,
     getStats,
     loadConfDraft,
@@ -1430,55 +1765,55 @@ function getWizardCtx(){
     renderTree,
     renderCycle,
     loadQuestion: () => loadQuestion(),
-    renderStepbar: (topic) => renderStepbarMod(getWizardCtx(), topic)
+    renderStepbar: (topic) => renderStepbarMod(getWizardCtx(), topic),
   };
 }
 
-function renderStepbar(topic){
+function renderStepbar(topic) {
   renderStepbarMod(getWizardCtx(), topic);
 }
 
-function renderPackBadges(){
+function renderPackBadges() {
   renderPackBadgesMod(getWizardCtx());
 }
 
-function renderStreak(){
+function renderStreak() {
   renderStreakMod(getWizardCtx());
 }
 
-function openPack(topicId){
+function openPack(topicId) {
   openPackMod(getWizardCtx(), topicId);
 }
 
-function loadQuestion(){
+function loadQuestion() {
   loadQuestionMod(getWizardCtx());
 }
 
-function checkOrder(){
+function checkOrder() {
   checkOrderMod(getWizardCtx());
 }
 
-function reveal(){
+function reveal() {
   revealMod(getWizardCtx());
 }
 
-function saveLecturerOrder(){
+function saveLecturerOrder() {
   saveLecturerOrderMod(getWizardCtx());
 }
 
 // --------- CBT actions ----------
-function cbtReset(){
+function cbtReset() {
   cbtResetMod(getWizardCtx());
 }
-function saveCbtNow(){
+function saveCbtNow() {
   saveCbtNowMod(getWizardCtx());
 }
-function clearCbt(){
+function clearCbt() {
   clearCbtMod(getWizardCtx());
 }
 
 // --------- Export ----------
-function exportProgress(){
+function exportProgress() {
   const s = getStudentById(studentId);
   const stats = getStats();
 
@@ -1490,23 +1825,28 @@ function exportProgress(){
 
   // Export per topic in current cycle first
   const c = getCycleById(cycleId);
-  const topicIds = c?.packs?.map(p=>p.topicId) || TOPICS.map(t=>t.topicId);
+  const topicIds =
+    c?.packs?.map((p) => p.topicId) || TOPICS.map((t) => t.topicId);
 
-  topicIds.forEach(tid=>{
+  topicIds.forEach((tid) => {
     const t = getTopicById(tid);
-    if(!t) return;
+    if (!t) return;
     const b = computeBadgesForTopic(tid);
     lines.push(`== ${t.topicTitle} ==`);
-    lines.push(`${b.accuracy.label} | ${b.stability.label} | ${b.confidence.label}`);
+    lines.push(
+      `${b.accuracy.label} | ${b.stability.label} | ${b.confidence.label}`,
+    );
     lines.push(`Top pattern: ${mostCommonPattern(tid)}`);
 
     const topicStats = stats.topics[tid];
-    if(topicStats){
-      Object.keys(topicStats.attempts).forEach(qid=>{
+    if (topicStats) {
+      Object.keys(topicStats.attempts).forEach((qid) => {
         const a = topicStats.attempts[qid] || 0;
         const c = topicStats.correct[qid] || 0;
-        const acc = a ? Math.round((c/a)*100) : 0;
-        lines.push(`- ${qid}: attempts ${a}, correct ${c}, acc ${a?acc+"%":"—"}`);
+        const acc = a ? Math.round((c / a) * 100) : 0;
+        lines.push(
+          `- ${qid}: attempts ${a}, correct ${c}, acc ${a ? acc + "%" : "—"}`,
+        );
       });
     } else {
       lines.push("- (no attempts yet)");
@@ -1515,19 +1855,20 @@ function exportProgress(){
   });
 
   const out = lines.join("\n");
-  if(navigator.clipboard?.writeText){
-    navigator.clipboard.writeText(out)
-      .then(()=>alert("Export copied to clipboard ✅"))
-      .catch(()=>prompt("Copy export:", out));
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard
+      .writeText(out)
+      .then(() => alert("Export copied to clipboard ✅"))
+      .catch(() => prompt("Copy export:", out));
   } else {
     prompt("Copy export:", out);
   }
 }
 
 // --------- Populate selects ----------
-function fillStudentSelect(){
+function fillStudentSelect() {
   studentSelect.innerHTML = "";
-  STUDENTS.forEach(s=>{
+  STUDENTS.forEach((s) => {
     const opt = document.createElement("option");
     opt.value = s.id;
     opt.textContent = s.studentName;
@@ -1536,9 +1877,9 @@ function fillStudentSelect(){
   studentSelect.value = studentId;
 }
 
-function fillCycleSelect(){
+function fillCycleSelect() {
   cycleSelect.innerHTML = "";
-  CYCLES.forEach(c=>{
+  CYCLES.forEach((c) => {
     const opt = document.createElement("option");
     opt.value = c.cycleId;
     opt.textContent = c.name;
@@ -1548,18 +1889,69 @@ function fillCycleSelect(){
 }
 
 // --------- Load all data ----------
-async function loadAllData(){
-  const studentFiles = ["rorisang_chaka","mamello","neo_modise","neo_magadlela","boitumelo","eric","katlego_dlamini","katleho_lebeko","keletso_thulo","picachu","rea","rethabile_betha","sibusiso","siya"];
-  const topicFiles = ["algebra_core_pack","logs_pack_01","kmethod_pack_01","exponentials_pack_01","cycle_closure_100"];
-  const cycleFiles = ["cycle_demo_v1"];
+async function loadAllData() {
+  const studentFiles = [
+    "rorisang_chaka",
+    "mamello_mokhele",
+    "neo_modise",
+    "olona_mplaayti",
+    "boitumelo_phatlanyane",
+    "nompumelo_masilela",
+    "nomsa_dini",
+    "katleho_lebeko",
+    "reaoboka_hlohlolo",
+    "matsoso",
+    "karaba_ledimo",
+    "busisiwe_togo",
+  ];
+  const topicFiles = [
+    "algebra_core_pack",
+    "logs_pack_01",
+    "kmethod_pack_01",
+    "exponentials_pack_01",
+    "finance_growth_decay_pack_01",
+    "statistics_pack_01",
+    "counting_and_probability_pack_01",
+    "differential_calculus_pack_01",
+    "inequalities_pack_01",
+    "euclidean_geometry_pack_01",
+    "fractions_pack_01",
+    "surds_pack_01",
+    `cycle_closure_${cycleFiles[0]}_150`,
+    `cycle_closure_${cycleFiles[1]}_150`,
+    `cycle_closure_${cycleFiles[2]}_150`,
+    `cycle_closure_${cycleFiles[3]}_150`,
+    `cycle_closure_${cycleFiles[4]}_150`,
+    `cycle_closure_${cycleFiles[5]}_150`,
+    `cycle_closure_${cycleFiles[6]}_150`,
+    `cycle_closure_${cycleFiles[7]}_150`,
+    `cycle_closure_${cycleFiles[8]}_150`,
+    `cycle_closure_${cycleFiles[9]}_150`,
+    `cycle_closure_${cycleFiles[10]}_150`,
+    `cycle_closure_${cycleFiles[11]}_150`,
+  ];
+  const cycleFiles = [
+    "cycle_alegebra_in_disguise_v1",
+    "number_patterns_sequences_and_series_v1",
+    "functions_and_graphs_v1",
+    "trigonometry_v1",
+    "analytic_geometry_v1",
+    "functions_v1",
+    "euclidean_geometry_v1",
+    "finance_v1",
+    "counting_and_probability_v1",
+    "differential_calculus_v1",
+    "inequalities_v1",
+    "statistics_v1",
+  ];
 
-  async function loadList(kind, files, basePath){
+  async function loadList(kind, files, basePath) {
     const out = [];
-    for(const f of files){
+    for (const f of files) {
       const path = `${basePath}${f}.json`;
-      try{
+      try {
         out.push(await fetchJSON(path));
-      } catch(e){
+      } catch (e) {
         console.error(`❌ ${kind} load failed:`, path, e);
         throw e;
       }
@@ -1568,7 +1960,11 @@ async function loadAllData(){
   }
 
   STUDENTS = await loadList("Student", studentFiles, "./data/students/");
-  TOPICS = await loadList("Topic", topicFiles, "./data/topics/algebraic_equations/");
+  TOPICS = await loadList(
+    "Topic",
+    topicFiles,
+    "./data/topics/algebraic_equations/",
+  );
   CYCLES = await loadList("Cycle", cycleFiles, "./data/cycles/");
   ERROR_MAP = await fetchJSON("./data/error_map.json");
   TOOLBOXES = await fetchJSON("./data/toolbox_library.json");
@@ -1577,10 +1973,9 @@ async function loadAllData(){
   FEEDBACK_SOURCES = await fetchJSON("./data/feedback_sources.json");
 }
 
-
 // --------- URL init ----------
 // --------- Global header labels ----------
-function renderTopLabels(){
+function renderTopLabels() {
   const c = getCycleById(cycleId);
   cycleLabel.textContent = c ? c.name : "--";
 
@@ -1596,42 +1991,72 @@ function renderTopLabels(){
   renderSuggestedTasks();
   renderLessonBank();
 }
-function renderDashboard(){
+function renderDashboard() {
   const r = computeCycleReadiness();
-  if(dashAccuracy) dashAccuracy.textContent = (r.accAvg===null) ? "--" : `${Math.round(r.accAvg)}%`;
-  if(dashStability) dashStability.textContent = (r.stabAvg===null) ? "--" : `${Math.round(r.stabAvg)}`;
-  if(dashConfidence) dashConfidence.textContent = (r.confScore===null) ? "--" : `${Math.round(r.confScore)}`;
+  if (dashAccuracy)
+    dashAccuracy.textContent =
+      r.accAvg === null ? "--" : `${Math.round(r.accAvg)}%`;
+  if (dashStability)
+    dashStability.textContent =
+      r.stabAvg === null ? "--" : `${Math.round(r.stabAvg)}`;
+  if (dashConfidence)
+    dashConfidence.textContent =
+      r.confScore === null ? "--" : `${Math.round(r.confScore)}`;
 }
-
 
 // --------- Splash ----------
 // --------- Wire events ----------
-function wireUI(){
-  if(menuBtn) menuBtn.addEventListener("click", ()=>openMenu(menuDom));
-  if(menuCloseBtn) menuCloseBtn.addEventListener("click", ()=>animateClose(menuCloseBtn, ()=>closeMenu(menuDom)));
-  if(menuScrim) menuScrim.addEventListener("click", ()=>closeMenu(menuDom));
+function wireUI() {
+  if (menuBtn) menuBtn.addEventListener("click", () => openMenu(menuDom));
+  if (menuCloseBtn)
+    menuCloseBtn.addEventListener("click", () =>
+      animateClose(menuCloseBtn, () => closeMenu(menuDom)),
+    );
+  if (menuScrim) menuScrim.addEventListener("click", () => closeMenu(menuDom));
 
-  if(navStartBtn) navStartBtn.addEventListener("click", ()=>{ setView("dashboard"); closeMenu(menuDom); });
-  if(navPracticeBtn) navPracticeBtn.addEventListener("click", ()=>{ setView("practice"); closeMenu(menuDom); });
-  if(navReviewBtn) navReviewBtn.addEventListener("click", ()=>{ setView("review"); closeMenu(menuDom); });
-  if(navOrgBtn) navOrgBtn.addEventListener("click", ()=>{ setView("org"); closeMenu(menuDom); });
-  if(navCycleBtn) navCycleBtn.addEventListener("click", ()=>{ setView("cycle"); closeMenu(menuDom); });
+  if (navStartBtn)
+    navStartBtn.addEventListener("click", () => {
+      setView("dashboard");
+      closeMenu(menuDom);
+    });
+  if (navPracticeBtn)
+    navPracticeBtn.addEventListener("click", () => {
+      setView("practice");
+      closeMenu(menuDom);
+    });
+  if (navReviewBtn)
+    navReviewBtn.addEventListener("click", () => {
+      setView("review");
+      closeMenu(menuDom);
+    });
+  if (navOrgBtn)
+    navOrgBtn.addEventListener("click", () => {
+      setView("org");
+      closeMenu(menuDom);
+    });
+  if (navCycleBtn)
+    navCycleBtn.addEventListener("click", () => {
+      setView("cycle");
+      closeMenu(menuDom);
+    });
 
-  if(startPracticeBtn) startPracticeBtn.addEventListener("click", ()=>{
-if(!currentPackId){
-      const c = getCycleById(cycleId);
-      const first = c?.packs?.[0]?.topicId;
-      if(first) openPack(first);
-    }
-    setView("practice");
-  });
-  if(startClosureBtn) startClosureBtn.addEventListener("click", ()=>{
-    openPack("cycle_closure_100");
-    setView("practice");
-  });
+  if (startPracticeBtn)
+    startPracticeBtn.addEventListener("click", () => {
+      if (!currentPackId) {
+        const c = getCycleById(cycleId);
+        const first = c?.packs?.[0]?.topicId;
+        if (first) openPack(first);
+      }
+      setView("practice");
+    });
+  if (startClosureBtn)
+    startClosureBtn.addEventListener("click", () => {
+      openPack("cycle_closure_100");
+      setView("practice");
+    });
 
-  if(focusExitBtn){
-    focusExitBtn.addEventListener("click", ()=>{
+  if (focusExitBtn) {
+    focusExitBtn.addEventListener("click", () => {
       const prefs = getPrefs();
       prefs.focus = false;
       setPrefs(prefs);
@@ -1640,24 +2065,24 @@ if(!currentPackId){
     });
   }
 
-  if(focusReviewBtn){
-    focusReviewBtn.addEventListener("click", ()=> setView("review"));
+  if (focusReviewBtn) {
+    focusReviewBtn.addEventListener("click", () => setView("review"));
   }
 
-  if(focusToggleBtn){
-    focusToggleBtn.addEventListener("click", ()=>{
+  if (focusToggleBtn) {
+    focusToggleBtn.addEventListener("click", () => {
       const prefs = getPrefs();
       prefs.focus = !prefs.focus;
       setPrefs(prefs);
       document.body.classList.toggle("focus-on", prefs.focus);
       document.body.classList.toggle("focus-off", !prefs.focus);
-      if(prefs.focus) setView("practice");
+      if (prefs.focus) setView("practice");
       closeMenu(menuDom);
     });
   }
 
-  if(errorMapShare){
-    errorMapShare.addEventListener("change", ()=>{
+  if (errorMapShare) {
+    errorMapShare.addEventListener("change", () => {
       const prefs = getPrefs();
       prefs.shareErrorMap = !!errorMapShare.checked;
       setPrefs(prefs);
@@ -1667,16 +2092,16 @@ if(!currentPackId){
 
   bindAnalysisEvents({
     ...getAnalysisCtx(),
-    onSaved: ()=>{
+    onSaved: () => {
       renderSuggestedTasks();
       renderLessonBank();
-    }
+    },
   });
 
-  toggleModeBtn.addEventListener("click", async ()=>{
-    if(MODE==="student"){
+  toggleModeBtn.addEventListener("click", async () => {
+    if (MODE === "student") {
       const ok = await requestLecturerAccess();
-      if(ok) setMode("lecturer");
+      if (ok) setMode("lecturer");
     } else {
       setMode("student");
     }
@@ -1684,62 +2109,110 @@ if(!currentPackId){
 
   exportBtn.addEventListener("click", exportProgress);
 
-  if(quoteInfoBtn) quoteInfoBtn.addEventListener('click', ()=>openTeacherDesk(modalDom));
-  if(menuTeacherBtn) menuTeacherBtn.addEventListener('click', ()=>{ openTeacherDesk(modalDom); closeMenu(menuDom); });
-  if(menuProfileBtn) menuProfileBtn.addEventListener('click', ()=>{ openProfile(); closeMenu(menuDom); });
-  if(profileBtn) profileBtn.addEventListener('click', openProfile);
-  if(menuTutorialBtn) menuTutorialBtn.addEventListener('click', ()=>{ openTutorial(modalDom, getPrefs, setPrefs); closeMenu(menuDom); });
-  if(modalCloseBtn) modalCloseBtn.addEventListener('click', ()=>animateClose(modalCloseBtn, closeModal));
-  if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target?.classList.contains('modalScrim')) closeModal(modalDom); });
+  if (quoteInfoBtn)
+    quoteInfoBtn.addEventListener("click", () => openTeacherDesk(modalDom));
+  if (menuTeacherBtn)
+    menuTeacherBtn.addEventListener("click", () => {
+      openTeacherDesk(modalDom);
+      closeMenu(menuDom);
+    });
+  if (menuProfileBtn)
+    menuProfileBtn.addEventListener("click", () => {
+      openProfile();
+      closeMenu(menuDom);
+    });
+  if (profileBtn) profileBtn.addEventListener("click", openProfile);
+if (menuTutorialBtn)
+menuTutorialBtn.addEventListener("click", () => {
+  openTutorial(modalDom, getPrefs, setPrefs);
+  closeMenu(menuDom);
+});
+if (menuThemeBtn)
+  menuThemeBtn.addEventListener("click", () => {
+    openThemePicker();
+    closeMenu(menuDom);
+  });
+  if (modalCloseBtn)
+    modalCloseBtn.addEventListener("click", () =>
+      animateClose(modalCloseBtn, () => closeModal(modalDom)),
+    );
+  if (modalOverlay)
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target?.classList.contains("modalScrim")) closeModal(modalDom);
+    });
 
-
-  studentSelect.addEventListener("change", ()=>{
+  studentSelect.addEventListener("change", () => {
     studentId = studentSelect.value;
     INPUT = getInputMode();
     updateInputUI();
     renderStudentFeedback();
-    updateAttendanceLockMod({ MODE, attendanceLock, startPracticeBtn, startClosureBtn, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), studentId });
+    updateAttendanceLockMod({
+      MODE,
+      attendanceLock,
+      startPracticeBtn,
+      startClosureBtn,
+      getAttendanceDay: (d) =>
+        getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d),
+      studentId,
+    });
     renderTree();
     renderCycle();
     renderTopLabels();
     renderAnalysisList();
-    renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId);
+    renderFeedbackSourceSelect(
+      feedbackSourceSelect,
+      FEEDBACK_SOURCES,
+      loadJSON,
+      LS_BASE,
+      studentId,
+    );
     loadRemoteFeedback();
     renderImportList();
     renderAssessmentBank();
-    if(currentPackId) openPack(currentPackId);
+    if (currentPackId) openPack(currentPackId);
   });
 
-  cycleSelect.addEventListener("change", ()=>{
+  cycleSelect.addEventListener("change", () => {
     cycleId = cycleSelect.value;
     renderTree();
     renderCycle();
     renderTopLabels();
   });
 
-  if(createCycleBtn){
+  if (createCycleBtn) {
     createCycleBtn.addEventListener("click", generateNextCyclePreview);
   }
 
-  if(lessonFilter){
+  if (lessonFilter) {
     lessonFilter.addEventListener("change", renderLessonBank);
   }
 
-
-  confBefore.addEventListener("input", ()=>{
+  confBefore.addEventListener("input", () => {
     confBeforeVal.textContent = confBefore.value;
-    if(currentPackId){
+    if (currentPackId) {
       const topic = getTopicById(currentPackId);
       const q = topic?.questions?.[currentQuestionIndex];
-      if(q) saveConfDraft(topic.topicId, q.id, parseInt(confBefore.value,10), parseInt(confAfter.value,10));
+      if (q)
+        saveConfDraft(
+          topic.topicId,
+          q.id,
+          parseInt(confBefore.value, 10),
+          parseInt(confAfter.value, 10),
+        );
     }
   });
-  confAfter.addEventListener("input", ()=>{
+  confAfter.addEventListener("input", () => {
     confAfterVal.textContent = confAfter.value;
-    if(currentPackId){
+    if (currentPackId) {
       const topic = getTopicById(currentPackId);
       const q = topic?.questions?.[currentQuestionIndex];
-      if(q) saveConfDraft(topic.topicId, q.id, parseInt(confBefore.value,10), parseInt(confAfter.value,10));
+      if (q)
+        saveConfDraft(
+          topic.topicId,
+          q.id,
+          parseInt(confBefore.value, 10),
+          parseInt(confAfter.value, 10),
+        );
     }
   });
 
@@ -1752,15 +2225,15 @@ if(!currentPackId){
   saveCbtBtn.addEventListener("click", saveCbtNow);
   clearCbtBtn.addEventListener("click", clearCbt);
 
-  if(suggestedTasksList){
-    suggestedTasksList.addEventListener("click", (e)=>{
+  if (suggestedTasksList) {
+    suggestedTasksList.addEventListener("click", (e) => {
       const assignId = e.target?.dataset?.taskAssign;
       const doneId = e.target?.dataset?.taskDone;
-      if(assignId){
+      if (assignId) {
         setTaskAssigned(assignId, true);
         renderSuggestedTasks();
       }
-      if(doneId){
+      if (doneId) {
         setTaskDone(doneId, true);
         renderSuggestedTasks();
       }
@@ -1776,10 +2249,13 @@ if(!currentPackId){
     saveJSON,
     LS_BASE,
     studentId: () => studentId,
-    getStudentById
+    getStudentById,
   });
 
-  bindFeedbackSourceManager(manageFeedbackSourcesBtn, openFeedbackSourcesManager);
+  bindFeedbackSourceManager(
+    manageFeedbackSourcesBtn,
+    openFeedbackSourcesManager,
+  );
 
   bindArchiveHandlers({
     archiveFeedbackBtn,
@@ -1788,13 +2264,22 @@ if(!currentPackId){
     getStudentId: () => studentId,
     getToken: getLecturerToken,
     modalDom,
-    openModal
+    openModal,
   });
 
-  if(attendanceLock){
-    attendanceLock.addEventListener("click", (e)=>{
-      if(e.target?.id === "attendanceEnterBtn"){
-        openAttendancePromptMod({ openModal, closeModal, modalDom, loadJSON, saveJSON, LS_ATTENDANCE, LS_ATTENDANCE_CODE, studentId });
+  if (attendanceLock) {
+    attendanceLock.addEventListener("click", (e) => {
+      if (e.target?.id === "attendanceEnterBtn") {
+        openAttendancePromptMod({
+          openModal,
+          closeModal,
+          modalDom,
+          loadJSON,
+          saveJSON,
+          LS_ATTENDANCE,
+          LS_ATTENDANCE_CODE,
+          studentId,
+        });
       }
     });
   }
@@ -1809,48 +2294,79 @@ if(!currentPackId){
     LS_ATTENDANCE,
     LS_ATTENDANCE_CODE,
     studentId: () => studentId,
-    getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d),
-    setAttendanceDay: (d, day)=>setAttendanceDayMod(saveJSON, LS_ATTENDANCE, studentId, d, day),
-    renderAttendance: ()=>renderAttendanceMod({ MODE, attendanceDate, attendanceList, STUDENTS, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), getTodayKey: getTodayKey, studentId }),
-    LS_ATTENDANCE_CODE
+    getAttendanceDay: (d) =>
+      getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d),
+    setAttendanceDay: (d, day) =>
+      setAttendanceDayMod(saveJSON, LS_ATTENDANCE, studentId, d, day),
+    renderAttendance: () =>
+      renderAttendanceMod({
+        MODE,
+        attendanceDate,
+        attendanceList,
+        STUDENTS,
+        getAttendanceDay: (d) =>
+          getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d),
+        getTodayKey: getTodayKey,
+        studentId,
+      }),
+    LS_ATTENDANCE_CODE,
   });
-  if(scrollTopBtn){
+  if (scrollTopBtn) {
     setupScrollToTop(scrollTopBtn);
   }
 
-  if(whatsappBtn){
+  if (whatsappBtn) {
     setupWhatsApp(whatsappBtn, WHATSAPP_NUMBER);
   }
 }
 
-
 // --------- Boot ----------
-async function boot(){
+async function boot() {
   setupErrorHandlers();
+  applyTheme(getTheme());
   initFromURL();
   studentId = session.studentId || studentId;
   cycleId = session.cycleId || cycleId;
 
-  let bootWatchdog = setTimeout(()=>{
-    if(splash && splash.style.display !== "none"){
+  let bootWatchdog = setTimeout(() => {
+    if (splash && splash.style.display !== "none") {
       splash.style.display = "none";
-      showError(modalDom, "Startup taking too long", "The app is still loading.", "boot.watchdog", "", studentId);
+      showError(
+        modalDom,
+        "Startup taking too long",
+        "The app is still loading.",
+        "boot.watchdog",
+        "",
+        studentId,
+      );
     }
   }, 12000);
-  try{
+  try {
     await loadAllData();
-  } catch (err){
-    showError(modalDom, "Data load failed", err?.message || "One or more data files could not be loaded.", "loadAllData", err?.stack, studentId);
-    if(splash) splash.style.display = "none";
+  } catch (err) {
+    showError(
+      modalDom,
+      "Data load failed",
+      err?.message || "One or more data files could not be loaded.",
+      "loadAllData",
+      err?.stack,
+      studentId,
+    );
+    if (splash) splash.style.display = "none";
     clearTimeout(bootWatchdog);
     return;
   }
-  await ensureAccess({ dom: accessDom, students: STUDENTS, requestLecturerAccess, setMode });
+  await ensureAccess({
+    dom: accessDom,
+    students: STUDENTS,
+    requestLecturerAccess,
+    setMode,
+  });
   studentId = session.studentId || studentId;
   cycleId = session.cycleId || cycleId;
 
-  if(!getStudentById(studentId)) studentId = STUDENTS[0].id;
-  if(!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
+  if (!getStudentById(studentId)) studentId = STUDENTS[0].id;
+  if (!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
 
   INPUT = getInputMode();
   updateInputUI();
@@ -1865,16 +2381,22 @@ async function boot(){
   renderCycle();
   renderTopLabels();
   renderAnalysisList();
-  renderFeedbackSourceSelect(feedbackSourceSelect, FEEDBACK_SOURCES, loadJSON, LS_BASE, studentId);
+  renderFeedbackSourceSelect(
+    feedbackSourceSelect,
+    FEEDBACK_SOURCES,
+    loadJSON,
+    LS_BASE,
+    studentId,
+  );
   loadRemoteFeedback();
 
   const prefs = getPrefs();
   document.body.classList.toggle("focus-on", prefs.focus);
   document.body.classList.toggle("focus-off", !prefs.focus);
-  if(errorMapShare) errorMapShare.checked = !!prefs.shareErrorMap;
+  if (errorMapShare) errorMapShare.checked = !!prefs.shareErrorMap;
   updateErrorMapVisibility();
 
-  if(currentPackId && getTopicById(currentPackId)){
+  if (currentPackId && getTopicById(currentPackId)) {
     openPack(currentPackId);
     setView("practice");
   } else {
@@ -1882,73 +2404,49 @@ async function boot(){
   }
 
   wireUI();
-  if(splash){
-    setTimeout(()=>{ splash.style.display = "none"; }, 6000);
+  if (splash) {
+    setTimeout(() => {
+      splash.style.display = "none";
+    }, 6000);
   }
-  try{
+  try {
     await runSplash(splashDom);
-  } catch (err){
-    showError(modalDom, "Splash error", err?.message || "Splash failed to load.", "runSplash", err?.stack, studentId);
-    if(splash) splash.style.display = "none";
+  } catch (err) {
+    showError(
+      modalDom,
+      "Splash error",
+      err?.message || "Splash failed to load.",
+      "runSplash",
+      err?.stack,
+      studentId,
+    );
+    if (splash) splash.style.display = "none";
   }
   const prefs2 = getPrefs();
-  if(prefs2.showTutorial !== false){
+  if (prefs2.showTutorial !== false) {
     openTutorial(modalDom, getPrefs, setPrefs);
   }
-  updateAttendanceLockMod({ MODE, attendanceLock, startPracticeBtn, startClosureBtn, getAttendanceDay: (d)=>getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d), studentId });
+  updateAttendanceLockMod({
+    MODE,
+    attendanceLock,
+    startPracticeBtn,
+    startClosureBtn,
+    getAttendanceDay: (d) =>
+      getAttendanceDayMod(loadJSON, LS_ATTENDANCE, studentId, d),
+    studentId,
+  });
   clearTimeout(bootWatchdog);
 }
 
-boot().catch(err=>{
+boot().catch((err) => {
   console.error(err);
-  if(splash) splash.style.display = "none";
-  showError(modalDom, "Startup failed", err?.message || "The app failed to boot.", "boot.catch", err?.stack, studentId);
+  if (splash) splash.style.display = "none";
+  showError(
+    modalDom,
+    "Startup failed",
+    err?.message || "The app failed to boot.",
+    "boot.catch",
+    err?.stack,
+    studentId,
+  );
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

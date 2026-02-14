@@ -7,6 +7,8 @@
   .bg-honeycomb {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E");
     background-attachment: fixed;
+    background-size: calc(56px * 2.5) calc(100px * 2.5);
+    padding-top:40px;
   }
 
   /* --- AMBIENT GLOW UTILITIES (Warms the Void) --- */
@@ -29,8 +31,8 @@
 }
 
 :root{--amber:#d4a017;--amber-2:#a87810;--ink:#f3efe6;--muted:#c9c4b7;--panel:rgba(255,255,255,.06);--line:rgba(212,160,23,.28)}
-    body{background:radial-gradient(1100px 800px at 10% -10%, rgba(212,160,23,.18), transparent 60%),radial-gradient(900px 700px at 90% 0%, rgba(212,160,23,.10), transparent 60%),linear-gradient(180deg,#070708,#0a0b0c);color:var(--ink)}
-    body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(to right, rgba(212,160,23,.035) 1px, transparent 1px),linear-gradient(to bottom, rgba(212,160,23,.03) 1px, transparent 1px);background-size:64px 64px;mask-image: radial-gradient(900px 550px at 30% 0%, #000 55%, transparent 100%);opacity:.8}
+    body{background:radial-gradient(1100px 800px at 10% -10%, rgba(var(--accent-rgb),.18), transparent 60%),radial-gradient(900px 700px at 90% 0%, rgba(var(--accent-rgb),.10), transparent 60%),linear-gradient(180deg,#070708,var(--color-bg-base));color:var(--color-text-main)}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(to right, rgba(var(--accent-rgb),.035) 1px, transparent 1px),linear-gradient(to bottom, rgba(var(--accent-rgb),.03) 1px, transparent 1px);background-size:64px 64px;mask-image: radial-gradient(900px 550px at 30% 0%, #000 55%, transparent 100%);opacity:.8}
     .chip{border:1px solid var(--line);background:rgba(15,15,17,.45);backdrop-filter:blur(8px);color:var(--muted)}
     .panel{border:1px solid var(--line);background:rgba(18,18,22,.55);backdrop-filter:blur(10px);box-shadow:0 14px 32px rgba(0,0,0,.35)}
     .cardStep{user-select:none;margin:.5rem 0;padding:.6rem;border-radius:.9rem;border:1px solid var(--line);background:rgba(18,18,22,.75);display:flex;gap:.6rem;align-items:flex-start}
@@ -73,6 +75,8 @@
 .splashBrand{letter-spacing:.4em;text-transform:uppercase;font-weight:800;color:rgba(245,158,11,.9);font-size:12px}
 .splashTag{font-size:12px;color:rgba(245,158,11,.7);text-transform:uppercase;letter-spacing:.2em}
 .splashMessage{font-size:20px;color:#fff;font-style:italic;min-height:28px;margin-top:8px}
+.splashHoldRow{display:flex;justify-content:flex-end}
+.splashHoldBtn{border:1px solid rgba(245,158,11,.25);background:rgba(0,0,0,.25);color:rgba(245,158,11,.9);padding:.35rem .6rem;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .splashBar{margin-top:16px;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;width:min(260px,70vw)}
 .splashBarFill{height:100%;width:0%;background:linear-gradient(90deg, rgba(245,158,11,.85), rgba(58,43,10,.85));transition:width .6s ease}
 .splashHint{margin-top:10px;font-size:12px;color:rgba(245,158,11,.7)}
@@ -140,7 +144,19 @@
 
 
 
-.splashPhi{font-size:96px;font-weight:700;color:rgba(245,158,11,.9);text-shadow:0 0 18px rgba(245,158,11,.25)}
+.splashPhi{
+  font-size:clamp(84px, 10vw, 96px);
+  line-height:1;
+  font-weight:700;
+  color:rgba(245,158,11,.9);
+  text-shadow:0 0 18px rgba(245,158,11,.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  padding-bottom:40%;
+}
 
 /* Modern baseline accessibility + visual rhythm */
 :root{
@@ -155,10 +171,51 @@
   --color-text-main: #f3efe6;
   --color-text-muted: #c9c4b7;
   --color-accent: #d4a017;
+  --accent-rgb: 212 160 23;
   --radius-md: .7rem;
   --radius-lg: .9rem;
   --focus-ring: 0 0 0 3px rgba(245, 158, 11, .35);
   --card-elevated: 0 16px 32px rgba(0,0,0,.36);
+}
+
+/* Theme presets (no dark/light toggle; these are different palettes) */
+[data-theme="sankofa-amber"]{
+  --color-bg-base: #0a0b0d;
+  --color-surface-1: rgba(18, 18, 22, .55);
+  --color-surface-2: rgba(18, 18, 22, .75);
+  --color-surface-3: rgba(6, 6, 8, .45);
+  --color-border-subtle: rgba(212, 160, 23, .22);
+  --color-border-strong: rgba(212, 160, 23, .28);
+  --color-text-main: #f3efe6;
+  --color-text-muted: #c9c4b7;
+  --color-accent: #d4a017;
+  --accent-rgb: 212 160 23;
+}
+
+[data-theme="cobalt-ink"]{
+  --color-bg-base: #070a12;
+  --color-surface-1: rgba(11, 14, 26, .58);
+  --color-surface-2: rgba(11, 14, 26, .78);
+  --color-surface-3: rgba(6, 8, 16, .55);
+  --color-border-subtle: rgba(118, 165, 255, .20);
+  --color-border-strong: rgba(118, 165, 255, .28);
+  --color-text-main: #edf3ff;
+  --color-text-muted: rgba(237, 243, 255, .72);
+  --color-accent: #76a5ff;
+  --accent-rgb: 118 165 255;
+}
+
+[data-theme="chalk-forest"]{
+  --color-bg-base: #070c0a;
+  --color-surface-1: rgba(10, 18, 14, .58);
+  --color-surface-2: rgba(10, 18, 14, .78);
+  --color-surface-3: rgba(6, 10, 8, .55);
+  --color-border-subtle: rgba(90, 200, 140, .20);
+  --color-border-strong: rgba(90, 200, 140, .28);
+  --color-text-main: #ecfff4;
+  --color-text-muted: rgba(236, 255, 244, .72);
+  --color-accent: #5ac88c;
+  --accent-rgb: 90 200 140;
 }
 
 .app-shell{
@@ -244,6 +301,16 @@ input::placeholder, textarea::placeholder{
 
 .menuOverlay.open .menuPanel{
   transform: translateX(0);
+}
+
+.infoGlyph{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  font-weight:900;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 @media (prefers-reduced-motion: reduce){

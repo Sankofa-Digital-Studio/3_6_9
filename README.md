@@ -1,4 +1,4 @@
-# NSC Wizard Local (v0.7)
+# NSC Wizard Local (v0.7.3)
 
 Local-first HTML/CSS/JS app for NSC Algebra practice with lecturer workflows, data import, and optional serverless endpoints.
 

@@ -25,6 +25,7 @@ export function LS_PROFILE(studentId){ return `${LS_BASE(studentId)}__profile`; 
 export function LS_FEEDBACK_ARCHIVE(studentId){ return `${LS_BASE(studentId)}__feedback_archive`; }
 export function LS_ATTENDANCE_CODE(){ return `nscwiz_attendance_code`; }
 export function LS_LECTURER_TOKEN(){ return `nscwiz_lecturer_token`; }
+export function LS_STUDENT_TOKEN(){ return `nscwiz_student_token`; }
 export function LS_ACTIVE_STUDENT(){ return `nscwiz_active_student`; }
 export function LS_REMEMBER(){ return `nscwiz_remember`; }
 export function LS_IMPORTS(studentId){ return `${LS_BASE(studentId)}__imports`; }
