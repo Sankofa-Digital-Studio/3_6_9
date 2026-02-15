@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ms Katleho Lebeko — Mini Tasks Feedback + Stress Test (GGH)</title>
+  <style>
+    :root{
+      --bg:#0b0a08;
+      --ink:#f7f1e1;
+      --muted:#cdbf9e;
+      --muted2:#a7946a;
+      --accent:#f2b84b;
+      --accent2:#ffdd8a;
+      --good:#76e0b5;
+      --warn:#ffd27a;
+      --bad:#ff6b6b;
+      --shadow: 0 12px 30px rgba(0,0,0,.45);
+      --radius:18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 30% -10%, rgba(242,184,75,.16), transparent 60%),
+        radial-gradient(900px 600px at 110% 10%, rgba(255,221,138,.10), transparent 55%),
+        linear-gradient(180deg, #070604 0%, #0b0a08 55%, #070604 100%);
+      min-height:100vh;
+    }
+    header{
+      padding: 18px 16px 12px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,10,8,.92), rgba(11,10,8,.70));
+      border-bottom: 1px solid rgba(242,184,75,.18);
+      z-index: 10;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:0 12px 40px}
+    .top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background: rgba(242,184,75,.10);
+      border:1px solid rgba(242,184,75,.22);
+      color: var(--accent2);
+      font-weight:900;
+      letter-spacing:.2px;
+      font-size: 13px;
+      white-space:nowrap;
+    }
+    h1{margin:10px 0 6px;font-size: clamp(20px, 3.2vw, 30px);line-height:1.1}
+    .sub{margin:0;color:var(--muted);font-size:14px;line-height:1.5;max-width:80ch}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    a.chip{
+      display:inline-flex;align-items:center;gap:8px;
+      cursor:pointer;
+      border-radius:999px;
+      padding:10px 12px;
+      border:1px solid rgba(242,184,75,.18);
+      background: rgba(20,17,12,.6);
+      color: var(--ink);
+      font-size: 13px;
+      text-decoration:none;
+      transition: transform .08s ease, border-color .15s ease;
+      user-select:none;
+    }
+    a.chip:hover{transform: translateY(-1px);border-color: rgba(242,184,75,.35)}
+    a.chip:active{transform: translateY(0px)}
+    main{padding-top:14px}
+    section.card{
+      background: rgba(20,17,12,.78);
+      border:1px solid rgba(242,184,75,.16);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin: 12px 0;
+      overflow:hidden;
+      position:relative;
+    }
+    section.card::before{
+      content:"";
+      position:absolute;inset:0;
+      background: radial-gradient(900px 260px at 20% 0%, rgba(242,184,75,.10), transparent 55%);
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+    h2{margin:0 0 10px;font-size: clamp(16px, 2.4vw, 22px);line-height:1.2}
+    p{margin:10px 0;color:var(--muted);line-height:1.7}
+    ul{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.7}
+    li{margin:6px 0}
+    .callout{
+      border-left: 4px solid var(--accent);
+      padding: 12px 12px;
+      background: rgba(242,184,75,.08);
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+    .good{border-left-color: var(--good);background: rgba(118,224,181,.08)}
+    .warn{border-left-color: var(--warn);background: rgba(255,210,122,.09)}
+    .mono{
+      font-family: var(--mono);
+      color: #ffe9b6;
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(242,184,75,.16);
+      padding: 10px 12px;
+      border-radius: 14px;
+      overflow:auto;
+      line-height:1.55;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .grid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media (min-width: 900px){
+      .grid{grid-template-columns: 1fr 1fr;}
+    }
+    .kicker{
+      display:inline-block;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color: var(--accent2);
+      opacity:.95;
+      margin-bottom: 6px;
+    }
+    .highlight{color: var(--accent2);font-weight:900}
+    .hr{height:1px;background: rgba(242,184,75,.18);margin: 12px 0;border:0}
+    details{
+      border:1px solid rgba(242,184,75,.14);
+      background: rgba(10,9,7,.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    details summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight:900;
+      color: var(--ink);
+    }
+    details summary::-webkit-details-marker{display:none}
+    .qcard{
+      border:1px solid rgba(242,184,75,.14);
+      background: rgba(15,13,9,.55);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .qhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(242,184,75,.22);
+      background: rgba(242,184,75,.08);
+      color: var(--accent2);
+      font-weight:900;
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .qtitle{margin:0;font-weight:900}
+    textarea{
+      width:100%;
+      min-height: 120px;
+      resize: vertical;
+      padding: 12px;
+      border-radius: 14px;
+      border:1px solid rgba(242,184,75,.16);
+      background: rgba(0,0,0,.25);
+      color: var(--ink);
+      outline:none;
+      line-height:1.5;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    button{
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(242,184,75,.22);
+      background: rgba(242,184,75,.10);
+      color: var(--ink);
+      font-weight: 900;
+      user-select:none;
+    }
+    button:active{transform: translateY(1px)}
+    .result{
+      margin-top:10px;
+      border-radius: 14px;
+      padding: 12px;
+      border:1px solid rgba(242,184,75,.14);
+      background: rgba(10,9,7,.35);
+      color: var(--muted);
+    }
+    .tick{color: var(--good); font-weight: 900;}
+    .cross{color: var(--bad); font-weight: 900;}
+    .hint{color: var(--warn); font-weight: 900;}
+    footer{padding: 10px 0 0;color: rgba(205,191,158,.85);font-size: 12px;line-height:1.5;text-align:center}
+    .minihelp{color: var(--muted2); font-size: 12px; margin-top: 6px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(242,184,75,.18);
+      background: rgba(20,17,12,.6);
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="badge">🍯 GGH • Feedback Pack</div>
+        <h1>Ms Katleho Lebeko — Mini Tasks Feedback</h1>
+        <p class="sub">
+          Katleho, I’m proud of this submission. You didn’t “get lucky” — you followed the right procedure.
+          This feedback shows you what you did right, why it’s right, and the traps other students fall into (that you avoided).
+          Then we stress test you with exam-level questions — <span class="highlight">questions only</span>. Your lifeline is the steps.
+        </p>
+      </div>
+      <div class="badge">Coach Mode ✅</div>
+    </div>
+
+    <nav aria-label="Page">
+      <a class="chip" href="#wins">✅ Wins</a>
+      <a class="chip" href="#traps">🧠 Traps</a>
+      <a class="chip" href="#lifeline">🧭 Lifeline Steps</a>
+      <a class="chip" href="#stress">🧪 Stress Test</a>
+      <a class="chip" href="#submit">📨 Submit Steps</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="wins" class="card">
+    <span class="kicker">Crop (what you did right)</span>
+    <h2>You did the procedure correctly ✅</h2>
+
+    <div class="grid">
+      <div class="callout good">
+        <p><strong>Logs:</strong> You translated log form into exponential form correctly. That’s the core skill.</p>
+        <div class="mono">log<sub>a</sub>(b) = c  ⇔  a<sup>c</sup> = b</div>
+      </div>
+
+      <div class="callout good">
+        <p><strong>Exponentials (k-sub):</strong> You spotted the repeated chunk, substituted correctly, and returned to x. That’s exam discipline.</p>
+        <div class="mono">If you let k = 2<sup>x</sup>, you must return: 2<sup>x</sup> = k</div>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <p>
+        <strong>Big compliment:</strong> Many students stop at <span class="highlight">k</span> and never return to <span class="highlight">x</span>.
+        You didn’t do that. That’s why your work is clean.
+      </p>
+    </div>
+  </section>
+
+  <section id="traps" class="card">
+    <span class="kicker">Trap contrast (what others do wrong)</span>
+    <h2>Traps you avoided (this is why you should feel confident)</h2>
+    <ul>
+      <li><strong>Trap 1 (logs):</strong> Others try to “move numbers around” like normal algebra. You translated the log correctly into an exponent statement.</li>
+      <li><strong>Trap 2 (exponentials):</strong> Others set <span class="highlight">k = 2<sup>2x</sup></span> (wrong chunk) and they get stuck. You chose the repeated chunk <span class="highlight">2<sup>x</sup></span>.</li>
+      <li><strong>Trap 3 (finishing):</strong> Others solve for k and stop. You returned to x. That finishing step is free marks.</li>
+    </ul>
+
+    <div class="callout warn">
+      <p>
+        <strong>Coach note:</strong> Your confidence should come from this: you have a repeatable method.
+        If you can repeat the steps, you can repeat the marks.
+      </p>
+    </div>
+  </section>
+
+  <section id="lifeline" class="card">
+    <span class="kicker">Your lifeline</span>
+    <h2>Steps you must write every time (no skipping)</h2>
+
+    <details open>
+      <summary>🧠 Lifeline A — Logs (convert + solve)</summary>
+      <div class="mono">
+1) Identify base a, inside b, answer c:
+   log<sub>a</sub>(b) = c
+
+2) Convert to exponential form:
+   a<sup>c</sup> = b
+
+3) Solve for the unknown.
+
+4) Quick check:
+   - If base is a variable, base must be &gt; 0 and ≠ 1
+   - Inside of a log must be &gt; 0
+      </div>
+      <div class="minihelp">You don’t need the final answer here. You need the steps written clearly.</div>
+    </details>
+
+    <div style="height:10px"></div>
+
+    <details open>
+      <summary>⚔️ Lifeline B — Exponentials (k-sub)</summary>
+      <div class="mono">
+1) Spot the repeated chunk (example: 2<sup>x</sup> repeats)
+
+2) Let k = (that chunk)
+
+3) Rewrite powers using k
+   Example: 2<sup>2x</sup> = (2<sup>x</sup>)<sup>2</sup> = k<sup>2</sup>
+
+4) Solve the new equation in k
+
+5) Return to x:
+   Replace k back:
+   2<sup>x</sup> = k
+
+6) Final check:
+   - Does your x make sense for the original question?
+      </div>
+      <div class="minihelp">Your “return to x” is where marks get secured.</div>
+    </details>
+  </section>
+
+  <section id="stress" class="card">
+    <span class="kicker">Stress test (questions only)</span>
+    <h2>Now prove you own it 💪</h2>
+    <p>
+      Do the questions below using the lifeline steps above.
+      <span class="highlight">No answers are given.</span>
+      You only get a <span class="highlight">Step-Check</span> to confirm your procedure is complete.
+    </p>
+
+    <div class="qcard" id="q1">
+      <div class="qhead">
+        <div>
+          <p class="qtitle">Q1 — Logs (core)</p>
+          <div class="minihelp">Use Lifeline A. Convert to exponential form first.</div>
+        </div>
+        <div class="tag">CORE • Logs</div>
+      </div>
+      <div class="mono">log<sub>3</sub>(x) = 4</div>
+
+      <details>
+        <summary>Show Lifeline Steps (Logs)</summary>
+        <div class="mono">
+Step 1: Identify a, b, c in log<sub>a</sub>(b) = c
+Step 2: Convert to a<sup>c</sup> = b
+Step 3: Solve
+Step 4: Check restrictions (if needed)
+        </div>
+      </details>
+
+      <textarea data-check="logs" placeholder="Write your steps here..."></textarea>
+
+      <div class="btnrow">
+        <button type="button" onclick="checkSteps('q1','logs')">✅ Step-Check</button>
+        <button type="button" onclick="clearBox('q1')">🧽 Clear</button>
+      </div>
+      <div class="result" id="q1_result">Step-check will appear here.</div>
+    </div>
+
+    <div class="qcard" id="q2">
+      <div class="qhead">
+        <div>
+          <p class="qtitle">Q2 — Exponentials (core)</p>
+          <div class="minihelp">Use Lifeline B. Let k = 2<sup>x</sup>. Return to x at the end.</div>
+        </div>
+        <div class="tag">CORE • k-sub</div>
+      </div>
+      <div class="mono">2<sup>2x</sup> − 7(2<sup>x</sup>) + 12 = 0</div>
+
+      <details>
+        <summary>Show Lifeline Steps (k-sub)</summary>
+        <div class="mono">
+Step 1: Spot repeated chunk
+Step 2: Let k = 2<sup>x</sup>
+Step 3: Rewrite 2<sup>2x</sup> as k<sup>2</sup>
+Step 4: Solve in k
+Step 5: Return: 2<sup>x</sup> = k
+Step 6: Check
+        </div>
+      </details>
+
+      <textarea data-check="ksub" placeholder="Write your steps here..."></textarea>
+
+      <div class="btnrow">
+        <button type="button" onclick="checkSteps('q2','ksub')">✅ Step-Check</button>
+        <button type="button" onclick="clearBox('q2')">🧽 Clear</button>
+      </div>
+      <div class="result" id="q2_result">Step-check will appear here.</div>
+    </div>
+
+    <div class="qcard" id="q3">
+      <div class="qhead">
+        <div>
+          <p class="qtitle">Q3 — Exponentials (hard core)</p>
+          <div class="minihelp">Same procedure. Don’t panic. Just rename the repeated chunk.</div>
+        </div>
+        <div class="tag">HARD • k-sub</div>
+      </div>
+      <div class="mono">5<sup>2x</sup> − 26(5<sup>x</sup>) + 25 = 0</div>
+
+      <details>
+        <summary>Show Lifeline Steps (k-sub)</summary>
+        <div class="mono">
+Step 1: Spot repeated chunk (5<sup>x</sup>)
+Step 2: Let k = 5<sup>x</sup>
+Step 3: Rewrite 5<sup>2x</sup> as k<sup>2</sup>
+Step 4: Solve in k
+Step 5: Return: 5<sup>x</sup> = k
+Step 6: Check
+        </div>
+      </details>
+
+      <textarea data-check="ksub" placeholder="Write your steps here..."></textarea>
+
+      <div class="btnrow">
+        <button type="button" onclick="checkSteps('q3','ksub')">✅ Step-Check</button>
+        <button type="button" onclick="clearBox('q3')">🧽 Clear</button>
+      </div>
+      <div class="result" id="q3_result">Step-check will appear here.</div>
+    </div>
+
+    <div class="qcard" id="q4">
+      <div class="qhead">
+        <div>
+          <p class="qtitle">Q4 — Combo (boss fight)</p>
+          <div class="minihelp">Solve for y. Then verify by rewriting back to 2<sup>y</sup> = x.</div>
+        </div>
+        <div class="tag">COMBO • Logs → Exponents</div>
+      </div>
+      <div class="mono">If log<sub>2</sub>(x) = y, solve for y when x = 128. (Show your steps.)</div>
+
+      <details>
+        <summary>Show Lifeline Steps (Combo)</summary>
+        <div class="mono">
+Step 1: Recognise: log<sub>2</sub>(x) = y is the same as 2<sup>y</sup> = x
+Step 2: Substitute x = 128
+Step 3: Solve for y
+Step 4: Check: does 2<sup>y</sup> equal 128?
+        </div>
+      </details>
+
+      <textarea data-check="combo" placeholder="Write your steps here..."></textarea>
+
+      <div class="btnrow">
+        <button type="button" onclick="checkSteps('q4','combo')">✅ Step-Check</button>
+        <button type="button" onclick="clearBox('q4')">🧽 Clear</button>
+      </div>
+      <div class="result" id="q4_result">Step-check will appear here.</div>
+    </div>
+
+    <div class="callout">
+      <p>
+        <strong>How you win:</strong> If you can write the steps cleanly, you can do this under pressure.
+        The step-check checks structure, not answers.
+      </p>
+      <div class="pill">No answers here. Answers come later.</div>
+    </div>
+  </section>
+
+  <section id="submit" class="card">
+    <span class="kicker">Submit for voice-note review</span>
+    <h2>Send your steps (if you’re stuck)</h2>
+    <p>
+      If you’re stuck after step-check, paste your working below and submit.
+      I’ll reply with a voice note based on the exact step where you were correct, then point you back to the lifeline.
+    </p>
+
+    <textarea id="submission" placeholder="Paste your working for any question(s) here..."></textarea>
+    <div class="btnrow">
+      <button type="button" onclick="copySubmission()">📋 Copy submission text</button>
+      <button type="button" onclick="clearSubmission()">🧽 Clear</button>
+    </div>
+    <div class="result" id="submit_result">Tip: Copy the text and paste it into WhatsApp with your photo.</div>
+  </section>
+
+  <footer>
+    <hr class="hr"/>
+    <div>GGH • Mobile-first • Questions-only stress tests • Step-check lifeline</div>
+    <div>Use “Find in page” and search “Lifeline” when revising.</div>
+  </footer>
+</main>
+
+<script>
+  (function(){
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, "", id);
+      });
+    });
+  })();
+
+  function norm(s){
+    return (s||"").toLowerCase().replace(/\s+/g,' ').trim();
+  }
+
+  const REQUIREMENTS = {
+    logs: [
+      {key:'convert', patterns:['convert','exponential form','meaning of log','rewrite as','⇔','a<sup','^']},
+      {key:'solve', patterns:['solve','therefore','so','=']},
+    ],
+    ksub: [
+      {key:'spot', patterns:['repeated','chunk','2<sup>x','5<sup>x']},
+      {key:'sub', patterns:['let k','k =']},
+      {key:'rewrite', patterns:['k<sup>2','rewrite','(2<sup>x</sup>)<sup>2','(5<sup>x</sup>)<sup>2','= k<sup>2']},
+      {key:'solve_k', patterns:['solve','factor','quadratic','in k']},
+      {key:'return', patterns:['return','replace back','2<sup>x</sup> = k','5<sup>x</sup> = k','back to x']},
+    ],
+    combo: [
+      {key:'recognise', patterns:['same as','equivalent','2<sup>y</sup> = x','meaning of log','convert']},
+      {key:'substitute', patterns:['substitute','x = 128','128']},
+      {key:'solve', patterns:['solve','therefore','so','y =']},
+      {key:'check', patterns:['check','verify','2<sup>y</sup>','equals']},
+    ]
+  };
+
+  function containsAny(text, patterns){
+    return patterns.some(p => text.includes(p.toLowerCase()));
+  }
+
+  function checkSteps(cardId, mode){
+    const card = document.getElementById(cardId);
+    const ta = card.querySelector('textarea');
+    const out = document.getElementById(cardId + '_result');
+
+    const text = norm(ta.value);
+    if(!text){
+      out.innerHTML = '<span class="hint">⚠️</span> Type your steps first. Even rough steps are fine.';
+      return;
+    }
+
+    const req = REQUIREMENTS[mode] || [];
+    const hits = [];
+    const miss = [];
+
+    req.forEach(r=>{
+      if(containsAny(text, r.patterns)) hits.push(r.key);
+      else miss.push(r.key);
+    });
+
+    let html = '';
+    if(miss.length === 0){
+      html += '<div><span class="tick">✅ Step-check passed.</span> Your structure is complete.</div>';
+      html += '<div class="minihelp">Now focus on neatness + algebra accuracy. Don’t rush.</div>';
+    } else {
+      html += '<div><span class="hint">🧭</span> Good start — but your structure is missing a few lifeline steps.</div>';
+      html += '<div class="minihelp"><span class="tick">Present:</span> ' + (hits.length ? hits.join(', ') : 'none yet') + '</div>';
+      html += '<div class="minihelp"><span class="cross">Missing:</span> ' + miss.join(', ') + '</div>';
+      html += '<div class="minihelp">Fix it by adding one line per missing step (use the Lifeline box above).</div>';
+    }
+    out.innerHTML = html;
+  }
+
+  function clearBox(cardId){
+    const card = document.getElementById(cardId);
+    const ta = card.querySelector('textarea');
+    const out = document.getElementById(cardId + '_result');
+    ta.value = '';
+    out.textContent = 'Step-check will appear here.';
+  }
+
+  function copySubmission(){
+    const box = document.getElementById('submission');
+    const out = document.getElementById('submit_result');
+    const text = box.value.trim();
+    if(!text){
+      out.innerHTML = '<span class="hint">⚠️</span> Paste your working first, then copy.';
+      return;
+    }
+    navigator.clipboard.writeText(text).then(()=>{
+      out.innerHTML = '<span class="tick">✅ Copied.</span> Paste into WhatsApp with your photo.';
+    }).catch(()=>{
+      out.innerHTML = '<span class="hint">⚠️</span> Couldn’t auto-copy on this device. Long-press and copy manually.';
+    });
+  }
+
+  function clearSubmission(){
+    document.getElementById('submission').value = '';
+    document.getElementById('submit_result').textContent = 'Tip: Copy the text and paste it into WhatsApp with your photo.';
+  }
+</script>
+</body>
+</html>

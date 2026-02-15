@@ -44,6 +44,10 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="homeBtn" type="button" aria-label="Go to dashboard">
+          <span class="sr-only">Home</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+        </button>
         <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="quoteInfoBtn" type="button" aria-label="Info">
           <span aria-hidden="true" class="infoGlyph">i</span>
         </button>
@@ -55,9 +59,9 @@
     </div>
 
     <div class="max-w-5xl mx-auto px-4 pb-4">
-      <div class="quoteBox p-3 flex items-center justify-center gap-3" id="quoteBox">
-        <div class="text-xs text-amber-100/70 text-center w-full">
-          "There is only one thing that I dread: not to be worthy of my sufferings." - Fyodor Dostoevsky
+      <div class="quoteBox p-3 flex items-center justify-center gap-3" id="quoteBox" aria-hidden="true">
+        <div class="text-xs text-amber-100/60 text-center w-full">
+          Calm steps. Exam-ready.
         </div>
       </div>
     </div>
@@ -84,6 +88,7 @@
         <button class="menuItem" id="menuTeacherBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M6 7v10M18 7v10M6 17h12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Teacher's Desk</span></span> <span class="chev">></span></button>
         <button class="menuItem ghost" id="toggleModeBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4H5zM4 10h16v10H4z" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Lecturer</span></span> <span class="chev">></span></button>
         <button class="menuItem ghost" id="exportBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 15v6h16v-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Export</span></span> <span class="chev">></span></button>
+        <button class="menuItem" id="logoutBtn" type="button"><span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l1 1h9V6h-9l-1 1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 12H4m0 0 3-3M4 12l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Logout</span></span> <span class="chev">></span></button>
       </div>
     </aside>
   </div>

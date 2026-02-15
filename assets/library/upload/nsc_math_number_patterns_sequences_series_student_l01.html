@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Patterns, Sequences and Series</title>
+  <meta name="description" content="Golden Grace Honey themed lecturer notes for Grade 12 Sequences & Series V2. Swipe UI, grids, accordions, full teaching script, traps, memo logic, tiered drills." />
+
+  <style>
+    /* =========================================================
+       GOLDEN GRACE HONEY THEME (Sankofa warmth, no noise)
+       ========================================================= */
+
+    :root{
+      --bg: #070a0f;
+      --panel: rgba(16, 22, 33, .78);
+      --panel2: rgba(10, 14, 22, .72);
+      --stroke: rgba(245, 158, 11, .18);
+      --stroke2: rgba(251, 191, 36, .24);
+      --text: rgba(255, 243, 199, .92);
+      --muted: rgba(255, 243, 199, .62);
+      --muted2: rgba(255, 243, 199, .48);
+      --amber: #f59e0b;
+      --amber2: #fbbf24;
+      --honey: #FFB300;
+      --grace: #D4AF37;
+      --danger: #fb7185;
+      --ok: #34d399;
+      --info: #60a5fa;
+
+      --radius: 18px;
+      --radius2: 26px;
+
+      --shadow: 0 18px 50px rgba(0,0,0,.42);
+      --shadow2: 0 10px 26px rgba(0,0,0,.38);
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    /* --- SUBTLE HONEYCOMB PATTERN (your provided theme) --- */
+    .bg-honeycomb {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* --- AMBIENT GLOW UTILITIES (Warms the Void) --- */
+    .glow-amber { position: relative; }
+    .glow-amber::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(245, 158, 11, 0.10) 0%, transparent 65%),
+                  radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* --- SANKOFA FILTERS --- */
+    .golden-filter { filter: brightness(0.92) contrast(1.08) saturate(1.08); }
+
+    *{ box-sizing: border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: radial-gradient(1000px 600px at 25% -10%, rgba(245,158,11,.12), transparent 60%),
+                  radial-gradient(900px 700px at 110% 10%, rgba(212,175,55,.10), transparent 60%),
+                  linear-gradient(180deg, #05070b 0%, #070a0f 40%, #05070b 100%);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+    a{ color: inherit; }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar{ height: 8px; width: 8px; }
+    ::-webkit-scrollbar-track{ background: rgba(0,0,0,.25); }
+    ::-webkit-scrollbar-thumb{ background: rgba(245,158,11,.35); border-radius: 999px; }
+
+    .wrap{
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    /* =========================================================
+       TOP BAR (compact, sticky, no yapping)
+       ========================================================= */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,15,.72);
+      border-bottom: 1px solid rgba(245,158,11,.16);
+    }
+    .topbar-inner{
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content: space-between;
+    }
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      min-width: 260px;
+    }
+    .mark{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245,158,11,1) 0%, rgba(212,175,55,1) 60%, rgba(120,53,15,1) 100%);
+      box-shadow: 0 10px 30px rgba(245,158,11,.15);
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .mark svg{ width: 22px; height:22px; opacity:.95; }
+    .brand h1{
+      margin:0;
+      font-size: 13px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.92);
+      line-height: 1.1;
+    }
+    .brand p{
+      margin:0;
+      font-size: 11px;
+      color: var(--muted2);
+      letter-spacing: .4px;
+    }
+    .actions{
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap: wrap;
+    }
+    .chip{
+      border: 1px solid rgba(245,158,11,.22);
+      background: rgba(245,158,11,.08);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: rgba(255,243,199,.86);
+      letter-spacing:.4px;
+      user-select:none;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .chip strong{ color: rgba(255,255,255,.9); font-weight: 700; }
+    .btn{
+      cursor:pointer;
+      border: 1px solid rgba(245,158,11,.25);
+      background: rgba(0,0,0,.25);
+      color: rgba(255,243,199,.9);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      letter-spacing: .4px;
+      transition: transform .08s ease, border-color .18s ease, background .18s ease;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn:hover{ border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.10); }
+    .btn:active{ transform: scale(.98); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(245,158,11,.95), rgba(212,175,55,.88));
+      color: rgba(7,10,15,.95);
+      border-color: rgba(255,255,255,.18);
+      font-weight: 800;
+    }
+    .btn.primary:hover{ filter: brightness(1.05); }
+
+    /* =========================================================
+       HERO (short, undeniable, not a TED Talk)
+       ========================================================= */
+    .hero{
+      margin: 16px 0 10px;
+      padding: 16px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(245,158,11,.18);
+      background: linear-gradient(180deg, rgba(16,22,33,.72), rgba(10,14,22,.55));
+      box-shadow: var(--shadow2);
+      position: relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:'';
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(800px 260px at 20% 15%, rgba(245,158,11,.14), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      display:grid;
+      gap: 12px;
+      grid-template-columns: 1.4fr .9fr;
+      align-items: start;
+    }
+    @media (max-width: 860px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+    }
+    .hero h2{
+      margin:0 0 6px 0;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -.4px;
+      color: rgba(255,255,255,.92);
+    }
+    .hero p{
+      margin:0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .hero .note{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(245,158,11,.18);
+      font-size: 12px;
+      line-height: 1.55;
+      color: rgba(255,243,199,.86);
+    }
+    .hero .note strong{ color: rgba(255,255,255,.9); }
+    .hero .right{
+      display:grid;
+      gap: 10px;
+    }
+    .metric{
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(245,158,11,.18);
+      background: rgba(0,0,0,.20);
+    }
+    .metric .k{
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: rgba(255,243,199,.62);
+      margin:0 0 6px 0;
+    }
+    .metric .v{
+      margin:0;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -.2px;
+      color: rgba(255,255,255,.92);
+    }
+    .metric .s{
+      margin:6px 0 0 0;
+      font-size: 12px;
+      color: rgba(255,243,199,.66);
+      line-height: 1.4;
+    }
+
+    /* =========================================================
+       SWIPE DECK (no long scroll — horizontal snaps)
+       ========================================================= */
+    .deck-wrap{
+      margin-top: 12px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(245,158,11,.16);
+      background: rgba(0,0,0,.20);
+      overflow:hidden;
+      box-shadow: var(--shadow2);
+    }
+    .deck-head{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(245,158,11,.14);
+      background: rgba(16,22,33,.55);
+    }
+    .deck-head .hint{
+      font-size: 11px;
+      color: rgba(255,243,199,.62);
+      letter-spacing: .35px;
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      flex-wrap: wrap;
+    }
+    .pill{
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,158,11,.22);
+      background: rgba(245,158,11,.08);
+      color: rgba(255,243,199,.82);
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      user-select:none;
+    }
+
+    .deck-tabs{
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap: wrap;
+    }
+    .tab{
+      cursor:pointer;
+      border: 1px solid rgba(245,158,11,.22);
+      background: rgba(0,0,0,.18);
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: rgba(255,243,199,.82);
+      transition: background .18s ease, border-color .18s ease;
+      user-select:none;
+      display:flex;
+      gap: 8px;
+      align-items:center;
+    }
+    .tab:hover{ border-color: rgba(245,158,11,.42); background: rgba(245,158,11,.08); }
+    .tab.active{
+      background: linear-gradient(135deg, rgba(245,158,11,.90), rgba(212,175,55,.78));
+      color: rgba(7,10,15,.95);
+      border-color: rgba(255,255,255,.18);
+      font-weight: 900;
+    }
+
+    .deck{
+      display:flex;
+      overflow-x:auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      padding: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .panel{
+      flex: 0 0 92%;
+      scroll-snap-align: start;
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(16,22,33,.68), rgba(10,14,22,.52));
+      border: 1px solid rgba(245,158,11,.16);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    @media (min-width: 860px){
+      .panel{ flex-basis: 68%; }
+    }
+
+    .panel-head{
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid rgba(245,158,11,.14);
+      background: rgba(0,0,0,.18);
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      justify-content: space-between;
+    }
+    .panel-head .left h3{
+      margin:0 0 4px 0;
+      font-size: 15px;
+      letter-spacing: -.2px;
+      color: rgba(255,255,255,.92);
+    }
+    .panel-head .left p{
+      margin:0;
+      font-size: 12px;
+      color: rgba(255,243,199,.64);
+      line-height: 1.45;
+    }
+    .panel-head .badge{
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(245,158,11,.22);
+      background: rgba(245,158,11,.08);
+      color: rgba(255,243,199,.82);
+      letter-spacing: .4px;
+      white-space: nowrap;
+    }
+
+    .panel-body{
+      padding: 12px 14px 16px;
+    }
+
+    /* =========================================================
+       GRIDS + CARDS
+       ========================================================= */
+    .grid{
+      display:grid;
+      gap: 12px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .card{
+      grid-column: span 12;
+      border-radius: 18px;
+      border: 1px solid rgba(245,158,11,.16);
+      background: rgba(0,0,0,.20);
+      padding: 12px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+    }
+    .card.soft{
+      background: rgba(245,158,11,.06);
+      border-color: rgba(245,158,11,.18);
+    }
+    @media (min-width: 860px){
+      .span-6{ grid-column: span 6; }
+      .span-7{ grid-column: span 7; }
+      .span-5{ grid-column: span 5; }
+      .span-8{ grid-column: span 8; }
+      .span-4{ grid-column: span 4; }
+      .span-9{ grid-column: span 9; }
+      .span-3{ grid-column: span 3; }
+    }
+
+    .kicker{
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: rgba(255,243,199,.58);
+      margin:0 0 8px 0;
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      flex-wrap: wrap;
+    }
+    .kicker .dot{
+      width: 7px; height: 7px; border-radius: 99px;
+      background: rgba(245,158,11,.9);
+      box-shadow: 0 0 0 3px rgba(245,158,11,.14);
+    }
+    .title{
+      margin:0 0 8px 0;
+      font-size: 14px;
+      color: rgba(255,255,255,.92);
+      letter-spacing: -.2px;
+    }
+    .text{
+      margin:0;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: rgba(255,243,199,.78);
+    }
+    .muted{ color: rgba(255,243,199,.62); }
+
+    .math{
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(255,243,199,.88);
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(245,158,11,.16);
+      border-radius: 14px;
+      padding: 10px;
+      overflow:auto;
+    }
+    .math .hi{ color: rgba(255,255,255,.92); font-weight: 900; }
+    .math .a{ color: rgba(251,191,36,.95); }
+    .math .b{ color: rgba(96,165,250,.92); }
+    .math .c{ color: rgba(52,211,153,.92); }
+    .math .d{ color: rgba(251,113,133,.92); }
+
+    /* =========================================================
+       ACCORDIONS (details/summary) — clean & fast
+       ========================================================= */
+    details{
+      border-radius: 16px;
+      border: 1px solid rgba(245,158,11,.16);
+      background: rgba(0,0,0,.18);
+      overflow:hidden;
+    }
+    summary{
+      cursor:pointer;
+      padding: 12px 12px;
+      font-size: 12.5px;
+      color: rgba(255,243,199,.86);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select:none;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .sum-left{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+    }
+    .icon{
+      width: 28px; height: 28px;
+      border-radius: 12px;
+      border: 1px solid rgba(245,158,11,.20);
+      background: rgba(245,158,11,.08);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+    }
+    .chev{
+      width: 10px; height:10px;
+      border-right: 2px solid rgba(255,243,199,.66);
+      border-bottom: 2px solid rgba(255,243,199,.66);
+      transform: rotate(45deg);
+      transition: transform .18s ease;
+      margin-right: 6px;
+    }
+    details[open] .chev{ transform: rotate(225deg); }
+    .detail-body{
+      padding: 0 12px 12px;
+      border-top: 1px solid rgba(245,158,11,.12);
+    }
+    .detail-body .text{ margin-top: 10px; }
+    .stack{ display:grid; gap: 10px; }
+
+    /* =========================================================
+       LISTS + MINI TAGS
+       ========================================================= */
+    ul.clean{
+      margin: 0;
+      padding-left: 18px;
+      color: rgba(255,243,199,.78);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    ul.clean li{ margin: 6px 0; }
+
+    .tagrow{ display:flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .tag{
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,158,11,.18);
+      background: rgba(0,0,0,.20);
+      color: rgba(255,243,199,.76);
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      user-select:none;
+    }
+    .tag.ok{ border-color: rgba(52,211,153,.22); background: rgba(52,211,153,.06); }
+    .tag.bad{ border-color: rgba(251,113,133,.22); background: rgba(251,113,133,.06); }
+    .tag.info{ border-color: rgba(96,165,250,.22); background: rgba(96,165,250,.06); }
+
+    /* =========================================================
+       QUESTION BANK UI (grid; memo hidden per question)
+       ========================================================= */
+    .qgrid{
+      display:grid;
+      gap: 10px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .qcard{
+      grid-column: span 12;
+      border-radius: 16px;
+      border: 1px solid rgba(245,158,11,.16);
+      background: rgba(0,0,0,.18);
+      padding: 10px;
+    }
+    @media (min-width: 860px){
+      .qcard{ grid-column: span 6; }
+    }
+    .qtop{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .qid{
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(255,243,199,.78);
+      letter-spacing: .4px;
+    }
+    .lvl{
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      border: 1px solid rgba(245,158,11,.18);
+      background: rgba(245,158,11,.08);
+      color: rgba(255,243,199,.82);
+      user-select:none;
+      white-space: nowrap;
+    }
+    .lvl.med{ border-color: rgba(96,165,250,.22); background: rgba(96,165,250,.06); }
+    .lvl.hard{ border-color: rgba(245,158,11,.22); background: rgba(245,158,11,.08); }
+    .lvl.elite{ border-color: rgba(251,113,133,.25); background: rgba(251,113,133,.06); }
+
+    .qtext{
+      margin: 8px 0 0 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255,243,199,.82);
+    }
+    .qmath{
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      border-radius: 14px;
+      border: 1px solid rgba(245,158,11,.16);
+      background: rgba(0,0,0,.25);
+      padding: 10px;
+      overflow:auto;
+      color: rgba(255,243,199,.88);
+    }
+
+    .reveal{
+      margin-top: 10px;
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .mini{
+      cursor:pointer;
+      border: 1px solid rgba(245,158,11,.18);
+      background: rgba(245,158,11,.08);
+      color: rgba(255,243,199,.86);
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      letter-spacing: .5px;
+      transition: transform .08s ease, border-color .18s ease, filter .18s ease;
+      user-select:none;
+    }
+    .mini:hover{ border-color: rgba(245,158,11,.42); filter: brightness(1.06); }
+    .mini:active{ transform: scale(.98); }
+    .mini.memo{
+      background: rgba(0,0,0,.20);
+    }
+    .memoBox{
+      display:none;
+      margin-top: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(52,211,153,.20);
+      background: rgba(52,211,153,.06);
+      padding: 10px;
+      color: rgba(255,243,199,.85);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .memoBox .math{
+      margin-top: 8px;
+      border-color: rgba(52,211,153,.20);
+      background: rgba(0,0,0,.22);
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .foot{
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(245,158,11,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,243,199,.70);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+    .foot strong{ color: rgba(255,255,255,.9); }
+
+    /* small helper */
+    .hr{
+      height:1px;
+      background: rgba(245,158,11,.14);
+      margin: 10px 0;
+    }
+
+    /* Print-friendly toggle */
+    @media print{
+      .topbar, .deck-head, .btn, .deck-tabs, .reveal, .hint { display:none !important; }
+      body{ background:white !important; color:black !important; }
+      .panel, .card, .qcard, details { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body class="bg-honeycomb glow-amber golden-filter">
+  <!-- =========================================================
+       STICKY TOP BAR
+       ========================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <!-- crown/bee-ish icon -->
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 10l3-4 4 5 4-5 3 4v8H5v-8z" stroke="rgba(7,10,15,.9)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M5 10h14" stroke="rgba(7,10,15,.9)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Sankofa | Number Patterns, Sequences and Series</h1>
+          <p>Manifesto ·  Calm Steps · Exam-Readiness</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="chip" title="Core teaching mode">
+          <span>Mode:</span> <strong>Rules → Steps → Proof</strong>
+        </div>
+        <button class="btn" onclick="jumpToPanel(0)" title="Go to Setup / Pre-board">Setup</button>
+        <button class="btn" onclick="jumpToPanel(1)" title="Go to Teaching Script">Script</button>
+        <button class="btn" onclick="jumpToPanel(2)" title="Go to Formula Arsenal">Arsenal</button>
+        <button class="btn" onclick="jumpToPanel(3)" title="Go to Diagnostics">Diagnostics</button>
+        <button class="btn primary" onclick="jumpToPanel(4)" title="Go to Tiered Drill Bank">Drill Bank</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- =========================================================
+         HERO (Undeniable intro that lets lesson speak)
+         ========================================================= -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h2>Number Patterns, Sequences & Series <span style="color:rgba(251,191,36,.95);">proof over vibes</span> 🐝</h2>
+          <p>
+            This section isn’t about us trying to “learn formulas, continue with guess-work and lean on un-grounded hope.” Rather the aim is to: <b>identify the pattern</b>, <b>choose the correct tool</b>,
+            <b>execute clean algebra</b>, and <b>earn marks reliably</b>.
+            You; class of '26 students don’t need motivational speeches  and awakward chats from me — you need a system that produces truth on demand.
+          </p>
+
+          <div class="note">
+            <strong>Non-negotiable class law:</strong> order is love. We do not shame mistakes — we extract information from them.
+            But we also don’t negotiate with avoidance. The work either exists… or it doesn’t.
+            <div class="hr"></div>
+            <div style="font-size:12px;color:rgba(255,243,199,.78);line-height:1.55">
+              <b>CBT stance (clean & non-contaminating):</b> “Your result isn’t your identity. It’s a data point.
+              We will not fight the data. We will upgrade the method.”
+            </div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="metric">
+            <p class="k">Outcome</p>
+            <p class="v">Students predict + verify</p>
+            <p class="s">You will trust your own inner voice because it’s backed by steps and checks — not hope.</p>
+          </div>
+          <div class="metric">
+            <p class="k">Method</p>
+            <p class="v">Pattern → Tool → Algebra</p>
+            <p class="s">Algebra stays the master toolbox, but we separate “algebra failure” from “pattern failure”.</p>
+          </div>
+          <div class="metric">
+            <p class="k">Facilitator posture</p>
+            <p class="v">Firm + calm</p>
+            <p class="s">No begging. No chaos. Compassion with boundaries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SWIPE DECK
+         ========================================================= -->
+    <section class="deck-wrap">
+      <div class="deck-head">
+        <div class="hint">
+          <span class="pill">Swipe</span>
+          <span>Use trackpad / mouse-wheel (shift) / touch swipe. Panels snap.</span>
+          <span class="pill">No long scroll</span>
+        </div>
+        <div class="deck-tabs" id="tabs"></div>
+      </div>
+
+      <div class="deck" id="deck">
+
+        <!-- =====================================================
+             PANEL 0 — SETUP / BEFORE THEY ARRIVE
+             ===================================================== -->
+        <section class="panel" data-title="Setup" data-emoji="🧠" aria-label="Setup: before they arrive">
+          <div class="panel-head">
+            <div class="left">
+              <h3>Position and aligin your mind</h3>
+              <p>Write first. Speak less doubt. Action with authority.</p>
+            </div>
+            <div class="badge">00 · Pre-context</div>
+          </div>
+
+          <div class="panel-body">
+            <div class="grid">
+              <div class="card span-7">
+                <p class="kicker"><span class="dot"></span>Paper Setup (write BEFORE attemping)</p>
+                <h4 class="title">Left → Middle → Right board layout</h4>
+                <div class="math" aria-label="Board layout">
+                  <div><span class="hi">LEFT (Toolbox)</span></div>
+                  <div>1) <span class="a">Arithmetic:</span> T<sub>n</sub> = a + (n−1)d</div>
+                  <div>2) <span class="a">Arithmetic sum:</span> S<sub>n</sub> = n/2 (2a + (n−1)d)</div>
+                  <div>3) <span class="b">Geometric:</span> T<sub>n</sub> = a · r<sup>n−1</sup></div>
+                  <div>4) <span class="b">Geometric sum:</span> S<sub>n</sub> = a(1−r<sup>n</sup>)/(1−r), r≠1</div>
+                  <div>5) <span class="b">Infinite geom:</span> S<sub>∞</sub> = a/(1−r), |r|&lt;1</div>
+                  <div style="margin-top:8px;"><span class="hi">MIDDLE (Pattern Test)</span></div>
+                  <div>• d constant? → arithmetic</div>
+                  <div>• ratio constant? → geometric</div>
+                  <div>• 2nd diff constant? → quadratic sequence</div>
+                  <div style="margin-top:8px;"><span class="hi">RIGHT (Class Law)</span></div>
+                  <div>Pattern → Tool → Algebra → Check → Answer</div>
+                </div>
+                <p class="text muted" style="margin-top:10px;">
+                  Why this works: you’re reducing cognitive load. You will stop guessing which formula. The paper script itself becomes the decision-tree.
+                </p>
+              </div>
+
+              <div class="card span-5 soft">
+                <p class="kicker"><span class="dot"></span>Pre-game encouragement and declaration</p>
+                <h4 class="title">A letter from me to me (short, undeniable)</h4>
+                <p class="text">
+                  “I am not here to impress or impede myself from my goals — I am  here to overcome the Nov exam hurdle.
+                  Sequences reward people who can <b>choose the right tool</b> and run <b>clean algebra</b>.
+                  My confidence will come from evidence: steps, checks, and consistency.
+                  I’m not here to argue with any fear or doubt; I’m here to upgrade my method.”
+                </p>
+                <div class="tagrow">
+                  <span class="tag ok">Order = Love</span>
+                  <span class="tag info">Data not drama</span>
+                  <span class="tag">No step-skipping</span>
+                </div>
+              </div>
+
+
+            </div>
+         </section>
+
+          <section class="panel" data-title="Script" data-emoji="🗣️" aria-label="Teaching script: step-by-step">
+          <div class="panel-head">
+            <div class="left">
+              <h3>The blueprint: what to say, when to say, what to write</h3>
+              <p>Checks over fear.</p>
+            </div>
+            <div class="badge">01 · Foundations</div>
+          </div>
+
+          <div class="panel-body">
+            <div class="grid">
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Micro-ritual (pattern test)</p>
+                <h4 class="title">What you say (repeat every time)</h4>
+                <p class="text">
+                  “Before we touch a formula — we test the pattern.
+                  If you skip this step, you’re gambling. And gambling is not a math strategy.”
+                </p>
+                <div class="math" style="margin-top:10px;">
+                  <div><span class="hi">PATTERN TEST</span></div>
+                  <div>Δ1 constant? → arithmetic</div>
+                  <div>ratio constant? → geometric</div>
+                  <div>Δ2 constant? → quadratic sequence</div>
+                </div>
+              </div>
+
+              <div class="card span-6 soft">
+                <p class="kicker"><span class="dot"></span>Class language (CBT + performance)</p>
+                <h4 class="title">What do I say when I panic panic</h4>
+                <ul class="clean">
+                  <li>“You’re not stuck — you’re just missing a step.”</li>
+                  <li>“Slow is smooth. Smooth is fast.”</li>
+                  <li>“We don’t fear the question — we fear skipping the method.”</li>
+                </ul>
+              </div>
+
+              <div class="card span-12">
+                <p class="kicker"><span class="dot"></span>Worked Example 1 (Arithmetic): full memo + trap-proof</p>
+                <h4 class="title">Goal: force algebra-integrated sequences (not baby steps)</h4>
+
+                <div class="math">
+                  <div><span class="hi">QUESTION (board):</span></div>
+                  <div>Sequence: 7 ; 12 ; 17 ; ...</div>
+                  <div>(a) Prove arithmetic, find T<sub>n</sub></div>
+                  <div>(b) Find n if T<sub>n</sub> = 517</div>
+                  <div>(c) Find S<sub>n</sub> for that n</div>
+                </div>
+
+                <details style="margin-top:10px;">
+                  <summary>
+                    <span class="sum-left">
+                      <span class="icon">✍️</span>
+                      <span><b>What you write</b> (exact board flow)</span>
+                    </span>
+                    <span class="chev"></span>
+                  </summary>
+                  <div class="detail-body">
+                    <div class="math">
+                      <div><span class="hi">Step 0:</span> Pattern test</div>
+                      <div>12−7=5, 17−12=5 → d=5 (constant) ✅</div>
+                      <div style="margin-top:8px;"><span class="hi">Step 1:</span> General term</div>
+                      <div class="a">T<sub>n</sub> = a + (n−1)d</div>
+                      <div>a=7, d=5 → T<sub>n</sub> = 7 + (n−1)5 = 7 + 5n − 5 = <span class="hi">5n + 2</span></div>
+                      <div style="margin-top:8px;"><span class="hi">Step 2:</span> Find n (algebra integrated)</div>
+                      <div>Given T<sub>n</sub>=517:</div>
+                      <div>5n + 2 = 517</div>
+                      <div>5n = 515</div>
+                      <div>n = 103 ✅</div>
+                      <div style="margin-top:8px;"><span class="hi">Step 3:</span> Sum of first n terms</div>
+                      <div class="a">S<sub>n</sub> = n/2 (2a + (n−1)d)</div>
+                      <div>S<sub>103</sub> = 103/2 (2·7 + (102)·5)</div>
+                      <div>= 103/2 (14 + 510)</div>
+                      <div>= 103/2 (524)</div>
+                      <div>= 103·262 = <span class="hi">26986</span></div>
+                    </div>
+                    <p class="text muted" style="margin-top:10px;">
+                      The formula for arithmetic nth term used here matches the learner guide statement: T<sub>n</sub> = a + (n−1)d. :contentReference[oaicite:1]{index=1}
+                    </p>
+                  </div>
+                </details>
+
+                <details style="margin-top:10px;">
+                  <summary>
+                    <span class="sum-left">
+                      <span class="icon">⚠️</span>
+                      <span><b>Common traps</b> + how the method wins everytime</span>
+                    </span>
+                    <span class="chev"></span>
+                  </summary>
+                  <div class="detail-body">
+                    <ul class="clean">
+                      <li><b>Trap:</b> Students set a=12 because they “see” the second term. <b>Beat it:</b> I will force “a is the first term, write it down.”</li>
+                      <li><b>Trap:</b> Students use n instead of (n−1). <b>Beat it:</b> I will test and check: plug n=1 should give T1=a.</li>
+                      <li><b>Trap:</b> Students rush to sum formula before finding n. <b>Beat it:</b> I will remember “No n, no sum.”</li>
+                      <li><b>Trap:</b> Arithmetic sum misuse (2a vs a+l). <b>Beat it:</b> I will show both: S = n/2(2a+(n−1)d) OR n/2(a+l). I will label what I know.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+
+              <div class="card span-12">
+                <p class="kicker"><span class="dot"></span>Worked Example 2 (Geometric): sum + convergence discipline</p>
+                <h4 class="title">Goal: stop the “r is negative??” panic</h4>
+
+                <div class="math">
+                  <div><span class="hi">QUESTION (board):</span></div>
+                  <div>Series: 5 + (5/3) + (5/9) + ...</div>
+                  <div>(a) Identify a and r, decide if convergent</div>
+                  <div>(b) Find S<sub>∞</sub></div>
+                </div>
+
+                <details style="margin-top:10px;">
+                  <summary>
+                    <span class="sum-left">
+                      <span class="icon">🧮</span>
+                      <span><b>Memo (steps)</b> + the manifesto </span>
+                    </span>
+                    <span class="chev"></span>
+                  </summary>
+                  <div class="detail-body">
+                    <p class="text">
+                      What I'll say: “Geometric is not vibes. It’s ratio. If r exists, we move.”
+                    </p><br>
+                    <div class="math">
+                      <div><span class="hi">Step 0:</span> Ratio test</div>
+                      <div>r = (5/3)/5 = 1/3</div>
+                      <div>Next ratio: (5/9)/(5/3) = 1/3 ✅</div>
+                      <div style="margin-top:8px;"><span class="hi">Step 1:</span> Convergence</div>
+                      <div>|r| = 1/3 &lt; 1 → convergent ✅</div>
+                      <div style="margin-top:8px;"><span class="hi">Step 2:</span> Infinite sum</div>
+                      <div class="b">S<sub>∞</sub> = a/(1−r)</div>
+                      <div>= 5 / (1 − 1/3) = 5 / (2/3) = 15/2 = <span class="hi">7.5</span></div>
+                    </div>
+                  </div>
+                </details>
+
+                <details style="margin-top:10px;">
+                  <summary>
+                    <span class="sum-left">
+                      <span class="icon">🪤</span>
+                      <span><b>Traps</b> (the ones that delete marks)</span>
+                    </span>
+                    <span class="chev"></span>
+                  </summary>
+                  <div class="detail-body">
+                    <ul class="clean">
+                      <li><b>Trap:</b> Students use difference instead of ratio. <b>Fix:</b> “Geometric only speaks ratio.”</li>
+                      <li><b>Trap:</b> Students compute S∞ even when |r|≥1. <b>Fix:</b> “No convergence check = no permission.”</li>
+                      <li><b>Trap:</b> Students flip (1−r) to (r−1). <b>Fix:</b> keep it literal: 1 − (1/3) = 2/3.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             PANEL 2 — FORMULA ARSENAL (what, why, when, best)
+             ===================================================== -->
+        <section class="panel" data-title="Arsenal" data-emoji="🛡️" aria-label="Formula arsenal and decision rules">
+          <div class="panel-head">
+            <div class="left">
+              <h3>Formula Arsenal: what it is, when to use it, why it’s best</h3>
+              <p>Students don’t fail formulas. They fail the decision-step (choosing wrong tool).</p>
+            </div>
+            <div class="badge">02 · Toolbox</div>
+          </div>
+
+          <div class="panel-body">
+            <div class="grid">
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Arithmetic sequence (nth term)</p>
+                <h4 class="title">T<sub>n</sub> = a + (n−1)d</h4>
+                <p class="text">
+                  <b>What:</b> the direct formula for term number n.
+                  <br><b>When:</b> “Find T<sub>n</sub>”, “Find n”, “Find which term equals …”
+                  <br><b>Why best:</b> it converts pattern → linear equation instantly.
+                </p>
+                <div class="math" style="margin-top:10px;">
+                  <div><span class="hi">Self-check rule:</span></div>
+                  <div>Plug n=1 → T1 must become a.</div>
+                </div>
+              </div>
+
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Arithmetic series (sum)</p>
+                <h4 class="title">S<sub>n</sub> = n/2 (2a + (n−1)d)</h4>
+                <p class="text">
+                  <b>When:</b> “sum of first n terms”.
+                  <br><b>Why best:</b> avoids writing every term. Saves time. Saves marks.
+                </p>
+                <div class="math" style="margin-top:10px;">
+                  <div><span class="hi">Alternative form:</span> S<sub>n</sub> = n/2 (a + l)</div>
+                  <div>Use if you know last term l = T<sub>n</sub>.</div>
+                </div>
+              </div>
+
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Geometric sequence (nth term)</p>
+                <h4 class="title">T<sub>n</sub> = a · r<sup>n−1</sup></h4>
+                <p class="text">
+                  <b>When:</b> “Find T<sub>n</sub>”, “Find r”, “Find n when T<sub>n</sub> given”
+                  <br><b>Why best:</b> it turns multiplicative growth into solvable exponent structure.
+                </p>
+                <div class="math" style="margin-top:10px;">
+                  <div><span class="hi">Self-check rule:</span></div>
+                  <div>Plug n=1 → T1 must become a.</div>
+                </div>
+              </div>
+
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Geometric series (finite sum)</p>
+                <h4 class="title">S<sub>n</sub> = a(1 − r<sup>n</sup>) / (1 − r), r≠1</h4>
+                <p class="text">
+                  <b>When:</b> “sum of first n terms” for geometric.
+                  <br><b>Why best:</b> handles long series quickly, especially exam time.
+                </p>
+                <div class="math" style="margin-top:10px;">
+                  <div><span class="hi">Common fix:</span> if you used a(r<sup>n</sup>−1)/(r−1), it’s equivalent.</div>
+                  <div>But pick one and stay consistent to avoid sign errors.</div>
+                </div>
+              </div>
+
+              <div class="card span-12 soft">
+                <p class="kicker"><span class="dot"></span>Infinite geometric series</p>
+                <h4 class="title">S<sub>∞</sub> = a / (1 − r) only if |r| &lt; 1</h4>
+                <p class="text">
+                  <b>The best formula</b> because it’s the cleanest marks-per-minute tool — but it’s also the easiest place to lose marks
+                  if they forget the permission rule.
+                </p>
+                <div class="math" style="margin-top:10px;">
+                  <div><span class="hi">Permission rule:</span> Compute |r| first.</div>
+                  <div>If |r| &ge; 1 → write: “Divergent (no finite sum)” and stop.</div>
+                </div>
+              </div>
+
+              <div class="card span-12">
+                <p class="kicker"><span class="dot"></span>Quadratic sequences (2nd differences)</p>
+                <h4 class="title">If 2nd difference is constant → T<sub>n</sub> = an² + bn + c</h4>
+                <p class="text">
+                  <b>When:</b> patterns that are not arithmetic or geometric, but have constant second differences.
+                  <br><b>Why best:</b> lets you build a term formula using algebra, then answer “find term”, “find n”, “find min/max”.
+                </p>
+                <details style="margin-top:10px;">
+                  <summary>
+                    <span class="sum-left">
+                      <span class="icon">🔧</span>
+                      <span><b>Fast method</b>: solve for a, b, c using T1, T2, T3</span>
+                    </span>
+                    <span class="chev"></span>
+                  </summary>
+                  <div class="detail-body">
+                    <div class="math">
+                      <div><span class="hi">Assume:</span> T<sub>n</sub> = an² + bn + c</div>
+                      <div>Then:</div>
+                      <div>T1 = a + b + c</div>
+                      <div>T2 = 4a + 2b + c</div>
+                      <div>T3 = 9a + 3b + c</div>
+                      <div><span class="hi">Solve the system</span> (eliminate c first).</div>
+                    </div>
+                    <p class="text muted" style="margin-top:8px;">
+                      This is where your “algebra over everything” theme cashes out: sequences become a clean system-solving exercise.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             PANEL 3 — DIAGNOSTICS (your plan: separate algebra leak vs concept leak)
+             ===================================================== -->
+        <section class="panel" data-title="Diagnostics" data-emoji="🧪" aria-label="Diagnostics and how to interpret student work">
+          <div class="panel-head">
+            <div class="left">
+              <h3>Diagnostics: isolate the leak (pattern vs algebra vs reading)</h3>
+              <p>This is your “option B with option A visible” — outcomes framed as self-eval.</p>
+            </div>
+            <div class="badge">03 · Analysis</div>
+          </div>
+
+          <div class="panel-body">
+            <div class="grid">
+              <div class="card span-8">
+                <p class="kicker"><span class="dot"></span>How to label errors (fast, non-shaming)</p>
+                <h4 class="title">Three leak categories (write these codes on scripts)</h4>
+                <div class="math">
+                  <div><span class="hi">P</span> = Pattern decision leak (wrong tool chosen)</div>
+                  <div><span class="hi">A</span> = Algebra execution leak (tool chosen right, algebra breaks)</div>
+                  <div><span class="hi">R</span> = Reading/translation leak (misread question / wrong target)</div>
+                </div>
+                <p class="text muted" style="margin-top:10px;">
+                  This is the key to your plan: you don’t automatically “deep dive algebra” unless the evidence says so.
+                </p>
+              </div>
+
+              <div class="card span-4 soft">
+                <p class="kicker"><span class="dot"></span>The gambit</p>
+                <h4 class="title">What you do with each code</h4>
+                <ul class="clean">
+                  <li><b>P:</b> force pattern test first, then tool</li>
+                  <li><b>A:</b> isolate algebra sub-skill (solve, fractions, indices)</li>
+                  <li><b>R:</b> train “circle the command word” + rewrite target</li>
+                </ul>
+              </div>
+
+              <div class="card span-12">
+                <p class="kicker"><span class="dot"></span>Mini diagnostic set </p>
+                
+                <div class="qgrid">
+                  <div class="qcard">
+                    <div class="qtop">
+                      <div class="qid">D1</div>
+                      <div class="lvl med">pattern</div>
+                    </div>
+                    <p class="qtext">Decide the type (Arithmetic/Geometric/Quadratic/None) and justify in one line.</p>
+                    <div class="qmath">2, 7, 12, 17, ...</div>
+                  </div>
+                  <div class="qcard">
+                    <div class="qtop">
+                      <div class="qid">D2</div>
+                      <div class="lvl med">pattern</div>
+                    </div>
+                    <p class="qtext">Decide the type and find r.</p>
+                    <div class="qmath">81, 27, 9, 3, ...</div>
+                  </div>
+                  <div class="qcard">
+                    <div class="qtop">
+                      <div class="qid">D3</div>
+                      <div class="lvl hard">algebra</div>
+                    </div>
+                    <p class="qtext">Given arithmetic: T<sub>n</sub> = 3n + k and T<sub>5</sub> = 19, find k.</p>
+                    <div class="qmath">T5 = 3(5) + k = 19</div>
+                  </div>
+                  <div class="qcard">
+                    <div class="qtop">
+                      <div class="qid">D4</div>
+                      <div class="lvl hard">reading</div>
+                    </div>
+                    <p class="qtext">Write the series in sigma notation (first 6 terms shown).</p>
+                    <div class="qmath">1 + 4 + 7 + 10 + 13 + 16 + ...</div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             PANEL 4 — TIERED DRILL BANK (15 med, 15 hard, 10 elite)
+             with full memo reveals
+             ===================================================== -->
+        <section class="panel" data-title="Drill Bank" data-emoji="🔥" aria-label="Tiered question bank with memo reveals">
+          <div class="panel-head">
+            <div class="left">
+              <h3>Tiered Drill Bank: Medium (15) · Hard (15) · Elite (10)</h3>
+              <p>Progression is the proof. Students don’t “feel” ready — they <i>become</i> ready.</p>
+            </div>
+            <div class="badge">04 · Practice</div>
+          </div>
+
+          <div class="panel-body">
+            <div class="card">
+              <p class="kicker"><span class="dot"></span>How you run it (teacher protocol)</p>
+              <ul class="clean">
+                <li><b>Rule:</b> Start off writing “Pattern test → tool” before any solution. Until it is natural</li>
+                
+                <li><b>Check:</b> Every answer must include a self-check (plug n=1 / verify ratio / verify sum).</li>
+                <li><b>Compassion:</b> Be kind and patient. Diamonds only grow under-pressure.</li>
+              </ul>
+            </div>
+
+            <div class="hr"></div>
+
+            <!-- Medium -->
+            <div class="card soft">
+              <p class="kicker"><span class="dot"></span>MEDIUM 15 (foundation with bite)</p>
+              <p class="text muted">Goal: perfect tool-choice + clean algebra. No fear. No chaos.</p>
+            </div>
+            <div class="qgrid" id="medBank"></div>
+
+            <div class="hr"></div>
+<br>
+            <!-- Hard -->
+            <div class="card soft">
+              <p class="kicker"><span class="dot"></span>HARD 15 (diagnostic pressure)</p>
+              <p class="text muted">Goal: multi-part, mixed tools, “find n then sum”, include sigma and quadratic sequences.</p>
+            </div>
+			<br>
+            <div class="qgrid" id="hardBank"></div>
+
+            <div class="hr"></div>
+
+            <!-- Elite -->
+            <div class="card soft">
+              <p class="kicker"><span class="dot"></span>ELITE 10 (NSC-style traps)</p>
+              <p class="text muted">Goal: expose weak links: wrong tool, sign errors, missing permission rules, wrong target.</p>
+            </div>
+            <div class="qgrid" id="eliteBank"></div>
+
+            <div class="foot">
+              <strong>Meta-congintive reflection: reminder:</strong> when confused ask yourself: “Which step am I on?” then name it and fix the step.🔥
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             PANEL 5 — OPTIONAL: NEXT LESSONS WITHOUT "DAY" LABELS
+             (learning outcomes framed for self-eval)
+             ===================================================== -->
+        <section class="panel" data-title="Outcome Arc" data-emoji="🧭" aria-label="Learning outcome arc without day labels">
+          <div class="panel-head">
+            <div class="left">
+              <h3>Learning Outcome Arc (student-visible, no day labels)</h3>
+              <p>Self-evaluation over teacher-dependence. Students see what “ready” looks like.</p>
+            </div>
+            <div class="badge">05 · Arc</div>
+          </div>
+
+          <div class="panel-body">
+            <div class="grid">
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Outcome 1 — Pattern certainty</p>
+                <h4 class="title">I can classify a pattern confidently</h4>
+                <ul class="clean">
+                  <li>Use differences/ratios/second-differences correctly</li>
+                  <li>Explain the decision in one clean line</li>
+                  <li>Choose the right tool without guessing</li>
+                </ul>
+              </div>
+
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Outcome 2 — Algebra-integrated sequences</p>
+                <h4 class="title">I can turn patterns into equations and solve</h4>
+                <ul class="clean">
+                  <li>Find n from T<sub>n</sub> = value</li>
+                  <li>Move between term and sum correctly</li>
+                  <li>Self-check: plug n=1 or verify computed term</li>
+                </ul>
+              </div>
+
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Outcome 3 — Series control</p>
+                <h4 class="title">I can compute finite and infinite sums safely</h4>
+                <ul class="clean">
+                  <li>Use correct sum formula (arith or geom)</li>
+                  <li>For S∞, always check |r| &lt; 1 first</li>
+                  <li>Explain why a series converges or diverges</li>
+                </ul>
+              </div>
+
+              <div class="card span-6">
+                <p class="kicker"><span class="dot"></span>Outcome 4 — Quadratic sequences</p>
+                <h4 class="title">I can build T<sub>n</sub> = an²+bn+c and use it</h4>
+                <ul class="clean">
+                  <li>Recognize constant second difference</li>
+                  <li>Solve for a, b, c using T1, T2, T3</li>
+                  <li>Use the rule to answer “find term / find n / min-max”</li>
+                </ul>
+              </div>
+
+              <div class="card span-12 soft">
+                <p class="kicker"><span class="dot"></span>A note from Mr Otto to you future leader</p>
+                <h4 class="title">Why making this visible helps</h4>
+                <p class="text">
+                  I would like to limit and stop outsourcing, I would like you to trust your judgment. You are capable of looking at the outcomes and saying:  “I can do 1 and 2, but 3 is shaky.”
+                  That is self-trust based on evidence — and it matches the V2 mandate.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="foot">
+      <strong>Final note:</strong> "Watch out for me, I am about to glow" - Kanye West
+      <div style="margin-top:6px;color:rgba(255,243,199,.62)">
+        Print tip: use your device print-to-PDF if needed (no in-file buttons).
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================
+    // Deck navigation + tabs (no libraries)
+    // =========================================================
+    const deck = document.getElementById('deck');
+    const tabs = document.getElementById('tabs');
+    const panels = Array.from(deck.querySelectorAll('.panel'));
+
+    function buildTabs(){
+      tabs.innerHTML = '';
+      panels.forEach((p, idx) => {
+        const title = p.getAttribute('data-title') || `Panel ${idx+1}`;
+        const emoji = p.getAttribute('data-emoji') || '📌';
+        const b = document.createElement('div');
+        b.className = 'tab' + (idx === 0 ? ' active' : '');
+        b.textContent = `${emoji} ${title}`;
+        b.addEventListener('click', () => jumpToPanel(idx));
+        tabs.appendChild(b);
+      });
+    }
+
+    function setActiveTab(index){
+      const tabEls = Array.from(tabs.querySelectorAll('.tab'));
+      tabEls.forEach((t,i) => t.classList.toggle('active', i === index));
+    }
+
+    function jumpToPanel(index){
+      const target = panels[index];
+      if(!target) return;
+      target.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      setActiveTab(index);
+    }
+    window.jumpToPanel = jumpToPanel;
+
+    // Update active tab on scroll (approx)
+    function updateActiveFromScroll(){
+      const deckRect = deck.getBoundingClientRect();
+      const midX = deckRect.left + deckRect.width * 0.35;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      panels.forEach((p, idx) => {
+        const r = p.getBoundingClientRect();
+        const dist = Math.abs((r.left + r.width*0.15) - midX);
+        if(dist < bestDist){
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      setActiveTab(bestIdx);
+    }
+
+    deck.addEventListener('scroll', () => {
+      window.requestAnimationFrame(updateActiveFromScroll);
+    }, { passive: true });
+
+    buildTabs();
+
+    // =========================================================
+    // Question bank generator with memo toggles
+    // =========================================================
+    function qCard({id, level, prompt, math, memoSteps}){
+      const div = document.createElement('div');
+      div.className = 'qcard';
+
+      const lvlClass = level === 'MED' ? 'med' : (level === 'HARD' ? 'hard' : 'elite');
+
+      div.innerHTML = `
+        <div class="qtop">
+          <div class="qid">${id}</div>
+          <div class="lvl ${lvlClass}">${level}</div>
+        </div>
+        <p class="qtext">${prompt}</p>
+        <div class="qmath">${math}</div>
+        <div class="reveal">
+          <button class="mini" data-act="toggle" data-target="memo-${id}">Reveal memo</button>
+          <button class="mini memo" data-act="copy" data-target="memo-${id}">Copy memo</button>
+        </div>
+        <div class="memoBox" id="memo-${id}">
+          <div><b>Memo (step-by-step):</b></div>
+          <div class="math">${memoSteps}</div>
+        </div>
+      `;
+
+      // handlers
+      div.querySelectorAll('button[data-act="toggle"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = div.querySelector('#' + btn.dataset.target);
+          const isOpen = box.style.display === 'block';
+          box.style.display = isOpen ? 'none' : 'block';
+          btn.textContent = isOpen ? 'Reveal memo' : 'Hide memo';
+        });
+      });
+      div.querySelectorAll('button[data-act="copy"]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const box = div.querySelector('#' + btn.dataset.target);
+          const text = box.innerText || box.textContent;
+          try{
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copied ✅';
+            setTimeout(()=> btn.textContent = 'Copy memo', 900);
+          }catch(e){
+            btn.textContent = 'Copy failed';
+            setTimeout(()=> btn.textContent = 'Copy memo', 900);
+          }
+        });
+      });
+
+      return div;
+    }
+
+    // -----------------------------
+    // Medium bank (15)
+    // -----------------------------
+    const med = [
+      {
+        id:'M1',
+        level:'MED',
+        prompt:'Show it is arithmetic. Find Tn and then find T20.',
+        math:'-3, 2, 7, 12, ...',
+        memoSteps:
+`Pattern test: 2−(−3)=5, 7−2=5 ⇒ arithmetic, d=5.
+a = −3.
+Tn = a + (n−1)d = −3 + (n−1)5 = −3 + 5n − 5 = 5n − 8.
+T20 = 5(20) − 8 = 100 − 8 = 92.`
+      },
+      {
+        id:'M2',
+        level:'MED',
+        prompt:'Find the common ratio r, then write Tn.',
+        math:'48, 24, 12, 6, ...',
+        memoSteps:
+`Ratio: 24/48 = 1/2, 12/24 = 1/2 ⇒ geometric, r=1/2.
+a=48.
+Tn = a·r^(n−1) = 48(1/2)^(n−1).`
+      },
+      {
+        id:'M3',
+        level:'MED',
+        prompt:'Given arithmetic sequence with T1=9 and d=−4, find T15.',
+        math:'T1=9, d=−4',
+        memoSteps:
+`Tn = a + (n−1)d.
+T15 = 9 + (15−1)(−4) = 9 + 14(−4) = 9 − 56 = −47.`
+      },
+      {
+        id:'M4',
+        level:'MED',
+        prompt:'Given geometric sequence with a=5 and r=3, find T6.',
+        math:'a=5, r=3',
+        memoSteps:
+`Tn = a·r^(n−1).
+T6 = 5·3^5 = 5·243 = 1215.`
+      },
+      {
+        id:'M5',
+        level:'MED',
+        prompt:'Find n if arithmetic: Tn = 4n − 19 equals 173.',
+        math:'4n − 19 = 173',
+        memoSteps:
+`4n − 19 = 173 ⇒ 4n = 192 ⇒ n = 48.`
+      },
+      {
+        id:'M6',
+        level:'MED',
+        prompt:'Find S10 for arithmetic: a=2, d=3.',
+        math:'a=2, d=3, n=10',
+        memoSteps:
+`Sn = n/2(2a + (n−1)d)
+S10 = 10/2(2·2 + 9·3) = 5(4 + 27) = 5·31 = 155.`
+      },
+      {
+        id:'M7',
+        level:'MED',
+        prompt:'Find S8 for geometric: a=64, r=1/2.',
+        math:'a=64, r=1/2, n=8',
+        memoSteps:
+`Sn = a(1−r^n)/(1−r)
+S8 = 64(1−(1/2)^8)/(1−1/2)
+= 64(1−1/256)/(1/2)
+= 64(255/256)·2
+= 128·255/256
+= (1/2)·255
+= 127.5`
+      },
+      {
+        id:'M8',
+        level:'MED',
+        prompt:'Decide if the infinite series converges, then find S∞ if it does.',
+        math:'10 + 5 + 2.5 + 1.25 + ...',
+        memoSteps:
+`Geometric with r = 5/10 = 1/2.
+|r| < 1 ⇒ convergent.
+S∞ = a/(1−r) = 10/(1−1/2) = 10/(1/2) = 20.`
+      },
+      {
+        id:'M9',
+        level:'MED',
+        prompt:'Expand into terms then compute the sum.',
+        math:'Σ_{k=1}^{4} (2k + 1)',
+        memoSteps:
+`Expand: k=1→3, k=2→5, k=3→7, k=4→9.
+Sum = 3+5+7+9 = 24.`
+      },
+      {
+        id:'M10',
+        level:'MED',
+        prompt:'Write in sigma notation.',
+        math:'3 + 6 + 9 + ... + 60',
+        memoSteps:
+`Arithmetic with terms 3n. Last term 60 ⇒ 3n = 60 ⇒ n=20.
+Sigma: Σ_{n=1}^{20} 3n.`
+      },
+      {
+        id:'M11',
+        level:'MED',
+        prompt:'Given Tn = 7 + (n−1)5, find T1 and d.',
+        math:'Tn = 7 + (n−1)5',
+        memoSteps:
+`Compare to Tn = a + (n−1)d.
+a = 7, d = 5.`
+      },
+      {
+        id:'M12',
+        level:'MED',
+        prompt:'Find a if geometric and T3 = 36, r=2.',
+        math:'T3 = a·2^(2) = 36',
+        memoSteps:
+`T3 = a·r^(3−1) = a·2^2 = 4a = 36 ⇒ a = 9.`
+      },
+      {
+        id:'M13',
+        level:'MED',
+        prompt:'Find d if arithmetic and T7=31, a=3.',
+        math:'T7 = 3 + 6d = 31',
+        memoSteps:
+`T7 = a + (7−1)d = 3 + 6d = 31 ⇒ 6d = 28 ⇒ d = 14/3.`
+      },
+      {
+        id:'M14',
+        level:'MED',
+        prompt:'Find n if geometric: 3·2^(n−1)=384.',
+        math:'3·2^(n−1)=384',
+        memoSteps:
+`Divide by 3: 2^(n−1) = 128 = 2^7 ⇒ n−1=7 ⇒ n=8.`
+      },
+      {
+        id:'M15',
+        level:'MED',
+        prompt:'Arithmetic: a=−5, d=6. Find T40 and then S40 using a+l.',
+        math:'a=−5, d=6, n=40',
+        memoSteps:
+`T40 = a + 39d = −5 + 39(6) = −5 + 234 = 229.
+S40 = n/2(a + l) = 40/2(−5 + 229) = 20(224) = 4480.`
+      }
+    ];
+
+    // -----------------------------
+    // Hard bank (15)
+    // -----------------------------
+    const hard = [
+      {
+        id:'H1',
+        level:'HARD',
+        prompt:'Sequence is arithmetic. Given T4 = 18 and T12 = 50, find a and d, then Tn.',
+        math:'T4=18, T12=50',
+        memoSteps:
+`T4 = a + 3d = 18 ...(1)
+T12 = a + 11d = 50 ...(2)
+Subtract: 8d = 32 ⇒ d=4.
+From (1): a + 12 = 18 ⇒ a=6.
+Tn = 6 + (n−1)4 = 4n + 2.`
+      },
+      {
+        id:'H2',
+        level:'HARD',
+        prompt:'Geometric. Given T2=12 and T5=96, find r and a.',
+        math:'T2 = ar = 12, T5 = ar^4 = 96',
+        memoSteps:
+`Divide: (ar^4)/(ar) = r^3 = 96/12 = 8 ⇒ r=2.
+Then a = 12/r = 6.`
+      },
+      {
+        id:'H3',
+        level:'HARD',
+        prompt:'Arithmetic series: S_n = 3n^2 − 3n. Find T1, T2, T3 and decide the sequence type.',
+        math:'S_n = 3n^2 − 3n',
+        memoSteps:
+`Tn = S_n − S_{n−1}.
+S1 = 3(1)^2 − 3(1) = 0 ⇒ T1=0.
+S2 = 3(4) − 6 = 6 ⇒ T2 = S2 − S1 = 6 − 0 = 6.
+S3 = 3(9) − 9 = 18 ⇒ T3 = 18 − 6 = 12.
+Sequence: 0, 6, 12,... differences = 6 constant ⇒ arithmetic.`
+      },
+      {
+        id:'H4',
+        level:'HARD',
+        prompt:'Given arithmetic: Tn = 5n + 2. Find the smallest n such that Tn > 400.',
+        math:'Tn = 5n + 2 > 400',
+        memoSteps:
+`5n + 2 > 400 ⇒ 5n > 398 ⇒ n > 79.6
+Smallest integer n = 80.`
+      },
+      {
+        id:'H5',
+        level:'HARD',
+        prompt:'Geometric: a=320, r=0.8. Find least n such that Tn < 10.',
+        math:'Tn = 320(0.8)^(n−1) < 10',
+        memoSteps:
+`320(0.8)^(n−1) < 10 ⇒ (0.8)^(n−1) < 10/320 = 1/32.
+Take logs (or compare powers):
+0.8^? ~ decreases. Use logs:
+(n−1)log(0.8) < log(1/32).
+Since log(0.8) is negative, inequality flips:
+n−1 > log(1/32)/log(0.8).
+Compute approx:
+log10(1/32)=−log10(32)≈−1.50515
+log10(0.8)≈−0.09691
+Ratio ≈ 15.54
+n−1 > 15.54 ⇒ n ≥ 17.`
+      },
+      {
+        id:'H6',
+        level:'HARD',
+        prompt:'Sigma: Evaluate Σ_{k=2}^{6} (3k − 2).',
+        math:'Σ_{k=2}^{6} (3k − 2)',
+        memoSteps:
+`Compute terms:
+k=2→4, k=3→7, k=4→10, k=5→13, k=6→16.
+Sum = 4+7+10+13+16 = 50.`
+      },
+      {
+        id:'H7',
+        level:'HARD',
+        prompt:'Quadratic sequence: 3, 12, 33, 66, ... Find Tn.',
+        math:'3, 12, 33, 66, ...',
+        memoSteps:
+`First differences: 9, 21, 33
+Second differences: 12, 12 ⇒ quadratic.
+Assume Tn = an^2 + bn + c.
+T1: a + b + c = 3
+T2: 4a + 2b + c = 12
+T3: 9a + 3b + c = 33
+Subtract:
+(T2−T1): 3a + b = 9 ...(i)
+(T3−T2): 5a + b = 21 ...(ii)
+(ii−i): 2a = 12 ⇒ a=6
+From (i): 18 + b = 9 ⇒ b = −9
+From T1: 6 − 9 + c = 3 ⇒ c=6
+So Tn = 6n^2 − 9n + 6.`
+      },
+      {
+        id:'H8',
+        level:'HARD',
+        prompt:'Arithmetic: a=−1, d=6. Find n if Tn = 473.',
+        math:'−1 + (n−1)6 = 473',
+        memoSteps:
+`−1 + 6(n−1) = 473
+6(n−1) = 474
+n−1 = 79
+n = 80.`
+      },
+      {
+        id:'H9',
+        level:'HARD',
+        prompt:'Geometric sum: Find S9 for 256 + 64 + 16 + ... (9 terms).',
+        math:'a=256, r=1/4, n=9',
+        memoSteps:
+`Sn = a(1−r^n)/(1−r)
+S9 = 256(1−(1/4)^9)/(1−1/4)
+= 256(1−1/4^9)/(3/4)
+= 256 · (4/3) · (1−1/262144)
+= (1024/3)(262143/262144)
+= 1024·262143 / (3·262144)
+= 262143 / 768
+≈ 341.333...`
+      },
+      {
+        id:'H10',
+        level:'HARD',
+        prompt:'A geometric series has S∞ = 12 and r = 2/3. Find a.',
+        math:'S∞ = a/(1−r) = 12, r=2/3',
+        memoSteps:
+`12 = a/(1−2/3) = a/(1/3) = 3a ⇒ a = 4.`
+      },
+      {
+        id:'H11',
+        level:'HARD',
+        prompt:'If Tn = 2n^2 − 28n + 101, find the n where Tn is minimum (n integer).',
+        math:'Tn = 2n^2 − 28n + 101',
+        memoSteps:
+`Quadratic opens up (a>0), minimum near vertex: n = −b/(2a) = 28/(4) = 7.
+Minimum value: T7 = 2(49) − 28(7) + 101 = 98 − 196 + 101 = 3.`
+      },
+      {
+        id:'H12',
+        level:'HARD',
+        prompt:'Arithmetic: sum of first n terms is 4640, a=−1, d=6. Find n.',
+        math:'Sn = n/2 (2a + (n−1)d) = 4640',
+        memoSteps:
+`Sn = n/2(2(−1) + (n−1)6)
+= n/2(−2 + 6n − 6)
+= n/2(6n − 8)
+= n(3n − 4)
+So n(3n − 4) = 4640
+3n^2 − 4n − 4640 = 0
+Discriminant: (−4)^2 − 4(3)(−4640) = 16 + 55680 = 55696
+√55696 = 236 (since 236^2 = 55696)
+n = [4 ± 236]/6 ⇒ n = 240/6 = 40 (positive).`
+      },
+      {
+        id:'H13',
+        level:'HARD',
+        prompt:'Show whether the infinite series converges: 6 + 3 + 1.5 + ... then find S∞.',
+        math:'a=6, r=1/2',
+        memoSteps:
+`|r|=1/2<1 ⇒ convergent.
+S∞ = 6/(1−1/2)=6/(1/2)=12.`
+      },
+      {
+        id:'H14',
+        level:'HARD',
+        prompt:'Write 1/9 + 1/3 + 1 + 3 + ... + 3^8 in sigma notation.',
+        math:'Geometric terms from 3^(−2) to 3^8',
+        memoSteps:
+`Term k is 3^k, starting k=−2 up to k=8.
+Sigma: Σ_{k=−2}^{8} 3^k.`
+      },
+      {
+        id:'H15',
+        level:'HARD',
+        prompt:'A sequence is defined by T1=2 and Tn = Tn−1 + 3n. Find T4 and T5.',
+        math:'T1=2, Tn = Tn−1 + 3n',
+        memoSteps:
+`T2 = T1 + 3·2 = 2 + 6 = 8
+T3 = 8 + 3·3 = 17
+T4 = 17 + 3·4 = 29
+T5 = 29 + 3·5 = 44.`
+      }
+    ];
+
+    // -----------------------------
+    // Elite bank (10)
+    // -----------------------------
+    const elite = [
+      {
+        id:'E1',
+        level:'ELITE',
+        prompt:'A geometric series has first term a and ratio r. Given S5 = 62 and S∞ = 125. Find a and r.',
+        math:'S5 = a(1−r^5)/(1−r)=62,  S∞=a/(1−r)=125, |r|<1',
+        memoSteps:
+`From S∞: a/(1−r)=125 ⇒ a = 125(1−r).
+Sub into S5:
+62 = 125(1−r) * (1−r^5)/(1−r) = 125(1−r^5)
+So 1−r^5 = 62/125
+r^5 = 1 − 62/125 = 63/125 = (3^2·7)/(5^3) but note 63/125 = ( ( (63) ) /125 ).
+Take 5th root: r = (63/125)^(1/5). (Exact)
+If exam expects neat value, often 63=3^2·7 isn’t neat; but keep exact.
+Then a = 125(1−r).`
+      },
+      {
+        id:'E2',
+        level:'ELITE',
+        prompt:'Quadratic sequence: T1=20, T2=14, T3=8. Find Tn and then T10.',
+        math:'T1=20, T2=14, T3=8',
+        memoSteps:
+`First differences: −6, −6 ⇒ Actually constant difference already! Check:
+T2−T1 = −6, T3−T2 = −6 ⇒ arithmetic (not quadratic).
+So d=−6, a=20.
+Tn = 20 + (n−1)(−6) = 26 − 6n.
+T10 = 26 − 60 = −34.`
+      },
+      {
+        id:'E3',
+        level:'ELITE',
+        prompt:'Given Σ_{k=0}^{p} 6(1/3)^k = 121, find p.',
+        math:'Σ_{k=0}^{p} 6(1/3)^k = 121',
+        memoSteps:
+`This is geometric with a=6, r=1/3, n = p+1.
+Sn = a(1−r^n)/(1−r) = 6(1−(1/3)^(p+1))/(1−1/3) = 6(1−(1/3)^(p+1))/(2/3) = 9(1−(1/3)^(p+1)).
+So 121 = 9(1−(1/3)^(p+1))
+121/9 = 1 − (1/3)^(p+1)
+(1/3)^(p+1) = 1 − 121/9 = (9−121)/9 = −112/9 (impossible).
+Therefore: check carefully — likely expression is 6(1/3)^(k+1) or includes +20 etc in a typical exam.
+If the given is exactly as stated, it has no real solution because LHS max is S∞=9 < 121.`
+      },
+      {
+        id:'E4',
+        level:'ELITE',
+        prompt:'A geometric series is 1 + x + x^2 + ... and S∞ = 4. Find x and state restriction.',
+        math:'S∞ = 1/(1−x) = 4',
+        memoSteps:
+`1/(1−x)=4 ⇒ 1−x = 1/4 ⇒ x = 3/4.
+Restriction: |x|<1 (satisfied).`
+      },
+      {
+        id:'E5',
+        level:'ELITE',
+        prompt:'Arithmetic: The sum of first n terms is Sn = n(3n−4). Find a, d, and Tn.',
+        math:'Sn = n(3n−4)',
+        memoSteps:
+`Tn = Sn − S_{n−1}.
+Sn = 3n^2 − 4n.
+S_{n−1} = 3(n−1)^2 − 4(n−1)
+= 3(n^2 −2n +1) −4n +4
+= 3n^2 −6n +3 −4n +4
+= 3n^2 −10n +7
+So Tn = (3n^2 −4n) − (3n^2 −10n +7) = 6n − 7.
+Thus arithmetic with d=6, a=T1=6(1)−7=−1.`
+      },
+      {
+        id:'E6',
+        level:'ELITE',
+        prompt:'Find x if 33.5 = 66x + 0.5 (from mixed arithmetic+geometric sum scenario).',
+        math:'33.5 = 66x + 0.5',
+        memoSteps:
+`33.5 − 0.5 = 66x ⇒ 33 = 66x ⇒ x = 1/2.`
+      },
+      {
+        id:'E7',
+        level:'ELITE',
+        prompt:'Prove that 1 + 3 + 5 + ... + (2n−1) = n^2 using sequences/series logic.',
+        math:'Sum of first n odd numbers',
+        memoSteps:
+`This is arithmetic series with a=1, d=2, last term l = 2n−1.
+Sn = n/2(a + l) = n/2(1 + (2n−1)) = n/2(2n) = n^2.`
+      },
+      {
+        id:'E8',
+        level:'ELITE',
+        prompt:'A geometric sequence has T3 = 54 and T6 = 1458. Find r and a.',
+        math:'ar^2=54, ar^5=1458',
+        memoSteps:
+`Divide: (ar^5)/(ar^2) = r^3 = 1458/54 = 27 ⇒ r=3.
+Then a = 54/r^2 = 54/9 = 6.`
+      },
+      {
+        id:'E9',
+        level:'ELITE',
+        prompt:'Quadratic sequence has constant second difference 12. If T1=5 and T2=20, find T3 and Tn.',
+        math:'Δ2 = 12, T1=5, T2=20',
+        memoSteps:
+`For Tn = an^2 + bn + c, second difference = 2a.
+So 2a = 12 ⇒ a = 6.
+T1: 6 + b + c = 5 ⇒ b + c = −1 ...(1)
+T2: 24 + 2b + c = 20 ⇒ 2b + c = −4 ...(2)
+Subtract (2)-(1): b = −3 ⇒ c = 2.
+So Tn = 6n^2 − 3n + 2.
+T3 = 54 − 9 + 2 = 47.`
+      },
+      {
+        id:'E10',
+        level:'ELITE',
+        prompt:'A series is claimed to be convergent. a=7, r=1. Determine and justify.',
+        math:'Geometric with r=1',
+        memoSteps:
+`If r=1, terms do not decrease; series is 7+7+7+... diverges (no finite sum).
+Convergence requires |r|<1 for infinite geometric.`
+      }
+    ];
+
+    function mountBank(elId, arr){
+      const el = document.getElementById(elId);
+      arr.forEach(q => el.appendChild(qCard(q)));
+    }
+
+    mountBank('medBank', med);
+    mountBank('hardBank', hard);
+    mountBank('eliteBank', elite);
+  </script>
+</body>
+</html>

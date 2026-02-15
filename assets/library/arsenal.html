@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Algebra-in-Disguise Marker + Reinforcement Engine</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111826;
+      --card2:#0f1623;
+      --text:#e8eefc;
+      --muted:#9fb0d0;
+      --line:rgba(255,255,255,.10);
+      --accent:#f6b73c; /* amber */
+      --good:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --chip:rgba(246,183,60,.14);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans);
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(246,183,60,.08), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(52,211,153,.08), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:24px 18px 10px;
+      position:sticky; top:0;
+      background: linear-gradient(to bottom, rgba(11,15,20,.92), rgba(11,15,20,.72), transparent);
+      backdrop-filter: blur(10px);
+      z-index:10;
+    }
+    .wrap{max-width:1250px; margin:0 auto; padding:0 14px 30px;}
+    .titleRow{display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;}
+    h1{margin:0; font-size:20px; letter-spacing:.2px;}
+    .subtitle{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.35}
+    .pillRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .pill b{color:var(--text); font-weight:700}
+    .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:14px; margin-top:12px}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardHead{
+      padding:14px 14px 12px;
+      border-bottom:1px solid var(--line);
+      display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .cardHead h2{margin:0; font-size:14px}
+    .cardBody{padding:14px}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    label{font-size:12px; color:var(--muted)}
+    input[type="text"], input[type="number"], select, textarea{
+      width:100%;
+      padding:10px 10px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: 12px;
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:92px; resize:vertical}
+    input[type="number"]{font-family:var(--mono)}
+    .col{flex:1 1 200px}
+    .btnRow{display:flex; gap:8px; flex-wrap:wrap}
+    button{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      padding:9px 11px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:12px;
+    }
+    button.primary{
+      border-color: rgba(246,183,60,.35);
+      background: rgba(246,183,60,.10);
+    }
+    button.danger{
+      border-color: rgba(251,113,133,.35);
+      background: rgba(251,113,133,.10);
+    }
+    button:disabled{opacity:.5; cursor:not-allowed}
+    .small{font-size:12px; color:var(--muted); line-height:1.35}
+    .kpi{
+      display:grid; grid-template-columns: repeat(2, 1fr); gap:10px;
+    }
+    .kpi .box{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .kpi .box .n{font-size:20px; font-weight:900; font-family:var(--mono)}
+    .kpi .box .t{font-size:11px; color:var(--muted); margin-top:4px}
+    .tag{
+      display:inline-flex; gap:6px; align-items:center;
+      font-size:11px; color:var(--muted);
+      padding:6px 9px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .tag.good{border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.08)}
+    .tag.warn{border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.08)}
+    .tag.bad{border-color: rgba(251,113,133,.35); background: rgba(251,113,133,.08)}
+    .tableWrap{overflow:auto; border-radius: 14px; border:1px solid var(--line);}
+    table{width:100%; border-collapse:collapse; min-width: 1120px; background: rgba(0,0,0,.14)}
+    th,td{padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+    th{font-size:11px; color:var(--muted); text-align:left; position:sticky; top:0; background: rgba(17,24,38,.92); backdrop-filter: blur(8px)}
+    td{font-size:12px}
+    .qcell{font-weight:900; font-family:var(--mono)}
+    .mini{font-size:11px; color:var(--muted); margin-top:2px}
+    .inline{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .chip{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 8px; border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-size:11px;
+      color:var(--muted);
+    }
+    .chip input{accent-color: var(--accent)}
+    .muted{color:var(--muted)}
+    .hr{height:1px; background: var(--line); margin:12px 0}
+    details{border:1px solid var(--line); background: rgba(255,255,255,.02); border-radius: 16px; overflow:hidden}
+    details summary{
+      cursor:pointer;
+      padding:12px 12px;
+      font-weight:900;
+      font-size:12px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      list-style:none;
+    }
+    details summary::-webkit-details-marker{display:none}
+    .detailsBody{padding:12px}
+    .lock{
+      font-family:var(--mono);
+      font-size:11px;
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .lock.open{border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.08); color: var(--text)}
+    .lock.closed{border-color: rgba(251,113,133,.35); background: rgba(251,113,133,.08); color: var(--text)}
+    .methodGrid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+    }
+    @media (max-width: 980px){ .methodGrid{grid-template-columns:1fr} }
+    .methodBox{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .methodBox h3{margin:0; font-size:12px}
+    .methodBox .count{margin-top:6px; font-family:var(--mono); font-size:18px; font-weight:900}
+    .methodBox .hint{margin-top:6px; font-size:11px; color:var(--muted); line-height:1.35}
+    .note{
+      border:1px dashed rgba(246,183,60,.35);
+      background: rgba(246,183,60,.06);
+      border-radius: 16px;
+      padding:12px;
+      font-size:12px;
+      color: var(--text);
+      line-height:1.45;
+    }
+    .twoCol{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+    @media (max-width: 980px){ .twoCol{grid-template-columns:1fr} }
+    .kbd{font-family:var(--mono); font-size:11px; padding:3px 6px; border:1px solid var(--line); border-radius:8px; background: rgba(255,255,255,.03);}
+    .glossGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+    @media (max-width: 980px){ .glossGrid{grid-template-columns:1fr} }
+    .glossItem{border:1px solid var(--line); background: rgba(255,255,255,.02); border-radius:16px; padding:10px;}
+    .glossItem b{display:block; font-size:12px;}
+    .glossItem span{display:block; margin-top:4px; font-size:11px; color:var(--muted); line-height:1.35}
+    .checklist{display:grid; grid-template-columns:1fr; gap:8px;}
+    .checkItem{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); background: rgba(255,255,255,.02); border-radius:16px; padding:10px;}
+    .checkItem input{margin-top:2px; accent-color: var(--accent)}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="titleRow">
+      <div>
+        <h1>Algebra-in-Disguise Marking Engine + Reinforcement Unlocks 🧠🍯</h1>
+        <p class="subtitle">
+          Dual marking: <b>Full Scope (/150)</b> + <b>Adjusted Algebra (/Algebra Total)</b>.
+          Built for your CBT framework: expose the algebra backbone, punish ignored directives, and unlock targeted reinforcement packs.
+        </p>
+        <div class="pillRow">
+          <div class="pill">Missing final logical step: <b>-1 per step</b></div>
+          <div class="pill">Ignored explicit directive: <b>-2</b></div>
+          <div class="pill">No attempt: <b>0</b></div>
+          <div class="pill">Skipped question: <b>Adjusted denom reduces</b></div>
+        </div>
+      </div>
+      <div class="btnRow">
+        <button class="primary" id="btnSave">Save</button>
+        <button id="btnExport">Export JSON</button>
+        <button id="btnImport">Import JSON</button>
+        <button class="danger" id="btnReset">Reset</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- LEFT: Student + Scores -->
+    <section class="card">
+      <div class="cardHead">
+        <h2>Student + Scores</h2>
+        <span class="tag" id="tagStatus">Ready</span>
+      </div>
+      <div class="cardBody">
+        <div class="row">
+          <div class="col">
+            <label>Student name</label>
+            <input type="text" id="studentName" placeholder="e.g., Mamello Mokhele" />
+          </div>
+          <div class="col">
+            <label>Teacher</label>
+            <input type="text" id="teacherName" placeholder="e.g., Ms. Mokhele" />
+          </div>
+          <div class="col">
+            <label>Class / Group</label>
+            <input type="text" id="className" placeholder="e.g., Gr12 NSC" />
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="kpi">
+          <div class="box">
+            <div class="n" id="fullScore">0 / 150</div>
+            <div class="t">Full Scope Mark (exam reality)</div>
+          </div>
+          <div class="box">
+            <div class="n" id="algScore">0 / 150</div>
+            <div class="t">Adjusted Algebra Mark (denom excludes skipped)</div>
+          </div>
+          <div class="box">
+            <div class="n" id="skippedCount">0</div>
+            <div class="t">Questions skipped (each becomes a reinforcement pack)</div>
+          </div>
+          <div class="box">
+            <div class="n" id="directiveLeaks">0</div>
+            <div class="t">Ignored directives (−2 each across the paper)</div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="note">
+          <b>How the two marks work:</b><br/>
+          <span class="muted">
+            Full scope = the paper as written (/150). Adjusted algebra = your hypothesis test:
+            “If the paper was only algebra backbone, what’s your score?” Skipped questions reduce the adjusted denominator.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Algebra Method Leak Tracker -->
+    <aside class="card">
+      <div class="cardHead">
+        <h2>Algebra Method Leak Tracker (10 Methods)</h2>
+        <span class="tag warn" id="tagLeaks">Leaks: 0</span>
+      </div>
+      <div class="cardBody">
+        <div class="small">
+          Tick method leaks per question. This dashboard aggregates leaks so your reinforcement is targeted, not random.
+        </div>
+        <div class="hr"></div>
+        <div class="methodGrid" id="methodGrid"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- NEW: Exam Reading & Interpretation -->
+  <section class="card" style="margin-top:14px">
+    <div class="cardHead">
+      <h2>How to Read & Interpret Exam Questions (Algebra-in-Disguise Decoder)</h2>
+      <span class="tag" id="tagReadiness">Decoder Ready</span>
+    </div>
+    <div class="cardBody">
+      <div class="twoCol">
+        <div>
+          <div class="note">
+            <b>The core idea:</b> Exams don’t “test topics”. They test whether you can turn words/symbols/diagrams into an equation and then execute clean algebra.<br/>
+            <span class="muted">So your first job is not solving — it’s decoding what is being asked, what is given, and what constraints are in play.</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <details>
+            <summary>
+              The 7-Step Decoder (use on every question)
+              <span class="tag">Checklist</span>
+            </summary>
+            <div class="detailsBody">
+              <div class="checklist" id="decoderChecklist"></div>
+              <div class="small" style="margin-top:10px">
+                Pro move: when learners freeze, they don’t need “more math”, they need a <b>script</b>. This script is the script.
+              </div>
+            </div>
+          </details>
+
+          <div class="hr"></div>
+
+          <details>
+            <summary>
+              Command Words (what the examiner is REALLY asking)
+              <span class="tag warn">Marks live here</span>
+            </summary>
+            <div class="detailsBody">
+              <div class="glossGrid" id="commandWords"></div>
+            </div>
+          </details>
+        </div>
+
+        <div>
+          <details open>
+            <summary>
+              Translation Patterns (common disguises → algebra)
+              <span class="tag good">Equation Reveal</span>
+            </summary>
+            <div class="detailsBody">
+              <div class="glossGrid" id="translationPatterns"></div>
+            </div>
+          </details>
+
+          <div class="hr"></div>
+
+          <details>
+            <summary>
+              Constraint & Directive Traps (−2 each if ignored)
+              <span class="tag bad">Discipline</span>
+            </summary>
+            <div class="detailsBody">
+              <div class="glossGrid" id="directiveTraps"></div>
+              <div class="small" style="margin-top:10px">
+                If the question says “<b>hence</b>”, “<b>show that</b>”, “<b>in the interval</b>”, “<b>correct to 2 decimals</b>”, or “<b>validate</b>” — it’s not decoration. It’s a mark trap.
+              </div>
+            </div>
+          </details>
+
+          <div class="hr"></div>
+
+          <details>
+            <summary>
+              Student Micro-Habits (CBT-friendly anti-panic)
+              <span class="tag">Stability</span>
+            </summary>
+            <div class="detailsBody">
+              <div class="glossGrid" id="microHabits"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marking Table -->
+  <section class="card" style="margin-top:14px">
+    <div class="cardHead">
+      <h2>Marking Table (Q1–Q15) — consistent rules + auto pack templates by type</h2>
+      <span class="tag" id="tagProgress">0% marked</span>
+    </div>
+    <div class="cardBody">
+      <div class="tableWrap">
+        <table id="markTable">
+          <thead>
+            <tr>
+              <th style="width:80px">Q</th>
+              <th style="width:160px">Question Type</th>
+              <th style="width:150px">Status</th>
+              <th style="width:100px">Max</th>
+              <th style="width:120px">Mark Earned</th>
+              <th style="width:150px">Missing Steps (−1)</th>
+              <th style="width:160px">Ignored Directives (−2)</th>
+              <th>Rubric-based reason (earned / leaked)</th>
+              <th style="width:320px">Method leaks (tick)</th>
+              <th style="width:120px">Skipped?</th>
+            </tr>
+          </thead>
+          <tbody id="markBody"></tbody>
+        </table>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="row">
+        <div class="col">
+          <label>General teacher note (shown to student)</label>
+          <textarea id="generalNote" placeholder="Short, surgical note: algebra backbone, directive discipline, closure…"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reinforcement Packs -->
+  <section class="card" style="margin-top:14px">
+    <div class="cardHead">
+      <h2>Reinforcement Packs (Auto-unlocked per skipped question)</h2>
+      <span class="tag bad" id="tagUnlocks">0 unlocked</span>
+    </div>
+    <div class="cardBody">
+      <div class="small">
+        For each skipped question: 30% assistance → 60% assistance (medium) → 5 elite NSC questions (0% help).
+        Elite questions require “missing-words steps” completion to unlock the Teacher’s Desk Note.
+      </div>
+      <div class="hr"></div>
+
+      <div id="packs"></div>
+    </div>
+  </section>
+
+  <p class="small" style="margin-top:12px">
+    Local-only. Data is saved in your browser (localStorage). Export/Import JSON for portability.
+  </p>
+</div>
+
+<script>
+/**
+ * =========================
+ * CONFIG
+ * =========================
+ */
+
+// 10 Algebra Methods (your canon). Keep count = 10.
+const ALGEBRA_METHODS = [
+  { id:"m1", name:"Factorisation + Product/Sum Logic", hint:"Common factor, split middle term, patterns." },
+  { id:"m2", name:"LCM + Clearing Fractions (No illegal cancellation)", hint:"Multiply by LCM; keep restrictions." },
+  { id:"m3", name:"Sign Discipline + Inequality Intervals", hint:"Sign charts + interval notation order." },
+  { id:"m4", name:"Quadratic Formula + Discriminant (Δ) Meaning", hint:"Compute and interpret Δ." },
+  { id:"m5", name:"Substitution + Back-Sub (Extraneous Root Control)", hint:"Square? Substitute back. Always." },
+  { id:"m6", name:"Log Laws + Exponential Isolation", hint:"Log rules; isolate exponent cleanly." },
+  { id:"m7", name:"Function Features via Algebra (Intercepts/Turning Point)", hint:"Coordinates, intersections, setup." },
+  { id:"m8", name:"Equation Reveal (Strip the Costume)", hint:"Translate words/diagrams to equation." },
+  { id:"m9", name:"Simplification + Clarity (Exam Readability)", hint:"Structure + neatness helps method marks." },
+  { id:"m10", name:"Directive Discipline (Range/Domain/Coords/Conclusion)", hint:"Explicit instruction ignored = leak." }
+];
+
+// QUESTION TYPES (used to auto-generate pack templates + step blanks)
+const QUESTION_TYPES = [
+  { id:"qt_none", name:"— Select type —" },
+  { id:"qt_equation_reveal", name:"Equation Reveal (word/diagram → equation)" },
+  { id:"qt_logs_expo", name:"Logs / Exponentials" },
+  { id:"qt_quadratics", name:"Quadratics (factor/Δ/formula/vertex)" },
+  { id:"qt_fractions_lcm", name:"Fractions + LCM (rational equations)" },
+  { id:"qt_surd", name:"Surds / Roots (squaring + validate)" },
+  { id:"qt_inequalities", name:"Inequalities / intervals" },
+  { id:"qt_functions", name:"Functions / graphs (turning point/intercepts)" },
+  { id:"qt_calculus", name:"Derivative optimization/turning points" },
+  { id:"qt_trig_disguise", name:"Trig-in-disguise (make it algebra first)" },
+  { id:"qt_systems", name:"Simultaneous equations" },
+  { id:"qt_sequences", name:"Patterns / sequences (algebraic rule)" },
+  { id:"qt_finance", name:"Finance model (A=P(1+i)^t etc)" }
+];
+
+// Template library for packs by type
+const PACK_TEMPLATES = {
+  qt_equation_reveal: {
+    methodFocus: ["m8","m10","m9"],
+    assist30: `30% Assistance (Equation Reveal):\n- Underline the GIVEN quantities and what is REQUIRED.\n- Define variables clearly.\n- Write 1 equation from the story/diagram.\n- Stop after the equation is formed (do NOT solve yet).\n\nTeacher inserts the partial decode here.`,
+    assist60: `60% Assistance (Equation Reveal - medium):\nOrder of attack:\n  1) Identify GIVEN vs REQUIRED\n  2) Define variables\n  3) Translate words/diagram into equation\n  4) Simplify the equation\n  5) Solve + verify restrictions\n\nTeacher inserts a medium example here.`,
+    sentenceBlanks: [
+      { options:["underline givens","define variables","draw a quick sketch","translate to an equation","simplify"], correct:"translate to an equation" },
+      { options:["then solve","then verify","then state final answer with units","then check restrictions"], correct:"then check restrictions" }
+    ]
+  },
+  qt_logs_expo: {
+    methodFocus:["m6","m10","m9"],
+    assist30:`30% Assistance (Logs/Expo):\n- Isolate the exponential part.\n- Take logs on BOTH sides.\n- Use log laws to bring exponent down.\n- Stop right before solving for x.\n\nTeacher inserts partial worked structure here.`,
+    assist60:`60% Assistance (Logs/Expo - medium):\nOrder of attack:\n  1) Isolate exponential\n  2) Log both sides\n  3) Use power rule (bring exponent down)\n  4) Solve for variable\n  5) Check domain/restrictions if logs present\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["isolate the exponential","factor","expand","clear fractions"], correct:"isolate the exponential" },
+      { options:["log both sides","square both sides","differentiate"], correct:"log both sides" }
+    ]
+  },
+  qt_quadratics: {
+    methodFocus:["m1","m4","m10","m9"],
+    assist30:`30% Assistance (Quadratics):\n- Write in standard form ax^2+bx+c=0.\n- Choose method: factor OR formula OR Δ.\n- Stop after setting up your chosen method (do NOT finish).\n\nTeacher inserts partial structure here.`,
+    assist60:`60% Assistance (Quadratics - medium):\nOrder of attack:\n  1) Put in standard form\n  2) Factor OR use formula\n  3) Solve for roots\n  4) Apply constraints (range/domain)\n  5) Final answer (and coordinates if asked)\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["put in standard form","take logs","draw sign chart","differentiate"], correct:"put in standard form" },
+      { options:["factor/use formula","use LCM","use identities"], correct:"factor/use formula" }
+    ]
+  },
+  qt_fractions_lcm: {
+    methodFocus:["m2","m10","m9"],
+    assist30:`30% Assistance (Fractions/LCM):\n- Identify denominators.\n- State restrictions (denominators ≠ 0).\n- Multiply through by LCM.\n- Stop after clearing fractions.\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Fractions/LCM - medium):\nOrder of attack:\n  1) State restrictions\n  2) Find LCM\n  3) Multiply EVERY term by LCM\n  4) Solve simplified equation\n  5) Verify solutions against restrictions\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["state restrictions","expand immediately","cancel denominators illegally"], correct:"state restrictions" },
+      { options:["multiply by LCM","take logs","differentiate"], correct:"multiply by LCM" }
+    ]
+  },
+  qt_surd: {
+    methodFocus:["m5","m10","m9"],
+    assist30:`30% Assistance (Surds/Roots):\n- Isolate one radical.\n- Square both sides carefully.\n- Simplify.\n- Stop after the first squaring step.\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Surds/Roots - medium):\nOrder of attack:\n  1) Isolate one radical\n  2) Square both sides (1st time)\n  3) Isolate remaining radical\n  4) Square again (if needed)\n  5) Verify (extraneous roots)\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["isolate one radical","find LCM","use log laws"], correct:"isolate one radical" },
+      { options:["square both sides","factorise","differentiate"], correct:"square both sides" }
+    ]
+  },
+  qt_inequalities: {
+    methodFocus:["m3","m10","m9"],
+    assist30:`30% Assistance (Inequalities):\n- Put everything on one side.\n- Factor (if possible).\n- Identify critical points.\n- Stop after listing critical points.\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Inequalities - medium):\nOrder of attack:\n  1) Put in standard inequality form\n  2) Factor / find critical points\n  3) Sign chart intervals\n  4) Choose intervals that satisfy\n  5) Write answer in correct interval notation\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["move everything to one side","take logs","square both sides"], correct:"move everything to one side" },
+      { options:["use a sign chart","use quadratic formula only","ignore boundaries"], correct:"use a sign chart" }
+    ]
+  },
+  qt_functions: {
+    methodFocus:["m7","m10","m9"],
+    assist30:`30% Assistance (Functions/Graphs):\n- Identify what is asked: intercepts / turning point / intersection.\n- Write the algebra equations for each.\n- Stop after writing equations (do NOT finish).\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Functions/Graphs - medium):\nOrder of attack:\n  1) For x-intercepts set y=0\n  2) For y-intercept set x=0\n  3) For turning point use -b/2a (or completing square)\n  4) For intersection set f(x)=g(x)\n  5) Give FULL coordinates (x;y)\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["set y=0 for x-intercepts","set x=0 for x-intercepts","differentiate"], correct:"set y=0 for x-intercepts" },
+      { options:["give full coordinates","only give x-values","skip the graph meaning"], correct:"give full coordinates" }
+    ]
+  },
+  qt_calculus: {
+    methodFocus:["m7","m4","m10","m9"],
+    assist30:`30% Assistance (Calculus/Optimization):\n- Differentiate correctly.\n- Set f'(x)=0.\n- Solve for critical points.\n- Stop after finding x-values.\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Calculus/Optimization - medium):\nOrder of attack:\n  1) Find f'(x)\n  2) Set f'(x)=0\n  3) Solve for x critical points\n  4) Use f''(x) or sign test to classify\n  5) Give FULL coordinates (x;f(x)) if asked\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["differentiate","factorise first","take logs"], correct:"differentiate" },
+      { options:["set f'(x)=0","set f(x)=0","use LCM"], correct:"set f'(x)=0" }
+    ]
+  },
+  qt_trig_disguise: {
+    methodFocus:["m8","m1","m10","m9"],
+    assist30:`30% Assistance (Trig-in-disguise):\n- Replace trig with algebra (e.g., let y=sin x).\n- Convert to a quadratic in y if possible.\n- Solve algebraically.\n- Stop after solving for y.\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Trig-in-disguise - medium):\nOrder of attack:\n  1) Choose substitution (y=sin x / cos x / tan x)\n  2) Rewrite as algebraic equation in y\n  3) Solve for y\n  4) Convert back to x using interval/quadrants\n  5) State solutions in required interval\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["let y=sin x","clear fractions","complete the square"], correct:"let y=sin x" },
+      { options:["solve for y first","jump to x immediately","ignore interval"], correct:"solve for y first" }
+    ]
+  },
+  qt_systems: {
+    methodFocus:["m2","m5","m9","m10"],
+    assist30:`30% Assistance (Simultaneous Equations):\n- Decide method: elimination or substitution.\n- Rewrite neatly.\n- Stop after setting up elimination (multipliers chosen).\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Simultaneous Equations - medium):\nOrder of attack:\n  1) Choose elimination/substitution\n  2) Multiply to align coefficients\n  3) Add/subtract to eliminate one variable\n  4) Solve remaining variable\n  5) Substitute back and present both values clearly\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["choose elimination","take logs","draw sign chart"], correct:"choose elimination" },
+      { options:["substitute back","stop early","ignore second variable"], correct:"substitute back" }
+    ]
+  },
+  qt_finance: {
+    methodFocus:["m6","m10","m9"],
+    assist30:`30% Assistance (Finance Model):\n- Write the correct model (A=P(1+i)^t etc).\n- Isolate the exponential.\n- Stop right before taking logs.\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Finance Model - medium):\nOrder of attack:\n  1) Write model and substitute values\n  2) Isolate (1+i)^t\n  3) Take logs\n  4) Solve for t\n  5) Interpret units (years/months) + rounding directive\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["write the model","factorise","use LCM"], correct:"write the model" },
+      { options:["take logs","square both sides","differentiate"], correct:"take logs" }
+    ]
+  },
+  qt_sequences: {
+    methodFocus:["m8","m9","m10"],
+    assist30:`30% Assistance (Patterns/Sequences):\n- Identify what changes each step.\n- Write general term or recurrence.\n- Stop after writing the rule.\n\nTeacher inserts partial here.`,
+    assist60:`60% Assistance (Patterns/Sequences - medium):\nOrder of attack:\n  1) Check constant difference/ratio\n  2) If not, transform (square/cube/differences)\n  3) Write rule\n  4) Use rule to answer asked value\n  5) Check with given terms\n\nTeacher inserts medium example here.`,
+    sentenceBlanks:[
+      { options:["check differences/ratios","take logs","find LCM"], correct:"check differences/ratios" },
+      { options:["write the rule","ignore verification","jump to answer"], correct:"write the rule" }
+    ]
+  }
+};
+
+// Default fallback template
+const DEFAULT_PACK_TEMPLATE = {
+  methodFocus:["m8","m10","m9"],
+  assist30:`30% Assistance:\n- Rewrite the question in pure algebra.\n- State restrictions.\n- Set up the equation.\n- Stop before final solve/validation.\n\nTeacher pastes partial here.`,
+  assist60:`60% Assistance (medium):\nOrder of attack:\n  1) __________\n  2) __________\n  3) __________\n  4) Verify restrictions\n\nTeacher pastes medium example here.`,
+  sentenceBlanks:[
+    { options:["rewrite","factor","substitute","clear fractions","set equal to zero","isolate x","square both sides"], correct:"rewrite" },
+    { options:["then solve","then verify","then state final answer","then check restrictions"], correct:"then check restrictions" }
+  ]
+};
+
+// Default questions
+const DEFAULT_QUESTIONS = Array.from({length:15}, (_,i)=>({
+  q: i+1,
+  max: 10,
+  qType: "qt_none",
+  status: "Not Started", // Not Started, Strong, Attempted, Refinement, Skipped
+  earned: 0,
+  missingSteps: 0,       // -1 each
+  ignoredDirectives: 0,  // -2 each
+  reason: "",
+  skipped: false,
+  leaks: {} // methodId -> bool
+}));
+
+/**
+ * =========================
+ * EXAM READING CONTENT
+ * =========================
+ */
+const DECODER_STEPS = [
+  { id:"d1", title:"Circle the command word", text:"Determine / Solve / Hence / Show that / Prove / Find / Calculate / Sketch." },
+  { id:"d2", title:"Underline givens + constraints", text:"Intervals, domain, ‘x>0’, ‘in Q2’, ‘correct to 2 decimals’, ‘validate’." },
+  { id:"d3", title:"Define the unknown(s)", text:"Write what x means (and units). If two unknowns, name both." },
+  { id:"d4", title:"Rewrite the question in your own words", text:"One line only. If you can’t, you don’t understand it yet." },
+  { id:"d5", title:"Equation Reveal", text:"Turn the story/diagram into an equation/inequality. This is where marks are born." },
+  { id:"d6", title:"Choose the algebra method", text:"Factor / LCM / substitute / logs / sign chart / formula. Commit to one." },
+  { id:"d7", title:"Validate + finalize", text:"Check restrictions, reject extraneous roots, give full coordinates, rounding, interval notation." }
+];
+
+const COMMAND_WORDS = [
+  { term:"Solve", meaning:"Find all values that satisfy the equation AND any restrictions." },
+  { term:"Determine", meaning:"Work out unknown(s) with full method; usually more than a one-liner." },
+  { term:"Hence", meaning:"Use the previous result; don’t restart from scratch." },
+  { term:"Show that / Prove", meaning:"Your algebra must arrive at the target form; structure matters." },
+  { term:"Calculate", meaning:"Compute a value, then apply rounding/units as instructed." },
+  { term:"Find the range/domain", meaning:"State allowed x/y values using inequalities/interval notation." },
+  { term:"Sketch", meaning:"Key features only: intercepts, turning point, asymptotes, shape/behaviour." },
+  { term:"Explain/Interpret", meaning:"Write what the maths means in words (not more maths)." }
+];
+
+const TRANSLATION_PATTERNS = [
+  { term:"‘At least’ / ‘no less than’", meaning:"≥ (greater or equal)" },
+  { term:"‘At most’ / ‘no more than’", meaning:"≤ (less or equal)" },
+  { term:"‘Product is…’", meaning:"Multiply: ab = ..." },
+  { term:"‘Sum/difference is…’", meaning:"Add/subtract: a+b=..., a-b=..." },
+  { term:"‘Rate of change’", meaning:"Derivative f'(x) (or gradient)" },
+  { term:"‘Turning point’", meaning:"Vertex; often use -b/2a or f'(x)=0 depending on context" },
+  { term:"‘In the interval…’", meaning:"Solutions must be within that range only" },
+  { term:"‘Per annum’ / ‘per month’", meaning:"Time unit must match interest period (finance)" }
+];
+
+const DIRECTIVE_TRAPS = [
+  { term:"‘Validate’ / ‘Check’", meaning:"Substitute back / test restrictions (extraneous roots trap)." },
+  { term:"‘Give coordinates’", meaning:"Need (x;y), not just x." },
+  { term:"‘In Q2’ / ‘Q3’", meaning:"Trig solutions must match quadrant signs." },
+  { term:"‘Correct to 2 decimals’", meaning:"Rounding is a mark. Don’t ignore it." },
+  { term:"‘Hence’", meaning:"If you ignore prior result, you lose method marks." },
+  { term:"‘Domain restrictions’", meaning:"Logs/rationals/roots have allowable values. State + apply." }
+];
+
+const MICRO_HABITS = [
+  { term:"Freeze protocol (10 seconds)", meaning:"Write: GIVEN / REQUIRED / RESTRICTIONS. Just that. Breaks panic." },
+  { term:"1-line rephrase", meaning:"If you can’t rephrase, you can’t solve. Rephrase before you compute." },
+  { term:"Equation first, answer later", meaning:"Marks often come from setup even when final answer fails." },
+  { term:"Neatness = method marks", meaning:"Clarity protects your marks when time is low." },
+  { term:"Directive scan (last line)", meaning:"Before final answer: interval? decimals? coordinates? check?" }
+];
+
+/**
+ * =========================
+ * STATE
+ * =========================
+ */
+const STORAGE_KEY = "algebra_disguise_marker_v2";
+
+const state = {
+  meta: {
+    studentName: "",
+    teacherName: "",
+    className: "",
+    generalNote: ""
+  },
+  questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
+  packs: [] // {q, qType, assist30, assist60, elite[], teacherDeskNote, unlocked}
+};
+
+// init leak keys
+state.questions.forEach(q=>{
+  ALGEBRA_METHODS.forEach(m=> q.leaks[m.id] = false);
+});
+
+/**
+ * =========================
+ * DOM HELPERS
+ * =========================
+ */
+const $ = (sel)=>document.querySelector(sel);
+const el = (tag, attrs={}, children=[])=>{
+  const n = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="class") n.className=v;
+    else if(k==="html") n.innerHTML=v;
+    else if(k.startsWith("on") && typeof v==="function") n.addEventListener(k.slice(2).toLowerCase(), v);
+    else n.setAttribute(k,v);
+  });
+  children.forEach(c=> n.appendChild(c));
+  return n;
+};
+function clamp(n,min,max){
+  const x = Number.isFinite(n) ? n : 0;
+  return Math.max(min, Math.min(max, x));
+}
+
+/**
+ * =========================
+ * EXAM READING RENDER
+ * =========================
+ */
+function renderReadingSection(){
+  // Decoder checklist
+  const host = $("#decoderChecklist");
+  host.innerHTML = "";
+  DECODER_STEPS.forEach(s=>{
+    host.appendChild(
+      el("div",{class:"checkItem"},[
+        el("input",{type:"checkbox"}),
+        el("div",{},[
+          el("div",{style:"font-weight:900; font-size:12px", html:s.title}),
+          el("div",{class:"small", html:s.text})
+        ])
+      ])
+    );
+  });
+
+  // Command words
+  const cw = $("#commandWords");
+  cw.innerHTML = "";
+  COMMAND_WORDS.forEach(x=>{
+    cw.appendChild(el("div",{class:"glossItem"},[
+      el("b",{html:x.term}),
+      el("span",{html:x.meaning})
+    ]));
+  });
+
+  // Translation patterns
+  const tp = $("#translationPatterns");
+  tp.innerHTML = "";
+  TRANSLATION_PATTERNS.forEach(x=>{
+    tp.appendChild(el("div",{class:"glossItem"},[
+      el("b",{html:x.term}),
+      el("span",{html:x.meaning})
+    ]));
+  });
+
+  // Directive traps
+  const dt = $("#directiveTraps");
+  dt.innerHTML = "";
+  DIRECTIVE_TRAPS.forEach(x=>{
+    dt.appendChild(el("div",{class:"glossItem"},[
+      el("b",{html:x.term}),
+      el("span",{html:x.meaning})
+    ]));
+  });
+
+  // Micro habits
+  const mh = $("#microHabits");
+  mh.innerHTML = "";
+  MICRO_HABITS.forEach(x=>{
+    mh.appendChild(el("div",{class:"glossItem"},[
+      el("b",{html:x.term}),
+      el("span",{html:x.meaning})
+    ]));
+  });
+}
+
+/**
+ * =========================
+ * METHOD DASHBOARD
+ * =========================
+ */
+function methodLeakCounts(){
+  const counts = {};
+  ALGEBRA_METHODS.forEach(m=>counts[m.id]=0);
+  state.questions.forEach(q=>{
+    ALGEBRA_METHODS.forEach(m=>{
+      if(q.leaks[m.id]) counts[m.id] += 1;
+    });
+  });
+  return counts;
+}
+function renderMethodGrid(){
+  const grid = $("#methodGrid");
+  grid.innerHTML = "";
+  const counts = methodLeakCounts();
+  ALGEBRA_METHODS.forEach(m=>{
+    const c = counts[m.id] || 0;
+    grid.appendChild(
+      el("div",{class:"methodBox"},[
+        el("h3",{html: m.name}),
+        el("div",{class:"count", html: String(c)}),
+        el("div",{class:"hint", html: m.hint})
+      ])
+    );
+  });
+  $("#tagLeaks").textContent = `Leaks: ${Object.values(counts).reduce((a,b)=>a+b,0)}`;
+}
+
+/**
+ * =========================
+ * PACK TEMPLATES BY TYPE
+ * =========================
+ */
+function getTemplateForType(qType){
+  return PACK_TEMPLATES[qType] || DEFAULT_PACK_TEMPLATE;
+}
+
+function buildSentenceBlanksForType(qType){
+  const tpl = getTemplateForType(qType);
+  // deep copy blanks with selected empty
+  return tpl.sentenceBlanks.map(b=>({
+    options: [...b.options],
+    correct: b.correct,
+    selected: ""
+  }));
+}
+
+function defaultPack(qNum, qType){
+  const tpl = getTemplateForType(qType);
+  return {
+    q: qNum,
+    qType: qType || "qt_none",
+    assist30: tpl.assist30,
+    assist60: tpl.assist60,
+    elite: Array.from({length:5}, (_,i)=>({
+      prompt: `Elite Q${i+1} (unseen):\n(Teacher: paste the question here.)`,
+      sentence: {
+        before: "First I",
+        blanks: buildSentenceBlanksForType(qType),
+        after: "."
+      },
+      solved: false,
+      blanksOk: false
+    })),
+    teacherDeskNote: `Teacher’s Desk Note (unlocks after all 5 elite solved + steps correct):\n- Why we reinforced this.\n- Where this shows up in Paper 1/2.\n- Encouragement + next action.`,
+    unlocked: false
+  }
+}
+
+function applyTemplateToExistingPack(pack, qType){
+  const tpl = getTemplateForType(qType);
+  pack.qType = qType;
+  pack.assist30 = tpl.assist30;
+  pack.assist60 = tpl.assist60;
+
+  // Update blanks for each elite (keep their prompts/solved flags; reset blanks correctness)
+  pack.elite.forEach(e=>{
+    e.sentence.blanks = buildSentenceBlanksForType(qType);
+    e.blanksOk = false;
+    e.solved = false; // fresh reinforcement; you can change to keep if you prefer
+  });
+  pack.unlocked = false;
+}
+
+/**
+ * =========================
+ * MARKING TABLE
+ * =========================
+ */
+function renderTable(){
+  const body = $("#markBody");
+  body.innerHTML = "";
+
+  state.questions.forEach((qObj)=>{
+    const q = qObj.q;
+
+    // Question Type selector
+    const typeSel = el("select", {});
+    QUESTION_TYPES.forEach(t=>{
+      typeSel.appendChild(el("option",{value:t.id, html:t.name}));
+    });
+    typeSel.value = qObj.qType || "qt_none";
+    typeSel.addEventListener("change", ()=>{
+      qObj.qType = typeSel.value;
+      // If there is a pack for this question, re-template it
+      const pack = state.packs.find(p=>p.q===q);
+      if(pack){
+        applyTemplateToExistingPack(pack, qObj.qType);
+      }
+      // Also: auto-suggest method leaks for the teacher (we won't force, just a gentle hint via reason if empty)
+      if(!qObj.reason){
+        const tpl = getTemplateForType(qObj.qType);
+        qObj.reason = `Type: ${QUESTION_TYPES.find(x=>x.id===qObj.qType)?.name || "Unspecified"}.\nAlgebra focus: ${tpl.methodFocus.map(id=>id.toUpperCase()).join(", ")}.\nEarned: \nLeaked: `;
+      }
+      refresh();
+    });
+
+    const statusSel = el("select",{},[
+      el("option",{value:"Not Started", html:"Not Started"}),
+      el("option",{value:"Strong", html:"Strong"}),
+      el("option",{value:"Attempted", html:"Attempted"}),
+      el("option",{value:"Refinement", html:"Needs Refinement"}),
+      el("option",{value:"Skipped", html:"Skipped"})
+    ]);
+    statusSel.value = qObj.status;
+    statusSel.addEventListener("change", ()=>{
+      qObj.status = statusSel.value;
+      if(qObj.status === "Skipped"){
+        qObj.skipped = true;
+        qObj.earned = 0;
+      }
+      syncSkippedPacks();
+      refresh();
+    });
+
+    const maxInput = el("input",{type:"number", min:"0", step:"1", value:String(qObj.max)});
+    maxInput.addEventListener("input", ()=>{
+      qObj.max = clamp(parseInt(maxInput.value||"0",10),0,150);
+      qObj.earned = clamp(qObj.earned, 0, qObj.max);
+      syncSkippedPacks();
+      refresh();
+    });
+
+    const earnedInput = el("input",{type:"number", min:"0", step:"1", value:String(qObj.earned)});
+    earnedInput.addEventListener("input", ()=>{
+      qObj.earned = clamp(parseInt(earnedInput.value||"0",10),0,qObj.max);
+      refresh();
+    });
+
+    const missStepsInput = el("input",{type:"number", min:"0", step:"1", value:String(qObj.missingSteps)});
+    missStepsInput.addEventListener("input", ()=>{
+      qObj.missingSteps = clamp(parseInt(missStepsInput.value||"0",10),0,99);
+      refresh();
+    });
+
+    const ignoredDirInput = el("input",{type:"number", min:"0", step:"1", value:String(qObj.ignoredDirectives)});
+    ignoredDirInput.addEventListener("input", ()=>{
+      qObj.ignoredDirectives = clamp(parseInt(ignoredDirInput.value||"0",10),0,99);
+      refresh();
+    });
+
+    const reasonArea = el("textarea",{style:"min-height:62px", placeholder:"What was earned / what leaked"});
+    reasonArea.value = qObj.reason || "";
+    reasonArea.addEventListener("input", ()=>{
+      qObj.reason = reasonArea.value;
+      refresh(false);
+    });
+
+    // method leaks checkboxes
+    const leaksWrap = el("div",{class:"inline"});
+    ALGEBRA_METHODS.forEach(m=>{
+      const id = `q${q}_${m.id}`;
+      const cb = el("input",{type:"checkbox", id});
+      cb.checked = !!qObj.leaks[m.id];
+      cb.addEventListener("change", ()=>{
+        qObj.leaks[m.id] = cb.checked;
+        refresh();
+      });
+      leaksWrap.appendChild(
+        el("label",{class:"chip", for:id},[
+          cb,
+          el("span",{html: m.id.toUpperCase()})
+        ])
+      );
+    });
+
+    const skipCb = el("input",{type:"checkbox"});
+    skipCb.checked = !!qObj.skipped;
+    skipCb.addEventListener("change", ()=>{
+      qObj.skipped = skipCb.checked;
+      if(qObj.skipped){
+        qObj.status = "Skipped";
+        qObj.earned = 0;
+      }
+      syncSkippedPacks();
+      refresh();
+    });
+
+    const tr = el("tr",{},[
+      el("td",{},[
+        el("div",{class:"qcell", html:`Q${q}`}),
+        el("div",{class:"mini", html:`Max default: ${qObj.max}`}),
+      ]),
+      el("td",{},[typeSel]),
+      el("td",{},[statusSel]),
+      el("td",{},[maxInput]),
+      el("td",{},[earnedInput]),
+      el("td",{},[missStepsInput]),
+      el("td",{},[ignoredDirInput]),
+      el("td",{},[reasonArea]),
+      el("td",{},[leaksWrap]),
+      el("td",{},[
+        el("div",{class:"inline"},[
+          el("span",{class:"muted", html:"Skip"}),
+          skipCb
+        ])
+      ])
+    ]);
+
+    body.appendChild(tr);
+  });
+}
+
+/**
+ * =========================
+ * SCORING RULES
+ * =========================
+ * - Missing final steps: -1 each step
+ * - Ignored directive: -2 each
+ * - Skipped: 0 earned; denom reduced for adjusted score
+ */
+function computeScores(){
+  const totalMax = state.questions.reduce((s,q)=>s + q.max, 0);
+
+  let fullEarned = 0;
+  let directiveLeakCount = 0;
+  let skippedCount = 0;
+
+  state.questions.forEach(q=>{
+    const base = clamp(Number(q.earned)||0, 0, q.max);
+    const stepPenalty = clamp(Number(q.missingSteps)||0, 0, 999) * 1;
+    const dirPenalty = clamp(Number(q.ignoredDirectives)||0, 0, 999) * 2;
+
+    directiveLeakCount += clamp(Number(q.ignoredDirectives)||0, 0, 999);
+
+    const finalQ = clamp(base - stepPenalty - dirPenalty, 0, q.max);
+    fullEarned += finalQ;
+
+    if(q.skipped || q.status==="Skipped") skippedCount++;
+  });
+
+  const skippedMax = state.questions
+    .filter(q=> q.skipped || q.status==="Skipped")
+    .reduce((s,q)=> s + q.max, 0);
+
+  const algebraDenom = clamp(totalMax - skippedMax, 0, totalMax);
+
+  let algebraEarned = 0;
+  state.questions.forEach(q=>{
+    if(q.skipped || q.status==="Skipped") return;
+    const base = clamp(Number(q.earned)||0, 0, q.max);
+    const stepPenalty = clamp(Number(q.missingSteps)||0, 0, 999) * 1;
+    const dirPenalty = clamp(Number(q.ignoredDirectives)||0, 0, 999) * 2;
+    algebraEarned += clamp(base - stepPenalty - dirPenalty, 0, q.max);
+  });
+
+  return { totalMax, fullEarned, algebraDenom, algebraEarned, skippedCount, directiveLeakCount };
+}
+
+/**
+ * =========================
+ * REINFORCEMENT PACKS
+ * =========================
+ */
+function syncSkippedPacks(){
+  const skippedQs = state.questions.filter(q=> q.skipped || q.status==="Skipped").map(q=> q.q);
+
+  // remove packs not needed
+  state.packs = state.packs.filter(p=> skippedQs.includes(p.q));
+
+  // add packs for new skipped
+  skippedQs.forEach(qNum=>{
+    if(!state.packs.find(p=>p.q===qNum)){
+      const qObj = state.questions.find(x=>x.q===qNum);
+      const qType = qObj?.qType || "qt_none";
+      const pack = defaultPack(qNum, qType);
+
+      // auto-suggest method leaks (tick) based on template focus (NOT forced; we leave to teacher)
+      const tpl = getTemplateForType(qType);
+      // optional: auto tick suggested leaks for teacher convenience
+      if(tpl.methodFocus?.length){
+        tpl.methodFocus.forEach(mid=>{
+          if(qObj && typeof qObj.leaks[mid] === "boolean"){
+            qObj.leaks[mid] = true;
+          }
+        });
+      }
+
+      state.packs.push(pack);
+    }
+  });
+
+  state.packs.sort((a,b)=>a.q-b.q);
+}
+
+function packCompletionStatus(pack){
+  const allSolved = pack.elite.every(e=>!!e.solved);
+  const allBlanks = pack.elite.every(e=>!!e.blanksOk);
+  const unlocked = allSolved && allBlanks;
+  return { allSolved, allBlanks, unlocked };
+}
+
+function renderPacks(){
+  const host = $("#packs");
+  host.innerHTML = "";
+
+  if(state.packs.length===0){
+    host.appendChild(el("div",{class:"note", html:"No skipped questions yet → no reinforcement packs unlocked."}));
+    $("#tagUnlocks").textContent = "0 unlocked";
+    $("#tagUnlocks").className = "tag bad";
+    return;
+  }
+
+  let unlockedCount = 0;
+
+  state.packs.forEach(pack=>{
+    const st = packCompletionStatus(pack);
+    pack.unlocked = st.unlocked;
+    if(pack.unlocked) unlockedCount++;
+
+    const typeName = QUESTION_TYPES.find(t=>t.id===pack.qType)?.name || "Unspecified type";
+
+    const lockBadge = el("span",{class:`lock ${pack.unlocked ? "open":"closed"}`},
+      [document.createTextNode(pack.unlocked ? "UNLOCKED ✅" : "LOCKED 🔒")]
+    );
+
+    const box = el("details",{open:false},[
+      el("summary",{},[
+        el("span",{html:`Reinforcement Pack — Skipped Q${pack.q} • ${typeName}`}),
+        lockBadge
+      ]),
+      el("div",{class:"detailsBody"},[
+        el("div",{class:"note", html:`<b>Auto-template applied:</b> ${typeName}. You can still edit everything.`}),
+        el("div",{class:"hr"}),
+
+        el("div",{class:"row"},[
+          el("div",{class:"col"},[
+            el("label",{html:"30% Assistance (partial example)"}),
+            (()=>{
+              const t = el("textarea",{});
+              t.value = pack.assist30;
+              t.addEventListener("input", ()=>{ pack.assist30 = t.value; save(false); });
+              return t;
+            })()
+          ]),
+          el("div",{class:"col"},[
+            el("label",{html:"60% Assistance (medium example + order of attack)"}),
+            (()=>{
+              const t = el("textarea",{});
+              t.value = pack.assist60;
+              t.addEventListener("input", ()=>{ pack.assist60 = t.value; save(false); });
+              return t;
+            })()
+          ])
+        ]),
+        el("div",{class:"hr"}),
+
+        el("div",{class:"note", html:"<b>Elite layer:</b> 5 unseen NSC-style questions (0% help). You provide the order/pattern/rules only. Learner must also complete missing-words step sentences."}),
+
+        el("div",{class:"hr"}),
+
+        ...pack.elite.map((e, i)=>{
+          const eliteWrap = el("div",{class:"card", style:"border-radius:16px; box-shadow:none; background: rgba(255,255,255,.02);"},[
+            el("div",{class:"cardHead"},[
+              el("h2",{html:`Elite ${i+1}`}),
+              el("span",{class:"tag", html: (e.solved && e.blanksOk) ? "Complete ✅" : "Pending"})
+            ]),
+            el("div",{class:"cardBody"},[
+              el("label",{html:"Question prompt (paste)"}),
+              (()=>{
+                const t = el("textarea",{});
+                t.value = e.prompt;
+                t.addEventListener("input", ()=>{ e.prompt = t.value; save(false); });
+                return t;
+              })(),
+              el("div",{class:"hr"}),
+
+              el("label",{html:"Step Retention Sentence (select blanks)"}),
+              (()=>{
+                const line = el("div",{class:"row"});
+                const left = el("div",{class:"col"},[
+                  el("div",{class:"small", html:"Learner completes this using dropdowns (forces step memory)."}),
+                  el("div",{style:"margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;"},[
+                    el("span",{class:"chip", html:e.sentence.before}),
+                    ...e.sentence.blanks.map((b)=>{
+                      const sel = el("select",{style:"width:auto; min-width:190px"});
+                      sel.appendChild(el("option",{value:"", html:"— choose —"}));
+                      b.options.forEach(opt=>{
+                        sel.appendChild(el("option",{value:opt, html:opt}));
+                      });
+                      sel.value = b.selected || "";
+                      sel.addEventListener("change", ()=>{
+                        b.selected = sel.value;
+                        e.blanksOk = e.sentence.blanks.every(x=> (x.selected||"") === x.correct);
+                        save(false);
+                        refresh(false);
+                      });
+                      return sel;
+                    }),
+                    el("span",{class:"chip", html:e.sentence.after}),
+                  ])
+                ]);
+
+                const right = el("div",{class:"col"},[
+                  el("div",{class:"small", html:"Mark completion flags:"}),
+                  el("div",{style:"display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;"},[
+                    (()=>{
+                      const s = el("label",{class:"chip"},[
+                        el("input",{type:"checkbox"}),
+                        el("span",{html:"Solved"})
+                      ]);
+                      const cb = s.querySelector("input");
+                      cb.checked = !!e.solved;
+                      cb.addEventListener("change", ()=>{
+                        e.solved = cb.checked;
+                        save(false);
+                        refresh(false);
+                      });
+                      return s;
+                    })(),
+                    (()=>{
+                      const ok = el("span",{class:`tag ${e.blanksOk ? "good":"bad"}`, html: e.blanksOk ? "Steps Correct ✅" : "Steps Not Yet ❌"});
+                      return ok;
+                    })()
+                  ])
+                ]);
+
+                line.appendChild(left);
+                line.appendChild(right);
+                return line;
+              })()
+            ])
+          ]);
+          return eliteWrap;
+        }),
+
+        el("div",{class:"hr"}),
+
+        el("div",{class:"row"},[
+          el("div",{class:"col"},[
+            el("label",{html:"Teacher’s Desk Note (locks until elite complete)"}),
+            (()=>{
+              const t = el("textarea",{});
+              t.value = pack.teacherDeskNote;
+              t.disabled = !pack.unlocked;
+              t.style.opacity = pack.unlocked ? "1" : ".6";
+              t.addEventListener("input", ()=>{ pack.teacherDeskNote = t.value; save(false); });
+              return t;
+            })(),
+            el("div",{class:"small", style:"margin-top:8px"},[
+              document.createTextNode(
+                pack.unlocked
+                  ? "Unlocked: learner completed elite questions + step retention sentences."
+                  : "Locked: requires all 5 elite questions solved AND all step blanks correct."
+              )
+            ])
+          ])
+        ])
+      ])
+    ]);
+
+    host.appendChild(box);
+  });
+
+  $("#tagUnlocks").textContent = `${unlockedCount} unlocked`;
+  $("#tagUnlocks").className = unlockedCount>0 ? "tag good" : "tag bad";
+}
+
+/**
+ * =========================
+ * META BINDINGS
+ * =========================
+ */
+function bindMeta(){
+  $("#studentName").value = state.meta.studentName || "";
+  $("#teacherName").value = state.meta.teacherName || "";
+  $("#className").value = state.meta.className || "";
+  $("#generalNote").value = state.meta.generalNote || "";
+
+  $("#studentName").addEventListener("input", ()=>{ state.meta.studentName = $("#studentName").value; refresh(false); });
+  $("#teacherName").addEventListener("input", ()=>{ state.meta.teacherName = $("#teacherName").value; refresh(false); });
+  $("#className").addEventListener("input", ()=>{ state.meta.className = $("#className").value; refresh(false); });
+  $("#generalNote").addEventListener("input", ()=>{ state.meta.generalNote = $("#generalNote").value; refresh(false); });
+}
+
+/**
+ * =========================
+ * SAVE/LOAD
+ * =========================
+ */
+function save(showToast=true){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if(showToast){
+    flashTag("tagStatus","Saved ✅","good");
+  }
+}
+function load(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return false;
+  try{
+    const obj = JSON.parse(raw);
+    if(!obj || !obj.questions) return false;
+
+    state.meta = obj.meta || state.meta;
+    state.questions = obj.questions || state.questions;
+    state.packs = obj.packs || state.packs;
+
+    // ensure leaks keys exist
+    state.questions.forEach(q=>{
+      if(!q.leaks) q.leaks = {};
+      if(!q.qType) q.qType = "qt_none";
+      ALGEBRA_METHODS.forEach(m=>{
+        if(typeof q.leaks[m.id] !== "boolean") q.leaks[m.id] = false;
+      });
+    });
+
+    // ensure packs match skipped
+    syncSkippedPacks();
+    return true;
+  }catch(e){
+    console.warn(e);
+    return false;
+  }
+}
+
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(state,null,2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const safeName = (state.meta.studentName || "student").replace(/\s+/g,"_");
+  a.download = `algebra_disguise_${safeName}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(){
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = "application/json";
+  inp.onchange = ()=>{
+    const f = inp.files?.[0];
+    if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const obj = JSON.parse(String(reader.result||""));
+        if(!obj.questions) throw new Error("Invalid file");
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        location.reload();
+      }catch(e){
+        alert("Import failed. File not valid.");
+      }
+    };
+    reader.readAsText(f);
+  };
+  inp.click();
+}
+
+function resetAll(){
+  if(!confirm("Reset everything for this browser?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+/**
+ * =========================
+ * UI: TAG FLASH
+ * =========================
+ */
+function flashTag(id, text, mode){
+  const t = $("#"+id);
+  const old = t.textContent;
+  const oldClass = t.className;
+  t.textContent = text;
+  t.className = `tag ${mode==="good"?"good":mode==="warn"?"warn":mode==="bad"?"bad":""}`;
+  setTimeout(()=>{
+    t.textContent = old;
+    t.className = oldClass;
+  }, 1000);
+}
+
+/**
+ * =========================
+ * REFRESH UI
+ * =========================
+ */
+function refresh(reRenderPacks=true){
+  const s = computeScores();
+
+  $("#fullScore").textContent = `${Math.round(s.fullEarned)} / ${s.totalMax}`;
+  $("#algScore").textContent = `${Math.round(s.algebraEarned)} / ${s.algebraDenom}`;
+  $("#skippedCount").textContent = String(s.skippedCount);
+  $("#directiveLeaks").textContent = String(s.directiveLeakCount);
+
+  const marked = state.questions.filter(q=> q.status !== "Not Started").length;
+  const pct = Math.round((marked / state.questions.length) * 100);
+  $("#tagProgress").textContent = `${pct}% marked`;
+
+  const algPct = s.algebraDenom>0 ? (s.algebraEarned/s.algebraDenom) : 0;
+  const fullPct = s.totalMax>0 ? (s.fullEarned/s.totalMax) : 0;
+
+  const tag = $("#tagStatus");
+  const label = `${state.meta.studentName || "Student"} • Full ${(fullPct*100).toFixed(0)}% • Algebra ${(algPct*100).toFixed(0)}%`;
+  tag.textContent = label;
+
+  if(algPct >= .75) tag.className = "tag good";
+  else if(algPct >= .50) tag.className = "tag warn";
+  else tag.className = "tag bad";
+
+  renderMethodGrid();
+  if(reRenderPacks) renderPacks();
+
+  save(false);
+}
+
+/**
+ * =========================
+ * INIT
+ * =========================
+ */
+function init(){
+  load();
+  bindMeta();
+  renderReadingSection();
+  renderTable();
+  syncSkippedPacks();
+  renderMethodGrid();
+  renderPacks();
+  refresh(false);
+
+  $("#btnSave").addEventListener("click", ()=>save(true));
+  $("#btnExport").addEventListener("click", exportJSON);
+  $("#btnImport").addEventListener("click", importJSON);
+  $("#btnReset").addEventListener("click", resetAll);
+}
+init();
+</script>
+</body>
+</html>
