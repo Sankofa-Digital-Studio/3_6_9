@@ -1,6 +1,6 @@
-# NSC Wizard Local (v0.7.3)
+# NSC Wizard (v0.7.3)
 
-Local-first HTML/CSS/JS app for NSC Algebra practice with lecturer workflows, data import, and optional serverless endpoints.
+Production HTML/CSS/JS app for NSC Algebra practice with lecturer workflows, data import, and serverless endpoints.
 
 ## Do design tokens help here?
 Yes. This app has many repeated surfaces (`panel`, `chip`, `status`, `pill`, modal/menu layers). Design tokens reduce drift, make accessibility updates safer, and allow theme updates without touching each component rule.
@@ -17,8 +17,31 @@ Mapped components:
 - `.panel`, `.chip`, `.cardStep`, `.reBtn`, `.status`, `.pill`, `.zone`, `.problem`
 
 ## Run locally
-- `python -m http.server 8080`
-- Open `http://localhost:8080`
+- Run with serverless routes enabled: `vercel dev`
+- Open the URL printed by Vercel (typically `http://localhost:3000`)
+
+Static hosting (for example `python -m http.server`) is not sufficient for production flows because `/api/*` routes are required (student/lecturer auth, student roster, cloud feedback, analysis ingest).
+
+## Required environment variables (production)
+- `LECTURER_PASSWORD`
+- `LECTURER_JWT_SECRET`
+- `STUDENT_PASSWORDS_JSON` (map of `student_code -> password`)
+- `STUDENT_JWT_SECRET`
+- `STUDENT_PROFILES_JSON` (map of `student_code -> {display_name}` or string display name)
+
+Example:
+```json
+// STUDENT_PASSWORDS_JSON
+{"rorisang_chaka":"change-me","neo_modise":"change-me"}
+```
+```json
+// STUDENT_PROFILES_JSON
+{"rorisang_chaka":{"display_name":"Rorisang"},"neo_modise":"Neo"}
+```
+
+## Optional (cloud persistence via Supabase)
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
 
 ## Build styles
 - `npm install`

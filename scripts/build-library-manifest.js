@@ -79,25 +79,6 @@ function inferTags(haystack) {
   if (tags.has("kmethod")) tags.add("kmethod_middle_term");
   if (tags.has("fractions")) tags.add("fraction_lcm");
 
-  // Known student names (from your current demo roster).
-  const studentHints = [
-    "siya",
-    "neo",
-    "mamello",
-    "rea",
-    "busisiwe",
-    "katleho",
-    "karabo",
-    "olona",
-    "rorisang",
-    "boitumelo",
-    "nomsa",
-    "nompumelo",
-  ];
-  for (const h of studentHints) {
-    if (s.includes(h)) tags.add(`student:${h}`);
-  }
-
   return Array.from(tags);
 }
 

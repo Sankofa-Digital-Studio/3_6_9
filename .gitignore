@@ -64,5 +64,5 @@ cypress/videos/
 supabase/.env
 supabase/.env.*
 
-# Student PII (enable if these are real student records)
-# data/students/*.json
+# Student PII (do not commit real student records)
+data/students/*.json

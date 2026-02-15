@@ -44,6 +44,47 @@ function readBody(req) {
   });
 }
 
+function base64UrlToBase64(s) {
+  // Convert base64url -> base64 for older Buffer decoders.
+  const str = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+  const pad = str.length % 4;
+  if (pad === 2) return str + "==";
+  if (pad === 3) return str + "=";
+  if (pad === 0) return str;
+  // Invalid base64 length.
+  return str;
+}
+
+// Best-effort, per-instance rate limiting (Vercel serverless can cold start / scale out).
+// Still useful to slow brute force and accidental loops.
+const _RATE = new Map(); // key -> { count, resetAt }
+
+function getClientIp(req) {
+  const h = (req && req.headers) || {};
+  const xf = (h["x-forwarded-for"] || "").toString();
+  if (xf) return xf.split(",")[0].trim();
+  return (h["x-real-ip"] || "").toString().trim() || "unknown";
+}
+
+function rateLimit(req, res, { keyPrefix, limit, windowMs }) {
+  const ip = getClientIp(req);
+  const key = `${keyPrefix}:${ip}`;
+  const now = Date.now();
+  const cur = _RATE.get(key);
+  if (!cur || now >= cur.resetAt) {
+    _RATE.set(key, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  cur.count += 1;
+  if (cur.count > limit) {
+    // Inform client when they can retry.
+    const retryAfter = Math.max(1, Math.ceil((cur.resetAt - now) / 1000));
+    try { res.setHeader("Retry-After", String(retryAfter)); } catch { /* ignore */ }
+    return false;
+  }
+  return true;
+}
+
 // Minimal HS256 JWT for lecturer token
 function signJwt(payload, secret, ttlSeconds = 3600) {
   const header = { alg: "HS256", typ: "JWT" };
@@ -81,7 +122,8 @@ function verifyJwt(token, secret) {
       .replace(/\+/g, "-")
       .replace(/\//g, "_");
     if (expected !== sig) return null;
-    const payload = JSON.parse(Buffer.from(p, "base64").toString("utf-8"));
+    // p is base64url. Decode robustly across Node versions.
+    const payload = JSON.parse(Buffer.from(base64UrlToBase64(p), "base64").toString("utf-8"));
     if (payload.exp && Date.now() / 1000 > payload.exp) return null;
     return payload;
   } catch {
@@ -89,9 +131,23 @@ function verifyJwt(token, secret) {
   }
 }
 
+function safeEqual(a, b) {
+  // Constant-time compare to reduce timing attacks on credential checks.
+  const aa = Buffer.from(String(a || ""), "utf8");
+  const bb = Buffer.from(String(b || ""), "utf8");
+  const len = Math.max(aa.length, bb.length);
+  const ap = Buffer.concat([aa, Buffer.alloc(len - aa.length, 0)]);
+  const bp = Buffer.concat([bb, Buffer.alloc(len - bb.length, 0)]);
+  const same = crypto.timingSafeEqual(ap, bp);
+  return same && aa.length === bb.length;
+}
+
 async function supabaseFetch(path, options = {}) {
   const url = `${getSupabaseUrl()}${path}`;
   const key = getSupabaseServiceKey();
+  if (!url || !key) {
+    throw new Error("Supabase not configured (missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY)");
+  }
   const headers = {
     apikey: key,
     Authorization: `Bearer ${key}`,
@@ -107,7 +163,9 @@ module.exports = {
   getSupabaseServiceKey,
   json,
   readBody,
+  rateLimit,
   signJwt,
   verifyJwt,
+  safeEqual,
   supabaseFetch
 };

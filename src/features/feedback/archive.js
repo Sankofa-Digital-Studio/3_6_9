@@ -26,8 +26,9 @@ export async function saveFeedbackArchiveRemote(item, token){
 
 export async function loadFeedbackArchiveRemote(studentCode, token){
   const qs = new URLSearchParams({ student_code: studentCode });
-  const headers = { "x-student-code": studentCode };
-  if(token) headers["x-lecturer-token"] = token;
+  const headers = {};
+  if (token?.lecturerToken) headers["x-lecturer-token"] = token.lecturerToken;
+  else if (token?.studentToken) headers["x-student-token"] = token.studentToken;
   const resp = await fetch(`/api/feedback-archive-list?${qs.toString()}`, {
     headers
   });
@@ -37,7 +38,7 @@ export async function loadFeedbackArchiveRemote(studentCode, token){
 }
 
 export function bindArchiveHandlers(ctx){
-  const { archiveFeedbackBtn, viewArchiveBtn, getStudentById, getStudentId, getToken, modalDom, openModal } = ctx;
+  const { archiveFeedbackBtn, viewArchiveBtn, getStudentById, getStudentId, getLecturerToken, getStudentToken, modalDom, openModal } = ctx;
 
   if(archiveFeedbackBtn){
     archiveFeedbackBtn.addEventListener("click", async ()=>{
@@ -55,7 +56,7 @@ export function bindArchiveHandlers(ctx){
           whyHtml: F.whyHtml || "",
           sourceLabel: F.sourceLabel || "",
           sourceFile: F.sourceFile || ""
-        }, getToken());
+        }, getLecturerToken());
         alert("Feedback archived.");
       } catch {
         alert("Archive failed. Check server connection.");
@@ -66,7 +67,9 @@ export function bindArchiveHandlers(ctx){
   if(viewArchiveBtn){
     viewArchiveBtn.addEventListener("click", async ()=>{
       try{
-        const list = await loadFeedbackArchiveRemote(getStudentId(), getToken());
+        const lecturerToken = getLecturerToken();
+        const studentToken = getStudentToken();
+        const list = await loadFeedbackArchiveRemote(getStudentId(), { lecturerToken, studentToken });
         if(!list.length){
           openModal(modalDom, "Feedback archive", "No archived feedback yet.");
           return;

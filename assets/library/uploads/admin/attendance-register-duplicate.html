@@ -120,6 +120,12 @@
                     <button onclick="exportCSV()" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-blue-700 transition shadow-sm" title="Export all attendance data to Excel/CSV">
                         Export Data
                     </button>
+                    <button onclick="importStudents()" class="bg-slate-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-slate-800 transition shadow-sm" title="Paste/import the student list (stored in this browser only)">
+                        Set Students
+                    </button>
+                    <button onclick="clearStudents()" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-semibold hover:bg-black transition shadow-sm" title="Clear the student list (stored in this browser only)">
+                        Clear Students
+                    </button>
                 </div>
             </div>
 
@@ -161,7 +167,7 @@
         <!-- Footer / Branding -->
         <footer class="p-6 bg-slate-50 border-t flex flex-col md:flex-row justify-between items-center gap-4 no-print">
             <div class="text-sm text-slate-500">
-               Designed for Multi-Tech Business Scool <br>&copy; 2026 Sanfoka Digital | Edu_Lab  - Responsive Student Attendance Tracking System.
+               Designed for Multi-Tech Business Scool <br>&copy; 2026 Sanfoka Digital | Edu_Lab  - Responsive Student System.
             </div>
             <div class="text-xs text-slate-400">
                 Days: Monday - Thursday | Range: Jan 27 - Nov 30
@@ -188,13 +194,66 @@
     </div>
 
     <script>
-        const students = [
-            "Busisiwe Togo", "Zwelibanzi Dandiso", "Nokukhanya Mtinkwevu", "Katlego Dlamini",
-            "Nomsa Dini", "Neo Magadlela", "Keletso Thulo", "Olona Mplaatyi", "Rorisang Chaka",
-            "Boitumelo Vinolia Phatlanyane", "Sibusiso Thame", "Katleho Lebeko", "Reaoboka Hlohlolo",
-            "Neo Modise", "Siya Ndikandika", "Mamello Mokhele", "Jabulile Mdhluli",
-            "Mokgadi Letjoba Monnye", "Poloko Malakoane", "Rethabile Pitso","Zanele Malhobohzla*", "Nompumelelo Masilela", "Karabo Ledimo"
-        ];
+        const STUDENTS_KEY = 'math_attendance_students_2026';
+
+        function loadStudents() {
+            try {
+                const raw = localStorage.getItem(STUDENTS_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveStudents(list) {
+            localStorage.setItem(STUDENTS_KEY, JSON.stringify(list));
+        }
+
+        function importStudents() {
+            const help = [
+                "Paste student names (one per line).",
+                "Example:",
+                "Student",
+                "Student",
+                "",
+                "This is stored only in this browser (localStorage).",
+            ].join("\\n");
+
+            const input = window.prompt(help, "");
+            if (input === null) return;
+
+            const list = String(input)
+                .split(/\\r?\\n/)
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            if (!list.length) return;
+
+            // De-dupe, keep order.
+            const seen = new Set();
+            const uniq = [];
+            for (const n of list) {
+                const key = n.toLowerCase();
+                if (seen.has(key)) continue;
+                seen.add(key);
+                uniq.push(n);
+            }
+
+            students = uniq;
+            saveStudents(students);
+            renderRegister();
+        }
+
+        function clearStudents() {
+            if (!window.confirm("Clear the student list for this browser?")) return;
+            students = [];
+            saveStudents(students);
+            renderRegister();
+        }
+
+        let students = loadStudents();
 
         const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November"];
         let currentMonthIdx = 0;
@@ -334,7 +393,7 @@
         }
 
         function exportCSV() {
-            let csv = "Student Name,Date,Status\n";
+            let csv = "Student,Date,Status\n";
             Object.keys(attendanceData).forEach(key => {
                 const [name, date] = key.split(/-(?=\d)/);
                 csv += `"${name}",${date},${attendanceData[key]}\n`;
