@@ -6,14 +6,13 @@ module.exports = async function handler(req, res) {
   }
 
   const token = (req.headers["x-lecturer-token"] || "").toString();
-  const lecturerSecret = getEnv("LECTURER_JWT_SECRET", getEnv("LECTURER_PASSWORD"));
+  const lecturerSecret = getEnv("LECTURER_JWT_SECRET");
+  if (!lecturerSecret) return json(res, 500, { error: "Server not configured" });
   const lecturer = verifyJwt(token, lecturerSecret);
 
   const studentToken = (req.headers["x-student-token"] || "").toString();
-  const studentSecret =
-    getEnv("STUDENT_JWT_SECRET") ||
-    getEnv("LECTURER_JWT_SECRET") ||
-    getEnv("LECTURER_PASSWORD");
+  const studentSecret = getEnv("STUDENT_JWT_SECRET");
+  if (!studentSecret) return json(res, 500, { error: "Server not configured" });
   const student = verifyJwt(studentToken, studentSecret);
   const claimedStudent = student?.student_code || "";
 
@@ -34,7 +33,12 @@ module.exports = async function handler(req, res) {
       query += `&student_code=eq.${encodeURIComponent(studentCode)}`;
     }
 
-    const resp = await supabaseFetch(query, { method: "GET" });
+    let resp;
+    try {
+      resp = await supabaseFetch(query, { method: "GET" });
+    } catch {
+      return json(res, 500, { error: "Server not configured" });
+    }
     if (!resp.ok) {
       const t = await resp.text();
       return json(res, 500, { error: "Supabase error", detail: t });

@@ -6,7 +6,8 @@ module.exports = async function handler(req, res) {
   }
 
   const token = (req.headers["x-lecturer-token"] || "").toString();
-  const secret = getEnv("LECTURER_JWT_SECRET", getEnv("LECTURER_PASSWORD"));
+  const secret = getEnv("LECTURER_JWT_SECRET");
+  if (!secret) return json(res, 500, { error: "Server not configured" });
   const ok = verifyJwt(token, secret);
   if (!ok) return json(res, 401, { error: "Unauthorized" });
 
@@ -27,11 +28,16 @@ module.exports = async function handler(req, res) {
       source_file: body.source_file || null
     };
 
-    const resp = await supabaseFetch("/rest/v1/feedback_archive", {
-      method: "POST",
-      headers: { Prefer: "return=representation" },
-      body: JSON.stringify(payload)
-    });
+    let resp;
+    try {
+      resp = await supabaseFetch("/rest/v1/feedback_archive", {
+        method: "POST",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify(payload)
+      });
+    } catch {
+      return json(res, 500, { error: "Server not configured" });
+    }
 
     if (!resp.ok) {
       const t = await resp.text();

@@ -1,8 +1,12 @@
-const { getEnv, json, readBody, signJwt } = require("./_utils");
+const { getEnv, json, readBody, signJwt, rateLimit, safeEqual } = require("./_utils");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return json(res, 405, { error: "Method not allowed" });
+  }
+
+  if (!rateLimit(req, res, { keyPrefix: "lecturer-auth", limit: 20, windowMs: 10 * 60 * 1000 })) {
+    return json(res, 429, { error: "Too many attempts. Try again later." });
   }
 
   try {
@@ -12,11 +16,15 @@ module.exports = async function handler(req, res) {
       return json(res, 500, { error: "LECTURER_PASSWORD not set" });
     }
 
-    if (password !== expected) {
+    if (!safeEqual(password, expected)) {
       return json(res, 401, { error: "Invalid password" });
     }
 
-    const secret = getEnv("LECTURER_JWT_SECRET", expected);
+    // Production: require an explicit JWT signing secret (do not derive from password).
+    const secret = getEnv("LECTURER_JWT_SECRET");
+    if (!secret) {
+      return json(res, 500, { error: "LECTURER_JWT_SECRET not set" });
+    }
     const token = signJwt({ role: "lecturer" }, secret, 6 * 60 * 60);
     return json(res, 200, { token });
   } catch (err) {

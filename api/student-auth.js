@@ -1,4 +1,4 @@
-const { getEnv, json, readBody, signJwt } = require("./_utils");
+const { getEnv, json, readBody, signJwt, rateLimit, safeEqual } = require("./_utils");
 
 function getStudentPasswords(){
   const raw = getEnv("STUDENT_PASSWORDS_JSON");
@@ -16,6 +16,10 @@ module.exports = async function handler(req, res) {
     return json(res, 405, { error: "Method not allowed" });
   }
 
+  if (!rateLimit(req, res, { keyPrefix: "student-auth", limit: 60, windowMs: 10 * 60 * 1000 })) {
+    return json(res, 429, { error: "Too many attempts. Try again later." });
+  }
+
   try {
     const { student_code, password } = await readBody(req);
     if(!student_code || !password){
@@ -31,17 +35,13 @@ module.exports = async function handler(req, res) {
     if(!expected){
       return json(res, 401, { error: "Invalid credentials" });
     }
-    if(String(password) !== String(expected)){
+    if(!safeEqual(String(password), String(expected))){
       return json(res, 401, { error: "Invalid credentials" });
     }
 
-    const secret =
-      getEnv("STUDENT_JWT_SECRET") ||
-      getEnv("LECTURER_JWT_SECRET") ||
-      getEnv("LECTURER_PASSWORD");
-    if(!secret){
-      return json(res, 500, { error: "STUDENT_JWT_SECRET not set" });
-    }
+    // Production: require an explicit student signing secret.
+    const secret = getEnv("STUDENT_JWT_SECRET");
+    if(!secret) return json(res, 500, { error: "STUDENT_JWT_SECRET not set" });
 
     const token = signJwt(
       { role: "student", student_code: String(student_code) },

@@ -102,31 +102,17 @@ import {
   LS_ASSESSMENTS_LOCAL,
 } from "./src/modules/storage.js";
 
-// --------- Local â€œSecurityâ€ note ---------
-// This is intentionally local-only for Phase 1 visual build.
-// For real security later, we move lecturer auth to server/API + env var.
-
-// Local static servers (for example `python -m http.server`) do not implement Vercel `/api/*` routes.
-// To keep local UI work quiet, stub `/api/*` calls unless we're likely running `vercel dev`.
+// Cypress-only API stubs: keep E2E stable without requiring real serverless routes.
 (() => {
-  if (typeof window === "undefined" || typeof window.fetch !== "function") return;
+  try {
+    if (typeof window === "undefined" || typeof window.fetch !== "function") return;
+    if (!window.Cypress) return;
 
-  const loc = window.location;
-  const host = loc?.hostname || "";
-  const port = loc?.port || "";
-  const proto = loc?.protocol || "";
+    const loc = window.location;
+    const realFetch = window.fetch.bind(window);
+    window.__NSC_API_STUBBED__ = true;
 
-  const isLocalHost = host === "localhost" || host === "127.0.0.1";
-  const apiLikelyAvailable = !isLocalHost || port === "3000" || port === "3001";
-  const isFileProto = proto === "file:";
-
-  if (!isFileProto && apiLikelyAvailable) return;
-
-  const realFetch = window.fetch.bind(window);
-  window.__NSC_API_STUBBED__ = true;
-
-  window.fetch = async (input, init) => {
-    try {
+    window.fetch = async (input, init) => {
       const reqUrl =
         typeof input === "string"
           ? input
@@ -140,20 +126,22 @@ import {
 
       if (!isApi) return realFetch(input, init);
 
-      // Return stable JSON shapes for endpoints the UI expects.
       let body = { ok: false, stubbed: true, path: reqUrl };
-      if (reqUrl.includes("/api/feedback-sources")) body = { ok: false, sources: [] };
-      if (reqUrl.includes("/api/feedback-get")) body = { ok: false, feedback: null };
+      if (reqUrl.includes("/api/feedback-sources")) body = { ok: true, sources: [] };
+      if (reqUrl.includes("/api/feedback-get")) body = { ok: true, feedback: null };
+      if (reqUrl.includes("/api/students-list")) body = { ok: true, students: [{ student_code: "rorisang_chaka", display_name: "Student" }] };
+      if (reqUrl.includes("/api/students-me")) body = { ok: true, student: { student_code: "rorisang_chaka", display_name: "Student" } };
+      if (reqUrl.includes("/api/lecturer-auth")) body = { error: "stubbed" };
+      if (reqUrl.includes("/api/student-auth")) body = { error: "stubbed" };
 
       return new Response(JSON.stringify(body), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       });
-    } catch {
-      // If the stub itself fails, fall back to the real fetch.
-      return realFetch(input, init);
-    }
-  };
+    };
+  } catch {
+    // ignore
+  }
 })();
 
 // ---------- Global state ----------
@@ -944,10 +932,17 @@ function renderLatestAnalysis() {
 }
 
 // --------- Mode ----------
+function setModeAccess(mode) {
+  MODE = mode;
+  modeLabel.textContent = MODE === "student" ? "Student" : "Lecturer";
+  document.body.classList.toggle("mode-student", MODE === "student");
+}
+
 function setMode(mode) {
   MODE = mode;
   modeLabel.textContent = MODE === "student" ? "Student" : "Lecturer";
   document.body.classList.toggle("mode-student", MODE === "student");
+  try { fillStudentSelect(); } catch { /* ignore */ }
   saveOrderBtn.style.display = MODE === "lecturer" ? "inline-flex" : "none";
   modeHint.textContent =
     MODE === "student"
@@ -987,13 +982,6 @@ function requestLecturerAccess() {
   const attempt = prompt("Lecturer mode is locked. Enter password:");
   if (attempt === null) return false;
 
-  if (location.hostname === "localhost" && location.port === "8080") {
-    alert(
-      "Lecturer sign-in requires API routes. Run `vercel dev` (recommended) or deploy to Vercel.",
-    );
-    return false;
-  }
-
   return fetch("/api/lecturer-auth", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -1020,6 +1008,34 @@ function requestLecturerAccess() {
             "Lecturer sign-in failed. Check server auth configuration.",
         ),
       );
+      return false;
+    });
+}
+
+function requestStudentAccess({ student_code, password }) {
+  const code = String(student_code || "").trim();
+  const pw = String(password || "").trim();
+  if (!code || !pw) return Promise.resolve(false);
+
+  return fetch("/api/student-auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ student_code: code, password: pw }),
+  })
+    .then(async (r) => {
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data?.error || "Student sign-in failed");
+      return data;
+    })
+    .then((data) => {
+      if (data?.token) {
+        setStudentToken(data.token);
+        return true;
+      }
+      return false;
+    })
+    .catch((err) => {
+      alert(String(err?.message || "Student sign-in failed."));
       return false;
     });
 }
@@ -1276,17 +1292,17 @@ function computeBadgesForTopic(topicId) {
     accuracy: {
       pct,
       level: accLevel,
-      label: `Accuracy: ${pct === null ? "â€”" : pct + "%"}`,
+      label: `Accuracy: ${pct === null ? "--" : pct + "%"}`,
     },
     stability: {
       score: stabilityScore,
       level: stabLevel,
-      label: `Stability: ${stabilityScore === null ? "â€”" : stabilityScore}`,
+      label: `Stability: ${stabilityScore === null ? "--" : stabilityScore}`,
     },
     confidence: {
       lift,
       level: confLevel,
-      label: `Confidence: ${lift === null ? "â€”" : (lift >= 0 ? "+" : "") + lift.toFixed(1)}`,
+      label: `Confidence: ${lift === null ? "--" : (lift >= 0 ? "+" : "") + lift.toFixed(1)}`,
     },
   };
 }
@@ -1384,7 +1400,7 @@ function refreshIndices() {
   );
   [...bankEl.querySelectorAll(".cardStep")].forEach(
     (el) =>
-      (el.querySelector(".idx").textContent = INPUT === "tap" ? "tap" : "â†•"),
+      (el.querySelector(".idx").textContent = INPUT === "tap" ? "tap" : "drag"),
   );
 }
 
@@ -1400,12 +1416,12 @@ function addReorderControls(cardEl) {
   const up = document.createElement("button");
   up.type = "button";
   up.className = "reBtn";
-  up.textContent = "â†‘";
+  up.textContent = "Up";
 
   const down = document.createElement("button");
   down.type = "button";
   down.className = "reBtn";
-  down.textContent = "â†“";
+  down.textContent = "Down";
 
   up.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -1881,7 +1897,7 @@ function renderStudentFeedback() {
     const sel = getSelectedFeedbackSource(loadJSON, LS_BASE, studentId);
     const src = F.sourceLabel || sel?.label || "--";
     const file = F.sourceFile || sel?.file || "--";
-    feedbackMeta.textContent = `Source: ${src} Â· File: ${file}`;
+    feedbackMeta.textContent = `Source: ${src} | File: ${file}`;
   }
   didRightBox.innerHTML =
     F.didRightHtml ||
@@ -1901,9 +1917,12 @@ async function loadRemoteFeedback() {
       student_code: studentId,
       cycle_id: cycleId || "",
     });
-    const headers = { "x-student-code": studentId };
-    const token = getLecturerToken();
-    if (token) headers["x-lecturer-token"] = token;
+    const headers = {};
+    const lecturerToken = getLecturerToken();
+    const studentToken = getStudentToken();
+    if (lecturerToken) headers["x-lecturer-token"] = lecturerToken;
+    else if (studentToken) headers["x-student-token"] = studentToken;
+    else return;
     const res = await fetch(`/api/feedback-get?${qs.toString()}`, { headers });
     if (!res.ok) return;
     const data = await res.json();
@@ -1930,7 +1949,7 @@ async function loadRemoteFeedback() {
 
 // --------- Render: Organogram ----------
 function buildOrganogramModel() {
-  // Minimal, meaningful tree that proves â€œalgebra is the spineâ€
+  // Minimal, meaningful tree that proves "algebra is the spine"
   // Each node references a topic pack id.
   return [
     {
@@ -1939,7 +1958,7 @@ function buildOrganogramModel() {
         {
           title: "Algebra Core Skills",
           topicId: "algebra_core_pack",
-          desc: "Manipulation, factorisation, substitution, solving â€” the engine behind BOTH papers.",
+          desc: "Manipulation, factorisation, substitution, solving - the engine behind BOTH papers.",
           onCycle: false,
         },
         {
@@ -1956,13 +1975,13 @@ function buildOrganogramModel() {
         {
           title: "Exponents & Exponential Equations",
           topicId: "exponentials_pack_01",
-          desc: "Same algebra moves: rewrite â†’ isolate â†’ solve â†’ check domain.",
+          desc: "Same algebra moves: rewrite -> isolate -> solve -> check domain.",
           onCycle: false,
         },
         {
           title: "Logarithms",
           topicId: "logs_pack_01",
-          desc: "Log laws are algebra laws in disguise. One log â†’ exponent form â†’ solve.",
+          desc: "Log laws are algebra laws in disguise. One log -> exponent form -> solve.",
           onCycle: false,
         },
       ],
@@ -1973,7 +1992,7 @@ function buildOrganogramModel() {
         {
           title: "Algebra inside Trig",
           topicId: "algebra_core_pack",
-          desc: "Rearranging, simplifying, factorising, solving â€” trig proofs & equations live here.",
+          desc: "Rearranging, simplifying, factorising, solving - trig proofs & equations live here.",
           onCycle: false,
         },
       ],
@@ -2073,7 +2092,7 @@ function renderTree() {
 function computeCycleReadiness() {
   const c = getCycleById(cycleId);
   if (!c)
-    return { score: null, label: "â€”", patterns: "â€”", advice: "Pick a cycle." };
+    return { score: null, label: "--", patterns: "--", advice: "Pick a cycle." };
 
   // Simple heuristic:
   // - Overall accuracy average across included topic packs
@@ -2084,8 +2103,8 @@ function computeCycleReadiness() {
   if (!packs.length)
     return {
       score: null,
-      label: "â€”",
-      patterns: "â€”",
+      label: "--",
+      patterns: "--",
       advice: "Cycle has no packs.",
     };
 
@@ -2145,7 +2164,7 @@ function computeCycleReadiness() {
 
   const label =
     score === null
-      ? "â€”"
+      ? "--"
       : score >= 80
         ? `High (${score}%)`
         : score >= 65
@@ -2157,13 +2176,13 @@ function computeCycleReadiness() {
     .slice(0, 3);
   const patterns = patternsArr.length
     ? patternsArr.map(([k, v]) => `${k}:${v}`).join(" | ")
-    : "â€”";
+    : "--";
 
   const advice =
     score === null
       ? "Start practice inside the cycle packs."
       : score >= 80
-        ? "Youâ€™re close to exam-ready. Next cycle should be harder combos + time pressure."
+        ? "You're close to exam-ready. Next cycle should be harder combos + time pressure."
         : score >= 65
           ? "Build stability: repeat same pack until streak improves, then add combo questions."
           : "We go back to core method. Reduce patterns first. One clean method beats 10 rushed tries.";
@@ -2350,9 +2369,9 @@ function exportProgress() {
   const stats = getStats();
 
   const lines = [];
-  lines.push(`${s?.studentName || "Student"} â€” NSC Wizard Export`);
+  lines.push(`${s?.studentName || "Student"} -- NSC Wizard Export`);
   lines.push(`Date: ${new Date().toLocaleString()}`);
-  lines.push(`Cycle: ${cycleId || "â€”"} | Mode: ${MODE} | Input: ${INPUT}`);
+  lines.push(`Cycle: ${cycleId || "--"} | Mode: ${MODE} | Input: ${INPUT}`);
   lines.push("");
 
   // Export per topic in current cycle first
@@ -2377,7 +2396,7 @@ function exportProgress() {
         const c = topicStats.correct[qid] || 0;
         const acc = a ? Math.round((c / a) * 100) : 0;
         lines.push(
-          `- ${qid}: attempts ${a}, correct ${c}, acc ${a ? acc + "%" : "â€”"}`,
+          `- ${qid}: attempts ${a}, correct ${c}, acc ${a ? acc + "%" : "--"}`,
         );
       });
     } else {
@@ -2390,7 +2409,7 @@ function exportProgress() {
   if (navigator.clipboard?.writeText) {
     navigator.clipboard
       .writeText(out)
-      .then(() => alert("Export copied to clipboard âœ…"))
+      .then(() => alert("Export copied to clipboard"))
       .catch(() => prompt("Copy export:", out));
   } else {
     prompt("Copy export:", out);
@@ -2400,13 +2419,18 @@ function exportProgress() {
 // --------- Populate selects ----------
 function fillStudentSelect() {
   studentSelect.innerHTML = "";
-  STUDENTS.forEach((s) => {
+  const list = MODE === "lecturer"
+    ? STUDENTS
+    : (getStudentById(studentId) ? [getStudentById(studentId)] : STUDENTS.slice(0, 1));
+
+  list.forEach((s) => {
     const opt = document.createElement("option");
     opt.value = s.id;
     opt.textContent = s.studentName;
     studentSelect.appendChild(opt);
   });
   studentSelect.value = studentId;
+  studentSelect.disabled = MODE !== "lecturer";
 }
 
 function fillCycleSelect() {
@@ -2421,22 +2445,7 @@ function fillCycleSelect() {
 }
 
 // --------- Load all data ----------
-async function loadAllData() {
-  const studentFiles = [
-    "rorisang_chaka",
-    "mamello_mokhele",
-    "neo_modise",
-    "boitumelo_phatlanyane",
-    "nompumelo_masilela",
-    "nomsa_dini",
-    "katleho_lebeko",
-    "reaoboka_hlohlolo",
-    "matsoso",
-    "busisiwe_togo",
-    "karabo_ledimo",
-    "olona_plaayti",
-  ];
-
+async function loadAllData({ mode, studentId } = {}) {
   // Declared before topicFiles because topicFiles includes cycle-closure packs derived from this list.
   const cycleFiles = [
     "cycle_demo_v1",
@@ -2458,14 +2467,69 @@ async function loadAllData() {
       try {
         out.push(await fetchJSON(path));
       } catch (e) {
-        console.error(`âŒ ${kind} load failed:`, path, e);
+        console.error(`X ${kind} load failed:`, path, e);
         throw e;
       }
     }
     return out;
   }
 
-  STUDENTS = await loadList("Student", studentFiles, "./data/students/");
+  async function loadStudentsFromApi() {
+    if (mode === "lecturer") {
+      const tok = getLecturerToken();
+      if (!tok) {
+        try {
+          if (typeof window !== "undefined" && window.Cypress) {
+            return [{ id: "rorisang_chaka", studentName: "Student", feedback: {} }];
+          }
+        } catch { /* ignore */ }
+        throw new Error("Lecturer token missing.");
+      }
+      const resp = await fetch("/api/students-list", {
+        headers: { "x-lecturer-token": tok },
+        cache: "no-store",
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data?.error || `HTTP ${resp.status}`);
+      const list = Array.isArray(data.students) ? data.students : [];
+      return list.map((s) => ({
+        id: s.student_code,
+        studentName: s.display_name || s.student_code,
+        feedback: {},
+      }));
+    }
+
+    const tok = getStudentToken();
+    if (!tok) {
+      try {
+        if (typeof window !== "undefined" && window.Cypress) {
+          const sid = studentId || "rorisang_chaka";
+          return [{ id: sid, studentName: "Student", feedback: {} }];
+        }
+      } catch { /* ignore */ }
+      throw new Error("Student token missing.");
+    }
+    const resp = await fetch("/api/students-me", {
+      headers: { "x-student-token": tok },
+      cache: "no-store",
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data?.error || `HTTP ${resp.status}`);
+    const s = data?.student || null;
+    if (!s?.student_code) throw new Error("Student profile missing.");
+    if (studentId && String(studentId) !== String(s.student_code)) {
+      throw new Error("Signed-in student does not match selected student id.");
+    }
+    return [
+      {
+        id: s.student_code,
+        studentName: s.display_name || s.student_code,
+        feedback: {},
+      },
+    ];
+  }
+
+  STUDENTS = await loadStudentsFromApi();
   TOPICS = await loadList(
     "Topic",
     topicFiles,
@@ -2476,7 +2540,8 @@ async function loadAllData() {
   TOOLBOXES = await fetchJSON("./data/toolbox_library.json");
   LESSONS = await fetchJSON("./data/lesson_bank.json");
   TASKS = await fetchJSON("./data/tasks_bank.json");
-  FEEDBACK_SOURCES = await fetchJSON("./data/feedback_sources.json");
+  // Production: feedback sources come from the secured API (/api/feedback-sources) for lecturers.
+  FEEDBACK_SOURCES = [];
 }
 
 // --------- URL init ----------
@@ -2653,6 +2718,10 @@ if (menuThemeBtn)
     });
 
   studentSelect.addEventListener("change", () => {
+    if (MODE !== "lecturer") {
+      studentSelect.value = studentId;
+      return;
+    }
     studentId = studentSelect.value;
     INPUT = getInputMode();
     updateInputUI();
@@ -2777,7 +2846,8 @@ if (menuThemeBtn)
     viewArchiveBtn,
     getStudentById,
     getStudentId: () => studentId,
-    getToken: getLecturerToken,
+    getLecturerToken,
+    getStudentToken,
     modalDom,
     openModal,
   });
@@ -2937,8 +3007,22 @@ async function boot() {
       );
     }
   }, 12000);
+
+  // Production access gate happens before loading student rosters (privacy).
+  await ensureAccess({
+    dom: accessDom,
+    requestStudentAccess,
+    requestLecturerAccess,
+    getStudentToken,
+    getLecturerToken,
+    setMode: setModeAccess,
+  });
+  const modeAtAccess = MODE;
+  studentId = session.studentId || studentId;
+  cycleId = session.cycleId || cycleId;
+
   try {
-    await loadAllData();
+    await loadAllData({ mode: MODE, studentId });
   } catch (err) {
     showError(
       modalDom,
@@ -2952,19 +3036,23 @@ async function boot() {
     clearTimeout(bootWatchdog);
     return;
   }
-  await ensureAccess({
-    dom: accessDom,
-    students: STUDENTS,
-    requestLecturerAccess,
-    setMode,
-  });
-  // Capture the role that completed the access gate. This avoids later mode flips
-  // (including automation) triggering lecturer-only modals during boot.
-  const modeAtAccess = MODE;
-  studentId = session.studentId || studentId;
-  cycleId = session.cycleId || cycleId;
 
-  if (!getStudentById(studentId)) studentId = STUDENTS[0].id;
+  if (MODE === "lecturer") {
+    if (!getStudentById(studentId)) studentId = STUDENTS[0]?.id || "";
+  } else {
+    if (!getStudentById(studentId)) {
+      showError(
+        modalDom,
+        "Student data not found",
+        "Your account is valid, but your student profile file was not found on this deployment.",
+        "boot.student_profile_missing",
+        "",
+        studentId,
+      );
+      clearTimeout(bootWatchdog);
+      return;
+    }
+  }
   if (!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
 
   INPUT = getInputMode();

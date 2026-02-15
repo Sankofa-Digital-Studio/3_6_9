@@ -2,7 +2,8 @@ const { json, readBody, getEnv, verifyJwt, supabaseFetch } = require("./_utils")
 
 module.exports = async function handler(req, res) {
   const token = (req.headers["x-lecturer-token"] || "").toString();
-  const secret = getEnv("LECTURER_JWT_SECRET", getEnv("LECTURER_PASSWORD"));
+  const secret = getEnv("LECTURER_JWT_SECRET");
+  if (!secret) return json(res, 500, { error: "Server not configured" });
   const ok = verifyJwt(token, secret);
 
   if (!ok) {
@@ -10,10 +11,15 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === "GET") {
-    const resp = await supabaseFetch(
-      "/rest/v1/feedback_sources?select=*&order=label.asc",
-      { method: "GET" }
-    );
+    let resp;
+    try {
+      resp = await supabaseFetch(
+        "/rest/v1/feedback_sources?select=*&order=label.asc",
+        { method: "GET" }
+      );
+    } catch {
+      return json(res, 500, { error: "Server not configured" });
+    }
     if (!resp.ok) {
       const t = await resp.text();
       return json(res, 500, { error: "Supabase error", detail: t });
@@ -34,11 +40,16 @@ module.exports = async function handler(req, res) {
         return json(res, 400, { error: "items required" });
       }
 
-      const resp = await supabaseFetch("/rest/v1/feedback_sources", {
-        method: "POST",
-        headers: { Prefer: "return=representation" },
-        body: JSON.stringify(payload)
-      });
+      let resp;
+      try {
+        resp = await supabaseFetch("/rest/v1/feedback_sources", {
+          method: "POST",
+          headers: { Prefer: "return=representation" },
+          body: JSON.stringify(payload)
+        });
+      } catch {
+        return json(res, 500, { error: "Server not configured" });
+      }
 
       if (!resp.ok) {
         const t = await resp.text();
@@ -57,10 +68,15 @@ module.exports = async function handler(req, res) {
       const body = await readBody(req);
       if (!body.id) return json(res, 400, { error: "id required" });
 
-      const resp = await supabaseFetch(
-        `/rest/v1/feedback_sources?id=eq.${encodeURIComponent(body.id)}`,
-        { method: "DELETE", headers: { Prefer: "return=representation" } }
-      );
+      let resp;
+      try {
+        resp = await supabaseFetch(
+          `/rest/v1/feedback_sources?id=eq.${encodeURIComponent(body.id)}`,
+          { method: "DELETE", headers: { Prefer: "return=representation" } }
+        );
+      } catch {
+        return json(res, 500, { error: "Server not configured" });
+      }
       if (!resp.ok) {
         const t = await resp.text();
         return json(res, 500, { error: "Supabase error", detail: t });
