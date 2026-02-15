@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Busisiwe – Fractions + LCM Feedback Toolkit</title>
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --panel: rgba(255,255,255,.06);
+      --line: rgba(212,160,23,.35);
+      --amber:#d4a017;
+      --ink:#f6f2e8;
+      --muted:#d7d2c6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --ok:#2e7d32;
+      --warn:#b26a00;
+    }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 800px at 12% 0%, rgba(212,160,23,.18), transparent 55%),
+        radial-gradient(900px 700px at 90% 5%, rgba(212,160,23,.10), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    header{max-width:1040px; margin:0 auto; padding:1.15rem 1rem .85rem;}
+    h1{margin:.15rem 0 .35rem; font-size:1.25rem;}
+    .sub{margin:0; color:var(--muted); font-size:.96rem}
+    main{max-width:1040px; margin:0 auto; padding:.25rem 1rem 2.2rem; display:grid; gap:.85rem}
+    .badge{
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:.25rem .6rem;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(212,160,23,.08);
+      color:#ffe9b8;
+      font-size:.85rem;
+      margin: .25rem .35rem .25rem 0;
+      white-space:nowrap;
+    }
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+    h2{margin:.1rem 0 .6rem; font-size:1.08rem; color:#ffe3a0}
+    h3{margin:1rem 0 .35rem; font-size:1rem; color:#ffe3a0}
+    .note{
+      border-left:4px solid rgba(212,160,23,.75);
+      background: rgba(212,160,23,.07);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffeec9;
+    }
+    .ok{
+      border-left:4px solid rgba(46,125,50,.8);
+      background: rgba(46,125,50,.12);
+      padding:.6rem .8rem;
+      border-radius:10px;
+      color:#dff7e0;
+    }
+    .warning{
+      border-left:4px solid rgba(178,106,0,.75);
+      background: rgba(178,106,0,.12);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffe6c2;
+    }
+    .math{
+      background:#0f0f0f;
+      border:1px solid rgba(212,160,23,.35);
+      border-radius:12px;
+      padding:.75rem .85rem;
+      font-family: var(--mono);
+      color:#eaeaea;
+      overflow:auto;
+    }
+    .kbd{
+      font-family: var(--mono);
+      border:1px solid rgba(255,255,255,.18);
+      padding:.05rem .35rem;
+      border-radius:8px;
+      background: rgba(255,255,255,.08);
+      color:#fff3d3;
+      white-space:nowrap;
+    }
+    ul{margin:.35rem 0 .35rem 1.15rem}
+    li{margin:.25rem 0}
+  </style>
+</head>
+<body>
+<header>
+  <span class="badge">🧭 Fractions Decision Map</span>
+  <span class="badge">🍯 LCM Feedback</span>
+  <span class="badge">🧠 Confidence Guide</span>
+  <h1>Fractions + LCM Feedback Toolkit</h1>
+  <p class="sub">This combines what you learned before with feedback on your own work. It shows your strengths, where doubt crept in, and how the Decision Map guided each solution.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Inner Voice Reset</h2>
+    <div class="note">
+	<p>“Firstly, I am beyond proud of you for always showing up and never giving up =) Can we take a moment to celebrate YOU” - Mr Otto </p>
+      <p>“Fractions are just division I can clear.”</p>
+      <p>“LCM is my broom. I sweep the whole equation.”</p>
+      <p class="mini">This is the anchor before each question. Whisper “balanced” after each line.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Decision Map in Action</h2>
+    <p class="mini">Each of your questions followed a path in the map. I’ll show you where you chose correctly and where hesitation appeared.</p>
+
+    <h3>Example 1: (5/6)x − (1/3) = (1/2)(x+4)</h3>
+    <div class="math">(5/6)x − (1/3) = (1/2)(x+4)</div>
+    <div class="ok"><p>You expanded correctly and multiplied by 6 perfectly. That’s exactly the “fractions as coefficients” path in the map. Doubt crept in when you rushed after clearing — pausing to write “subtract 3x” keeps the path clear. Final answer: x = 7.</p></div>
+
+    <h3>Example 2: (x/3) + 2 = (1/2)x</h3>
+    <div class="math>(x/3) + 2 = (1/2)x</div>
+    <div class="ok"><p>You spotted denominators 3 and 2 → LCM = 6. You multiplied every term correctly. Doubt appeared at the last step, but you recovered: -x = -12 → divide by -1 → x = 12. Map path: “fractions as coefficients.”</p></div>
+
+    <h3>Example 3: (2x+3)/5 − (x−1)/2 = 1</h3>
+    <div class="math>(2x+3)/5 − (x−1)/2 = 1</div>
+    <div class="ok"><p>You identified LCM = 10, multiplied through, and simplified. That’s the “fractions inside a fraction bar” path. Doubt crept in with expansion, but you corrected: 2(2x+3) − 5(x−1) = 10 → x = 1/6.</p></div>
+
+    <h3>Example 4: (2/5)x + (3/10) = 1</h3>
+    <div class="math>(2/5)x + (3/10) = 1</div>
+    <div class="ok"><pYou solved flawlessly: 4x + 3 = 10 → x = 7/4. No hesitation. Proof your method works when you trust it. Map path: “fractions as coefficients.”</p></div>
+
+    <h3>Example 5: (x−1)/4 = (x+5)/6</h3>
+    <div class="math>(x−1)/4 = (x+5)/6</div>
+    <div class="warning"><p>You cross‑multiplied correctly (since it was A/B = C/D). Doubt crept in at the division step: you divided by 2 instead of 32. With care: 6(x−1) = 4(x+5) → 6x−6 = 4x+20 → 2x = 26 → x = 13. Map path: “fractions inside a fraction bar.”</p></div>
+  </section>
+
+<section class="card">
+  <h2>Correction Guide (Confidence Building)</h2>
+  <div class="ok">
+    <ul>
+      <li><b>Strength:</b> You always spot the LCM quickly and correctly — that’s your anchor skill.</li>
+      <li><b>Strength:</b> You multiply through the whole equation consistently, showing you trust the “LCM broom” rule.</li>
+      <li><b>Strength:</b> You expand brackets carefully, which protects signs and keeps your algebra neat.</li>
+      <li><b>Strength:</b> You simplify fractions at the end instead of rushing to decimals — that’s excellent exam discipline.</li>
+      <li><b>Growth point:</b> Sometimes after clearing fractions, you rush the next algebra step. Acknowledge your effort: you did the hardest part already. The correct path is to pause, write one subtraction or collection step at a time, and whisper “balanced.” This keeps the equation steady.</li>
+      <li><b>Growth point:</b> At times you let doubt creep in with division at the final step. Remember: dividing by the exact coefficient is the doorway to the answer. Why? Because it isolates the variable cleanly. Trust that step — it’s the simplest part once the fractions are gone.</li>
+    </ul>
+    <p><b>Practice Question:</b> Solve for x in <span class="math">(3/4)x − (2/5) = (1/2)x + 1</span></p>
+    <p class="mini">Tip: Denominators are 4, 5, 2 → LCM = 20. Multiply every term by 20, then slow down and collect terms step by step.</p>
+  </div>
+</section>

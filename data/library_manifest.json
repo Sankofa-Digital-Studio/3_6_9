@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "generated_at": "2026-02-14T23:57:44.741Z",
+  "count": 6,
+  "items": [
+    {
+      "id": "arsenal",
+      "title": "Algebra-in-Disguise Marker + Reinforcement Engine",
+      "kind": "tool",
+      "tags": [],
+      "path": "./assets/library/arsenal.html",
+      "bytes": 59765,
+      "updated_at": "2026-02-14T23:09:42.301Z"
+    },
+    {
+      "id": "siya_feedback",
+      "title": "Mr Otto → Siya | Feedback + Next Moves (Logs • Exponentials • Quadratics)",
+      "kind": "feedback",
+      "tags": [
+        "logs",
+        "quadratics",
+        "log_domain",
+        "log_laws",
+        "exp_log_take",
+        "student:siya"
+      ],
+      "path": "./assets/library/siya_feedback.html",
+      "bytes": 18219,
+      "updated_at": "2026-02-06T11:37:54.268Z"
+    },
+    {
+      "id": "attendance_register",
+      "title": "NSC_Mathematics Attendance Register - Mutli-Tech Business School x Sanfoka Digital | Edu_Lab Collaboration",
+      "kind": "tool",
+      "tags": [],
+      "path": "./assets/library/attendance_register.html",
+      "bytes": 15604,
+      "updated_at": "2026-02-10T14:21:51.059Z"
+    },
+    {
+      "id": "dash",
+      "title": "Sankofa Digital | Student Progress Dashboard",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/dash.html",
+      "bytes": 7205,
+      "updated_at": "2026-02-14T23:08:47.091Z"
+    },
+    {
+      "id": "receipts",
+      "title": "Sankofa Gold | SBA & Exam Audit",
+      "kind": "report",
+      "tags": [],
+      "path": "./assets/library/receipts.html",
+      "bytes": 13444,
+      "updated_at": "2026-02-04T22:04:54.796Z"
+    },
+    {
+      "id": "exercise_review_template",
+      "title": "Template v2.0 — Exercise Review",
+      "kind": "template",
+      "tags": [],
+      "path": "./assets/library/exercise_review_template.html",
+      "bytes": 51940,
+      "updated_at": "2026-02-11T08:12:47.822Z"
+    }
+  ]
+}

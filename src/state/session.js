@@ -68,6 +68,13 @@ export function ensureAccess({ dom, students, requestLecturerAccess, setMode }){
     setTimeout(()=>{
       const studentSelect = document.getElementById("accessStudentSelect");
       const rememberChk = document.getElementById("accessRemember");
+      // If the learner previously used "Remember me", preselect their name to reduce friction.
+      try {
+        const remembered = getActiveStudent();
+        if (studentSelect && remembered) studentSelect.value = remembered;
+      } catch {
+        // ignore
+      }
       document.getElementById("accessStudentBtn")?.addEventListener("click", ()=>{
         const chosen = studentSelect?.value || "";
         if(!chosen) return;

@@ -193,6 +193,20 @@
   --accent-rgb: 212 160 23;
 }
 
+[data-theme="azure-gold"]{
+  /* Matches the blue + gold dashboards you shared (dash.html). */
+  --color-bg-base: #070a0f;
+  --color-surface-1: rgba(17, 26, 42, .58);
+  --color-surface-2: rgba(17, 26, 42, .78);
+  --color-surface-3: rgba(11, 15, 24, .62);
+  --color-border-subtle: rgba(245, 158, 11, .22);
+  --color-border-strong: rgba(245, 158, 11, .28);
+  --color-text-main: #fff3c7;
+  --color-text-muted: rgba(255, 243, 199, .68);
+  --color-accent: #f59e0b;
+  --accent-rgb: 245 158 11;
+}
+
 [data-theme="cobalt-ink"]{
   --color-bg-base: #070a12;
   --color-surface-1: rgba(11, 14, 26, .58);

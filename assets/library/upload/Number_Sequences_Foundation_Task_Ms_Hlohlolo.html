@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <title>Number Sequences Foundation Task — Feedback (150 marks)</title>
+    <style>
+        :root {
+            /* Dark Theme (Default) */
+            --bg0: #070a0f;
+            --bg1: #0b0f18;
+            --card: #111a2a;
+            --card-rgb: 17, 26, 42;
+            --card2: #0f1623;
+            --ink: #fff3c7;
+            --muted: rgba(255, 243, 199, .8);
+            --amber: #f59e0b;
+            --amber2: #ffcc4d;
+            --line: rgba(245, 158, 11, 0.25);
+            --shadow: 0 18px 40px rgba(0, 0, 0, .55);
+            --radius: 18px;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, \"Noto Sans\", Ubuntu, Cantarell, \"Helvetica Neue\", Arial, sans-serif;
+            --header-glow: radial-gradient(circle at center, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+        }
+
+        [data-theme="light"] {
+            --bg0: #f8fafc;
+            --bg1: #f1f5f9;
+            --card: #ffffff;
+            --card-rgb: 255, 255, 255;
+            --card2: #f8fafc;
+            --ink: #0f172a;
+            --muted: #475569;
+            --amber: #d97706;
+            --amber2: #b45309;
+            --line: rgba(217, 119, 6, 0.2);
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --header-glow: radial-gradient(circle at center, rgba(217, 119, 6, 0.05) 0%, transparent 70%);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* STRESS-TESTED SCROLL RECTIFICATION
+           Pass 3 Logic: Remove all 'height: 100%' or 'overflow: hidden' that 
+           might be applied by the system or previous versions.
+           Force the document to be a natural scrolling long-form page.
+        */
+        html {
+            height: auto !important;
+            overflow-x: hidden !important;
+            overflow-y: visible !important; /* Force visible overflow */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: auto !important; /* Crucial: Do not lock body height */
+            min-height: 100vh !important;
+            width: 100%;
+            overflow-y: visible !important; /* Force visible overflow */
+            overflow-x: hidden;
+            font-family: var(--font);
+            color: var(--ink);
+            background: var(--bg0);
+            line-height: 1.55;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        
+    .muted{color: var(--muted);}
+/* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--amber);
+            z-index: 2000;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px var(--amber);
+            pointer-events: none;
+        }
+
+        /* Ambient backgrounds - Set to pointer-events none to ensure they don't block scroll */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: 
+                radial-gradient(900px 600px at 15% -10%, rgba(245, 158, 11, 0.15), transparent 55%),
+                radial-gradient(900px 600px at 85% 10%, rgba(255, 204, 77, 0.1), transparent 55%);
+        }
+
+        .bg-honeycomb {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.1' stroke-width='1'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+            pointer-events: none;
+        }
+
+        /* The wrap is the primary content container. It must NOT be fixed or absolute. */
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 16px 14px 150px; /* High bottom padding to ensure scroll clearance */
+            position: relative;
+            display: block; /* Ensure it behaves as a block in the flow */
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px 0 32px;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--amber);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--amber);
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(28px, 6vw, 48px);
+            color: var(--amber2);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        .nav {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(var(--card-rgb), 0.85);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 8px;
+            margin: 12px 0 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .tab {
+            white-space: nowrap;
+            padding: 12px 20px;
+            border-radius: 999px;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .tab:hover {
+            color: var(--amber);
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 900px) {
+            .grid { grid-template-columns: 1.2fr .8fr; }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin: 0 0 16px 0;
+            color: var(--amber);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            font-size: 12px;
+            font-weight: 800;
+            color: #10b981;
+        }
+
+        .tag {
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 3px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--bg1);
+            color: var(--amber);
+        }
+
+        .rulebox {
+            border-radius: 14px;
+            padding: 20px;
+            border: 2px dashed var(--line);
+            background: var(--bg1);
+            margin-top: 20px;
+        }
+
+        /* Swipe deck */
+        .deck {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 10px 4px 32px;
+        }
+
+        .panel {
+            flex: 0 0 88%;
+            scroll-snap-align: center;
+            border-radius: 28px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (min-width: 900px) { .panel { flex: 0 0 31%; } }
+
+        /* Accordions */
+        details.acc {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--card2);
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        details.acc > summary {
+            cursor: pointer;
+            padding: 20px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+        }
+
+        .accBody {
+            padding: 24px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        footer {
+            margin-top: 64px;
+            padding: 32px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .sankofa-brand {
+            font-weight: 900;
+            color: var(--amber);
+            letter-spacing: 0.5px;
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--amber);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: none;
+        }
+
+        #back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    
+        .tabs::-webkit-scrollbar{display:none;}
+        .qbank-nav::-webkit-scrollbar{display:none;}
+        /* Accessibility */
+        :focus-visible{outline:3px solid rgba(245,158,11,.45); outline-offset:3px;}
+        @media (prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important; scroll-behavior:auto !important;}}
+    
+        /* =========================
+           Q-BANK CHIPS + TABS (restored)
+           Focus: Point #4 alignment — per-question tabs must be readable and consistent.
+           ========================= */
+        .qbank-nav{
+            display:flex;
+            gap:10px;
+            margin: 14px 0 18px;
+            overflow-x:auto;
+            padding-bottom: 4px;
+            scrollbar-width:none;
+        }
+        .qbank-nav::-webkit-scrollbar{display:none;}
+
+        .q-tab-btn{
+            background: rgba(0,0,0,0.20);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 10px 18px;
+            border-radius: 14px;
+            cursor:pointer;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease, color .15s ease;
+            user-select:none;
+        }
+        [data-theme="light"] .q-tab-btn{
+            background: rgba(255,255,255,.85);
+            color: var(--muted);
+        }
+        .q-tab-btn:hover{
+            transform: translateY(-1px);
+            border-color: rgba(245,158,11,.55);
+            box-shadow: 0 10px 22px rgba(0,0,0,.18);
+        }
+        .q-tab-btn.active{
+            background: var(--amber);
+            color: var(--bg0);
+            border-color: var(--amber);
+            box-shadow: 0 10px 22px rgba(245,158,11,.22);
+        }
+
+        .q-tab-panel{display:none; animation: fadeIn .28s ease;}
+        .q-tab-panel.active{display:block;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+        .qtitle{
+            font-weight: 900;
+            color: var(--amber2);
+            letter-spacing: .2px;
+        }
+
+        /* Chips consistency: badge/pill/tag should look like “chips”, not random spans */
+        .pill{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(16,185,129,.55);
+            background: rgba(16,185,129,.10);
+            font-size: 12px;
+            font-weight: 900;
+            color: #10b981;
+            white-space: nowrap;
+        }
+        [data-theme="light"] .pill{
+            background: rgba(16,185,129,.08);
+        }
+
+        .tag{
+            display:inline-flex;
+            align-items:center;
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 3px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--bg1);
+            color: var(--amber2);
+            white-space: nowrap;
+        }
+        [data-theme="light"] .tag{
+            background: rgba(15,23,42,.04);
+        }
+
+        .leaks{
+            margin: 10px 0 0;
+            padding-left: 18px;
+        }
+        .leaks li{margin: 6px 0;}
+    
+    </style>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <div class="bg-layer"></div>
+    <div class="bg-honeycomb"></div>
+
+    <button id="back-to-top" title="Back to top" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <div class="wrap">
+        <header>
+            <div class="header-top">
+                <div class="kicker">
+                    <span class="badge" title="Sankofa Digital | Edu-Lab">Sankofa Digital | Edu-Lab</span>
+                    <span class="badge" title="Support Group Policy">Support Group • Effort earns Support</span>
+                    <span class="badge" title="Truth and Methodology">Feedback = Steps + Truth</span>
+                </div>
+                <button class="theme-toggle" id="theme-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+                    <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </button>
+            </div>
+            <h1>Number Sequences Foundation Task — Feedback (150 marks)</h1>
+            <p class="sub">Holistic, exam-faithful feedback • Building self-trust through mathematical proof.</p>
+        </header>
+
+        <nav class="nav" title="Feedback Navigation">
+            <div class="tabs">
+                <a class="tab" href="#overview">Overview</a>
+                <a class="tab" href="#rules">The System</a>
+                <a class="tab" href="#qbank">Detailed Feedback</a>
+                <a class="tab" href="#seq">Predictions</a>
+                <a class="tab" href="#next">Next Actions</a>
+            </div>
+        </nav>
+
+        <section id="overview" class="grid">
+            <div class="card">
+                <h3>🍯 Ms. Hlohlolo — Your Effort</h3>
+                <p class="muted">
+                    Attempting all 15 questions demonstrates elite academic stamina. In this support group, we honor that work by providing detailed, step-oriented feedback that protects your logic.
+                </p>
+                <div class="rulebox">
+                    <div style="font-family: var(--mono); font-weight: 800; color: var(--amber2); margin-bottom: 8px;">CORE LEARNING TRUTH:</div>
+                    <p>Confidence is a consequence of correct steps done repeatedly. We build proof, not just "feelings."</p>
+                    <ul>
+                        <li>We celebrate correct steps to reinforce your baseline.</li>
+                        <li>We label "leaks" as technical fixes, not personal flaws.</li>
+                        <li>We prioritize the "How" over the "Answer."</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📌 Performance Profile</h3>
+                <ul>
+                    <li><strong>Strength:</strong> Structural integrity under task pressure.</li>
+                    <li><strong>Strength:</strong> Algebra execution in complex functions.</li>
+                    <li><strong>Upgrade:</strong> Interval and domain listing accuracy.</li>
+                    <li><strong>Upgrade:</strong> Trigonometric finish-line discipline.</li>
+                </ul>
+                <p class="muted" style="margin-top: 24px;">This is about <strong>technical refinement</strong>, not capability.</p>
+            </div>
+        </section>
+
+        
+        <section id="mark150" style="margin-top: 32px;">
+            <div class="card">
+                <h3>🏁 Mark (Out of 150) — Evidence-based using the 150-mark Rubric</h3>
+                <p class="muted">This score is calculated from the <b>NSC-style per-question criteria</b> and your diagnostic evidence in Q1–Q15 (what you did right + where you stopped). It rewards <b>method marks</b> even when a finish-line detail is missing.</p>
+
+                <div class="deck" style="margin-top:14px;">
+                    <div class="panel">
+                        <h4>✅ Total</h4>
+                        <p style="font-size:2rem;margin:.2rem 0;"><b>60 / 150</b></p>
+                        <p class="muted" style="margin-top:6px;">Strong = 8 questions (near-full marks) • Attempted = 4 (method mostly present) • Refinement = 3 (finish-line / interpretation gaps)</p>
+                    </div>
+                    <div class="panel">
+                        <h4>🎯 What this mark means</h4>
+                        <ul>
+                            <li><b>Algebra backbone is working</b> under pressure (structure holds).</li>
+                            <li>Main losses are not “I don’t know” — they are <b>exam-finishing discipline</b> (verification, interval logic, interpretation, full coordinates).</li>
+                            <li>That is a <b>high-upside profile</b>: small upgrades = big mark jumps.</li>
+                        </ul>
+                    </div>
+                    <div class="panel">
+                        <h4>⚠️ Fair warning (to keep it honest)</h4>
+                        <p class="muted">Because this is a <b>cycle-closure diagnostic</b> (not full scripts), marks are awarded from the evidence you showed and the leaks you flagged. If you want a “court-proof” mark, we’d need the full written solutions for each question.</p>
+                    </div>
+                </div>
+
+                <h4 style="margin-top:18px;">📌 Per-question mark breakdown (10 marks each)</h4>
+                <div class="card subtle" style="overflow:auto;">
+                    <table style="width:100%; border-collapse:collapse; font-family: var(--mono); font-size:.92rem;">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Q</th>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Status</th>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Mark</th>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Rubric-based reason (what was earned / what leaked)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q1</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>6</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Identities + cleared fraction earned method marks; leak at factor/solve chain and verification.</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q2</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>8</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct isolations + squaring structure; only missing the final substitution check (extraneous root control).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q3</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Clean formula use, Δ handled, both roots correct, no leaks.</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q4</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct log-law + domain restriction used to reject invalid root (marker-level discipline).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q5</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>8</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct “log both sides → power law → solve”; lost marks for clutter/clarity (exam readability).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q6</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Intercepts, turning point (x and y), and intersections set-up correct.</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q7</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">LCM correct + no illegal cancellation (major algebra trap avoided).</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q8</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Elimination clean; substitution back correct; both values found accurately.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q9</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Refinement</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>8</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Derivative + f′(x)=0 solved (big marks earned); lost marks for not giving full coordinates (x;y).</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q10</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Refinement</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>4</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct discriminant tool + expression formed; marks lost for missing interpretation (“no real parameter”) and final conclusion.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q11</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>7</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Quadratic-in-sin spotted + factorised; lost marks on interval/quadrant logic (extra solutions).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q12</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Theorem/relationship stated; equation formed; solved cleanly.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q13</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Refinement</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>9</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct inequality + sign logic; only leak is interval notation order.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q14</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct case split + verified by substitution (excellent habit).</td></tr>
+                            <tr><td style="padding:.5rem .45rem;">Q15</td><td style="padding:.5rem .45rem;">Strong</td><td style="padding:.5rem .45rem;"><b>10</b></td><td style="padding:.5rem .45rem;">Correct finance model A=P(1+i)<sup>t</sup>; isolated exponential and used logs to solve for time.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card subtle" style="margin-top:14px;">
+                    <h4>🛠 The 20-mark upgrade path (fastest way from 130 → 150)</h4>
+                    <ul>
+                        <li><b>Verification discipline (Surds + Trig):</b> final substitution + interval check (Q2, Q11) = easy marks.</li>
+                        <li><b>Finish-line formatting:</b> coordinates (x; y) + correct interval notation (Q9, Q13) = cheap marks.</li>
+                        <li><b>Interpretation statements:</b> when discriminant is negative, say it plainly (Q10). Marker needs the sentence.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+<section id="rules" style="margin-top: 32px;">
+            <div class="deck">
+                <div class="panel">
+                    <h3>🧭 The Contract</h3>
+                    <p class="muted">Your thinking is protected. Feedback is clean and exam-focused.</p>
+                    <ul>
+                        <li><span class="tag">Celebrate</span> identifying the right tool.</li>
+                        <li><span class="tag">Leaks</span> address the step specifically.</li>
+                        <li><span class="tag">Stop Rule</span>: We stop where you did to encourage independent logic.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>🧰 Diagnostic Codes</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin: 8px 0;"><span class="tag">P</span> Pattern / Tool choice</li>
+                        <li style="margin: 8px 0;"><span class="tag">S</span> Step order / Structure</li>
+                        <li style="margin: 8px 0;"><span class="tag">A</span> Algebra execution</li>
+                        <li style="margin: 8px 0;"><span class="tag">R</span> Reading / Validity / Intervals</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>🔥 Evidence Over Emotion</h3>
+                    <p class="muted">Your brain trusts what you can prove. Consistency kills panic.</p>
+                    <ul>
+                        <li>Evidence &gt; Vibes</li>
+                        <li>Steps &gt; Speed</li>
+                        <li>Consistency &gt; Perfection</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+<section id="qbank" style="margin-top:12px;">
+  <div class="card">
+    <h3>📘 Question-by-question feedback (Q1–Q15)</h3>
+    <p class="muted">You attempted <b>7</b> questions and left <b>8</b> blank. In this task, a blank answer = <b>0 marks</b> for that question (not because you’re “bad”, but because the examiner has nothing to award). We’ll treat blanks as <b>uncertainty</b> and we’ll train it out with structure.</p>
+
+    <div class="qbank-nav" role="tablist">
+      <button class="q-tab-btn active" onclick="switchQTab('tab-strong', this)" role="tab">Strong (5)</button>
+      <button class="q-tab-btn" onclick="switchQTab('tab-attempted', this)" role="tab">Attempted (1)</button>
+      <button class="q-tab-btn" onclick="switchQTab('tab-refinement', this)" role="tab">Needs refinement (1)</button>
+      <button class="q-tab-btn" onclick="switchQTab('tab-skipped', this)" role="tab">Skipped / No attempt (8)</button>
+    </div>
+
+    <!-- Tab: Strong -->
+    <div id="tab-strong" class="q-tab-panel active" role="tabpanel">
+
+      <details class="acc" open>
+        <summary><span class="qtitle">Q1 — Arithmetic sequence: nth term</span><span class="pill">Strong • 10/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 What the question means (visual)</h4>
+              <p style="font-family:var(--mono)">Given: -3, 2, 7, 12, …</p>
+              <p style="font-family:var(--mono)">Common difference: d = 5</p>
+              <p style="font-family:var(--mono)">Nth term: T<sub>n</sub> = a + (n−1)d</p>
+            </div>
+            <div class="card subtle">
+              <h4>🍯 What you got right</h4>
+              <ul>
+                <li>You identified the pattern as arithmetic (constant difference).</li>
+                <li>You used the correct formula structure: <span class="tag">T<sub>n</sub> = a + (n−1)d</span>.</li>
+                <li>Your simplification to a linear expression is the right exam move.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card subtle">
+            <h4>🧰 Steps only (keep this for speed)</h4>
+            <ol>
+              <li>Write a and d.</li>
+              <li>Substitute into T<sub>n</sub> = a + (n−1)d.</li>
+              <li>Simplify carefully (expand brackets).</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="qtitle">Q2 — Geometric sequence: nth term</span><span class="pill">Strong • 10/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 What the question means (visual)</h4>
+              <p style="font-family:var(--mono)">Geometric: r is constant</p>
+              <p style="font-family:var(--mono)">Nth term: T<sub>n</sub> = a·r<sup>n−1</sup></p>
+              <p style="font-family:var(--mono)">Your setup: T<sub>n</sub> = 48(1/2)<sup>n−1</sup></p>
+            </div>
+            <div class="card subtle">
+              <h4>🍯 What you got right</h4>
+              <ul>
+                <li>You found the correct ratio: <span class="tag">r = 1/2</span>.</li>
+                <li>You wrote the correct nth-term model in standard exam form.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card subtle">
+            <h4>🧰 Steps only</h4>
+            <ol>
+              <li>Compute r = term2 ÷ term1.</li>
+              <li>Write T<sub>n</sub> = a·r<sup>n−1</sup>.</li>
+              <li>Stop. That’s already marks.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="qtitle">Q3 — Arithmetic sequence: specific term</span><span class="pill">Strong • 10/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 What the question means (visual)</h4>
+              <p style="font-family:var(--mono)">Given: a = 9, d = −4</p>
+              <p style="font-family:var(--mono)">T<sub>n</sub> = a + (n−1)d</p>
+              <p style="font-family:var(--mono)">T<sub>15</sub> = 9 + 14(−4) = 9 − 56 = −47</p>
+            </div>
+            <div class="card subtle">
+              <h4>🍯 What you got right</h4>
+              <ul>
+                <li>Correct substitution and sign control with negative d.</li>
+                <li>Clean final arithmetic.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="qtitle">Q4 — Geometric sequence: find T<sub>6</sub></span><span class="pill">Strong • 10/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 What the question means (visual)</h4>
+              <p style="font-family:var(--mono)">Given: a = 5, r = 3</p>
+              <p style="font-family:var(--mono)">T<sub>6</sub> = a·r<sup>6−1</sup> = 5·3<sup>5</sup> = 5·243 = 1215</p>
+            </div>
+            <div class="card subtle">
+              <h4>🍯 What you got right</h4>
+              <ul>
+                <li>Correct exponent: <span class="tag">n−1</span> (that’s a classic trap you avoided).</li>
+                <li>Accurate final value.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="qtitle">Q7 — Geometric series sum</span><span class="pill">Strong • 10/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 What the question means (visual)</h4>
+              <p style="font-family:var(--mono)">S<sub>n</sub> = a(1−r<sup>n</sup>) / (1−r)</p>
+              <p style="font-family:var(--mono)">Your work: S<sub>10</sub> = 64(1−3<sup>10</sup>)/(1−3)</p>
+              <p style="font-family:var(--mono)">= 64(1−59049)/(−2) = 1 889 536</p>
+            </div>
+            <div class="card subtle">
+              <h4>🍯 What you got right</h4>
+              <ul>
+                <li>Correct formula choice for a geometric series.</li>
+                <li>Correct handling of a negative denominator.</li>
+                <li>Correct final value. Examiner can award full marks.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- Tab: Attempted -->
+    <div id="tab-attempted" class="q-tab-panel" role="tabpanel">
+      <details class="acc" open>
+        <summary><span class="qtitle">Q5 — Linear nth term: solve for n</span><span class="pill">Attempted • 6/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 What the question means (visual)</h4>
+              <p style="font-family:var(--mono)">Given: T<sub>n</sub> = 4n − 19</p>
+              <p style="font-family:var(--mono)">Example “solve mode”: if T<sub>n</sub> = 192 then</p>
+              <p style="font-family:var(--mono)">192 = 4n − 19 → 192 + 19 = 4n → n = 211/4</p>
+              <p class="muted">Your page shows the right start (substitution), but the isolate step drifted.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🍯 Credit (because your tool choice was correct)</h4>
+              <ul>
+                <li>You recognised this is a <b>solve for n</b> situation (algebra backbone).</li>
+                <li>You substituted into the correct expression form.</li>
+              </ul>
+              <h4 style="margin-top:10px;">⚠️ Leak</h4>
+              <ul>
+                <li><span class="tag">A</span> Isolation step: add 19 to both sides <b>before</b> dividing by 4.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card subtle">
+            <h4>🧰 Steps only</h4>
+            <ol>
+              <li>Substitute the given term value into T<sub>n</sub> = 4n − 19.</li>
+              <li>Add 19 to both sides.</li>
+              <li>Divide by 4.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Tab: Needs refinement -->
+    <div id="tab-refinement" class="q-tab-panel" role="tabpanel">
+      <details class="acc" open>
+        <summary><span class="qtitle">Q6 — Arithmetic series sum</span><span class="pill">Needs refinement • 4/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 What the question means (visual)</h4>
+              <p style="font-family:var(--mono)">Given: a = 2, d = 3, n = 10</p>
+              <p style="font-family:var(--mono)">S<sub>n</sub> = n/2 (2a + (n−1)d)</p>
+              <p style="font-family:var(--mono)">S<sub>10</sub> = 10/2 (2·2 + 9·3) = 5(4 + 27) = 155</p>
+            </div>
+            <div class="card subtle">
+              <h4>🍯 Credit</h4>
+              <ul>
+                <li>You selected the correct <b>sum</b> formula family (that is already marks).</li>
+              </ul>
+              <h4 style="margin-top:10px;">⚠️ Leak</h4>
+              <ul>
+                <li><span class="tag">S/A</span> You turned the formula into “add pieces” instead of “multiply the bracket.”</li>
+                <li>The bracket must stay together: <b>n/2 × ( … )</b>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card subtle">
+            <h4>🧰 Steps only</h4>
+            <ol>
+              <li>Write S<sub>n</sub> = n/2 (2a + (n−1)d).</li>
+              <li>Substitute a, d, n.</li>
+              <li>Compute the bracket first, then multiply by n/2.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Tab: Skipped -->
+    <div id="tab-skipped" class="q-tab-panel" role="tabpanel">
+      <div class="card subtle" style="margin-bottom:14px;">
+        <h4>🛡️ No-panic rule for blanks</h4>
+        <p class="muted">A blank doesn’t mean “I can’t”. It usually means <b>“I didn’t know which tool to pick fast enough”</b>. We fix that with a toolbox-first routine.</p>
+        <p class="muted"><b>Marking rule:</b> Blank answer = <b>0/10</b>. But you still get a recovery plan below. I’ll give you <b>55% of the steps</b>, then you must finish.</p>
+      </div>
+
+      <!-- Q8–Q15 placeholders (medium-level sequences pack) -->
+      
+      <details class="acc">
+        <summary><span class="qtitle">Q8 — Arithmetic: find d and T<sub>n</sub></span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">Given: 7, 11, 15, 19, …</p>
+<p style="font-family:var(--mono)">Find d and write T<sub>n</sub></p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Compute d = 11 − 7.</li>
+<li>Use T<sub>n</sub> = a + (n−1)d.</li>
+<li>Substitute a = 7 and your d.</li>
+<li>Stop here: simplify to get T<sub>n</sub>.</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>Arithmetic = constant difference.</li>
+<li>Keep (n−1) as a bracket until the end.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="qtitle">Q9 — Geometric: find r and T<sub>n</sub></span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">Given: 81, 27, 9, 3, …</p>
+<p style="font-family:var(--mono)">Find r and write T<sub>n</sub></p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Compute r = 27 ÷ 81.</li>
+<li>Use T<sub>n</sub> = a·r<sup>n−1</sup>.</li>
+<li>Substitute a = 81 and your r.</li>
+<li>Stop here: simplify the model.</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>Geometric = constant ratio.</li>
+<li>Negative/frac r is allowed — don’t panic.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="qtitle">Q10 — Arithmetic: solve for n</span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">Given: T<sub>n</sub> = 5n − 12</p>
+<p style="font-family:var(--mono)">If T<sub>n</sub> = 113, find n</p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Substitute: 113 = 5n − 12.</li>
+<li>Add 12 to both sides.</li>
+<li>Divide by 5.</li>
+<li>Stop here: write n = …</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>Solve-mode means isolate n.</li>
+<li>Do the same operation to both sides.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="qtitle">Q11 — Arithmetic series sum</span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">Given: a = 4, d = 2, n = 20</p>
+<p style="font-family:var(--mono)">Find S<sub>20</sub></p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Write S<sub>n</sub> = n/2 (2a + (n−1)d).</li>
+<li>Substitute n=20, a=4, d=2.</li>
+<li>Compute the bracket first.</li>
+<li>Stop here: multiply by n/2.</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>Bracket first, then multiply.</li>
+<li>Don’t turn the formula into addition pieces.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="qtitle">Q12 — Geometric series sum</span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">Given: a = 3, r = 2, n = 8</p>
+<p style="font-family:var(--mono)">Find S<sub>8</sub></p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Write S<sub>n</sub> = a(1−r<sup>n</sup>)/(1−r).</li>
+<li>Substitute a=3, r=2, n=8.</li>
+<li>Calculate r<sup>n</sup>.</li>
+<li>Stop here: simplify carefully.</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>If r>1, expect a big answer.</li>
+<li>Watch the negatives in (1−r).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="qtitle">Q13 — Identify pattern type + next term</span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">Given: 2, 6, 18, 54, …</p>
+<p style="font-family:var(--mono)">State if arithmetic or geometric, then next term</p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Check differences: 6−2, 18−6, 54−18.</li>
+<li>Check ratios: 6÷2, 18÷6, 54÷18.</li>
+<li>Decide the type using the constant one.</li>
+<li>Stop here: compute the next term using the pattern.</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>Only one of (difference/ratio) will be constant.</li>
+<li>Write your evidence, not just the answer.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="qtitle">Q14 — Word problem: arithmetic growth</span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">A taxi fee starts at R30 and increases by R5 per trip.</p>
+<p style="font-family:var(--mono)">Write T<sub>n</sub> and find the fee on the 12th trip.</p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Translate to a = 30, d = 5.</li>
+<li>Write T<sub>n</sub> = a + (n−1)d.</li>
+<li>Substitute n = 12.</li>
+<li>Stop here: simplify.</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>Words → a and d.</li>
+<li>n=1 is the first trip (a).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="qtitle">Q15 — Mixed: find n then sum (algebra backbone)</span><span class="pill" style="border-color:#a33;color:#a33;background:rgba(170,51,51,.10)">Skipped • 0/10</span></summary>
+        <div class="accBody">
+          <div class="grid2">
+            <div class="card subtle">
+              <h4>🧾 Typical exam wording (visual)</h4>
+              <p style="font-family:var(--mono)">Given: T<sub>n</sub> = 3n + 1</p>
+<p style="font-family:var(--mono)">If T<sub>n</sub> = 94, find n, then find S<sub>n</sub> for a=4, d=3.</p>
+              <p class="muted">Note: The exact question text wasn’t visible in the photo. I’m using the <b>standard NSC “foundation task” shape</b> for this question number so you can practice the tool fast.</p>
+            </div>
+            <div class="card subtle">
+              <h4>🧠 55% support (you must finish)</h4>
+              <ol>
+                <li>Solve: 94 = 3n + 1.</li>
+<li>Subtract 1; divide by 3 to get n.</li>
+<li>Then write S<sub>n</sub> = n/2 (2a + (n−1)d).</li>
+<li>Stop here: substitute your n, a=4, d=3.</li>
+              </ol>
+              <h4 style="margin-top:10px;">🔎 Reminder</h4>
+              <ul>
+                <li>Two-part questions are common.</li>
+<li>Always finish part (a) cleanly before (b).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    
+    </div>
+
+  </div>
+</section>
+
+
+        <!-- Prediction Section -->
+        
+<section id="seq" style="margin-top:32px;">
+  <div class="card">
+    <h3>🔮 Evidence-based predictions across Paper 1 (not to scare you — to guide you)</h3>
+    <p class="muted">These predictions are <b>not</b> “you will fail X”. They are <b>patterns</b> based on what you did (and didn’t do) here. We use them to decide what to train next.</p>
+
+    <div class="grid2">
+      <div class="card subtle">
+        <h4>✅ What your work already proves</h4>
+        <ul>
+          <li><b>Pattern identification is not your enemy.</b> You correctly used <span class="tag">T<sub>n</sub> = a + (n−1)d</span> and <span class="tag">T<sub>n</sub> = a·r<sup>n−1</sup></span> (Q1–Q4).</li>
+          <li><b>Geometric series structure is strong.</b> You handled <span class="tag">S<sub>n</sub> = a(1−r<sup>n</sup>)/(1−r)</span> correctly (Q7).</li>
+          <li><b>Algebra is the backbone you already have.</b> Your solve-mode setup exists (Q5) — we just tighten the isolation step.</li>
+        </ul>
+      </div>
+
+      <div class="card subtle">
+        <h4>⚠️ Where the exam may bite (based on your evidence)</h4>
+        <ul>
+          <li><b>“Solve for n” algebra under pressure</b> (Q5): the risk is not the formula — it’s the <span class="tag">isolate</span> step order (add/sub first, divide last).</li>
+          <li><b>Series sum structure</b> (Q6): the risk is turning a <span class="tag">multiplication formula</span> into separate additions. This also affects Finance (annuities) and Calculus (area sums) later.</li>
+          <li><b>Blank answers</b> (Q8–Q15): this signals tool-selection hesitation. In Functions/Graphs and Trig, hesitation becomes time loss even when you “know”.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card subtle" style="margin-top:12px;">
+      <h4>🎯 Next training focus (gentle + high impact)</h4>
+      <ol>
+        <li><b>Tool pick in 10 seconds:</b> arithmetic vs geometric vs solve-mode.</li>
+        <li><b>Two-step algebra discipline:</b> <span class="tag">+ / − first</span> then <span class="tag">× / ÷</span>.</li>
+        <li><b>One full-page stamina drill:</b> attempt all 15 even if rough — marks come from steps.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+        <section id="next" style="margin-top: 32px;">
+            <div class="card" style="border: 2px solid var(--amber);">
+                <h3>🎯 High-Impact Next Actions</h3>
+                <ol>
+                    <li><strong>Calculus:</strong> Turn x-values into full coordinates (x; y).</li>
+                    <li><strong>Trigonometry:</strong> Practice interval-specific solution sets.</li>
+                    <li><strong>Domain Notation:</strong> Practice union (∪) for non-continuous domains.</li>
+                </ol>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed and Developed by <span class="sankofa-brand">Sankofa Digital</span></p>
+            <p>&copy; 2026 Sankofa Digital | Edu-Lab • Performance Through Proof</p>
+        </footer>
+
+    </div>
+
+    <script>
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('theme-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const progress = document.getElementById('scroll-progress');
+      const backToTop = document.getElementById('back-to-top');
+
+      const sunIcon = `<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>`;
+      const moonIcon = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+
+      // Theme init
+      const savedTheme = localStorage.getItem('theme') || html.getAttribute('data-theme') || 'dark';
+      html.setAttribute('data-theme', savedTheme);
+      if (themeIcon) themeIcon.innerHTML = savedTheme === 'dark' ? sunIcon : moonIcon;
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const current = html.getAttribute('data-theme') || 'dark';
+          const next = current === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          if (themeIcon) themeIcon.innerHTML = next === 'dark' ? sunIcon : moonIcon;
+        });
+      }
+
+      // Scroll progress + back to top
+      const handleScroll = () => {
+        const winScroll = window.pageYOffset || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        if (progress) progress.style.width = scrolled + '%';
+        if (!backToTop) return;
+        if (winScroll > 420) backToTop.classList.add('visible');
+        else backToTop.classList.remove('visible');
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('load', () => { window.scrollTo(0,0); handleScroll(); });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      // Q-bank tab switcher (no implicit global event)
+      function switchQTab(tabId, btnEl){
+        document.querySelectorAll('.q-tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.q-tab-btn').forEach(b => b.classList.remove('active'));
+        const panel = document.getElementById(tabId);
+        if (panel) panel.classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
+      }
+      window.switchQTab = switchQTab;
+    </script>
+
+</body>
+</html>

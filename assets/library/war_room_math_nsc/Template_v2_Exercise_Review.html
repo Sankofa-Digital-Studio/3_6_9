@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="amber">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Template v2.0 — Exercise Review</title>
+  <style>
+    :root {
+      /* Base (Dark) */
+      --bg0:#070a0f; --bg1:#0b0f18;
+      --card:#111a2a; --card2:#0f1623;
+      --ink:#fff3c7; --muted: rgba(255,243,199,.82);
+      --line: rgba(245,158,11,.25);
+      --shadow: 0 18px 40px rgba(0,0,0,.55);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+
+      /* Accent defaults (amber) */
+      --accent:#f59e0b;
+      --accent2:#ffcc4d;
+      --ok:#10b981;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+    }
+
+    [data-theme="light"] {
+      --bg0:#f8fafc; --bg1:#f1f5f9;
+      --card:#ffffff; --card2:#f8fafc;
+      --ink:#0f172a; --muted:#475569;
+      --line: rgba(217,119,6,.2);
+      --shadow: 0 10px 25px rgba(0,0,0,.05);
+    }
+
+    /* Accent themes (no libraries, pure CSS vars) */
+    html[data-accent="amber"]{--accent:#f59e0b;--accent2:#ffcc4d;--line: rgba(245,158,11,.25);}
+    html[data-accent="jade"]{--accent:#10b981;--accent2:#34d399;--line: rgba(16,185,129,.25);}
+    html[data-accent="royal"]{--accent:#6366f1;--accent2:#a5b4fc;--line: rgba(99,102,241,.25);}
+    html[data-accent="mono"]{--accent:#94a3b8;--accent2:#e2e8f0;--line: rgba(148,163,184,.25);}
+
+    *{box-sizing:border-box}
+    html{height:auto !important; overflow-x:hidden !important; overflow-y:visible !important;}
+    body{
+      margin:0; padding:0; min-height:100vh;
+      font-family:var(--font); color:var(--ink); line-height:1.55;
+      background:
+        radial-gradient(900px 600px at 15% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
+        radial-gradient(900px 600px at 85% 10%, color-mix(in srgb, var(--accent2) 12%, transparent), transparent 55%),
+        var(--bg0);
+      overflow-x:hidden;
+    }
+    .muted{color:var(--muted)}
+
+    /* progress bar */
+    #scroll-progress{position:fixed;top:0;left:0;width:0%;height:4px;background:var(--accent);z-index:2000;box-shadow:0 0 10px var(--accent);pointer-events:none;}
+
+    .wrap{max-width:1040px;margin:0 auto;padding:16px 14px 150px;}
+    header{display:flex;flex-direction:column;gap:12px;padding:24px 0 18px;}
+    .header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .kicker{display:flex;flex-wrap:wrap;gap:10px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:800;color:var(--accent);}
+    h1{margin:0;font-size:clamp(26px,6vw,44px);color:var(--accent2);font-weight:950;line-height:1.1}
+    .sub{margin:0;color:var(--muted);font-size:1.05rem;max-width:860px}
+
+    .controls{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--card);border:1px solid var(--line);color:var(--accent);padding:10px 12px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow);font-weight:850}
+    .btn:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 45%, transparent);outline-offset:3px}
+    .select{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:12px;box-shadow:var(--shadow);font-weight:800}
+
+    nav.nav{position:sticky;top:10px;z-index:100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb, var(--card) 88%, transparent);border:1px solid var(--line);border-radius:var(--radius);padding:8px;margin:12px 0 24px;box-shadow:var(--shadow)}
+    .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{white-space:nowrap;padding:12px 20px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:850;font-size:14px}
+    .tab:hover{color:var(--accent)}
+
+    .grid{display:grid;gap:24px;grid-template-columns:1fr}
+    @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr}}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 14px 0;color:var(--accent);font-size:1.35rem;font-weight:900}
+    .card h4{margin:0 0 10px 0;color:var(--accent2);font-weight:900}
+
+    .rulebox{border-radius:14px;padding:18px;border:2px dashed var(--line);background:var(--bg1);margin-top:14px}
+    .tag{display:inline-flex;align-items:center;font-family:var(--mono);font-size:11px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg1);color:var(--accent2);white-space:nowrap}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(16,185,129,.55);background:rgba(16,185,129,.10);font-size:12px;font-weight:900;color:#10b981;white-space:nowrap}
+    .pill.warn{border-color: color-mix(in srgb, var(--warn) 70%, transparent); color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent);}
+    .pill.danger{border-color: color-mix(in srgb, var(--danger) 70%, transparent); color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent);}
+
+    details.acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--card2);margin:16px 0;overflow:hidden}
+    details.acc>summary{cursor:pointer;padding:18px 18px;font-weight:900;display:flex;justify-content:space-between;align-items:center;list-style:none;gap:10px}
+    .accBody{padding:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+
+    .math{font-family:var(--mono);background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}
+    [data-theme="light"] .math{background:rgba(15,23,42,.04)}
+
+    .mini-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+    .mini-tabs::-webkit-scrollbar{display:none}
+    .mini-btn{background:rgba(0,0,0,.18);border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:12px;cursor:pointer;font-weight:900;white-space:nowrap}
+    [data-theme="light"] .mini-btn{background:rgba(255,255,255,.85)}
+    .mini-btn.active{background:var(--accent);color:var(--bg0);border-color:var(--accent)}
+    .mini-panel{display:none}
+    .mini-panel.active{display:block}
+
+    .qbank-nav{display:flex;gap:10px;margin:14px 0 18px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+    .qbank-nav::-webkit-scrollbar{display:none}
+    .q-tab-btn{background:rgba(0,0,0,.20);border:1px solid var(--line);color:var(--muted);padding:10px 18px;border-radius:14px;cursor:pointer;font-size:13px;font-weight:950;white-space:nowrap}
+    [data-theme="light"] .q-tab-btn{background:rgba(255,255,255,.85)}
+    .q-tab-btn.active{background:var(--accent);color:var(--bg0);border-color:var(--accent)}
+    .q-tab-panel{display:none}
+    .q-tab-panel.active{display:block}
+
+    .qtitle{font-weight:950;color:var(--accent2);letter-spacing:.2px}
+    ul,ol{margin:8px 0 0 18px}
+    li{margin:6px 0}
+
+    .scroll-hint{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:14px; z-index:50;
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      background: color-mix(in srgb, var(--card) 55%, transparent);
+      color: color-mix(in srgb, var(--accent2) 92%, var(--ink));
+      font-size:.86rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events:none;
+      opacity:.9;
+      animation: fadeOut 9s ease forwards;
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+    }
+    .scroll-hint .chev{font-family:var(--mono);font-weight:900;animation:bob 1.2s ease-in-out infinite;}
+    @keyframes bob{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(2px);opacity:1}}
+    @keyframes fadeOut{0%{opacity:0;transform:translateX(-50%) translateY(10px)}12%{opacity:.92;transform:translateX(-50%) translateY(0)}75%{opacity:.92}100%{opacity:0}}
+
+    footer{margin-top:56px;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+    .sankofa-brand{font-weight:950;color:var(--accent)}
+
+    #back-to-top{position:fixed;bottom:24px;right:24px;background:var(--accent);color:white;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transition:all .25s ease;z-index:1500;box-shadow:0 4px 15px rgba(0,0,0,0.3);border:none}
+    #back-to-top.visible{opacity:1;visibility:visible}
+    :focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset:3px}
+    @media (prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important; scroll-behavior:auto !important;}}
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <button id="back-to-top" title="Back to top" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div class="kicker">
+          <span class="badge">Sankofa Digital | Edu-Lab</span>
+          <span class="badge" data-bind="meta.template">Template v2.0 • Exercise Review</span>
+          <span class="badge" data-bind="student.groupPolicy">Support Group • Effort earns Support</span>
+          <span class="badge">Feedback = Steps + Truth</span>
+        </div>
+
+        <div class="controls">
+          <select id="accentSelect" class="select" title="Accent theme">
+            <option value="amber">Amber</option>
+            <option value="jade">Jade</option>
+            <option value="royal">Royal</option>
+            <option value="mono">Mono</option>
+          </select>
+          <button class="btn" id="themeBtn" title="Toggle Light/Dark" aria-label="Toggle Light/Dark">
+            <span id="themeLabel" style="font-weight:950;">Dark</span>
+            <span aria-hidden="true">↔</span>
+          </button>
+        </div>
+      </div>
+
+      <h1><span data-bind="task.taskTitle">Exercise Review</span> — Feedback (<span data-bind="task.totalMarks">150</span> marks)</h1>
+      <p class="sub" data-bind="task.contextLine">Holistic, exam-faithful feedback • Building self-trust through mathematical proof.</p>
+    </header>
+
+    <nav class="nav">
+      <div class="tabs">
+        <a class="tab" href="#overview">Overview</a>
+        <a class="tab" href="#weapons">Weapons Check</a>
+        <a class="tab" href="#qbank">Question Feedback</a>
+        <a class="tab" href="#pred">Predictions</a>
+        <a class="tab" href="#next">Next Actions</a>
+      </div>
+    </nav>
+
+    <section id="overview" class="grid">
+      <div class="card">
+        <h3>🍯 <span data-bind="student.honorific">Ms.</span> <span data-bind="student.surname">Surname</span> — Your Effort</h3>
+        <p class="muted">
+          This template is built for one job: <b>turn doubt into proof</b>.
+          We start with the skill, show a clean example, then we attack the exam question.
+        </p>
+        <div class="rulebox">
+          <div style="font-family:var(--mono);font-weight:950;color:var(--accent2);margin-bottom:8px;">CORE TRUTH (NO DRAMA):</div>
+          <p>Confidence is a consequence of correct steps done repeatedly.</p>
+          <p class="muted">When you feel lost, that usually means you don’t know which <b>tool</b> to pick yet — not that you’re “bad at maths”.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📌 Snapshot</h3>
+        <p class="muted">Questions attempted: <b><span data-bind="task.submittedQuestionsCount">0</span>/<span data-bind="task.questionsTotal">15</span></b></p>
+        <p class="muted">Mark shown below is <b>rubric-style</b>: method marks count when there is evidence.</p>
+        <div class="rulebox">
+          <p style="margin:.2rem 0;"><b>Teacher note:</b> <span data-bind="task.teacherVoice">Good luck 🤞🏾</span></p>
+          <p class="muted" style="margin:.4rem 0 0;">If you have questions about yesterday’s work, send a picture and tell me what went wrong.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="weapons" class="card">
+      <h3>🧰 Weapons Check (Toolbox-first)</h3>
+      <p class="muted">Every question is the same game: <b>identify tool → apply tool → solve → verify</b>. No guessing.</p>
+
+      <details class="acc" open>
+        <summary><span class="qtitle">Formula-mode reminders (what I mean by “weapons”)</span><span class="tag">Write it like the sheet</span></summary>
+        <div class="accBody">
+          <div class="math" id="weaponsMath">
+            <p>LOGS: shape → law → simplify → solve → domain</p>
+            <p>FUNCTIONS: inside first (order matters)</p>
+            <p>FRACTIONS: LCM clears the whole equation</p>
+            <p>QUADRATICS: structure first (factor / complete square / formula)</p>
+          </div>
+          <p class="muted">These are not “tips”. They are the exam survival algorithm.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="qbank" class="card">
+      <h3>🧠 Question-by-question feedback (Skill → Example → Question → Checklist → Guidance → Progression)</h3>
+
+      <div class="qbank-nav" role="tablist" aria-label="Question Status Tabs">
+        <button class="q-tab-btn active" data-tab="strong">Strong</button>
+        <button class="q-tab-btn" data-tab="attempted">Attempted</button>
+        <button class="q-tab-btn" data-tab="needs_refinement">Needs refinement</button>
+        <button class="q-tab-btn" data-tab="skipped_no_attempt">Skipped / No attempt</button>
+      </div>
+
+      <div id="panel-strong" class="q-tab-panel active"></div>
+      <div id="panel-attempted" class="q-tab-panel"></div>
+      <div id="panel-needs_refinement" class="q-tab-panel"></div>
+      <div id="panel-skipped_no_attempt" class="q-tab-panel"></div>
+    </section>
+
+    <section id="pred" class="card">
+      <h3>🔮 Predictions (evidence-based, not fear-based)</h3>
+      <p class="muted">This section stays honest: it only predicts based on the <b>patterns in your attempts</b>.</p>
+      <div class="rulebox">
+        <p class="muted" style="margin:.2rem 0;">If lots of blanks appear, the biggest risk is usually <b>tool selection speed</b>, not intelligence.</p>
+        <p class="muted" style="margin:.2rem 0;">Fix = toolbox drill + small timed sets.</p>
+      </div>
+    </section>
+
+    <section id="next" class="card">
+      <h3>✅ Next Actions</h3>
+      <ol>
+        <li>For any question you skipped: write the <b>tool name</b> you should have used (even if you can’t finish yet).</li>
+        <li>Redo 3 questions with the rule: <b>example first, then exam wording</b>.</li>
+        <li>Send a photo of your working when you get stuck — and tell me exactly where: <span class="tag">tool / sign / LCM / solve / domain</span>.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <div class="sankofa-brand">Sankofa rule:</div>
+      Learn from the past, move with purpose, and keep your working clean.
+    </footer>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true"><span class="chev">↓</span><span>Scroll</span><span class="chev">↔</span><span>Swipe</span></div>
+
+  <!-- ========= INPUTS (paste JSON here if you want a standalone file) ========= -->
+  <script id="inputs" type="application/json">
+{
+  "meta": {
+    "template": "Template v2.0 • Exercise Review",
+    "created": "2026-02-11"
+  },
+  "student": {
+    "honorific": "Ms.",
+    "surname": "Hlohlolo",
+    "fullName": "Reapboka Hlohlolo",
+    "classLabel": "Grade 12",
+    "groupPolicy": "Support Group • Effort earns Support"
+  },
+  "task": {
+    "taskTitle": "Number Sequences Foundation Task",
+    "totalMarks": 150,
+    "questionsTotal": 15,
+    "submittedQuestionsCount": 7,
+    "contextLine": "We build proof, not vibes. Structure earns marks immediately.",
+    "teacherVoice": "Today is about you, your questions, and your paper. Good luck 🤞🏾"
+  },
+  "ui": {
+    "themeMode": "dark",
+    "accentTheme": "amber",
+    "accentOptions": [
+      "amber",
+      "jade",
+      "royal",
+      "mono"
+    ]
+  },
+  "marking": {
+    "defaultPerQuestionMarks": 10,
+    "guidancePercentDefault": 30
+  },
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Arithmetic sequence",
+      "status": "attempted",
+      "marksAllocated": 10,
+      "marksAwarded": 6,
+      "skill": {
+        "name": "Find the common difference and write Tₙ",
+        "definition": "Arithmetic sequence means the difference between consecutive terms is constant.",
+        "examLanguage": [
+          "common difference (d)",
+          "nth term (Tₙ)",
+          "first term (a)"
+        ],
+        "example": {
+          "words": "Example: 7, 11, 15, 19, …",
+          "math": "d = 11 − 7 = 4\nTₙ = a + (n−1)d = 7 + (n−1)·4"
+        }
+      },
+      "examQuestion": {
+        "words": "Given the arithmetic sequence 12, 9, 6, 3, …",
+        "ask": [
+          "Determine the common difference.",
+          "Write the formula for Tₙ."
+        ]
+      },
+      "checklist": [
+        "Did I confirm it is arithmetic (difference constant)?",
+        "Did I write a and d clearly before I start?",
+        "Did I keep (n−1) as a bracket until the end?",
+        "Did I simplify Tₙ correctly?"
+      ],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "Compute d using the first two terms.",
+            "why": "Tool selection: proves arithmetic and gives d fast.",
+            "associatedRules": [
+              "Difference test"
+            ]
+          },
+          {
+            "step": "Identify a (the first term).",
+            "why": "The formula needs a and d.",
+            "associatedRules": [
+              "Arithmetic nth term"
+            ]
+          },
+          {
+            "step": "Substitute into Tₙ = a + (n−1)d.",
+            "why": "This builds the general term model.",
+            "associatedRules": [
+              "Arithmetic nth term"
+            ]
+          },
+          {
+            "step": "Simplify carefully.",
+            "why": "Markers award method marks for correct simplification.",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "Spot the pattern, find the difference, write the next 3 terms.",
+          "miniQuestion": "Find the next 3 terms: 2, 5, 8, 11, …",
+          "keyNotes": [
+            "Difference stays the same.",
+            "No algebra yet — pattern recognition."
+          ]
+        },
+        "gr11": {
+          "language": "Introduce Tₙ. Write an expression for the nth term.",
+          "miniQuestion": "Write Tₙ for: 4, 1, −2, −5, …",
+          "keyNotes": [
+            "Start using a and d.",
+            "Use (n−1)."
+          ]
+        },
+        "gr12": {
+          "language": "Solve-mode: given Tₙ or Sₙ, solve for n / unknowns.",
+          "miniQuestion": "If Tₙ = 3n − 7 and Tₙ = 83, find n.",
+          "keyNotes": [
+            "Equation mode: substitute, isolate, solve.",
+            "Show clean steps for method marks."
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [
+          "Correct tool choice (you tried Tₙ form)."
+        ],
+        "leaks": [
+          "Isolation drift: add/subtract first, then divide.",
+          "Finish-line: simplify the bracket cleanly."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "topic": "TBD (set in JSON)",
+      "status": "attempted",
+      "marksAllocated": 10,
+      "marksAwarded": 5,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 3,
+      "topic": "TBD (set in JSON)",
+      "status": "attempted",
+      "marksAllocated": 10,
+      "marksAwarded": 5,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 4,
+      "topic": "TBD (set in JSON)",
+      "status": "attempted",
+      "marksAllocated": 10,
+      "marksAwarded": 5,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 5,
+      "topic": "TBD (set in JSON)",
+      "status": "attempted",
+      "marksAllocated": 10,
+      "marksAwarded": 5,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 6,
+      "topic": "TBD (set in JSON)",
+      "status": "attempted",
+      "marksAllocated": 10,
+      "marksAwarded": 5,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 7,
+      "topic": "TBD (set in JSON)",
+      "status": "attempted",
+      "marksAllocated": 10,
+      "marksAwarded": 5,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 8,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 9,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 10,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 11,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 12,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 13,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 14,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    },
+    {
+      "id": 15,
+      "topic": "TBD (set in JSON)",
+      "status": "skipped_no_attempt",
+      "marksAllocated": 10,
+      "marksAwarded": 0,
+      "skill": {
+        "name": "TBD",
+        "definition": "TBD",
+        "examLanguage": [],
+        "example": {
+          "words": "TBD",
+          "math": "TBD"
+        }
+      },
+      "examQuestion": {
+        "words": "TBD",
+        "ask": [
+          "TBD"
+        ]
+      },
+      "checklist": [
+        "TBD"
+      ],
+      "toolboxRules": [],
+      "guidance": {
+        "percent": 30,
+        "steps": [
+          {
+            "step": "TBD (Step 1)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 2)",
+            "why": "TBD",
+            "associatedRules": []
+          },
+          {
+            "step": "TBD (Step 3)",
+            "why": "TBD",
+            "associatedRules": []
+          }
+        ]
+      },
+      "progression": {
+        "gr10": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr11": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        },
+        "gr12": {
+          "language": "TBD",
+          "miniQuestion": "TBD",
+          "keyNotes": [
+            "TBD"
+          ]
+        }
+      },
+      "feedback": {
+        "strengths": [],
+        "leaks": []
+      }
+    }
+  ]
+}
+  </script>
+
+  <script>
+    // ======= Helpers
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+    function safeText(v){ return (v === null || v === undefined) ? "" : String(v); }
+
+    function bindText(rootData){
+      $$("[data-bind]").forEach(el=>{
+        const path = el.getAttribute("data-bind");
+        const val = path.split(".").reduce((acc,k)=> acc && acc[k] !== undefined ? acc[k] : undefined, rootData);
+        el.textContent = safeText(val);
+      });
+    }
+
+    function statusChip(status, marksAwarded, marksAllocated){
+      const base = document.createElement("span");
+      base.className = "pill";
+      const map = {
+        strong: {label:"Strong", cls:""},
+        attempted: {label:"Attempted", cls:"warn"},
+        needs_refinement: {label:"Needs refinement", cls:"warn"},
+        skipped_no_attempt: {label:"Skipped • 0", cls:"danger"}
+      };
+      const m = map[status] || {label: status, cls:""};
+      if(m.cls) base.classList.add(m.cls);
+      base.textContent = `${m.label} • ${marksAwarded}/${marksAllocated}`;
+      return base;
+    }
+
+    function renderProgressionTabs(prog){
+      const wrap = document.createElement("div");
+
+      const tabs = document.createElement("div");
+      tabs.className = "mini-tabs";
+
+      const keys = [
+        {k:"gr10", label:"Grade 10"},
+        {k:"gr11", label:"Grade 11"},
+        {k:"gr12", label:"Grade 12"}
+      ];
+
+      keys.forEach((item, idx)=>{
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-btn" + (idx===0 ? " active" : "");
+        btn.textContent = item.label;
+
+        const panel = document.createElement("div");
+        panel.className = "mini-panel" + (idx===0 ? " active" : "");
+
+        const data = (prog && prog[item.k]) ? prog[item.k] : {};
+        panel.innerHTML = `
+          <p><b>Language:</b> ${safeText(data.language)}</p>
+          <div class="math">
+            <p><b>Mini-question:</b> ${safeText(data.miniQuestion)}</p>
+          </div>
+          <p class="muted"><b>Key notes:</b></p>
+          <ul>${(data.keyNotes||[]).map(n=>`<li>${safeText(n)}</li>`).join("")}</ul>
+        `;
+
+        btn.addEventListener("click", ()=>{
+          $$(".mini-btn", tabs).forEach(b=>b.classList.remove("active"));
+          $$(".mini-panel", wrap).forEach(p=>p.classList.remove("active"));
+          btn.classList.add("active");
+          panel.classList.add("active");
+        });
+
+        tabs.appendChild(btn);
+        wrap.appendChild(tabs);
+        wrap.appendChild(panel);
+      });
+
+      return wrap;
+    }
+
+    function renderQuestion(q, cfg){
+      const details = document.createElement("details");
+      details.className = "acc";
+      details.open = (q.status !== "skipped_no_attempt");
+
+      const summary = document.createElement("summary");
+      const left = document.createElement("span");
+      left.innerHTML = `<span class="qtitle">Q${q.id} — ${safeText(q.topic)}</span>`;
+      const right = statusChip(q.status, q.marksAwarded ?? 0, q.marksAllocated ?? cfg.defaultPerQuestionMarks);
+      summary.appendChild(left);
+      summary.appendChild(right);
+      details.appendChild(summary);
+
+      const body = document.createElement("div");
+      body.className = "accBody";
+
+      // Skipped encouragement
+      if(q.status === "skipped_no_attempt"){
+        const sCard = document.createElement("div");
+        sCard.className = "rulebox";
+        sCard.innerHTML = `
+          <p><b>Blank ≠ incapacity.</b> Blank usually means: “I didn’t know which tool to pick fast enough.”</p>
+          <p class="muted">Recovery rule: write the tool name + first correct step. That’s how we kill fear.</p>
+        `;
+        body.appendChild(sCard);
+      }
+
+      // 1) Skill first + example
+      const skillCard = document.createElement("div");
+      skillCard.className = "card";
+      const exMathLines = safeText(q.skill?.example?.math).split("\\n").filter(Boolean);
+      skillCard.innerHTML = `
+        <h4>🧠 Skill first (paired with an example)</h4>
+        <p><b>Skill:</b> ${safeText(q.skill?.name)}</p>
+        <p class="muted">${safeText(q.skill?.definition)}</p>
+        ${(q.skill?.examLanguage?.length ? `<p class="muted"><b>Exam language:</b> ${q.skill.examLanguage.map(x=>`<span class="tag">${safeText(x)}</span>`).join(" ")}</p>` : "")}
+        <div class="math">
+          <p><b>Example (words):</b> ${safeText(q.skill?.example?.words)}</p>
+          ${exMathLines.map(line=>`<p>${safeText(line)}</p>`).join("")}
+        </div>
+      `;
+
+      // 2) Exam question
+      const qCard = document.createElement("div");
+      qCard.className = "card";
+      qCard.innerHTML = `
+        <h4>📝 Exam question</h4>
+        <p>${safeText(q.examQuestion?.words)}</p>
+        <ul>${(q.examQuestion?.ask||[]).map(a=>`<li>${safeText(a)}</li>`).join("")}</ul>
+      `;
+
+      // 3) Checklist after question
+      const chk = document.createElement("div");
+      chk.className = "card";
+      chk.innerHTML = `
+        <h4>✅ Question checklist (before you answer)</h4>
+        <p class="muted">These questions connect the skill to the exam wording. Answer them in your head, then write.</p>
+        <ul>${(q.checklist||[]).map(c=>`<li>${safeText(c)}</li>`).join("")}</ul>
+      `;
+
+      // 4) Guidance (30% default)
+      const gCard = document.createElement("div");
+      gCard.className = "card";
+      const pct = q.guidance?.percent ?? cfg.guidancePercentDefault ?? 30;
+      const steps = q.guidance?.steps || [];
+      const showCount = Math.max(1, Math.ceil(steps.length * (pct/100)));
+      const shown = steps.slice(0, showCount);
+
+      gCard.innerHTML = `
+        <h4>🧭 Guidance (${pct}% — you finish)</h4>
+        <p class="muted">Enough to start correctly. Not enough to become dependent. You continue on paper.</p>
+        <div class="math">
+          ${shown.map((s,i)=>`
+            <p><b>Step ${i+1}:</b> ${safeText(s.step)}</p>
+            <p class="muted">Why: ${safeText(s.why)}</p>
+            ${s.associatedRules?.length ? `<p class="muted">Rules: ${s.associatedRules.map(r=>`<span class="tag">${safeText(r)}</span>`).join(" ")}</p>` : ``}
+          `).join("")}
+        </div>
+        ${(steps.length>shown.length) ? `<p class="muted">Stop point: after Step ${shown.length}.</p>` : ``}
+      `;
+
+      // 5) Progression tabs
+      const pCard = document.createElement("div");
+      pCard.className = "card";
+      pCard.innerHTML = `
+        <h4>🧬 Progression (Grade 10 → 12): how the Grade 12 question is built</h4>
+        <p class="muted">Grade 12 is Grade 10 skills stacked with more language + algebra. Nothing mystical.</p>
+      `;
+      pCard.appendChild(renderProgressionTabs(q.progression || {}));
+
+      // 6) Feedback (strengths/leaks)
+      const fCard = document.createElement("div");
+      fCard.className = "card";
+      const strengths = q.feedback?.strengths || [];
+      const leaks = q.feedback?.leaks || [];
+      fCard.innerHTML = `
+        <h4>🔍 Evidence feedback (what you earned / what leaked)</h4>
+        <div class="math">
+          <p><b>Strengths:</b></p>
+          ${strengths.length ? strengths.map(x=>`<p>• ${safeText(x)}</p>`).join("") : `<p class="muted">• (fill from marking evidence)</p>`}
+          <p style="margin-top:10px;"><b>Leaks:</b></p>
+          ${leaks.length ? leaks.map(x=>`<p>• ${safeText(x)}</p>`).join("") : `<p class="muted">• (fill from marking evidence)</p>`}
+        </div>
+      `;
+
+      body.appendChild(skillCard);
+      body.appendChild(qCard);
+      body.appendChild(chk);
+      body.appendChild(gCard);
+      body.appendChild(pCard);
+      body.appendChild(fCard);
+
+      details.appendChild(body);
+      return details;
+    }
+
+    function renderAll(data){
+      const cfg = data.marking || {};
+      const byStatus = {
+        strong: [],
+        attempted: [],
+        needs_refinement: [],
+        skipped_no_attempt: []
+      };
+
+      (data.questions || []).forEach(q=>{
+        const key = Object.prototype.hasOwnProperty.call(byStatus, q.status) ? q.status : "attempted";
+        byStatus[key].push(q);
+      });
+
+      Object.entries(byStatus).forEach(([status, list])=>{
+        const panel = document.getElementById("panel-"+status);
+        panel.innerHTML = "";
+        if(!list.length){
+          const empty = document.createElement("div");
+          empty.className = "rulebox";
+          empty.innerHTML = `<p class="muted">No questions in this category yet.</p>`;
+          panel.appendChild(empty);
+          return;
+        }
+        list.forEach(q=>panel.appendChild(renderQuestion(q, cfg)));
+      });
+    }
+
+    // ======= Boot
+    const data = JSON.parse(document.getElementById("inputs").textContent);
+
+    // Theme init
+    document.documentElement.setAttribute("data-theme", data.ui?.themeMode || "dark");
+    document.documentElement.setAttribute("data-accent", data.ui?.accentTheme || "amber");
+    document.getElementById("accentSelect").value = data.ui?.accentTheme || "amber";
+
+    bindText(data);
+
+    // Status tabs
+    document.querySelectorAll(".q-tab-btn").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        document.querySelectorAll(".q-tab-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.tab;
+        document.querySelectorAll(".q-tab-panel").forEach(p=>p.classList.remove("active"));
+        document.getElementById("panel-"+t).classList.add("active");
+      });
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const themeLabel = document.getElementById("themeLabel");
+    function refreshThemeLabel(){
+      themeLabel.textContent = (document.documentElement.getAttribute("data-theme")==="dark") ? "Dark" : "Light";
+    }
+    refreshThemeLabel();
+    themeBtn.addEventListener("click", ()=>{
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur==="dark" ? "light" : "dark");
+      refreshThemeLabel();
+    });
+
+    // Accent selector
+    document.getElementById("accentSelect").addEventListener("change", (e)=>{
+      document.documentElement.setAttribute("data-accent", e.target.value);
+    });
+
+    // Scroll progress + back-to-top
+    const prog = document.getElementById("scroll-progress");
+    const back = document.getElementById("back-to-top");
+    function onScroll(){
+      const h = document.documentElement;
+      const sc = h.scrollTop || document.body.scrollTop;
+      const max = (h.scrollHeight - h.clientHeight) || 1;
+      const pct = Math.min(100, Math.max(0, (sc/max)*100));
+      prog.style.width = pct + "%";
+      if(sc > 600) back.classList.add("visible");
+      else back.classList.remove("visible");
+    }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+    back.addEventListener("click", ()=> window.scrollTo({top:0, behavior:"smooth"}));
+
+    renderAll(data);
+  </script>
+</body>
+</html>
