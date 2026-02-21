@@ -104,8 +104,17 @@ create table if not exists public.attendance_marks (
   session_date date not null,
   student_code text not null,
   status text not null check (status in ('present','late','absent')),
+  note text,
   created_at timestamptz default now()
 );
+
+-- Allow upserts for a given day+student (used by /api/attendance-session).
+create unique index if not exists attendance_marks_session_date_student_code_idx
+on public.attendance_marks(session_date, student_code);
+
+-- Safe evolution if you already created the table without the note column.
+alter table public.attendance_marks
+add column if not exists note text;
 
 -- =========================
 -- Feedback sources + archive

@@ -15,7 +15,9 @@ module.exports = async function handler(req, res) {
   if (!studentSecret) return json(res, 500, { error: "Server not configured" });
   const student = verifyJwt(studentToken, studentSecret);
 
-  const { student_code, cycle_id } = req.query || {};
+  const url = new URL(req.url, "http://localhost");
+  const student_code = (url.searchParams.get("student_code") || "").trim();
+  const cycle_id = (url.searchParams.get("cycle_id") || "").trim();
   if (!student_code) {
     return json(res, 400, { error: "student_code required" });
   }

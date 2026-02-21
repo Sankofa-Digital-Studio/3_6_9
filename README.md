@@ -1,62 +1,49 @@
-# NSC Wizard (v0.7.3)
+# NSC Algebra Live API Dev
 
-Production HTML/CSS/JS app for NSC Algebra practice with lecturer workflows, data import, and serverless endpoints.
+This project now defaults to a minimal UI focused on live API integration.
 
-## Do design tokens help here?
-Yes. This app has many repeated surfaces (`panel`, `chip`, `status`, `pill`, modal/menu layers). Design tokens reduce drift, make accessibility updates safer, and allow theme updates without touching each component rule.
+## Quick start
+1. Install deps: `npm install`
+2. Add env vars to `.env.local` (see below)
+3. Start live dev server: `npm run live`
+4. Open the local URL from Vercel (usually `http://localhost:3000`)
 
-## Design token implementation
-Token source: `src/tailwind.css` (`:root`)
-- typography: `--font-main`, `--font-display`
-- surfaces: `--color-surface-1..3`, `--color-bg-base`
-- borders: `--color-border-subtle`, `--color-border-strong`
-- text/accent: `--color-text-main`, `--color-text-muted`, `--color-accent`
-- radius/elevation/focus: `--radius-md`, `--radius-lg`, `--card-elevated`, `--focus-ring`
+Use static hosting only for static files. Live API work requires `vercel dev` because routes are under `api/`.
 
-Mapped components:
-- `.panel`, `.chip`, `.cardStep`, `.reBtn`, `.status`, `.pill`, `.zone`, `.problem`
+## Minimal UI
+The root page is a simple API console that lets you:
+- login as lecturer (`/api/lecturer-auth`)
+- login as student (`/api/student-auth`)
+- call any endpoint under `/api/*`
+- inspect status + raw JSON response
 
-## Run locally
-- Run with serverless routes enabled: `vercel dev`
-- Open the URL printed by Vercel (typically `http://localhost:3000`)
+It also calls `/api/dev-health` to show whether required env wiring is complete.
 
-Static hosting (for example `python -m http.server`) is not sufficient for production flows because `/api/*` routes are required (student/lecturer auth, student roster, cloud feedback, analysis ingest).
-
-## Required environment variables (production)
+## Required env vars
 - `LECTURER_PASSWORD`
 - `LECTURER_JWT_SECRET`
-- `STUDENT_PASSWORDS_JSON` (map of `student_code -> password`)
+- `STUDENT_PASSWORDS_JSON`
 - `STUDENT_JWT_SECRET`
-- `STUDENT_PROFILES_JSON` (map of `student_code -> {display_name}` or string display name)
+- `STUDENT_PROFILES_JSON`
 
 Example:
 ```json
-// STUDENT_PASSWORDS_JSON
 {"rorisang_chaka":"change-me","neo_modise":"change-me"}
 ```
+
 ```json
-// STUDENT_PROFILES_JSON
 {"rorisang_chaka":{"display_name":"Rorisang"},"neo_modise":"Neo"}
 ```
 
-## Optional (cloud persistence via Supabase)
+## Supabase env vars (for cloud-backed endpoints)
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
-## Build styles
-- `npm install`
+Accepted aliases are supported in code (`VITE_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_KEY`), but the names above are preferred.
+
+## Useful scripts
+- `npm run live` -> `vercel dev`
 - `npm run build:css`
 - `npm run dev:css`
-
-## Run tests
-- E2E headless: `npm run test:e2e`
-- E2E interactive: `npm run test:e2e:open`
-
-Note: Cypress is launched through `scripts/run-cypress.js`, which unsets `ELECTRON_RUN_AS_NODE` before starting Cypress.
-
-## Accessibility baseline
-- Labels are explicitly connected to controls with `for` + `id`.
-- Inputs/selects/textareas include `name` and relevant `aria-label` attributes.
-- Primary dialogs and menu controls expose `aria` metadata.
-- Skip link and visible focus ring are included for keyboard navigation.
-- Motion is reduced under `prefers-reduced-motion`.
+- `npm run test:contracts`
+- `npm run test:e2e`
