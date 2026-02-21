@@ -4,11 +4,12 @@ This project now defaults to a minimal UI focused on live API integration.
 
 ## Quick start
 1. Install deps: `npm install`
-2. Add env vars to `.env.local` (see below)
+2. Copy `.env.example` to `.env.local` and fill real values
 3. Start live dev server: `npm run live`
 4. Open the local URL from Vercel (usually `http://localhost:3000`)
 
 Use static hosting only for static files. Live API work requires `vercel dev` because routes are under `api/`.
+Local dev API routes resolve env from process env first, then `.env` / `.env.local` as fallback.
 
 ## Minimal UI
 The root page is a simple API console that lets you:

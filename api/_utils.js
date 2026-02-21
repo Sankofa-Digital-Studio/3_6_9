@@ -1,7 +1,72 @@
 const crypto = require("crypto");
+const fs = require("fs");
+const path = require("path");
+
+let _localEnvCache = null;
+const _jsonCache = new Map();
+
+function stripQuotes(v) {
+  const s = String(v || "").trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    return s.slice(1, -1);
+  }
+  return s;
+}
+
+function parseEnvText(text) {
+  const out = {};
+  const lines = String(text || "").split(/\r?\n/);
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const idx = line.indexOf("=");
+    if (idx <= 0) continue;
+    const key = line.slice(0, idx).trim();
+    const val = line.slice(idx + 1);
+    if (!key) continue;
+    out[key] = stripQuotes(val);
+  }
+  return out;
+}
+
+function readLocalEnvFiles() {
+  if (_localEnvCache) return _localEnvCache;
+  const root = path.resolve(__dirname, "..");
+  const files = [".env", ".env.local"];
+  const out = {};
+
+  for (const file of files) {
+    const p = path.join(root, file);
+    try {
+      if (!fs.existsSync(p)) continue;
+      const raw = fs.readFileSync(p, "utf8");
+      Object.assign(out, parseEnvText(raw));
+    } catch {
+      // best-effort local fallback; ignore read errors
+    }
+  }
+
+  _localEnvCache = out;
+  return _localEnvCache;
+}
+
+function readProjectJson(relPath, { useCache = true } = {}) {
+  const key = String(relPath || "").replace(/\\/g, "/");
+  if (!key) throw new Error("readProjectJson requires relPath");
+  if (useCache && _jsonCache.has(key)) return _jsonCache.get(key);
+
+  const fullPath = path.resolve(__dirname, "..", key);
+  const raw = fs.readFileSync(fullPath, "utf8");
+  const parsed = JSON.parse(raw);
+  if (useCache) _jsonCache.set(key, parsed);
+  return parsed;
+}
 
 function getEnv(name, fallback = "") {
-  return process.env[name] || fallback;
+  if (process.env[name]) return process.env[name];
+  const local = readLocalEnvFiles();
+  if (local[name]) return local[name];
+  return fallback;
 }
 
 function getSupabaseUrl() {
@@ -163,6 +228,7 @@ module.exports = {
   getSupabaseServiceKey,
   json,
   readBody,
+  readProjectJson,
   rateLimit,
   signJwt,
   verifyJwt,
