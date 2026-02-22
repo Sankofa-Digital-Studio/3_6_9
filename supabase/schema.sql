@@ -108,6 +108,21 @@ create table if not exists public.attendance_marks (
   created_at timestamptz default now()
 );
 
+create table if not exists public.learning_progress (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text not null,
+  task_id text not null,
+  topic_id text,
+  status text not null default 'in_progress' check (status in ('not_started','in_progress','completed','review')),
+  score numeric,
+  note text,
+  updated_at timestamptz default now(),
+  created_at timestamptz default now()
+);
+
+create unique index if not exists learning_progress_student_task_idx
+on public.learning_progress(student_code, task_id);
+
 -- Allow upserts for a given day+student (used by /api/attendance-session).
 create unique index if not exists attendance_marks_session_date_student_code_idx
 on public.attendance_marks(session_date, student_code);
@@ -187,6 +202,7 @@ alter table public.questions enable row level security;
 alter table public.feedback enable row level security;
 alter table public.analysis enable row level security;
 alter table public.submissions enable row level security;
+alter table public.learning_progress enable row level security;
 alter table public.attendance_sessions enable row level security;
 alter table public.attendance_marks enable row level security;
 alter table public.feedback_sources enable row level security;
@@ -229,6 +245,22 @@ with check (student_code = (current_setting('request.jwt.claims', true)::jsonb -
 
 create policy "submissions_read_own"
 on public.submissions
+for select
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "learning_progress_insert_own"
+on public.learning_progress
+for insert
+with check (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "learning_progress_update_own"
+on public.learning_progress
+for update
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'))
+with check (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "learning_progress_read_own"
+on public.learning_progress
 for select
 using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
 

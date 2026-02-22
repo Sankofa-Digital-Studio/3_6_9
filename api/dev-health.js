@@ -1,4 +1,4 @@
-const { json, getEnv, getSupabaseUrl, getSupabaseServiceKey } = require("./_utils");
+const { json, getEnv, getSupabaseUrl, getSupabaseServiceKey, supabaseFetch } = require("./_utils");
 
 function isJsonObject(value) {
   try {
@@ -30,20 +30,70 @@ module.exports = async function handler(req, res) {
   if (!studentProfilesRaw) authMissing.push("STUDENT_PROFILES_JSON");
   else if (!isJsonObject(studentProfilesRaw)) invalidJson.push("STUDENT_PROFILES_JSON");
 
-  const supabaseConfigured = !!(getSupabaseUrl() && getSupabaseServiceKey());
+  const supabaseUrl = getSupabaseUrl();
+  const supabaseKey = getSupabaseServiceKey();
+  const supabaseConfigured = !!(supabaseUrl && supabaseKey);
+  const placeholderEnv = [];
+  const secretLikeKeys = [
+    "LECTURER_PASSWORD",
+    "LECTURER_JWT_SECRET",
+    "STUDENT_JWT_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_SERVICE_KEY",
+    "SUPABASE_SECRET_KEY",
+  ];
+  for (const k of secretLikeKeys) {
+    const v = getEnv(k);
+    if (!v) continue;
+    const low = String(v).toLowerCase();
+    if (low.includes("change-me") || low.includes("placeholder") || low.includes("place_holder")) {
+      placeholderEnv.push(k);
+    }
+  }
+
+  const url = new URL(req.url, "http://localhost");
+  const deep = (url.searchParams.get("deep") || "") === "1";
+  const tableChecks = {};
+  if (deep && supabaseConfigured) {
+    const tables = [
+      "feedback",
+      "analysis",
+      "feedback_sources",
+      "feedback_archive",
+      "attendance_sessions",
+      "attendance_marks",
+      "learning_progress",
+    ];
+    for (const table of tables) {
+      try {
+        const resp = await supabaseFetch(`/rest/v1/${table}?select=*&limit=1`, { method: "GET" });
+        tableChecks[table] = resp.ok;
+      } catch {
+        tableChecks[table] = false;
+      }
+    }
+  }
+
   const authConfigured = authMissing.length === 0 && invalidJson.length === 0;
+  const secretsReady = placeholderEnv.length === 0;
+  const tablesReady = !deep || Object.values(tableChecks).every(Boolean);
 
   return json(res, 200, {
-    ok: authConfigured && supabaseConfigured,
+    ok: authConfigured && supabaseConfigured && secretsReady && tablesReady,
     checks: {
       auth_configured: authConfigured,
       supabase_configured: supabaseConfigured,
+      secrets_ready: secretsReady,
+      tables_ready: tablesReady,
     },
     missing_env: authMissing,
     invalid_json_env: invalidJson,
+    placeholder_env: placeholderEnv,
+    table_checks: tableChecks,
     notes: [
       "Auth endpoints require all auth env vars.",
       "Supabase-backed endpoints require SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or accepted aliases).",
+      "Use /api/dev-health?deep=1 before full live testing to verify required tables.",
     ],
   });
 };

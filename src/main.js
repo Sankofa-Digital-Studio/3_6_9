@@ -1,1 +1,1 @@
-import "./live-dev.js";
+import "./portal-app.js";

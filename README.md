@@ -1,50 +1,79 @@
-# NSC Algebra Live API Dev
+# NSC Algebra Portal (Live API)
 
-This project now defaults to a minimal UI focused on live API integration.
+Mobile-first portal with live backend flows for:
+- learning (lessons + tasks)
+- feedback (student view + lecturer publish flow)
+- resources (library manifest browser)
+- progress tracking (Supabase-backed)
 
 ## Quick start
-1. Install deps: `npm install`
-2. Copy `.env.example` to `.env.local` and fill real values
-3. Start live dev server: `npm run live`
-4. Open the local URL from Vercel (usually `http://localhost:3000`)
+1. Install dependencies: `npm install`
+2. Copy env template: `copy .env.example .env.local`
+3. Fill real values in `.env.local` (no placeholders)
+4. Apply DB schema in Supabase SQL editor: `supabase/schema.sql`
+5. Start live dev server: `npm run live`
+6. Open local URL (usually `http://localhost:3000`)
 
-Use static hosting only for static files. Live API work requires `vercel dev` because routes are under `api/`.
-Local dev API routes resolve env from process env first, then `.env` / `.env.local` as fallback.
+## Live readiness check
+- `GET /api/dev-health?deep=1`
+- Expected: `"ok": true`
+- This verifies:
+  - required auth env vars
+  - Supabase env vars
+  - placeholder secret detection
+  - required table availability, including `learning_progress`
 
-## Minimal UI
-The root page is a simple API console that lets you:
-- login as lecturer (`/api/lecturer-auth`)
-- login as student (`/api/student-auth`)
-- call any endpoint under `/api/*`
-- inspect status + raw JSON response
+## Full live smoke test
+After `npm run live`, run:
 
-It also calls `/api/dev-health` to show whether required env wiring is complete.
+`npm run test:live`
 
-## Required env vars
+Smoke test covers:
+- auth endpoints (`/api/lecturer-auth`, `/api/student-auth`)
+- student and lecturer bootstrap endpoints
+- learning and resources APIs
+- progress save/list
+- feedback and analysis read paths
+
+Optional:
+- set `LIVE_BASE_URL` if your dev URL is not `http://127.0.0.1:3000`
+- set `LIVE_STUDENT_CODE` to force a specific student in smoke tests
+
+## Core APIs
+- `GET /api/dev-health?deep=1`
+- `POST /api/lecturer-auth`
+- `POST /api/student-auth`
+- `GET /api/students-list`
+- `GET /api/students-me`
+- `GET /api/learning-content`
+- `GET /api/resources-list`
+- `GET /api/portal-student`
+- `GET /api/portal-lecturer`
+- `POST /api/progress-save`
+- `GET /api/progress-list`
+- `POST /api/feedback-save`
+- `GET /api/feedback-get`
+- `GET /api/analysis-list`
+
+## Environment variables
+Required:
 - `LECTURER_PASSWORD`
 - `LECTURER_JWT_SECRET`
 - `STUDENT_PASSWORDS_JSON`
 - `STUDENT_JWT_SECRET`
 - `STUDENT_PROFILES_JSON`
-
-Example:
-```json
-{"rorisang_chaka":"change-me","neo_modise":"change-me"}
-```
-
-```json
-{"rorisang_chaka":{"display_name":"Rorisang"},"neo_modise":"Neo"}
-```
-
-## Supabase env vars (for cloud-backed endpoints)
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
-Accepted aliases are supported in code (`VITE_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_KEY`), but the names above are preferred.
+Accepted aliases (still supported):
+- `SUPABASE_SERVICE_KEY`
+- `SUPABASE_SECRET_KEY`
+- `VITE_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_URL`
 
-## Useful scripts
-- `npm run live` -> `vercel dev`
-- `npm run build:css`
-- `npm run dev:css`
-- `npm run test:contracts`
-- `npm run test:e2e`
+## Scripts
+- `npm run live` -> `vercel dev --yes`
+- `npm run test:live` -> end-to-end live API smoke test
+- `npm run test:contracts` -> API contract checks
+- `npm run test:e2e` -> Cypress headless
+- `npm run test:e2e:open` -> Cypress interactive

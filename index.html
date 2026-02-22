@@ -2,284 +2,413 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Minimal live API dev console for NSC Algebra." />
-  <title>NSC Algebra | Live API Dev</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Mobile-first learning, feedback, and resources portal for NSC Algebra." />
+  <title>NSC Algebra Portal</title>
   <style>
     :root {
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #5b6472;
-      --line: #d6dde6;
-      --accent: #0b6bcb;
-      --ok: #12703e;
-      --err: #b42318;
+      --bg: #f7f4ef;
+      --surface: #fffdf8;
+      --ink: #1f2530;
+      --muted: #5f6775;
+      --line: #ded7cd;
+      --brand: #0b5cab;
+      --brand-soft: #dceaff;
+      --ok: #147a3c;
+      --warn: #8d5f00;
+      --error: #b11c2b;
+      --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, sans-serif;
-      color: var(--text);
-      background: linear-gradient(180deg, #eef2f7 0%, #f8fafc 100%);
+      background:
+        radial-gradient(circle at 0% 0%, #f0e7d8 0, transparent 42%),
+        radial-gradient(circle at 100% 100%, #dbe8f7 0, transparent 46%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      min-height: 100vh;
     }
 
-    .wrap {
-      width: min(980px, 92vw);
-      margin: 24px auto 40px;
+    .app {
+      width: min(1080px, 94vw);
+      margin: 0 auto;
+      padding: 14px 0 36px;
+    }
+
+    .hero, .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 26px rgba(25, 35, 50, 0.06);
+      margin-top: 12px;
+      padding: 14px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.16rem;
+      letter-spacing: 0.01em;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 0.95rem;
     }
 
     p {
-      margin: 8px 0 0;
+      margin: 0;
       color: var(--muted);
+      line-height: 1.35;
+      font-size: 0.9rem;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 14px;
+    .status {
+      margin-top: 8px;
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
+    .status.info { background: #eef3f9; color: #26405f; }
+    .status.ok { background: #e6f7ed; color: var(--ok); }
+    .status.warn { background: #fff3da; color: var(--warn); }
+    .status.error { background: #ffe7ea; color: var(--error); }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .space {
+      justify-content: space-between;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: #c9bfb1; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.active { background: var(--brand-soft); border-color: #bcd6f6; color: #0d4478; }
+    .btn.small { padding: 8px 9px; font-size: 0.8rem; }
+    .btn.link { width: fit-content; }
 
     .grid {
       display: grid;
       gap: 10px;
     }
 
-    .grid.two {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    @media (max-width: 760px) {
-      .grid.two {
-        grid-template-columns: 1fr;
-      }
-    }
+    .grid.two { grid-template-columns: 1fr; }
 
     label {
-      display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
+      display: block;
       margin-bottom: 4px;
     }
 
-    input,
-    select,
-    textarea,
-    button {
+    input, select, textarea {
       width: 100%;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 9px 10px;
+      border-radius: 11px;
+      padding: 10px 11px;
       font: inherit;
       background: #fff;
+      color: var(--ink);
     }
 
-    textarea {
-      min-height: 130px;
-      font-family: Consolas, monospace;
-      font-size: 0.85rem;
-    }
+    textarea { min-height: 92px; resize: vertical; }
 
-    button {
-      background: #f8fbff;
-      cursor: pointer;
-    }
+    .hidden { display: none !important; }
+    .collapsed .auth-content { display: none; }
 
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .row > * {
-      flex: 1 1 170px;
-    }
-
-    .hint {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .meta {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .meta.ok {
-      color: var(--ok);
-    }
-
-    .meta.err {
-      color: var(--err);
-    }
-
-    .output {
-      margin-top: 10px;
-      border: 1px solid var(--line);
-      background: #0f172a;
-      color: #dbeafe;
-      border-radius: 8px;
-      padding: 12px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      min-height: 190px;
-      font-family: Consolas, monospace;
-      font-size: 0.82rem;
-    }
-
-    .token {
-      display: inline-block;
-      margin-top: 4px;
-      font-family: Consolas, monospace;
-      font-size: 0.82rem;
-      color: #111827;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 4px 7px;
-    }
-
-    .preset-row {
-      display: flex;
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
     }
 
-    .preset-row button {
-      width: auto;
-      padding: 7px 10px;
-      font-size: 0.8rem;
-      flex: 0 0 auto;
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
     }
 
-    .checkbox-row {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      margin-top: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px;
+      background: #fff;
+    }
+    .metric h3 { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .metric .value { font-size: 1.3rem; font-weight: 700; color: #163d67; }
+
+    .warning-item, .ok-item {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+    .warning-item { background: #fff5e4; color: #754a00; }
+    .ok-item { background: #edf8f1; color: #16623a; }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px;
+      background: #fff;
+    }
+    .card h3 { margin-bottom: 4px; }
+    .card p { margin-bottom: 7px; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.84rem; }
+    .card li { margin-bottom: 4px; }
+    .card .meta { color: var(--muted); font-size: 0.78rem; margin-top: 6px; }
+
+    .task { border-left: 4px solid #d9e9fb; }
+    .eyebrow { color: #4b6c90; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .pill {
+      border: 1px solid #cfe0f5;
+      background: #edf4ff;
+      color: #1f538a;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .pill.ok { border-color: #bfe1c5; background: #e7f6eb; color: #1f6d3b; }
+    .pill.warn { border-color: #f2db9d; background: #fff5da; color: #7e5200; }
+
+    .stack {
+      display: grid;
+      gap: 8px;
     }
 
-    .checkbox-row label {
+    .empty {
+      border: 1px dashed #d1c8b9;
+      border-radius: 11px;
+      padding: 11px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      background: #fffefb;
+    }
+
+    pre {
       margin: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      max-height: 220px;
+      overflow: auto;
+      background: #101827;
+      color: #d7e8ff;
+      border-radius: 11px;
+      padding: 9px;
     }
 
-    .checkbox-row input {
-      width: auto;
-      margin: 0;
+    @media (min-width: 760px) {
+      .app { padding-top: 20px; }
+      h1 { font-size: 1.4rem; }
+      .grid.two { grid-template-columns: 1fr 1fr; }
+      .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="card">
-      <h1>NSC Algebra Live API Dev</h1>
-      <p>Minimal UI for running against real <code>/api/*</code> endpoints.</p>
-      <p class="hint">Start with <code>npm run live</code> so serverless routes are live.</p>
+  <main class="app">
+    <header class="hero">
+      <div class="row space">
+        <div>
+          <h1>NSC Algebra Learning Portal</h1>
+          <p>Mobile-first live portal for learning, feedback, and resources.</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="healthBtn" type="button">Deep Health Check</button>
+          <button class="btn" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </div>
+      <div class="status info" id="statusBar">Ready. Run deep health check, then login.</div>
     </header>
 
-    <section class="card">
-      <div class="row">
-        <button id="refreshHealthBtn" type="button">Refresh API health</button>
-      </div>
-      <p class="hint">Checks required env setup using <code>/api/dev-health</code>.</p>
-    </section>
+    <section class="panel" id="authCard">
+      <div class="auth-content">
+        <div class="row">
+          <button class="btn active" id="modeStudentBtn" type="button">Student Mode</button>
+          <button class="btn" id="modeLecturerBtn" type="button">Lecturer Mode</button>
+        </div>
 
-    <section class="card">
-      <h2>Auth</h2>
-      <div class="grid two">
-        <div>
-          <label for="lecturerPassword">Lecturer password</label>
-          <input id="lecturerPassword" type="password" autocomplete="off" />
-          <div class="row" style="margin-top:8px;">
-            <button class="primary" id="loginLecturerBtn" type="button">Login lecturer</button>
+        <form id="studentLoginForm" class="stack" autocomplete="on">
+          <h2>Student Login</h2>
+          <div>
+            <label for="studentCodeInput">Student code</label>
+            <input id="studentCodeInput" name="student_code" type="text" required />
           </div>
-          <div class="hint">Lecturer token: <span class="token" id="lecturerToken">(none)</span></div>
-        </div>
-        <div>
-          <label for="studentCode">Student code</label>
-          <input id="studentCode" type="text" autocomplete="off" />
-          <label for="studentPassword" style="margin-top:8px;">Student password</label>
-          <input id="studentPassword" type="password" autocomplete="off" />
-          <div class="row" style="margin-top:8px;">
-            <button class="primary" id="loginStudentBtn" type="button">Login student</button>
+          <div>
+            <label for="studentPasswordInput">Password</label>
+            <input id="studentPasswordInput" name="student_password" type="password" required />
           </div>
-          <div class="hint">Student token: <span class="token" id="studentToken">(none)</span></div>
-        </div>
-      </div>
-      <div class="row" style="margin-top:8px;">
-        <button id="clearTokensBtn" type="button">Clear tokens</button>
+          <button class="btn primary" type="submit">Enter Student Portal</button>
+        </form>
+
+        <form id="lecturerLoginForm" class="stack hidden" autocomplete="on">
+          <h2>Lecturer Login</h2>
+          <div>
+            <label for="lecturerPasswordInput">Lecturer password</label>
+            <input id="lecturerPasswordInput" name="lecturer_password" type="password" required />
+          </div>
+          <button class="btn primary" type="submit">Enter Lecturer Portal</button>
+        </form>
       </div>
     </section>
 
-    <section class="card">
-      <h2>API Console</h2>
-      <div class="preset-row">
-        <button type="button" data-preset="1" data-method="GET" data-path="/api/dev-health">dev-health</button>
-        <button type="button" data-preset="1" data-method="GET" data-path="/api/students-list">students-list</button>
-        <button type="button" data-preset="1" data-method="GET" data-path="/api/students-me">students-me</button>
-        <button type="button" data-preset="1" data-method="GET" data-path="/api/feedback-sources">feedback-sources</button>
-        <button type="button" data-preset="1" data-method="POST" data-path="/api/feedback-save" data-body="{&#10;  &quot;student_code&quot;: &quot;rorisang_chaka&quot;,&#10;  &quot;title&quot;: &quot;Quick check&quot;,&#10;  &quot;intro&quot;: &quot;Live save from minimal UI.&quot;&#10;}">feedback-save</button>
-        <button type="button" data-preset="1" data-method="POST" data-path="/api/analysis-ingest" data-body="{&#10;  &quot;items&quot;: [&#10;    {&#10;      &quot;student_code&quot;: &quot;rorisang_chaka&quot;,&#10;      &quot;analysis&quot;: &quot;Sample analysis from API console&quot;,&#10;      &quot;visible&quot;: false&#10;    }&#10;  ]&#10;}">analysis-ingest</button>
-      </div>
-
-      <div class="grid two">
-        <div>
-          <label for="requestMethod">Method</label>
-          <select id="requestMethod">
-            <option value="GET">GET</option>
-            <option value="POST">POST</option>
-            <option value="PUT">PUT</option>
-            <option value="PATCH">PATCH</option>
-            <option value="DELETE">DELETE</option>
-          </select>
-        </div>
-        <div>
-          <label for="requestPath">Path</label>
-          <input id="requestPath" type="text" value="/api/dev-health" />
+    <section class="panel hidden" id="portalShell">
+      <div class="row space">
+        <div class="row">
+          <span class="pill" id="roleBadge">STUDENT</span>
+          <strong id="currentUserLabel">--</strong>
         </div>
       </div>
 
-      <label for="requestBody" style="margin-top:8px;">JSON body (optional for GET)</label>
-      <textarea id="requestBody" spellcheck="false"></textarea>
-
-      <div class="checkbox-row">
-        <label for="useLecturerToken"><input id="useLecturerToken" type="checkbox" checked /> Use lecturer token</label>
-        <label for="useStudentToken"><input id="useStudentToken" type="checkbox" /> Use student token</label>
+      <div class="tabs" style="margin-top:10px;">
+        <button class="btn active" data-tab="overview" type="button">Overview</button>
+        <button class="btn" data-tab="learning" type="button">Learning</button>
+        <button class="btn" data-tab="feedback" type="button">Feedback</button>
+        <button class="btn" data-tab="resources" type="button">Resources</button>
       </div>
 
-      <div class="row">
-        <button class="primary" id="sendRequestBtn" type="button">Send request</button>
-      </div>
+      <section data-tab-section="overview" class="stack" style="margin-top:10px;">
+        <div class="metric-grid" id="overviewCards"></div>
+        <div id="warningsBox"></div>
+      </section>
 
-      <div id="requestMeta" class="meta ok">Ready.</div>
-      <pre id="responseOutput" class="output"></pre>
+      <section data-tab-section="learning" class="hidden stack" style="margin-top:10px;">
+        <div>
+          <label for="learningSearch">Search lessons/tasks</label>
+          <input id="learningSearch" type="text" placeholder="e.g. logarithms, sequence, confidence" />
+        </div>
+        <div class="grid two">
+          <div>
+            <h2>Lessons</h2>
+            <div id="lessonList" class="stack"></div>
+          </div>
+          <div>
+            <h2>Tasks</h2>
+            <div id="taskList" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-tab-section="feedback" class="hidden stack" style="margin-top:10px;">
+        <div id="studentFeedbackView" class="stack">
+          <h2>Latest Feedback</h2>
+          <div id="feedbackLatestBox"></div>
+          <h2>Latest Analysis</h2>
+          <div id="analysisList" class="stack"></div>
+        </div>
+
+        <div id="lecturerFeedbackView" class="stack hidden">
+          <div class="panel hidden" id="lecturerControls" style="margin-top:0;">
+            <div>
+              <label for="studentPicker">Student</label>
+              <div class="row">
+                <select id="studentPicker"></select>
+                <button class="btn" id="loadStudentBtn" type="button">Load Student</button>
+              </div>
+            </div>
+            <div class="meta">Selected: <strong id="selectedStudentLabel">Select a student to review.</strong></div>
+          </div>
+
+          <article class="card">
+            <h2>Compose Feedback</h2>
+            <div class="stack">
+              <div>
+                <label for="fbTitle">Title</label>
+                <input id="fbTitle" type="text" placeholder="Cycle feedback title" />
+              </div>
+              <div>
+                <label for="fbIntro">Intro</label>
+                <textarea id="fbIntro" placeholder="Short intro for the student"></textarea>
+              </div>
+              <div>
+                <label for="fbDid">What student did right (HTML allowed)</label>
+                <textarea id="fbDid"></textarea>
+              </div>
+              <div>
+                <label for="fbHesitated">Where student hesitated (HTML allowed)</label>
+                <textarea id="fbHesitated"></textarea>
+              </div>
+              <div>
+                <label for="fbWhy">Next action path (HTML allowed)</label>
+                <textarea id="fbWhy"></textarea>
+              </div>
+              <label class="row" style="justify-content:flex-start;">
+                <input id="fbVisible" type="checkbox" checked style="width:auto;" />
+                Publish to student dashboard
+              </label>
+              <button class="btn primary" id="saveFeedbackBtn" type="button">Save Feedback</button>
+            </div>
+          </article>
+
+          <div class="grid two">
+            <div>
+              <h2>Feedback History</h2>
+              <div id="feedbackHistoryList" class="stack"></div>
+            </div>
+            <div>
+              <h2>Learning Progress</h2>
+              <div id="progressList" class="stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-tab-section="resources" class="hidden stack" style="margin-top:10px;">
+        <div class="grid two">
+          <div>
+            <label for="resourceSearch">Search resources</label>
+            <input id="resourceSearch" type="text" placeholder="e.g. k-method, cycle, support" />
+          </div>
+          <div>
+            <label for="resourceKind">Kind</label>
+            <select id="resourceKind">
+              <option value="">All kinds</option>
+              <option value="resource">resource</option>
+              <option value="feedback">feedback</option>
+              <option value="answers">answers</option>
+              <option value="tool">tool</option>
+            </select>
+          </div>
+        </div>
+        <div id="resourceList" class="stack"></div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>Health Output</h2>
+      <pre id="healthOutput">{}</pre>
     </section>
   </main>
 
