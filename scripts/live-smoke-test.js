@@ -117,6 +117,12 @@ async function main() {
   assertOk(learning.resp.ok && Array.isArray(learning.parsed?.tasks), `/api/learning-content failed: ${learning.text}`);
   console.log("OK /api/learning-content");
 
+  const blueprint = await request(baseUrl, "/api/mastery-blueprint", {
+    headers: { "x-student-token": studentToken },
+  });
+  assertOk(blueprint.resp.ok && Array.isArray(blueprint.parsed?.topics), `/api/mastery-blueprint failed: ${blueprint.text}`);
+  console.log("OK /api/mastery-blueprint");
+
   const resources = await request(baseUrl, "/api/resources-list?limit=8", {
     headers: { "x-student-token": studentToken },
   });
@@ -135,6 +141,10 @@ async function main() {
   assertOk(portalLecturer.resp.ok && Array.isArray(portalLecturer.parsed?.students), `/api/portal-lecturer failed: ${portalLecturer.text}`);
   console.log("OK /api/portal-lecturer");
 
+  const topic = blueprint.parsed?.topics?.[0];
+  const question = topic?.questions?.[0];
+  assertOk(topic && question, "Blueprint does not contain testable topic/question.");
+
   const firstTaskId = portalStudent.parsed?.learning?.tasks?.[0]?.id || learning.parsed?.tasks?.[0]?.id;
   if (firstTaskId) {
     const saveProgress = await request(baseUrl, "/api/progress-save", {
@@ -151,6 +161,54 @@ async function main() {
   });
   assertOk(listProgress.resp.ok && Array.isArray(listProgress.parsed?.items), `/api/progress-list failed: ${listProgress.text}`);
   console.log("OK /api/progress-list");
+
+  const saveComfort = await request(baseUrl, "/api/comfort-save", {
+    method: "POST",
+    headers: { "x-student-token": studentToken },
+    body: {
+      topic_id: topic.topic_id,
+      paper_id: topic.paper_id,
+      comfortable: true,
+      confidence: 70,
+      note: "Smoke test comfort entry"
+    },
+  });
+  assertOk(saveComfort.resp.ok && saveComfort.parsed?.ok, `/api/comfort-save failed: ${saveComfort.text}`);
+  console.log("OK /api/comfort-save");
+
+  const listComfort = await request(baseUrl, `/api/comfort-list?student_code=${encodeURIComponent(studentCode)}&limit=10`, {
+    headers: { "x-student-token": studentToken },
+  });
+  assertOk(listComfort.resp.ok && Array.isArray(listComfort.parsed?.items), `/api/comfort-list failed: ${listComfort.text}`);
+  console.log("OK /api/comfort-list");
+
+  const stepSubmit = await request(baseUrl, "/api/step-assessment-submit", {
+    method: "POST",
+    headers: { "x-student-token": studentToken },
+    body: {
+      paper_id: topic.paper_id,
+      topic_id: topic.topic_id,
+      question_id: question.id,
+      selected_steps: question.correct_order,
+      mode: "practice",
+      test_level: "level4",
+      duration_sec: 20
+    },
+  });
+  assertOk(stepSubmit.resp.ok && stepSubmit.parsed?.feedback, `/api/step-assessment-submit failed: ${stepSubmit.text}`);
+  console.log("OK /api/step-assessment-submit");
+
+  const stepAttempts = await request(baseUrl, `/api/step-attempts-list?student_code=${encodeURIComponent(studentCode)}&limit=10`, {
+    headers: { "x-student-token": studentToken },
+  });
+  assertOk(stepAttempts.resp.ok && Array.isArray(stepAttempts.parsed?.items), `/api/step-attempts-list failed: ${stepAttempts.text}`);
+  console.log("OK /api/step-attempts-list");
+
+  const roadmap = await request(baseUrl, `/api/roadmap?student_code=${encodeURIComponent(studentCode)}`, {
+    headers: { "x-student-token": studentToken },
+  });
+  assertOk(roadmap.resp.ok && Array.isArray(roadmap.parsed?.paper_roadmaps), `/api/roadmap failed: ${roadmap.text}`);
+  console.log("OK /api/roadmap");
 
   const feedbackGet = await request(baseUrl, `/api/feedback-get?student_code=${encodeURIComponent(studentCode)}`, {
     headers: { "x-student-token": studentToken },

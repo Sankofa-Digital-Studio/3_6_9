@@ -5,6 +5,9 @@ Mobile-first portal with live backend flows for:
 - feedback (student view + lecturer publish flow)
 - resources (library manifest browser)
 - progress tracking (Supabase-backed)
+- comfort mapping (topic readiness + confidence)
+- step-order assessment engine (compact select-based capture)
+- roadmap generation (rescue-to-distinction progression)
 
 ## Quick start
 1. Install dependencies: `npm install`
@@ -21,7 +24,9 @@ Mobile-first portal with live backend flows for:
   - required auth env vars
   - Supabase env vars
   - placeholder secret detection
-  - required table availability, including `learning_progress`
+- required table availability, including `learning_progress`
+  - `student_comfort`
+  - `step_attempts`
 
 ## Full live smoke test
 After `npm run live`, run:
@@ -33,6 +38,9 @@ Smoke test covers:
 - student and lecturer bootstrap endpoints
 - learning and resources APIs
 - progress save/list
+- comfort save/list
+- step assessment submit/list
+- roadmap generation
 - feedback and analysis read paths
 
 Optional:
@@ -49,6 +57,12 @@ Optional:
 - `GET /api/resources-list`
 - `GET /api/portal-student`
 - `GET /api/portal-lecturer`
+- `GET /api/mastery-blueprint`
+- `POST /api/comfort-save`
+- `GET /api/comfort-list`
+- `POST /api/step-assessment-submit`
+- `GET /api/step-attempts-list`
+- `GET /api/roadmap`
 - `POST /api/progress-save`
 - `GET /api/progress-list`
 - `POST /api/feedback-save`

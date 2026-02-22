@@ -61,7 +61,7 @@ async function run() {
 
   // ---- Lecturer auth requires explicit secret ----
   process.env.LECTURER_PASSWORD = "pw";
-  delete process.env.LECTURER_JWT_SECRET;
+  process.env.LECTURER_JWT_SECRET = "";
   {
     const req = makeReqJson({ method: "POST", url: "/api/lecturer-auth", body: { password: "pw" } });
     const res = makeRes();
@@ -91,7 +91,7 @@ async function run() {
 
   // ---- Student auth requires explicit secret ----
   process.env.STUDENT_PASSWORDS_JSON = JSON.stringify({ s1: "p1" });
-  delete process.env.STUDENT_JWT_SECRET;
+  process.env.STUDENT_JWT_SECRET = "";
   {
     const req = makeReqJson({
       method: "POST",

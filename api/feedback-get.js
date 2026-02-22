@@ -16,8 +16,14 @@ module.exports = async function handler(req, res) {
   const student = verifyJwt(studentToken, studentSecret);
 
   const url = new URL(req.url, "http://localhost");
-  const student_code = (url.searchParams.get("student_code") || "").trim();
-  const cycle_id = (url.searchParams.get("cycle_id") || "").trim();
+  const queryStudentCode = req.query && typeof req.query.student_code === "string"
+    ? req.query.student_code
+    : "";
+  const queryCycleId = req.query && typeof req.query.cycle_id === "string"
+    ? req.query.cycle_id
+    : "";
+  const student_code = (url.searchParams.get("student_code") || queryStudentCode || "").trim();
+  const cycle_id = (url.searchParams.get("cycle_id") || queryCycleId || "").trim();
   if (!student_code) {
     return json(res, 400, { error: "student_code required" });
   }

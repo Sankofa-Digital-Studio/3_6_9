@@ -63,6 +63,8 @@ module.exports = async function handler(req, res) {
       "attendance_sessions",
       "attendance_marks",
       "learning_progress",
+      "student_comfort",
+      "step_attempts",
     ];
     for (const table of tables) {
       try {

@@ -123,6 +123,41 @@ create table if not exists public.learning_progress (
 create unique index if not exists learning_progress_student_task_idx
 on public.learning_progress(student_code, task_id);
 
+create table if not exists public.student_comfort (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text not null,
+  topic_id text not null,
+  paper_id text,
+  comfortable boolean default false,
+  confidence int,
+  note text,
+  updated_at timestamptz default now(),
+  created_at timestamptz default now()
+);
+
+create unique index if not exists student_comfort_student_topic_idx
+on public.student_comfort(student_code, topic_id);
+
+create table if not exists public.step_attempts (
+  id uuid primary key default uuid_generate_v4(),
+  student_code text not null,
+  paper_id text not null,
+  topic_id text not null,
+  question_id text not null,
+  selected_steps jsonb not null,
+  expected_steps jsonb,
+  score numeric,
+  passed boolean default false,
+  mode text not null default 'practice' check (mode in ('practice','timed')),
+  test_level text not null default 'level4' check (test_level in ('level4','level5')),
+  duration_sec int default 0,
+  feedback jsonb,
+  created_at timestamptz default now()
+);
+
+create index if not exists step_attempts_student_created_idx
+on public.step_attempts(student_code, created_at desc);
+
 -- Allow upserts for a given day+student (used by /api/attendance-session).
 create unique index if not exists attendance_marks_session_date_student_code_idx
 on public.attendance_marks(session_date, student_code);
@@ -203,6 +238,8 @@ alter table public.feedback enable row level security;
 alter table public.analysis enable row level security;
 alter table public.submissions enable row level security;
 alter table public.learning_progress enable row level security;
+alter table public.student_comfort enable row level security;
+alter table public.step_attempts enable row level security;
 alter table public.attendance_sessions enable row level security;
 alter table public.attendance_marks enable row level security;
 alter table public.feedback_sources enable row level security;
@@ -261,6 +298,32 @@ with check (student_code = (current_setting('request.jwt.claims', true)::jsonb -
 
 create policy "learning_progress_read_own"
 on public.learning_progress
+for select
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "student_comfort_insert_own"
+on public.student_comfort
+for insert
+with check (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "student_comfort_update_own"
+on public.student_comfort
+for update
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'))
+with check (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "student_comfort_read_own"
+on public.student_comfort
+for select
+using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "step_attempts_insert_own"
+on public.step_attempts
+for insert
+with check (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
+
+create policy "step_attempts_read_own"
+on public.step_attempts
 for select
 using (student_code = (current_setting('request.jwt.claims', true)::jsonb ->> 'student_code'));
 

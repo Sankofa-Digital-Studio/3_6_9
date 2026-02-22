@@ -63,9 +63,9 @@ function readProjectJson(relPath, { useCache = true } = {}) {
 }
 
 function getEnv(name, fallback = "") {
-  if (process.env[name]) return process.env[name];
+  if (Object.prototype.hasOwnProperty.call(process.env, name)) return process.env[name];
   const local = readLocalEnvFiles();
-  if (local[name]) return local[name];
+  if (Object.prototype.hasOwnProperty.call(local, name)) return local[name];
   return fallback;
 }
 
