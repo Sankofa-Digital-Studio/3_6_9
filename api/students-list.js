@@ -1,15 +1,24 @@
-const { getEnv, json, verifyJwt } = require("./_utils");
+const { getEnv, json, verifyJwt, readDevStudentsRegistry } = require("./_utils");
 
 function parseProfiles() {
+  let out = {};
   const raw = getEnv("STUDENT_PROFILES_JSON");
-  if (!raw) return null;
-  try {
-    const obj = JSON.parse(raw);
-    if (!obj || typeof obj !== "object") return null;
-    return obj;
-  } catch {
-    return null;
+  if (raw) {
+    try {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") out = obj;
+    } catch {
+      // ignore invalid env JSON in dev fallback mode
+    }
   }
+
+  const registry = readDevStudentsRegistry();
+  for (const [code, item] of Object.entries(registry.students || {})) {
+    if (!item || typeof item !== "object") continue;
+    out[String(code)] = { display_name: String(item.display_name || code) };
+  }
+
+  return out;
 }
 
 function normalizeProfiles(obj) {
@@ -34,10 +43,6 @@ module.exports = async function handler(req, res) {
   if (!payload || payload.role !== "lecturer") return json(res, 401, { error: "Unauthorized" });
 
   const profiles = parseProfiles();
-  if (!profiles) {
-    return json(res, 500, { error: "STUDENT_PROFILES_JSON not set (or invalid JSON)" });
-  }
-
   return json(res, 200, { ok: true, students: normalizeProfiles(profiles) });
 };
 

@@ -4,6 +4,7 @@ const path = require("path");
 
 let _localEnvCache = null;
 const _jsonCache = new Map();
+const DEV_STUDENTS_PATH = "storage/dev-students.json";
 
 function stripQuotes(v) {
   const s = String(v || "").trim();
@@ -60,6 +61,28 @@ function readProjectJson(relPath, { useCache = true } = {}) {
   const parsed = JSON.parse(raw);
   if (useCache) _jsonCache.set(key, parsed);
   return parsed;
+}
+
+function readProjectJsonSafe(relPath, fallbackValue) {
+  try {
+    return readProjectJson(relPath, { useCache: false });
+  } catch {
+    return fallbackValue;
+  }
+}
+
+function readDevStudentsRegistry() {
+  const parsed = readProjectJsonSafe(DEV_STUDENTS_PATH, { students: {} });
+  if (!parsed || typeof parsed !== "object") return { students: {} };
+  if (!parsed.students || typeof parsed.students !== "object") return { students: {} };
+  return { students: parsed.students };
+}
+
+function writeDevStudentsRegistry(registry) {
+  const fullPath = path.resolve(__dirname, "..", DEV_STUDENTS_PATH);
+  const dir = path.dirname(fullPath);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(fullPath, `${JSON.stringify(registry, null, 2)}\n`, "utf8");
 }
 
 function getEnv(name, fallback = "") {
@@ -229,6 +252,8 @@ module.exports = {
   json,
   readBody,
   readProjectJson,
+  readDevStudentsRegistry,
+  writeDevStudentsRegistry,
   rateLimit,
   signJwt,
   verifyJwt,
