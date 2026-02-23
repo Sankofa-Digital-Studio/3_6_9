@@ -1,0 +1,52 @@
+const { json, getEnv, verifyJwt, supabaseFetch } = require("./_utils");
+
+function toLimit(raw, fallback = 120, max = 300) {
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return fallback;
+  return Math.min(Math.floor(n), max);
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== "GET") return json(res, 405, { error: "Method not allowed" });
+
+  const lecturerSecret = getEnv("LECTURER_JWT_SECRET");
+  const studentSecret = getEnv("STUDENT_JWT_SECRET");
+  if (!lecturerSecret || !studentSecret) return json(res, 500, { error: "Server not configured" });
+
+  const lecturerToken = (req.headers["x-lecturer-token"] || "").toString();
+  const studentToken = (req.headers["x-student-token"] || "").toString();
+  const lecturer = verifyJwt(lecturerToken, lecturerSecret);
+  const student = verifyJwt(studentToken, studentSecret);
+  if (!lecturer && !student) return json(res, 401, { error: "Unauthorized" });
+
+  const url = new URL(req.url, "http://localhost");
+  const requestedStudentCode = (url.searchParams.get("student_code") || "").trim();
+  const paper_id = (url.searchParams.get("paper_id") || "").trim();
+  const student_code = lecturer ? requestedStudentCode : String(student?.student_code || "").trim();
+  if (!student_code) return json(res, 400, { error: "student_code required" });
+  if (!lecturer && student_code !== String(student?.student_code || "")) {
+    return json(res, 401, { error: "Unauthorized" });
+  }
+
+  const limit = toLimit(url.searchParams.get("limit"));
+  const params = new URLSearchParams();
+  params.set("student_code", `eq.${student_code}`);
+  if (paper_id) params.set("paper_id", `eq.${paper_id}`);
+  params.set("order", "updated_at.desc");
+  params.set("limit", String(limit));
+
+  let resp;
+  try {
+    resp = await supabaseFetch(`/rest/v1/student_comfort?${params.toString()}`, { method: "GET" });
+  } catch {
+    return json(res, 500, { error: "Server not configured" });
+  }
+
+  if (!resp.ok) {
+    const t = await resp.text();
+    return json(res, 500, { error: "Supabase error", detail: t });
+  }
+
+  const rows = await resp.json();
+  return json(res, 200, { ok: true, items: rows });
+};

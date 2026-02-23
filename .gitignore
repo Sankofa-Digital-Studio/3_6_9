@@ -31,3 +31,38 @@ dist
 # vite cache
 .vite
 .vercel
+# Secrets / credentials
+.envrc
+.direnv/
+
+# Common key/cert formats
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Auth/token config files that can contain secrets
+.npmrc
+.pypirc
+.netrc
+
+# Cloud/local DB files
+*.sqlite
+*.sqlite3
+*.db
+
+# Cypress artifacts (can capture student names/data)
+cypress/screenshots/
+cypress/videos/
+
+# Supabase local
+.supabase/
+supabase/.env
+supabase/.env.*
+
+# Student PII (do not commit real student records)
+data/students/*.json

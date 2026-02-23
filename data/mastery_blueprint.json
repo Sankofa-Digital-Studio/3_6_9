@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "pass_threshold": 80,
+  "papers": [
+    {
+      "id": "paper1",
+      "title": "Paper 1: Algebra, Functions, Patterns",
+      "exam_focus": "Algebraic fluency, function reasoning, sequence structure"
+    },
+    {
+      "id": "paper2",
+      "title": "Paper 2: Trig, Geometry, Data",
+      "exam_focus": "Geometry logic, trig identities, interpretation and probability"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "rescue",
+      "label": "Rescue",
+      "range": [0, 39],
+      "intent": "Stabilize core methods to move from 10-20% toward safe pass trajectory."
+    },
+    {
+      "id": "rebuild",
+      "label": "Rebuild",
+      "range": [40, 59],
+      "intent": "Close method leaks and convert partial method to reliable 80% pass marks."
+    },
+    {
+      "id": "accelerate",
+      "label": "Accelerate",
+      "range": [60, 79],
+      "intent": "Push consistent method to distinction readiness through timed mastery."
+    },
+    {
+      "id": "distinction",
+      "label": "Distinction",
+      "range": [80, 100],
+      "intent": "Protect performance under pressure and convert 50-60% starters into distinction finishers."
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "algebraic_equations",
+      "paper_id": "paper1",
+      "title": "Algebraic Equations",
+      "exam_weight": "High",
+      "toolbox": [
+        "Factor first before cancelling.",
+        "State restrictions before solving.",
+        "Check final answer in original equation."
+      ],
+      "mini_drills": [
+        "3 equations requiring LCM clearing.",
+        "3 equations requiring factor-and-solve.",
+        "2 domain-restriction checks."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "functions",
+          "impact": "Weak algebra causes function transformation errors."
+        },
+        {
+          "topic_id": "analytical_geometry",
+          "impact": "Equation manipulation errors reduce geometry accuracy."
+        }
+      ],
+      "cbt": {
+        "encouragement": "Your method is your power. Slow order beats panic speed.",
+        "doubt_trigger": "Doubt creeps in when restriction and substitution checks are skipped."
+      },
+      "questions": [
+        {
+          "id": "alg_eq_01",
+          "prompt": "Solve: (2x+3)/(x-1) = 5, x != 1",
+          "step_pool": [
+            "State restriction x != 1",
+            "Multiply both sides by (x-1)",
+            "Expand and simplify",
+            "Collect x terms on one side",
+            "Solve for x",
+            "Check solution in original equation",
+            "Square both sides",
+            "Differentiate both sides"
+          ],
+          "correct_order": [
+            "State restriction x != 1",
+            "Multiply both sides by (x-1)",
+            "Expand and simplify",
+            "Solve for x",
+            "Check solution in original equation"
+          ]
+        },
+        {
+          "id": "alg_eq_02",
+          "prompt": "Solve: x^2 - 5x + 6 = 0",
+          "step_pool": [
+            "Factorize quadratic",
+            "Set each factor to zero",
+            "Solve each linear factor",
+            "Verify roots quickly",
+            "Use cosine rule",
+            "Convert to slope-intercept form"
+          ],
+          "correct_order": [
+            "Factorize quadratic",
+            "Set each factor to zero",
+            "Solve each linear factor",
+            "Verify roots quickly"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 15,
+        "level5_minutes": 12
+      }
+    },
+    {
+      "topic_id": "functions",
+      "paper_id": "paper1",
+      "title": "Functions and Transformations",
+      "exam_weight": "High",
+      "toolbox": [
+        "Inside function first in composition.",
+        "State domain and range restrictions.",
+        "Use intercept checks for graph reasonability."
+      ],
+      "mini_drills": [
+        "4 composition questions.",
+        "3 inverse function questions.",
+        "2 domain restriction checks."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "algebraic_equations",
+          "impact": "Algebra weakness reduces transformation precision."
+        }
+      ],
+      "cbt": {
+        "encouragement": "Function order is mechanical. You can trust the sequence.",
+        "doubt_trigger": "Doubt appears when inside-vs-outside order is reversed."
+      },
+      "questions": [
+        {
+          "id": "func_01",
+          "prompt": "Given f(x)=2x-3 and g(x)=x^2+1, find f(g(x)).",
+          "step_pool": [
+            "Compute g(x) first",
+            "Substitute g(x) into f",
+            "Simplify expression",
+            "State final f(g(x))",
+            "Differentiate f(x)",
+            "Convert to logarithmic form"
+          ],
+          "correct_order": [
+            "Compute g(x) first",
+            "Substitute g(x) into f",
+            "Simplify expression",
+            "State final f(g(x))"
+          ]
+        },
+        {
+          "id": "func_02",
+          "prompt": "Find f^(-1)(x) if f(x)=3x+5",
+          "step_pool": [
+            "Write y = f(x)",
+            "Swap x and y",
+            "Solve for y",
+            "Rename y as f^(-1)(x)",
+            "Use Pythagoras theorem"
+          ],
+          "correct_order": [
+            "Write y = f(x)",
+            "Swap x and y",
+            "Solve for y",
+            "Rename y as f^(-1)(x)"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 18,
+        "level5_minutes": 14
+      }
+    },
+    {
+      "topic_id": "logarithms_exponentials",
+      "paper_id": "paper1",
+      "title": "Logarithms and Exponentials",
+      "exam_weight": "High",
+      "toolbox": [
+        "Match bases before equating exponents.",
+        "For logs: plus=multiply, minus=divide.",
+        "Write domain restrictions before final answer."
+      ],
+      "mini_drills": [
+        "4 log law simplification items.",
+        "3 exponential rewrite questions.",
+        "3 domain checks."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "algebraic_equations",
+          "impact": "Log solving breaks when equation handling is weak."
+        }
+      ],
+      "cbt": {
+        "encouragement": "One log law at a time protects your marks.",
+        "doubt_trigger": "Doubt starts when signs are rushed and law direction is guessed."
+      },
+      "questions": [
+        {
+          "id": "log_exp_01",
+          "prompt": "Solve: log2(x-1)+log2(x+1)=3",
+          "step_pool": [
+            "State domain x>1",
+            "Use product law to combine logs",
+            "Rewrite in exponential form",
+            "Expand and solve quadratic",
+            "Check domain-valid root(s)",
+            "Take derivative of both sides"
+          ],
+          "correct_order": [
+            "State domain x>1",
+            "Use product law to combine logs",
+            "Rewrite in exponential form",
+            "Expand and solve quadratic",
+            "Check domain-valid root(s)"
+          ]
+        },
+        {
+          "id": "log_exp_02",
+          "prompt": "Solve: 3^(x+1)=27",
+          "step_pool": [
+            "Rewrite 27 as 3^3",
+            "Equate exponents",
+            "Solve linear equation",
+            "Verify in original",
+            "Apply sine rule"
+          ],
+          "correct_order": [
+            "Rewrite 27 as 3^3",
+            "Equate exponents",
+            "Solve linear equation",
+            "Verify in original"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 16,
+        "level5_minutes": 12
+      }
+    },
+    {
+      "topic_id": "number_patterns_sequences",
+      "paper_id": "paper1",
+      "title": "Number Patterns, Sequences and Series",
+      "exam_weight": "Medium",
+      "toolbox": [
+        "Differences first, then second differences.",
+        "Choose AP vs GP formula correctly.",
+        "Check term substitution at n=1 and n=2."
+      ],
+      "mini_drills": [
+        "3 AP term questions.",
+        "3 GP term questions.",
+        "2 sequence classification checks."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "finance_growth",
+          "impact": "Sequence confusion causes finance model mis-selection."
+        }
+      ],
+      "cbt": {
+        "encouragement": "Patterns are detective work. The table gives you the truth.",
+        "doubt_trigger": "Doubt rises when AP and GP formulas are mixed."
+      },
+      "questions": [
+        {
+          "id": "seq_01",
+          "prompt": "Identify and solve AP with T3=11 and T7=23.",
+          "step_pool": [
+            "Use Tn = a + (n-1)d",
+            "Substitute n=3 and n=7",
+            "Solve simultaneous equations for a and d",
+            "Write final term rule",
+            "Test rule quickly",
+            "Apply quadratic formula immediately"
+          ],
+          "correct_order": [
+            "Use Tn = a + (n-1)d",
+            "Substitute n=3 and n=7",
+            "Solve simultaneous equations for a and d",
+            "Write final term rule",
+            "Test rule quickly"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 14,
+        "level5_minutes": 11
+      }
+    },
+    {
+      "topic_id": "trigonometry",
+      "paper_id": "paper2",
+      "title": "Trigonometry",
+      "exam_weight": "High",
+      "toolbox": [
+        "Convert all terms to sine/cosine base.",
+        "Use exact identities before numeric substitution.",
+        "Check angle quadrant and restriction."
+      ],
+      "mini_drills": [
+        "3 identity simplification items.",
+        "3 equation solve items in interval.",
+        "2 graph-interpretation items."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "euclidean_geometry",
+          "impact": "Angle handling errors spill into geometry proof marks."
+        }
+      ],
+      "cbt": {
+        "encouragement": "Identity work is systematic. Convert, simplify, verify.",
+        "doubt_trigger": "Doubt enters when substitutions happen before identity cleanup."
+      },
+      "questions": [
+        {
+          "id": "trig_01",
+          "prompt": "Simplify: (1-cos^2x)/sin x",
+          "step_pool": [
+            "Use identity 1-cos^2x = sin^2x",
+            "Substitute identity",
+            "Cancel common factor safely",
+            "State simplified result",
+            "Apply logarithm law"
+          ],
+          "correct_order": [
+            "Use identity 1-cos^2x = sin^2x",
+            "Substitute identity",
+            "Cancel common factor safely",
+            "State simplified result"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 18,
+        "level5_minutes": 14
+      }
+    },
+    {
+      "topic_id": "analytical_geometry",
+      "paper_id": "paper2",
+      "title": "Analytical Geometry",
+      "exam_weight": "High",
+      "toolbox": [
+        "Write slope formula before substitution.",
+        "Keep coordinates grouped to avoid sign errors.",
+        "Use midpoint and distance formulas explicitly."
+      ],
+      "mini_drills": [
+        "3 gradient checks.",
+        "3 equation-of-line constructions.",
+        "2 distance-midpoint integrated questions."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "algebraic_equations",
+          "impact": "Sign and rearrangement errors reduce coordinate geometry marks."
+        }
+      ],
+      "cbt": {
+        "encouragement": "Coordinate questions reward clean structure over speed.",
+        "doubt_trigger": "Doubt grows when signs are not bracketed during substitution."
+      },
+      "questions": [
+        {
+          "id": "geo_01",
+          "prompt": "Find gradient of line through A(2,5) and B(-1,11).",
+          "step_pool": [
+            "Write m = (y2-y1)/(x2-x1)",
+            "Substitute coordinates with brackets",
+            "Simplify numerator and denominator",
+            "State final gradient",
+            "Use area formula"
+          ],
+          "correct_order": [
+            "Write m = (y2-y1)/(x2-x1)",
+            "Substitute coordinates with brackets",
+            "Simplify numerator and denominator",
+            "State final gradient"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 16,
+        "level5_minutes": 12
+      }
+    },
+    {
+      "topic_id": "euclidean_geometry",
+      "paper_id": "paper2",
+      "title": "Euclidean Geometry",
+      "exam_weight": "High",
+      "toolbox": [
+        "State theorem name with each step.",
+        "Link each statement to a reason line.",
+        "Conclude explicitly what was asked to prove."
+      ],
+      "mini_drills": [
+        "2 circle theorem proof skeletons.",
+        "2 parallel-line angle proof chains.",
+        "2 converse theorem checks."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "trigonometry",
+          "impact": "Angle relation gaps reduce trig setup accuracy."
+        }
+      ],
+      "cbt": {
+        "encouragement": "Proof marks come from reasons, not memory alone.",
+        "doubt_trigger": "Doubt enters when reasons are skipped or unnamed."
+      },
+      "questions": [
+        {
+          "id": "euc_01",
+          "prompt": "Proof sequence question: angle theorem chain in circle geometry.",
+          "step_pool": [
+            "State known angle theorem",
+            "Apply theorem to first angle relation",
+            "Link second angle relation with reason",
+            "Conclude required angle/result",
+            "Convert to exponential form"
+          ],
+          "correct_order": [
+            "State known angle theorem",
+            "Apply theorem to first angle relation",
+            "Link second angle relation with reason",
+            "Conclude required angle/result"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 20,
+        "level5_minutes": 16
+      }
+    },
+    {
+      "topic_id": "probability_statistics",
+      "paper_id": "paper2",
+      "title": "Probability and Data Handling",
+      "exam_weight": "Medium",
+      "toolbox": [
+        "Define events before formula application.",
+        "Use complement to simplify complex events.",
+        "Check probabilities remain in [0,1]."
+      ],
+      "mini_drills": [
+        "3 event-notation rewrites.",
+        "3 tree-diagram completion items.",
+        "2 complement rule checks."
+      ],
+      "leakage_links": [
+        {
+          "topic_id": "number_patterns_sequences",
+          "impact": "Weak interpretation skills reduce data trend accuracy."
+        }
+      ],
+      "cbt": {
+        "encouragement": "Translate words to symbols first. Then compute calmly.",
+        "doubt_trigger": "Doubt starts when formulas are used before event definition."
+      },
+      "questions": [
+        {
+          "id": "prob_01",
+          "prompt": "From a deck, find P(not an ace).",
+          "step_pool": [
+            "Define event A = draw ace",
+            "Write complement rule P(not A)=1-P(A)",
+            "Compute P(A)",
+            "Compute final probability",
+            "Apply cosine identity"
+          ],
+          "correct_order": [
+            "Define event A = draw ace",
+            "Write complement rule P(not A)=1-P(A)",
+            "Compute P(A)",
+            "Compute final probability"
+          ]
+        }
+      ],
+      "timed_targets": {
+        "level4_minutes": 14,
+        "level5_minutes": 11
+      }
+    }
+  ]
+}

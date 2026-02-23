@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths V2.0 | The Kernel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        sidebar: '#1e293b',
+                        accent: '#38bdf8', // Light Blue
+                        code: '#334155',
+                        text: '#cbd5e1',
+						
+                    },
+                    fontFamily: {
+                        mono: ['Courier New', 'monospace'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: #cbd5e1; }
+        .code-block { background-color: #1e293b; border-left: 4px solid #38bdf8; padding: 1rem; font-family: 'Courier New', monospace; margin: 1rem 0; }
+        .error-block { background-color: #451a1a; border-left: 4px solid #ef4444; padding: 1rem; font-family: 'Courier New', monospace; margin: 1rem 0; opacity: 0.8; }
+        .rule-card { background-color: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="flex min-h-screen">
+        
+        <aside class="w-64 bg-sidebar hidden md:block border-r border-gray-700 fixed h-full">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold text-white tracking-tighter"><i class="fas fa-terminal mr-2 text-accent"></i>KERNEL</h1>
+                <p class="text-xs text-gray-500 mt-1">Version 2.0.0 (IAM_CAPABLE)</p>
+            </div>
+            <nav class="mt-6">
+                <a href="#algebra" class="block py-2.5 px-6 bg-gray-800 text-white border-r-4 border-accent">
+                    <i class="fas fa-calculator w-6"></i> Algebra
+                </a>
+                <a href="#" class="block py-2.5 px-6 text-gray-400 hover:bg-gray-800 hover:text-white transition">
+                    <i class="fas fa-shapes w-6"></i> Geometry (Pending)
+                </a>
+                <a href="#" class="block py-2.5 px-6 text-gray-400 hover:bg-gray-800 hover:text-white transition">
+                    <i class="fas fa-chart-line w-6"></i> Functions (Pending)
+                </a>
+            </nav>
+        </aside>
+
+        <main class="md:ml-64 flex-1 p-8">
+            
+            <header class="mb-10 border-b border-gray-700 pb-4">
+                <h2 class="text-3xl font-bold text-white">The Rule Pack</h2>
+                <p class="text-gray-400 mt-2">The immutable laws of Version 2.0. Committed to memory.</p>
+            </header>
+			
+			<section id="class_culture" class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
+			<div class="p-6 grid md:grid-cols-1 gap-6">
+			 <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+          <div class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Class Rules</div>
+<b>         
+		 <ul class="text-sm text-gray-700 space-y-2">
+            <li><i class="fa-solid fa-bolt text-brand mr-2"></i>No shame. Mistakes are data.</li>
+            <li><i class="fa-solid fa-bolt text-brand mr-2"></i>Small steps, clean working.</li>
+            <li><i class="fa-solid fa-bolt text-brand mr-2"></i>We help each other, we don’t clown each other.</li>
+          </ul>
+		  </b>
+        </div>
+		</div>
+			</section>
+			
+			<section class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
+			<div class="p-6 grid md:grid-cols-1 gap-6">
+			<b>
+  <h3 style="margin:0 0 6px 0; color:#0f172a">Marks Map </h3>
+  </b>
+   <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+  <ul style="margin:8px 0 0 20px;">
+    <li style="color:#0f172a;"><b>Zero Rule</b>: our aim is to  stop “random solving” and start using a consistent method.<br>
+      <span style="color:#10b981; font-size:13px">Exam cue words to highlight: “Solve for x”, “Find the roots/solutions”, “Hence…”</span></li>
+    <li style="color:#0f172a"><b>Factorise → Zero Product</b>: quick marks; also builds x‑intercepts intuition for graphs.<br>
+      <span style="color:#10b981; font-size:13px">Exam cue words: “Factorise”, “Solve by factorisation”, “Show all solutions”.</span></li>
+    <li style="color:#0f172a"><b>Forbidden division</b>: common trap; passop, treat this as a warning system.<br>
+      <span style="color:#10b981; font-size:13px">Exam cue words: “Solve and check”, “State all possible values”, “Reject extraneous solutions”.</span></li>
+    <li style="color:#0f172a"><b>Quadratic formula</b>: confidence tool; with the right tool, all is possible. We don’t freeze when factorising fails.<br>
+      <span style="color:#10b981; font-size:13px">Exam cue words: “Use quadratic formula”, “Correct to 2 decimals”, “Determine the roots”.</span></li>
+    <li style="color:#0f172a"><b>Graph bridge</b>: “solutions = where y=0” becomes a repeated theme for later functions.<br>
+      <span style="color:#10b981; font-size:13px">Exam cue words: “x‑intercepts/zeros”, “Sketch the graph”, “Hence determine…”.</span></li>
+    </ul>
+  </div>
+  </b>
+</section>
+			
+
+            <section id="algebra" class="rule-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-accent">RULE #001: The Zero Product Law</h3>
+                    <span class="bg-blue-900 text-blue-200 text-xs px-2 py-1 rounded">CRITICAL</span>
+                </div>
+                
+                <p class="mb-4">You cannot solve an equation unless it equals <strong>ZERO</strong>. This is because zero is the only number that forces one of the factors to be zero.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <span class="text-xs font-bold text-green-400 uppercase">Clean Code (Correct)</span>
+                        <div class="code-block text-green-300">
+                            A × B = 0<br>
+                            ∴ A = 0  OR  B = 0
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-red-400 uppercase">Buggy Code (Crash)</span>
+                        <div class="error-block text-red-300">
+                            A × B = 10<br>
+                            ∴ A = 10  OR  B = 10 <span class="text-white font-bold"><-- BUG!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-gray-800 p-4 rounded text-sm text-gray-300">
+                    <strong><i class="fas fa-wrench mr-2"></i>The Fix:</strong> If the equation equals a number (e.g., 10), you must:
+                    <ol class="list-decimal list-inside ml-4 mt-2 text-white">
+                        <li><strong>EXPAND</strong> the brackets.</li>
+                        <li><strong>MOVE</strong> everything to one side to make it Zero.</li>
+                        <li><strong>FACTORISE</strong> the new expression.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="rule-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-yellow-400">RULE #002: The Safety Net</h3>
+                    <span class="bg-yellow-900 text-yellow-200 text-xs px-2 py-1 rounded">TOOL</span>
+                </div>
+                
+                <p class="mb-4">If you cannot find the factors within 10 seconds, do not waste time. Use the Formula. It works for every quadratic equation in the universe.</p>
+                
+                <div class="code-block text-center text-xl text-yellow-300 tracking-wider">
+                    x = [-b ± √(b² - 4ac)] / 2a
+                </div>
+
+                <p class="text-xs text-gray-500 mt-2">
+                    *Tip: Calculate the bit inside the root (Δ) first. If it is negative, stop. The graph floats (No Real Roots).
+                </p>
+            </section>
+
+            <section class="rule-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-red-500">RULE #003: The Forbidden Division</h3>
+                    <span class="bg-red-900 text-red-200 text-xs px-2 py-1 rounded">WARNING</span>
+                </div>
+                
+                <p class="mb-4">Never divide by <b>x</b> to simplify an equation. If <b>x</b> is zero, you just divided by zero and crashed the system. You also deleted one of your valid answers.</p>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="flex-1">
+                        <div class="error-block text-red-300">
+                            x² = 5x<br>
+                            x = 5  (Divided by x)
+                        </div>
+                    </div>
+                    <div class="text-2xl text-gray-500"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flex-1">
+                        <div class="code-block text-green-300">
+                            x² - 5x = 0<br>
+                            x(x - 5) = 0<br>
+                            x = 0 or x = 5
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="mt-12 border-t border-gray-700 pt-8">
+                <h3 class="text-white font-bold mb-4">Daily Commit Log</h3>
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="flex items-center space-x-4 mb-2">
+                        <input type="checkbox" id="day1" class="w-5 h-5 rounded bg-gray-700 border-gray-500 text-accent focus:ring-accent">
+                        <label for="day1" class="text-gray-300">Day 1: I have merged the <strong>Zero Product Law</strong> into my memory.</label>
+                    </div>
+					 <div class="flex items-center space-x-4 mb-2">
+                        <input type="checkbox" id="day1" class="w-5 h-5 rounded bg-gray-700 border-gray-500 text-accent focus:ring-accent">
+                        <label for="day1" class="text-gray-300">Day 1: I have merged the <strong>Zero Safety Net</strong> into my memory.</label>
+                    </div>
+					 <div class="flex items-center space-x-4 mb-2">
+                        <input type="checkbox" id="day1" class="w-5 h-5 rounded bg-gray-700 border-gray-500 text-accent focus:ring-accent">
+                        <label for="day1" class="text-gray-300">Day 1: I have merged the <strong>The Forbidden Division</strong> into my memory.</label>
+                    </div>
+                    </div>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
+<!-- Closing Line: "You are already better than you were yesterday. See you tomorrow." -->

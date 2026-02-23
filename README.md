@@ -1,39 +1,93 @@
-# NSC Wizard Local (v0.7.3)
+# NSC Algebra Portal (Live API)
 
-Local-first HTML/CSS/JS app for NSC Algebra practice with lecturer workflows, data import, and optional serverless endpoints.
+Mobile-first portal with live backend flows for:
+- learning (lessons + tasks)
+- feedback (student view + lecturer publish flow)
+- resources (library manifest browser)
+- progress tracking (Supabase-backed)
+- comfort mapping (topic readiness + confidence)
+- step-order assessment engine (compact select-based capture)
+- roadmap generation (rescue-to-distinction progression)
 
-## Do design tokens help here?
-Yes. This app has many repeated surfaces (`panel`, `chip`, `status`, `pill`, modal/menu layers). Design tokens reduce drift, make accessibility updates safer, and allow theme updates without touching each component rule.
+## Quick start
+1. Install dependencies: `npm install`
+2. Copy env template: `copy .env.example .env.local`
+3. Fill real values in `.env.local` (no placeholders)
+4. Apply DB schema in Supabase SQL editor: `supabase/schema.sql`
+5. Start live dev server: `npm run live`
+6. Open local URL (usually `http://localhost:3000`)
 
-## Design token implementation
-Token source: `src/tailwind.css` (`:root`)
-- typography: `--font-main`, `--font-display`
-- surfaces: `--color-surface-1..3`, `--color-bg-base`
-- borders: `--color-border-subtle`, `--color-border-strong`
-- text/accent: `--color-text-main`, `--color-text-muted`, `--color-accent`
-- radius/elevation/focus: `--radius-md`, `--radius-lg`, `--card-elevated`, `--focus-ring`
+## Live readiness check
+- `GET /api/dev-health?deep=1`
+- Expected: `"ok": true`
+- This verifies:
+  - required auth env vars
+  - Supabase env vars
+  - placeholder secret detection
+- required table availability, including `learning_progress`
+  - `student_comfort`
+  - `step_attempts`
 
-Mapped components:
-- `.panel`, `.chip`, `.cardStep`, `.reBtn`, `.status`, `.pill`, `.zone`, `.problem`
+## Full live smoke test
+After `npm run live`, run:
 
-## Run locally
-- `python -m http.server 8080`
-- Open `http://localhost:8080`
+`npm run test:live`
 
-## Build styles
-- `npm install`
-- `npm run build:css`
-- `npm run dev:css`
+Smoke test covers:
+- auth endpoints (`/api/lecturer-auth`, `/api/student-auth`)
+- student and lecturer bootstrap endpoints
+- learning and resources APIs
+- progress save/list
+- comfort save/list
+- step assessment submit/list
+- roadmap generation
+- feedback and analysis read paths
 
-## Run tests
-- E2E headless: `npm run test:e2e`
-- E2E interactive: `npm run test:e2e:open`
+Optional:
+- set `LIVE_BASE_URL` if your dev URL is not `http://127.0.0.1:3000`
+- set `LIVE_STUDENT_CODE` to force a specific student in smoke tests
 
-Note: Cypress is launched through `scripts/run-cypress.js`, which unsets `ELECTRON_RUN_AS_NODE` before starting Cypress.
+## Core APIs
+- `GET /api/dev-health?deep=1`
+- `POST /api/lecturer-auth`
+- `POST /api/student-auth`
+- `GET /api/students-list`
+- `GET /api/students-me`
+- `GET /api/learning-content`
+- `GET /api/resources-list`
+- `GET /api/portal-student`
+- `GET /api/portal-lecturer`
+- `GET /api/mastery-blueprint`
+- `POST /api/comfort-save`
+- `GET /api/comfort-list`
+- `POST /api/step-assessment-submit`
+- `GET /api/step-attempts-list`
+- `GET /api/roadmap`
+- `POST /api/progress-save`
+- `GET /api/progress-list`
+- `POST /api/feedback-save`
+- `GET /api/feedback-get`
+- `GET /api/analysis-list`
 
-## Accessibility baseline
-- Labels are explicitly connected to controls with `for` + `id`.
-- Inputs/selects/textareas include `name` and relevant `aria-label` attributes.
-- Primary dialogs and menu controls expose `aria` metadata.
-- Skip link and visible focus ring are included for keyboard navigation.
-- Motion is reduced under `prefers-reduced-motion`.
+## Environment variables
+Required:
+- `LECTURER_PASSWORD`
+- `LECTURER_JWT_SECRET`
+- `STUDENT_PASSWORDS_JSON`
+- `STUDENT_JWT_SECRET`
+- `STUDENT_PROFILES_JSON`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+
+Accepted aliases (still supported):
+- `SUPABASE_SERVICE_KEY`
+- `SUPABASE_SECRET_KEY`
+- `VITE_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_URL`
+
+## Scripts
+- `npm run live` -> `vercel dev --yes`
+- `npm run test:live` -> end-to-end live API smoke test
+- `npm run test:contracts` -> API contract checks
+- `npm run test:e2e` -> Cypress headless
+- `npm run test:e2e:open` -> Cypress interactive

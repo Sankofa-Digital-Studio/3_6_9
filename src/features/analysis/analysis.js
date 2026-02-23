@@ -156,13 +156,23 @@ export function bindAnalysisEvents(ctx){
       }
 
       try{
+        // Backend expects snake_case keys. Keep local storage in camelCase.
+        const apiItems = stagedItems.map((i) => ({
+          student_code: i.studentId,
+          cycle_id: i.cycleId || null,
+          question_id: i.questionId || null,
+          analysis: i.analysis || "",
+          score: i.score ?? null,
+          tags: i.tags || [],
+          visible: typeof i.visible === "boolean" ? i.visible : false,
+        }));
         const resp = await fetch("/api/analysis-ingest", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "x-lecturer-token": token
           },
-          body: JSON.stringify({ items: stagedItems })
+          body: JSON.stringify({ items: apiItems })
         });
         if(!resp.ok){
           const detail = await resp.text().catch(()=>"");

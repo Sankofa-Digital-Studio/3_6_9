@@ -1,4 +1,4 @@
-describe("NSC Wizard v0.7.3", () => {
+﻿describe("NSC Wizard v0.7.3", () => {
   const labeledControls = [
     "studentSelect",
     "cycleSelect",
@@ -26,6 +26,7 @@ describe("NSC Wizard v0.7.3", () => {
         win.localStorage.clear();
         win.localStorage.setItem("nscwiz_remember", "true");
         win.localStorage.setItem("nscwiz_active_student", "rorisang_chaka");
+        win.localStorage.setItem("nscwiz_local__rorisang_chaka__prefs", JSON.stringify({ showTutorial: false }));
       }
     });
     cy.window().then((win) => {
@@ -46,6 +47,9 @@ describe("NSC Wizard v0.7.3", () => {
       win.document.body.classList.remove("modal-open");
     });
     cy.get("#dashboard", { timeout: 15000 }).should("exist");
+
+    // Wait until boot has wired UI handlers (and installed window.__NSC_TEST__). 
+    cy.get("body", { timeout: 15000 }).should("have.attr", "data-nsc-wired", "true");
 
     // Catch async boot errors that might fire after initial DOM appears.
     cy.wait(600);
@@ -81,7 +85,8 @@ describe("NSC Wizard v0.7.3", () => {
     cy.viewport(390, 844);
 
     cy.window().then((win) => {
-      win.document.getElementById("navReviewBtn")?.click();
+      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
+      else win.document.getElementById("navReviewBtn")?.click();
     });
     // Ensure the view state toggled to review (visibility can vary during transitions).
     cy.get("#review").should("not.have.class", "hidden");
@@ -103,7 +108,8 @@ describe("NSC Wizard v0.7.3", () => {
 
   it("hides lecturer/import segments in student mode", () => {
     cy.window().then((win) => {
-      win.document.getElementById("navReviewBtn")?.click();
+      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
+      else win.document.getElementById("navReviewBtn")?.click();
     });
     cy.get("#review").should("not.have.class", "hidden");
 
@@ -115,11 +121,20 @@ describe("NSC Wizard v0.7.3", () => {
   it("persists lecturer feedback draft workflow state locally (timeline updates)", () => {
     // Simulate lecturer UI without server auth (Cypress runs against static server).
     cy.window().then((win) => {
-      win.document.body.classList.remove("mode-student");
+      win.__NSC_TEST__?.setMode?.("lecturer");
+    });
+
+    // Lecturer welcome modal can appear; ensure it does not block interactions.
+    cy.get("#modalOverlay").then(($m) => {
+      if (!$m.hasClass("hidden")) {
+        cy.get("#modalCloseBtn").click({ force: true });
+        cy.get("#modalOverlay").should("have.class", "hidden");
+      }
     });
 
     cy.window().then((win) => {
-      win.document.getElementById("navReviewBtn")?.click();
+      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
+      else win.document.getElementById("navReviewBtn")?.click();
     });
     cy.get("#review").should("not.have.class", "hidden");
     cy.contains("#reviewSegBar button", "Lecturer").click();
@@ -136,12 +151,14 @@ describe("NSC Wizard v0.7.3", () => {
     });
 
     cy.reload();
+    cy.get("body", { timeout: 15000 }).should("have.attr", "data-nsc-wired", "true");
     cy.window().then((win) => {
-      win.document.body.classList.remove("mode-student");
+      win.__NSC_TEST__?.setMode?.("lecturer");
     });
 
     cy.window().then((win) => {
-      win.document.getElementById("navReviewBtn")?.click();
+      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
+      else win.document.getElementById("navReviewBtn")?.click();
     });
     cy.get("#review").should("not.have.class", "hidden");
     cy.contains("#reviewSegBar button", "Lecturer").click();
@@ -191,3 +208,8 @@ describe("NSC Wizard v0.7.3", () => {
     });
   });
 });
+
+
+
+
+

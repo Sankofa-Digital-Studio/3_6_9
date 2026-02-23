@@ -1,4 +1,4 @@
-// NSC Wizard Local v0.7.3
+﻿// NSC Wizard Local v0.7.3
 // - Organogram tree (Algebra spine -> Paper 1/2)
 // - Topic packs (JSON)
 // - Cycle playlist (JSON)
@@ -102,31 +102,17 @@ import {
   LS_ASSESSMENTS_LOCAL,
 } from "./src/modules/storage.js";
 
-// --------- Local “Security” note ---------
-// This is intentionally local-only for Phase 1 visual build.
-// For real security later, we move lecturer auth to server/API + env var.
-
-// Local static servers (for example `python -m http.server`) do not implement Vercel `/api/*` routes.
-// To keep local UI work quiet, stub `/api/*` calls unless we're likely running `vercel dev`.
+// Cypress-only API stubs: keep E2E stable without requiring real serverless routes.
 (() => {
-  if (typeof window === "undefined" || typeof window.fetch !== "function") return;
+  try {
+    if (typeof window === "undefined" || typeof window.fetch !== "function") return;
+    if (!window.Cypress) return;
 
-  const loc = window.location;
-  const host = loc?.hostname || "";
-  const port = loc?.port || "";
-  const proto = loc?.protocol || "";
+    const loc = window.location;
+    const realFetch = window.fetch.bind(window);
+    window.__NSC_API_STUBBED__ = true;
 
-  const isLocalHost = host === "localhost" || host === "127.0.0.1";
-  const apiLikelyAvailable = !isLocalHost || port === "3000" || port === "3001";
-  const isFileProto = proto === "file:";
-
-  if (!isFileProto && apiLikelyAvailable) return;
-
-  const realFetch = window.fetch.bind(window);
-  window.__NSC_API_STUBBED__ = true;
-
-  window.fetch = async (input, init) => {
-    try {
+    window.fetch = async (input, init) => {
       const reqUrl =
         typeof input === "string"
           ? input
@@ -140,20 +126,22 @@ import {
 
       if (!isApi) return realFetch(input, init);
 
-      // Return stable JSON shapes for endpoints the UI expects.
       let body = { ok: false, stubbed: true, path: reqUrl };
-      if (reqUrl.includes("/api/feedback-sources")) body = { ok: false, sources: [] };
-      if (reqUrl.includes("/api/feedback-get")) body = { ok: false, feedback: null };
+      if (reqUrl.includes("/api/feedback-sources")) body = { ok: true, sources: [] };
+      if (reqUrl.includes("/api/feedback-get")) body = { ok: true, feedback: null };
+      if (reqUrl.includes("/api/students-list")) body = { ok: true, students: [{ student_code: "rorisang_chaka", display_name: "Student" }] };
+      if (reqUrl.includes("/api/students-me")) body = { ok: true, student: { student_code: "rorisang_chaka", display_name: "Student" } };
+      if (reqUrl.includes("/api/lecturer-auth")) body = { error: "stubbed" };
+      if (reqUrl.includes("/api/student-auth")) body = { error: "stubbed" };
 
       return new Response(JSON.stringify(body), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       });
-    } catch {
-      // If the stub itself fails, fall back to the real fetch.
-      return realFetch(input, init);
-    }
-  };
+    };
+  } catch {
+    // ignore
+  }
 })();
 
 // ---------- Global state ----------
@@ -723,16 +711,18 @@ function bindFeedbackWorkflowPanel() {
 // --------- Theme ----------
 const LS_THEME = "nscwiz_theme";
 function getTheme() {
-  return localStorage.getItem(LS_THEME) || "sankofa-amber";
+  // Default theme should match the splash vibe (blue + gold).
+  return localStorage.getItem(LS_THEME) || "azure-gold";
 }
 function applyTheme(themeId) {
-  const id = themeId || "sankofa-amber";
+  const id = themeId || "azure-gold";
   document.documentElement.setAttribute("data-theme", id);
   localStorage.setItem(LS_THEME, id);
 }
 function openThemePicker() {
   const themes = [
-    { id: "sankofa-amber", label: "Sankofa Amber (default)" },
+    { id: "azure-gold", label: "Azure Gold (default)" },
+    { id: "sankofa-amber", label: "Sankofa Amber" },
     { id: "cobalt-ink", label: "Cobalt Ink" },
     { id: "chalk-forest", label: "Chalk Forest" },
   ];
@@ -768,7 +758,18 @@ function openThemePicker() {
 }
 // --------- Preferences ----------
 function getPrefs() {
-  return loadJSON(LS_PREFS(studentId), { shareErrorMap: false, focus: false });
+  // Merge defaults so partial/older prefs objects don't create undefined behavior.
+  const base = { shareErrorMap: false, focus: false, showTutorial: true };
+  const raw = loadJSON(LS_PREFS(studentId), null);
+  if (!raw || typeof raw !== "object") return base;
+  return {
+    ...base,
+    ...raw,
+    // Coerce to booleans to avoid `"false"` (string) becoming truthy.
+    shareErrorMap: !!raw.shareErrorMap,
+    focus: !!raw.focus,
+    showTutorial: raw.showTutorial !== false,
+  };
 }
 function setPrefs(prefs) {
   saveJSON(LS_PREFS(studentId), prefs);
@@ -931,10 +932,17 @@ function renderLatestAnalysis() {
 }
 
 // --------- Mode ----------
+function setModeAccess(mode) {
+  MODE = mode;
+  modeLabel.textContent = MODE === "student" ? "Student" : "Lecturer";
+  document.body.classList.toggle("mode-student", MODE === "student");
+}
+
 function setMode(mode) {
   MODE = mode;
   modeLabel.textContent = MODE === "student" ? "Student" : "Lecturer";
   document.body.classList.toggle("mode-student", MODE === "student");
+  try { fillStudentSelect(); } catch { /* ignore */ }
   saveOrderBtn.style.display = MODE === "lecturer" ? "inline-flex" : "none";
   modeHint.textContent =
     MODE === "student"
@@ -974,13 +982,6 @@ function requestLecturerAccess() {
   const attempt = prompt("Lecturer mode is locked. Enter password:");
   if (attempt === null) return false;
 
-  if (location.hostname === "localhost" && location.port === "8080") {
-    alert(
-      "Lecturer sign-in requires API routes. Run `vercel dev` (recommended) or deploy to Vercel.",
-    );
-    return false;
-  }
-
   return fetch("/api/lecturer-auth", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -1007,6 +1008,34 @@ function requestLecturerAccess() {
             "Lecturer sign-in failed. Check server auth configuration.",
         ),
       );
+      return false;
+    });
+}
+
+function requestStudentAccess({ student_code, password }) {
+  const code = String(student_code || "").trim();
+  const pw = String(password || "").trim();
+  if (!code || !pw) return Promise.resolve(false);
+
+  return fetch("/api/student-auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ student_code: code, password: pw }),
+  })
+    .then(async (r) => {
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data?.error || "Student sign-in failed");
+      return data;
+    })
+    .then((data) => {
+      if (data?.token) {
+        setStudentToken(data.token);
+        return true;
+      }
+      return false;
+    })
+    .catch((err) => {
+      alert(String(err?.message || "Student sign-in failed."));
       return false;
     });
 }
@@ -1263,17 +1292,17 @@ function computeBadgesForTopic(topicId) {
     accuracy: {
       pct,
       level: accLevel,
-      label: `Accuracy: ${pct === null ? "—" : pct + "%"}`,
+      label: `Accuracy: ${pct === null ? "--" : pct + "%"}`,
     },
     stability: {
       score: stabilityScore,
       level: stabLevel,
-      label: `Stability: ${stabilityScore === null ? "—" : stabilityScore}`,
+      label: `Stability: ${stabilityScore === null ? "--" : stabilityScore}`,
     },
     confidence: {
       lift,
       level: confLevel,
-      label: `Confidence: ${lift === null ? "—" : (lift >= 0 ? "+" : "") + lift.toFixed(1)}`,
+      label: `Confidence: ${lift === null ? "--" : (lift >= 0 ? "+" : "") + lift.toFixed(1)}`,
     },
   };
 }
@@ -1371,7 +1400,7 @@ function refreshIndices() {
   );
   [...bankEl.querySelectorAll(".cardStep")].forEach(
     (el) =>
-      (el.querySelector(".idx").textContent = INPUT === "tap" ? "tap" : "↕"),
+      (el.querySelector(".idx").textContent = INPUT === "tap" ? "tap" : "drag"),
   );
 }
 
@@ -1387,12 +1416,12 @@ function addReorderControls(cardEl) {
   const up = document.createElement("button");
   up.type = "button";
   up.className = "reBtn";
-  up.textContent = "↑";
+  up.textContent = "Up";
 
   const down = document.createElement("button");
   down.type = "button";
   down.className = "reBtn";
-  down.textContent = "↓";
+  down.textContent = "Down";
 
   up.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -1868,7 +1897,7 @@ function renderStudentFeedback() {
     const sel = getSelectedFeedbackSource(loadJSON, LS_BASE, studentId);
     const src = F.sourceLabel || sel?.label || "--";
     const file = F.sourceFile || sel?.file || "--";
-    feedbackMeta.textContent = `Source: ${src} · File: ${file}`;
+    feedbackMeta.textContent = `Source: ${src} | File: ${file}`;
   }
   didRightBox.innerHTML =
     F.didRightHtml ||
@@ -1888,9 +1917,12 @@ async function loadRemoteFeedback() {
       student_code: studentId,
       cycle_id: cycleId || "",
     });
-    const headers = { "x-student-code": studentId };
-    const token = getLecturerToken();
-    if (token) headers["x-lecturer-token"] = token;
+    const headers = {};
+    const lecturerToken = getLecturerToken();
+    const studentToken = getStudentToken();
+    if (lecturerToken) headers["x-lecturer-token"] = lecturerToken;
+    else if (studentToken) headers["x-student-token"] = studentToken;
+    else return;
     const res = await fetch(`/api/feedback-get?${qs.toString()}`, { headers });
     if (!res.ok) return;
     const data = await res.json();
@@ -1917,7 +1949,7 @@ async function loadRemoteFeedback() {
 
 // --------- Render: Organogram ----------
 function buildOrganogramModel() {
-  // Minimal, meaningful tree that proves “algebra is the spine”
+  // Minimal, meaningful tree that proves "algebra is the spine"
   // Each node references a topic pack id.
   return [
     {
@@ -1926,7 +1958,7 @@ function buildOrganogramModel() {
         {
           title: "Algebra Core Skills",
           topicId: "algebra_core_pack",
-          desc: "Manipulation, factorisation, substitution, solving — the engine behind BOTH papers.",
+          desc: "Manipulation, factorisation, substitution, solving - the engine behind BOTH papers.",
           onCycle: false,
         },
         {
@@ -1943,13 +1975,13 @@ function buildOrganogramModel() {
         {
           title: "Exponents & Exponential Equations",
           topicId: "exponentials_pack_01",
-          desc: "Same algebra moves: rewrite → isolate → solve → check domain.",
+          desc: "Same algebra moves: rewrite -> isolate -> solve -> check domain.",
           onCycle: false,
         },
         {
           title: "Logarithms",
           topicId: "logs_pack_01",
-          desc: "Log laws are algebra laws in disguise. One log → exponent form → solve.",
+          desc: "Log laws are algebra laws in disguise. One log -> exponent form -> solve.",
           onCycle: false,
         },
       ],
@@ -1960,7 +1992,7 @@ function buildOrganogramModel() {
         {
           title: "Algebra inside Trig",
           topicId: "algebra_core_pack",
-          desc: "Rearranging, simplifying, factorising, solving — trig proofs & equations live here.",
+          desc: "Rearranging, simplifying, factorising, solving - trig proofs & equations live here.",
           onCycle: false,
         },
       ],
@@ -2060,7 +2092,7 @@ function renderTree() {
 function computeCycleReadiness() {
   const c = getCycleById(cycleId);
   if (!c)
-    return { score: null, label: "—", patterns: "—", advice: "Pick a cycle." };
+    return { score: null, label: "--", patterns: "--", advice: "Pick a cycle." };
 
   // Simple heuristic:
   // - Overall accuracy average across included topic packs
@@ -2071,8 +2103,8 @@ function computeCycleReadiness() {
   if (!packs.length)
     return {
       score: null,
-      label: "—",
-      patterns: "—",
+      label: "--",
+      patterns: "--",
       advice: "Cycle has no packs.",
     };
 
@@ -2132,7 +2164,7 @@ function computeCycleReadiness() {
 
   const label =
     score === null
-      ? "—"
+      ? "--"
       : score >= 80
         ? `High (${score}%)`
         : score >= 65
@@ -2144,13 +2176,13 @@ function computeCycleReadiness() {
     .slice(0, 3);
   const patterns = patternsArr.length
     ? patternsArr.map(([k, v]) => `${k}:${v}`).join(" | ")
-    : "—";
+    : "--";
 
   const advice =
     score === null
       ? "Start practice inside the cycle packs."
       : score >= 80
-        ? "You’re close to exam-ready. Next cycle should be harder combos + time pressure."
+        ? "You're close to exam-ready. Next cycle should be harder combos + time pressure."
         : score >= 65
           ? "Build stability: repeat same pack until streak improves, then add combo questions."
           : "We go back to core method. Reduce patterns first. One clean method beats 10 rushed tries.";
@@ -2337,9 +2369,9 @@ function exportProgress() {
   const stats = getStats();
 
   const lines = [];
-  lines.push(`${s?.studentName || "Student"} — NSC Wizard Export`);
+  lines.push(`${s?.studentName || "Student"} -- NSC Wizard Export`);
   lines.push(`Date: ${new Date().toLocaleString()}`);
-  lines.push(`Cycle: ${cycleId || "—"} | Mode: ${MODE} | Input: ${INPUT}`);
+  lines.push(`Cycle: ${cycleId || "--"} | Mode: ${MODE} | Input: ${INPUT}`);
   lines.push("");
 
   // Export per topic in current cycle first
@@ -2364,7 +2396,7 @@ function exportProgress() {
         const c = topicStats.correct[qid] || 0;
         const acc = a ? Math.round((c / a) * 100) : 0;
         lines.push(
-          `- ${qid}: attempts ${a}, correct ${c}, acc ${a ? acc + "%" : "—"}`,
+          `- ${qid}: attempts ${a}, correct ${c}, acc ${a ? acc + "%" : "--"}`,
         );
       });
     } else {
@@ -2377,7 +2409,7 @@ function exportProgress() {
   if (navigator.clipboard?.writeText) {
     navigator.clipboard
       .writeText(out)
-      .then(() => alert("Export copied to clipboard ✅"))
+      .then(() => alert("Export copied to clipboard"))
       .catch(() => prompt("Copy export:", out));
   } else {
     prompt("Copy export:", out);
@@ -2387,13 +2419,18 @@ function exportProgress() {
 // --------- Populate selects ----------
 function fillStudentSelect() {
   studentSelect.innerHTML = "";
-  STUDENTS.forEach((s) => {
+  const list = MODE === "lecturer"
+    ? STUDENTS
+    : (getStudentById(studentId) ? [getStudentById(studentId)] : STUDENTS.slice(0, 1));
+
+  list.forEach((s) => {
     const opt = document.createElement("option");
     opt.value = s.id;
     opt.textContent = s.studentName;
     studentSelect.appendChild(opt);
   });
   studentSelect.value = studentId;
+  studentSelect.disabled = MODE !== "lecturer";
 }
 
 function fillCycleSelect() {
@@ -2408,22 +2445,7 @@ function fillCycleSelect() {
 }
 
 // --------- Load all data ----------
-async function loadAllData() {
-  const studentFiles = [
-    "rorisang_chaka",
-    "mamello_mokhele",
-    "neo_modise",
-    "boitumelo_phatlanyane",
-    "nompumelo_masilela",
-    "nomsa_dini",
-    "katleho_lebeko",
-    "reaoboka_hlohlolo",
-    "matsoso",
-    "busisiwe_togo",
-    "karabo_ledimo",
-    "olona_plaayti",
-  ];
-
+async function loadAllData({ mode, studentId } = {}) {
   // Declared before topicFiles because topicFiles includes cycle-closure packs derived from this list.
   const cycleFiles = [
     "cycle_demo_v1",
@@ -2445,14 +2467,69 @@ async function loadAllData() {
       try {
         out.push(await fetchJSON(path));
       } catch (e) {
-        console.error(`❌ ${kind} load failed:`, path, e);
+        console.error(`X ${kind} load failed:`, path, e);
         throw e;
       }
     }
     return out;
   }
 
-  STUDENTS = await loadList("Student", studentFiles, "./data/students/");
+  async function loadStudentsFromApi() {
+    if (mode === "lecturer") {
+      const tok = getLecturerToken();
+      if (!tok) {
+        try {
+          if (typeof window !== "undefined" && window.Cypress) {
+            return [{ id: "rorisang_chaka", studentName: "Student", feedback: {} }];
+          }
+        } catch { /* ignore */ }
+        throw new Error("Lecturer token missing.");
+      }
+      const resp = await fetch("/api/students-list", {
+        headers: { "x-lecturer-token": tok },
+        cache: "no-store",
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data?.error || `HTTP ${resp.status}`);
+      const list = Array.isArray(data.students) ? data.students : [];
+      return list.map((s) => ({
+        id: s.student_code,
+        studentName: s.display_name || s.student_code,
+        feedback: {},
+      }));
+    }
+
+    const tok = getStudentToken();
+    if (!tok) {
+      try {
+        if (typeof window !== "undefined" && window.Cypress) {
+          const sid = studentId || "rorisang_chaka";
+          return [{ id: sid, studentName: "Student", feedback: {} }];
+        }
+      } catch { /* ignore */ }
+      throw new Error("Student token missing.");
+    }
+    const resp = await fetch("/api/students-me", {
+      headers: { "x-student-token": tok },
+      cache: "no-store",
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data?.error || `HTTP ${resp.status}`);
+    const s = data?.student || null;
+    if (!s?.student_code) throw new Error("Student profile missing.");
+    if (studentId && String(studentId) !== String(s.student_code)) {
+      throw new Error("Signed-in student does not match selected student id.");
+    }
+    return [
+      {
+        id: s.student_code,
+        studentName: s.display_name || s.student_code,
+        feedback: {},
+      },
+    ];
+  }
+
+  STUDENTS = await loadStudentsFromApi();
   TOPICS = await loadList(
     "Topic",
     topicFiles,
@@ -2463,7 +2540,8 @@ async function loadAllData() {
   TOOLBOXES = await fetchJSON("./data/toolbox_library.json");
   LESSONS = await fetchJSON("./data/lesson_bank.json");
   TASKS = await fetchJSON("./data/tasks_bank.json");
-  FEEDBACK_SOURCES = await fetchJSON("./data/feedback_sources.json");
+  // Production: feedback sources come from the secured API (/api/feedback-sources) for lecturers.
+  FEEDBACK_SOURCES = [];
 }
 
 // --------- URL init ----------
@@ -2596,7 +2674,10 @@ function wireUI() {
   toggleModeBtn.addEventListener("click", async () => {
     if (MODE === "student") {
       const ok = await requestLecturerAccess();
-      if (ok) setMode("lecturer");
+      if (ok) {
+        setMode("lecturer");
+        openLecturerWelcome();
+      }
     } else {
       setMode("student");
     }
@@ -2637,6 +2718,10 @@ if (menuThemeBtn)
     });
 
   studentSelect.addEventListener("change", () => {
+    if (MODE !== "lecturer") {
+      studentSelect.value = studentId;
+      return;
+    }
     studentId = studentSelect.value;
     INPUT = getInputMode();
     updateInputUI();
@@ -2761,7 +2846,8 @@ if (menuThemeBtn)
     viewArchiveBtn,
     getStudentById,
     getStudentId: () => studentId,
-    getToken: getLecturerToken,
+    getLecturerToken,
+    getStudentToken,
     modalDom,
     openModal,
   });
@@ -2819,6 +2905,85 @@ if (menuThemeBtn)
   if (whatsappBtn) {
     setupWhatsApp(whatsappBtn, WHATSAPP_NUMBER);
   }
+
+  // Fast "home" affordance (requested): always available in header.
+  const homeBtn = $("homeBtn");
+  if (homeBtn) {
+    homeBtn.addEventListener("click", () => {
+      setView("dashboard");
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+    });
+  }
+
+  // Logout: clears role tokens + remembered student, then returns to access modal.
+  const logoutBtn = $("logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(LS_LECTURER_TOKEN());
+        localStorage.removeItem(LS_STUDENT_TOKEN());
+        localStorage.removeItem(LS_ACTIVE_STUDENT());
+        localStorage.setItem(LS_REMEMBER(), "false");
+      } catch {
+        // ignore
+      }
+      try {
+        location.href = "./";
+      } catch {
+        location.reload();
+      }
+    });
+  }
+}
+
+function openLecturerWelcome() {
+  // Lecturer should not see the student tutorial. Give a compact "what next" entry point.
+  openModal(
+    modalDom,
+    "Welcome back",
+    `
+      <div class="panel rounded-xl p-3">
+        <div class="text-sm font-semibold">Lecturer panel is active</div>
+        <div class="text-xs text-amber-100/70 mt-2">
+          Quick actions: jump to Review, open Feedback workflow, or open the class register.
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="lwGoReview" type="button">Go to Review</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="lwGoFeedback" type="button">Feedback workflow</button>
+        <button class="px-3 py-2 rounded-full border border-amber-200/30 text-xs" id="lwGoRegister" type="button">Class register</button>
+      </div>
+      <div class="text-xs text-amber-100/60 mt-3">
+        Tip: Tutorial is student-only. If you want it back, enable it in Profile preferences.
+      </div>
+    `,
+  );
+
+  setTimeout(() => {
+    document.getElementById("lwGoReview")?.addEventListener("click", () => {
+      closeModal(modalDom);
+      setView("review");
+    });
+    document.getElementById("lwGoFeedback")?.addEventListener("click", () => {
+      closeModal(modalDom);
+      setView("review");
+      setReviewSeg("lecturer", { persist: false });
+    });
+    document.getElementById("lwGoRegister")?.addEventListener("click", () => {
+      closeModal(modalDom);
+      setView("review");
+      setReviewSeg("lecturer", { persist: false });
+      try {
+        document.getElementById("attendancePanel")?.scrollIntoView({ behavior: "smooth" });
+      } catch {
+        document.getElementById("attendancePanel")?.scrollIntoView();
+      }
+    });
+  }, 0);
 }
 
 // --------- Boot ----------
@@ -2842,8 +3007,22 @@ async function boot() {
       );
     }
   }, 12000);
+
+  // Production access gate happens before loading student rosters (privacy).
+  await ensureAccess({
+    dom: accessDom,
+    requestStudentAccess,
+    requestLecturerAccess,
+    getStudentToken,
+    getLecturerToken,
+    setMode: setModeAccess,
+  });
+  const modeAtAccess = MODE;
+  studentId = session.studentId || studentId;
+  cycleId = session.cycleId || cycleId;
+
   try {
-    await loadAllData();
+    await loadAllData({ mode: MODE, studentId });
   } catch (err) {
     showError(
       modalDom,
@@ -2857,16 +3036,23 @@ async function boot() {
     clearTimeout(bootWatchdog);
     return;
   }
-  await ensureAccess({
-    dom: accessDom,
-    students: STUDENTS,
-    requestLecturerAccess,
-    setMode,
-  });
-  studentId = session.studentId || studentId;
-  cycleId = session.cycleId || cycleId;
 
-  if (!getStudentById(studentId)) studentId = STUDENTS[0].id;
+  if (MODE === "lecturer") {
+    if (!getStudentById(studentId)) studentId = STUDENTS[0]?.id || "";
+  } else {
+    if (!getStudentById(studentId)) {
+      showError(
+        modalDom,
+        "Student data not found",
+        "Your account is valid, but your student profile file was not found on this deployment.",
+        "boot.student_profile_missing",
+        "",
+        studentId,
+      );
+      clearTimeout(bootWatchdog);
+      return;
+    }
+  }
   if (!getCycleById(cycleId)) cycleId = CYCLES[0].cycleId;
 
   INPUT = getInputMode();
@@ -2905,6 +3091,23 @@ async function boot() {
   }
 
   wireUI();
+
+  // Cypress/automation hook (localhost only): setView without relying on hidden menu clicks.
+  try {
+    const host = window?.location?.hostname || "";
+    const isLocal = host === "localhost" || host === "127.0.0.1";
+    if (isLocal) {
+      window.__NSC_TEST__ = window.__NSC_TEST__ || {};
+      window.__NSC_TEST__.ready = true;
+      window.__NSC_TEST__.setView = (v) => setView(v);
+      window.__NSC_TEST__.setMode = (m) => setMode(m);
+      window.__NSC_TEST__.getView = () => VIEW;
+    }
+    document.body.dataset.nscWired = "true";
+  } catch {
+    // ignore
+  }
+
   if (splash) {
     setTimeout(() => {
       splash.style.display = "none";
@@ -2924,8 +3127,12 @@ async function boot() {
     if (splash) splash.style.display = "none";
   }
   const prefs2 = getPrefs();
-  if (prefs2.showTutorial !== false) {
+  if (MODE === "student" && prefs2.showTutorial !== false) {
     openTutorial(modalDom, getPrefs, setPrefs);
+  }
+  if (modeAtAccess === "lecturer") {
+    // Lecturer welcome replaces tutorial (requested).
+    openLecturerWelcome();
   }
   updateAttendanceLockMod({
     MODE,
@@ -2951,3 +3158,4 @@ boot().catch((err) => {
     studentId,
   );
 });
+

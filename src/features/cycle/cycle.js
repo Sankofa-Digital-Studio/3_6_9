@@ -36,7 +36,7 @@ export function generateNextCyclePreview(ctx){
     `<strong>Next cycle draft</strong><br>` +
     `Focus patterns: <span class="mono">${focus}</span><br>` +
     `Difficulty: ${difficulty}<br>` +
-    `Packs: ${(c.packs || []).map(p=>p.topicId).join(", ") || "â€”"}`;
+    `Packs: ${(c.packs || []).map(p=>p.topicId).join(", ") || "--"}`;
 }
 
 export function renderCycleClosure(ctx){
