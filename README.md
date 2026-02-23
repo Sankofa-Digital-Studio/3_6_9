@@ -11,7 +11,7 @@ Mobile-first portal with live backend flows for:
 
 ## Quick start
 1. Install dependencies: `npm install`
-2. Copy env template: `copy .env.example .env.local`
+2. Copy env template: `cp .env.example .env.local`
 3. Fill real values in `.env.local` (no placeholders)
 4. Apply DB schema in Supabase SQL editor: `supabase/schema.sql`
 5. Start live dev server: `npm run live`
@@ -51,6 +51,7 @@ Optional:
 - `GET /api/dev-health?deep=1`
 - `POST /api/lecturer-auth`
 - `POST /api/student-auth`
+- `POST /api/student-signup` (local dev account creation)
 - `GET /api/students-list`
 - `GET /api/students-me`
 - `GET /api/learning-content`
@@ -91,3 +92,9 @@ Accepted aliases (still supported):
 - `npm run test:contracts` -> API contract checks
 - `npm run test:e2e` -> Cypress headless
 - `npm run test:e2e:open` -> Cypress interactive
+
+
+## Local sign-up flow
+- Student self-sign-up is available in local/dev via `POST /api/student-signup`.
+- New accounts are saved in `storage/dev-students.json` and can immediately sign in via `POST /api/student-auth`.
+- In production, keep managed student records in environment vars/DB and restrict sign-up as needed.

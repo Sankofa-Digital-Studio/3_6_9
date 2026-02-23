@@ -2,6 +2,7 @@
   "name": "nsc-wizard",
   "private": true,
   "scripts": {
+    "build": "npm run build:css",
     "live": "vercel dev --yes",
     "test:e2e": "node scripts/run-cypress.js run",
     "test:e2e:open": "node scripts/run-cypress.js open",

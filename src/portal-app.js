@@ -671,6 +671,33 @@ async function onStudentLogin(e) {
   }
 }
 
+
+async function onStudentSignup(e) {
+  e.preventDefault();
+  try {
+    setStatus("Creating student account...", "info");
+    const display_name = $("signupNameInput")?.value?.trim() || "";
+    const student_code = $("signupCodeInput")?.value?.trim() || "";
+    const password = $("signupPasswordInput")?.value || "";
+
+    const out = await api("/api/student-signup", {
+      method: "POST",
+      body: { display_name, student_code, password },
+    });
+
+    $("studentCodeInput").value = out?.student?.student_code || student_code;
+    $("studentPasswordInput").value = password;
+    if ($("signupNameInput")) $("signupNameInput").value = "";
+    if ($("signupCodeInput")) $("signupCodeInput").value = "";
+    if ($("signupPasswordInput")) $("signupPasswordInput").value = "";
+
+    setStatus("Account created. Signing in...", "ok");
+    await onStudentLogin(new Event("submit"));
+  } catch (err) {
+    setStatus(`Student sign up failed: ${err.message}`, "error");
+  }
+}
+
 async function onLecturerLogin(e) {
   e.preventDefault();
   try {
@@ -942,6 +969,7 @@ function bindMainEvents() {
   $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
   $("modeLecturerBtn")?.addEventListener("click", () => setMode("lecturer"));
   $("studentLoginForm")?.addEventListener("submit", onStudentLogin);
+  $("studentSignupForm")?.addEventListener("submit", onStudentSignup);
   $("lecturerLoginForm")?.addEventListener("submit", onLecturerLogin);
   $("logoutBtn")?.addEventListener("click", logout);
   $("refreshBtn")?.addEventListener("click", refreshCurrent);
