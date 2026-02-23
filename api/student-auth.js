@@ -1,14 +1,26 @@
-const { getEnv, json, readBody, signJwt, rateLimit, safeEqual } = require("./_utils");
+const { getEnv, json, readBody, signJwt, rateLimit, safeEqual, readDevStudentsRegistry } = require("./_utils");
 
 function getStudentPasswords(){
   const raw = getEnv("STUDENT_PASSWORDS_JSON");
-  if(!raw) return null;
-  try{
-    const obj = JSON.parse(raw);
-    return (obj && typeof obj === "object") ? obj : null;
-  } catch {
-    return null;
+  let obj = {};
+  if(raw){
+    try{
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === "object") obj = parsed;
+    } catch {
+      // ignore invalid env JSON in dev fallback mode
+    }
   }
+
+  const registry = readDevStudentsRegistry();
+  const devStudents = registry.students || {};
+  for (const [code, item] of Object.entries(devStudents)) {
+    if (!item || typeof item !== "object") continue;
+    if (!item.password) continue;
+    obj[String(code)] = String(item.password);
+  }
+
+  return obj;
 }
 
 module.exports = async function handler(req, res) {
@@ -27,9 +39,6 @@ module.exports = async function handler(req, res) {
     }
 
     const passwords = getStudentPasswords();
-    if(!passwords){
-      return json(res, 500, { error: "STUDENT_PASSWORDS_JSON not set (or invalid JSON)" });
-    }
 
     const expected = passwords[String(student_code)] || "";
     if(!expected){
