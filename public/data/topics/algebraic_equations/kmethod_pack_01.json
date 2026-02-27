@@ -1,0 +1,25 @@
+{
+  "topicId": "kmethod_pack_01",
+  "topicTitle": "K-method & Quadratics Pack 01",
+  "questions": [
+    {
+      "id": "K1",
+      "patternKey": "kmethod_middle_term",
+      "problem": "Solve for x:  6x<sup>2</sup> + x - 2 = 0  (Use k-method / splitting the middle term)",
+      "domain": "All real numbers (quadratic equation)",
+      "answer": "x = -2/3 or x = 1/2",
+      "steps": [
+        { "k": "identify", "t": "Identify a=6, b=1, c=-2." },
+        { "k": "ac", "t": "Compute a*c = 6(-2) = -12." },
+        { "k": "split", "t": "Find m and n: m+n=b=1 and m*n=-12 -> (4 and -3)." },
+        { "k": "rewrite", "t": "Rewrite: 6x<sup>2</sup> + 4x - 3x - 2 = 0." },
+        { "k": "group", "t": "Group: (6x<sup>2</sup>+4x) + (-3x-2) = 0." },
+        { "k": "factor", "t": "Factor groups: 2x(3x+2) -1(3x+2) = 0." },
+        { "k": "common", "t": "Common factor: (3x+2)(2x-1) = 0." },
+        { "k": "solve", "t": "Solve: 3x+2=0 -> x=-2/3; 2x-1=0 -> x=1/2." },
+        { "k": "check", "t": "Quick check by substitution or mental check of factors." }
+      ],
+      "defaultOrder": ["identify","ac","split","rewrite","group","factor","common","solve","check"]
+    }
+  ]
+}

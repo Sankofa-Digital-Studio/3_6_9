@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cycle Closure Test (150) — Student (Blue Pill)</title>
+    <style>
+      :root{
+        --bg:#0b0a07;
+        --card:rgba(255,255,255,.05);
+        --ink:#f6f2e8;
+        --muted:rgba(246,242,232,.78);
+        --gold:#d4a017;
+        --line:rgba(212,160,23,.35);
+      }
+      *{box-sizing:border-box}
+      body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+      .wrap{max-width:980px;margin:0 auto;padding:18px 14px 120px}
+      header{position:sticky;top:0;backdrop-filter:blur(10px);background:color-mix(in srgb, var(--bg) 75%, transparent);border-bottom:1px solid var(--line);z-index:5}
+      header .wrap{padding:14px}
+      h1{margin:0;font-size:18px;letter-spacing:.2px}
+      .meta{margin-top:6px;color:var(--muted);font-size:13px}
+      .card{margin-top:12px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px}
+      .qhead{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+      .qhead h2{margin:0;font-size:16px}
+      .pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700}
+      .prompt{margin-top:10px}
+      .math{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .space{margin-top:12px;border-top:1px dashed rgba(212,160,23,.35);padding-top:12px;color:var(--muted);font-size:13px}
+      .space:before{content:"Working space (show all steps)";display:block;margin-bottom:8px;color:var(--muted);font-weight:700}
+      @media print{
+        header{position:static;backdrop-filter:none}
+        body{background:#fff;color:#000}
+        .card{background:#fff}
+        .math{background:#fff}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Cycle Closure Test (150) — Student (Blue Pill)</h1>
+        <div class="meta">
+          Time: 150 minutes. Total: 150 marks. Instructions: Show all working. Method marks apply.
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card" aria-label="About">
+        <div class="meta">
+          This is the student-safe paper version (no solutions, no memo). Teacher answer booklet: see the matching “Answer Booklet + Explanations” file.
+        </div>
+      </section>
+
+      <section class="card" aria-label="Q1">
+        <div class="qhead">
+          <h2>Q1 — Trig Equation (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>, where 0° ≤ x ≤ 360°:</div>
+        <div class="math">(2sin x − 1) / cos x = tan x</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q2">
+        <div class="qhead">
+          <h2>Q2 — Surds + Equation (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>:</div>
+        <div class="math">(√(x + 7))² − (√(x − 1))² = 4</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q3">
+        <div class="qhead">
+          <h2>Q3 — Quadratic Equation (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>:</div>
+        <div class="math">12x² − 11x − 5 = 0</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q4">
+        <div class="qhead">
+          <h2>Q4 — Logarithms (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>:</div>
+        <div class="math">log(x − 1) + log(x + 3) = log(10)</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q5">
+        <div class="qhead">
+          <h2>Q5 — Exponential Equation (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>:</div>
+        <div class="math">3^(2x − 1) = 7</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q6">
+        <div class="qhead">
+          <h2>Q6 — Functions (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Given <span class="math" style="display:inline-block;padding:6px 10px">f(x) = −x² + 4x + 1</span> and <span class="math" style="display:inline-block;padding:6px 10px">g(x) = x + 1</span>:</div>
+        <div class="prompt">1. Determine the x-intercepts of <b>f</b>.</div>
+        <div class="prompt">2. Determine the turning point of <b>f</b>.</div>
+        <div class="prompt">3. Determine the points of intersection of <b>f</b> and <b>g</b>.</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q7">
+        <div class="qhead">
+          <h2>Q7 — Algebraic Fractions (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>:</div>
+        <div class="math">(x − 1)/4 + (x + 2)/6 = 5/12</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q8">
+        <div class="qhead">
+          <h2>Q8 — Simultaneous Equations (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b> and <b>y</b>:</div>
+        <div class="math">x/2 − y/3 = 1</div>
+        <div class="math">x/3 + y/2 = 2</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q9">
+        <div class="qhead">
+          <h2>Q9 — Calculus (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Given <span class="math" style="display:inline-block;padding:6px 10px">f(x) = x³ − 6x² + 9x + 4</span>:</div>
+        <div class="prompt">1. Find <b>f′(x)</b>.</div>
+        <div class="prompt">2. Determine the x-values of stationary points.</div>
+        <div class="prompt">3. Determine the nature of the stationary points (max/min).</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q10">
+        <div class="qhead">
+          <h2>Q10 — Quadratic Parameter (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Determine the values of <b>k</b> (as required by the question):</div>
+        <div class="math">f(x) = x² + kx + (k − 3)</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q11">
+        <div class="qhead">
+          <h2>Q11 — Trig Quadratic (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>, where 0° ≤ x ≤ 360°:</div>
+        <div class="math">sin²x − sin x − 2 = 0</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q12">
+        <div class="qhead">
+          <h2>Q12 — Euclidean Geometry (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Use the tangent-chord theorem (or the given theorem) to determine the required angle(s).</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q13">
+        <div class="qhead">
+          <h2>Q13 — Finance (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve the finance growth problem as given (show log rearrangement clearly).</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q14">
+        <div class="qhead">
+          <h2>Q14 — Absolute Value (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve for <b>x</b>:</div>
+        <div class="math">|2x − 3| = x + 4</div>
+        <div class="space"></div>
+      </section>
+
+      <section class="card" aria-label="Q15">
+        <div class="qhead">
+          <h2>Q15 — Logs + Quadratic + Domain (10)</h2>
+          <span class="pill">10 marks</span>
+        </div>
+        <div class="prompt">Solve the final combined question as given (show domain/validity checks clearly).</div>
+        <div class="space"></div>
+      </section>
+    </main>
+  </body>
+</html>
+

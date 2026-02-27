@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sankofa Digital | Student</title>
+    <style>
+        :root {
+            --bg0: #070a0f; --bg1: #0b0f18; --card: #111a2a;
+            --ink: #fff3c7; --muted: rgba(255, 243, 199, .6);
+            --amber: #f59e0b; --green: #10b981; --red: #ef4444;
+            --line: rgba(245, 158, 11, 0.25);
+            --font: system-ui, -apple-system, sans-serif;
+            --mono: ui-monospace, monospace;
+        }
+        body { margin:0; font-family:var(--font); background:var(--bg0); color:var(--ink); }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        /* Receipts Header */
+        .receipt-header {
+            border-bottom: 2px dashed var(--line);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .receipt-title { font-weight: 900; font-size: 1.5em; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; }
+        .receipt-meta { font-family: var(--mono); color: var(--muted); font-size: 0.9em; margin-top: 5px; }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+        /* Student */
+        .student-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .student-name { font-weight: bold; font-size: 1.2em; color: #fff; margin-bottom: 5px; }
+        .student-status { font-family: var(--mono); font-size: 0.8em; color: var(--muted); display: inline-block; background: var(--bg1); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--line); }
+
+        /* Metrics */
+        .metric-row { display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.9em; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
+        .metric-label { color: var(--muted); }
+        .metric-val { font-weight: bold; font-family: var(--mono); }
+        .gain { color: var(--green); }
+        .leak { color: var(--red); }
+
+        /* Action Pill */
+        .action-box {
+            margin-top: 15px;
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 3px solid var(--amber);
+            padding: 10px;
+            font-size: 0.85em;
+        }
+        .action-title { font-weight: bold; color: var(--amber); display: block; margin-bottom: 3px; }
+
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <div class="receipt-header">
+        <div class="receipt-title">Sankofa Digital | State of the Class</div>
+        <div class="receipt-meta">Cycle Closure Audit • Phase 1: Algebra</div>
+    </div>
+
+    <div class="grid" id="studentGrid">
+        <!-- Student 1: Student -->
+        <div class="student-card">
+            <div class="student-name">Student</div>
+            <div class="student-status">Hard Diagnostic Set</div>
+            
+            <div class="metric-row">
+                <span class="metric-label">Marks Gained</span>
+                <span class="metric-val gain">+25 (Sequences)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Marks Leaked</span>
+                <span class="metric-val leak">-8 (Log Intervals)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Core Blocker</span>
+                <span class="metric-val">Inequalities</span>
+            </div>
+
+            <div class="action-box">
+                <span class="action-title">NEXT ACTION</span>
+                Review Q15 in Answer Booklet. Focus on "Log Domain = Inequality Check".
+            </div>
+        </div>
+
+        <!-- Student 2: Student -->
+        <div class="student-card">
+            <div class="student-name">Student (Student)</div>
+            <div class="student-status">Foundation Task</div>
+            
+            <div class="metric-row">
+                <span class="metric-label">Marks Gained</span>
+                <span class="metric-val gain">+15 (Tool Choice)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Marks Leaked</span>
+                <span class="metric-val leak">-4 (Simplification)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Core Blocker</span>
+                <span class="metric-val">Algebraic Neatness</span>
+            </div>
+
+            <div class="action-box">
+                <span class="action-title">NEXT ACTION</span>
+                K-Method Diamond League to tighten up bracket distribution.
+            </div>
+        </div>
+
+        <!-- Student 3: Student -->
+        <div class="student-card">
+            <div class="student-name">Student (Student)</div>
+            <div class="student-status">Advanced Algebra</div>
+            
+            <div class="metric-row">
+                <span class="metric-label">Marks Gained</span>
+                <span class="metric-val gain">+20 (Log Laws)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Marks Leaked</span>
+                <span class="metric-val leak">-6 (Composites)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Core Blocker</span>
+                <span class="metric-val">Function Notation</span>
+            </div>
+
+            <div class="action-box">
+                <span class="action-title">NEXT ACTION</span>
+                Student Q4 Support Pack (Composite Functions).
+            </div>
+        </div>
+        
+         <!-- Student 4: Student -->
+        <div class="student-card">
+            <div class="student-name">Student</div>
+            <div class="student-status">Algebra Foundations</div>
+            
+            <div class="metric-row">
+                <span class="metric-label">Marks Gained</span>
+                <span class="metric-val gain">+18 (Equations)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Marks Leaked</span>
+                <span class="metric-val leak">-5 (LCM)</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-label">Core Blocker</span>
+                <span class="metric-val">Fraction Clearing</span>
+            </div>
+
+            <div class="action-box">
+                <span class="action-title">NEXT ACTION</span>
+                LCM Tools Feedback Pack.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // This script can be connected to your supabase/json data source to auto-populate
+    console.log("Dashboard Loaded. Ready for JSON injection.");
+</script>
+
+</body>
+</html>

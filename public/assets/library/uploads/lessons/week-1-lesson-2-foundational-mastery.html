@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankofa Gold | The Algebra Protocol</title>
+    <meta name="description" content="Sankofa Digital: Grade 12 Math Foundation Protocol - Mastering the art of Solving for X.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        },
+                        amber: {
+                            honey: '#FFB300',
+                            grace: '#D4AF37',
+                            deep: '#3E2723'
+                        },
+                        slate: {
+                            950: '#020617'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        serif: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        body {
+            background-color: #020617;
+            color: #fde68a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #78350f 100%);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .math-code {
+            font-family: 'JetBrains Mono', monospace;
+            color: #fbbf24;
+        }
+
+        .reveal-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-btn:active {
+            transform: scale(0.95);
+        }
+
+        .step-hidden {
+            display: none;
+        }
+
+        .bridge-box {
+            border-left: 4px solid #f59e0b;
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #92400e; border-radius: 10px; }
+
+        .sankofa-badge {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fbbf24;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="selection:bg-gold-700 selection:text-white">
+
+    <!-- NAVIGATION -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-gold-900/30 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center shadow-lg shadow-gold-900/20">
+                    <i class="fas fa-crown text-slate-950 text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold tracking-tight text-white uppercase">Sankofa Gold</h1>
+                    <p class="sankofa-badge">Algebra Protocol</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <button title="Method Index" class="text-gold-400 hover:text-white transition">
+                    <i class="fas fa-list-ul text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- HERO SECTION -->
+        <header class="text-center space-y-4">
+            <h2 class="text-4xl md:text-6xl font-extrabold text-white tracking-tighter">
+                Foundation <span class="text-gold-500">Mastery</span>
+            </h2>
+            <p class="text-gold-200/60 max-w-xl mx-auto text-sm md:text-base">
+                "Go back and fetch it." Mastering the 10 Protocols of Algebra isn't just about marks—it's about building the logic required to conquer the graphs, geometry, and finance that await.
+            </p>
+            <div class="flex justify-center gap-3 pt-4">
+                <span class="bg-gold-900/30 border border-gold-700/50 text-gold-400 px-3 py-1 rounded-full text-xs font-bold uppercase">60 Mark Target</span>
+                <span class="bg-gold-900/30 border border-gold-700/50 text-gold-400 px-3 py-1 rounded-full text-xs font-bold uppercase">NSC Standard</span>
+            </div>
+        </header>
+
+        <!-- PROTOCOL CONTAINER -->
+        <div class="space-y-10">
+
+            <!-- PROTOCOL 1: LINEAR TRANSPOSITION -->
+            <section class="glass-card rounded-2xl overflow-hidden" id="p1">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-gold-600">01</span> Linear Transposition
+                            </h3>
+                            <p class="text-sm text-gold-400/80">The art of the balance. Highest power of x is 1.</p>
+                        </div>
+                        <i class="fas fa-equals text-gold-800 text-3xl opacity-20"></i>
+                    </div>
+
+                    <!-- EXAMPLES -->
+                    <div class="space-y-6">
+                        <!-- Q1 -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] bg-gold-900 text-gold-300 px-2 py-0.5 rounded font-bold">NSC LEVEL: MED</span>
+                                <span class="text-xs text-gold-500">Algebraic Expansion</span>
+                            </div>
+                            <p class="math-code text-lg">3(x - 4) + 2 = 11</p>
+                            
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p1q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Reveal Execution
+                                </button>
+                                <div id="p1q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl border border-gold-900/30 space-y-2 text-sm">
+                                    <p><span class="text-gold-500 font-bold">Step 1:</span> Expand brackets &rarr; <span class="math-code">3x - 12 + 2 = 11</span></p>
+                                    <p><span class="text-gold-500 font-bold">Step 2:</span> Simplify &rarr; <span class="math-code">3x - 10 = 11</span></p>
+                                    <p><span class="text-gold-500 font-bold">Step 3:</span> Move 10 &rarr; <span class="math-code">3x = 21</span></p>
+                                    <p class="text-white font-bold">∴ x = 7</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- THE BRIDGE -->
+                        <div class="bridge-box p-4 rounded-xl">
+                            <h4 class="text-gold-500 font-bold text-xs uppercase mb-1">The Graph Bridge</h4>
+                            <p class="text-xs text-gold-100/60 leading-relaxed italic">
+                                Mastering this allows you to find the y-intercept of any function effortlessly. If <b>f(x) = 3(x-4)+2</b>, you are finding the point where <b>y = 11</b>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 2: FRACTIONAL DESTRUCTION -->
+            <section class="glass-card rounded-2xl overflow-hidden" id="p2">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-gold-600">02</span> Fractional Destruction (LCD)
+                            </h3>
+                            <p class="text-sm text-gold-400/80">Killing the denominator to reveal the core equation.</p>
+                        </div>
+                        <i class="fas fa-divide text-gold-800 text-3xl opacity-20"></i>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] bg-gold-900 text-gold-300 px-2 py-0.5 rounded font-bold">NSC LEVEL: HARD</span>
+                            </div>
+                            <p class="math-code text-lg">x/3 + (x-2)/4 = 5/2</p>
+                            
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p2q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Reveal Execution
+                                </button>
+                                <div id="p2q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl border border-gold-900/30 space-y-2 text-sm">
+                                    <p><span class="text-gold-500 font-bold">Step 1:</span> Find LCD &rarr; <span class="math-code">LCD = 12</span></p>
+                                    <p><span class="text-gold-500 font-bold">Step 2:</span> Multiply every term by 12 &rarr; <span class="math-code">4x + 3(x - 2) = 30</span></p>
+                                    <p><span class="text-gold-500 font-bold">Step 3:</span> Simplify &rarr; <span class="math-code">7x - 6 = 30 &rarr; 7x = 36</span></p>
+                                    <p class="text-white font-bold">∴ x = 36/7</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bridge-box p-4 rounded-xl">
+                            <h4 class="text-gold-500 font-bold text-xs uppercase mb-1">The Hyperbola Bridge</h4>
+                            <p class="text-xs text-gold-100/60 leading-relaxed italic">
+                                This skill is mandatory for Hyperbolas (<b>y = \frac{k}{x-p} + q</b>). Without LCD mastery, you cannot find x-intercepts for hyperbolas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 3: THE STANDARD FORM (a=1) -->
+            <section class="glass-card rounded-2xl overflow-hidden" id="p3">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-gold-600">03</span> Quadratic Factorisation (<b>a=1</b>)
+                            </h3>
+                            <p class="text-sm text-gold-400/80">Solving for x-intercepts of simple parabolas.</p>
+                        </div>
+                        <i class="fas fa-layer-group text-gold-800 text-3xl opacity-20"></i>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] bg-gold-900 text-gold-300 px-2 py-0.5 rounded font-bold">NSC LEVEL: MED</span>
+                            </div>
+                            <p class="math-code text-lg">x² - x - 12 = 0</p>
+                            
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p3q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Reveal Execution
+                                </button>
+                                <div id="p3q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl border border-gold-900/30 space-y-2 text-sm">
+                                    <p><span class="text-gold-500 font-bold">Strategy:</span> Factors of -12 that add to -1 &rarr; (-4) and (+3)</p>
+                                    <p><span class="text-gold-500 font-bold">Factorise:</span> <span class="math-code">(x - 4)(x + 3) = 0</span></p>
+                                    <p class="text-white font-bold">∴ x = 4 &nbsp; OR &nbsp; x = -3</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bridge-box p-4 rounded-xl">
+                            <h4 class="text-gold-500 font-bold text-xs uppercase mb-1">The Parabola Bridge</h4>
+                            <p class="text-xs text-gold-100/60 leading-relaxed italic">
+                                Every time you do this, you are finding the <strong>splash points</strong> (Roots) where a parabola hits the x-axis.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 4: THE K-METHOD (a≠1) -->
+            <section class="glass-card rounded-2xl overflow-hidden" id="p4">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-gold-600">04</span> Advanced Grouping (<b>a != 1</b>
+                            </h3>
+                            <p class="text-sm text-gold-400/80">Dealing with coefficients. The "K-Method" or grouping.</p>
+                        </div>
+                        <i class="fas fa-th-large text-gold-800 text-3xl opacity-20"></i>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] bg-gold-900 text-gold-300 px-2 py-0.5 rounded font-bold">NSC LEVEL: HARD</span>
+                            </div>
+                            <p class="math-code text-lg">2x² + 7x + 3 = 0</p>
+                            
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p4q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Reveal Execution
+                                </button>
+                                <div id="p4q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl border border-gold-900/30 space-y-2 text-sm">
+                                    <p><span class="text-gold-500 font-bold">Logic:</span> <b>2 \times 3 = 6</b>. Factors of 6 that add to 7 &rarr; (6, 1)</p>
+                                    <p><span class="text-gold-500 font-bold">Split:</span> <span class="math-code">2x² + 6x + x + 3 = 0</span></p>
+                                    <p><span class="text-gold-500 font-bold">Group:</span> <span class="math-code">2x(x + 3) + 1(x + 3) = 0</span></p>
+                                    <p class="text-white font-bold">∴ x = -3 &nbsp; OR &nbsp; x = -1/2</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 5: COMPLETING THE SQUARE -->
+            <section class="glass-card rounded-2xl overflow-hidden" id="p5">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-gold-600">05</span> Completing the Square
+                            </h3>
+                            <p class="text-sm text-gold-400/80">Transforming the shape to reveal the Turning Point.</p>
+                        </div>
+                        <i class="fas fa-square text-gold-800 text-3xl opacity-20"></i>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="space-y-3">
+                            <p class="math-code text-lg">x² - 6x = 7</p>
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p5q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Reveal Execution
+                                </button>
+                                <div id="p5q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl border border-gold-900/30 space-y-2 text-sm">
+                                    <p><span class="text-gold-500 font-bold">Step 1:</span> Take half of 6 &rarr; (3). Square it &rarr; (9).</p>
+                                    <p><span class="text-gold-500 font-bold">Step 2:</span> Add 9 to both sides &rarr; <span class="math-code">x² - 6x + 9 = 16</span></p>
+                                    <p><span class="text-gold-500 font-bold">Step 3:</span> <span class="math-code">(x - 3)² = 16</span></p>
+                                    <p class="text-white font-bold">∴ x - 3 = ±4 &rarr; x = 7 or x = -1</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 6: THE SAFETY NET (FORMULA) -->
+            <section class="glass-card rounded-2xl overflow-hidden border-2 border-gold-500/30" id="p6">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-gold-400 flex items-center gap-2 uppercase tracking-widest">
+                                <i class="fas fa-shield-alt"></i> The Safety Net Protocol
+                            </h3>
+                            <p class="text-sm text-gold-200">The "Boss" tool for non-factorable equations.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/50 p-6 rounded-2xl text-center border border-gold-700/20">
+                        <p class="text-xs text-gold-500 uppercase font-bold mb-2 tracking-widest">Universal Formula</p>
+                        <p class="math-code text-2xl md:text-3xl font-bold">
+                            x = <span class="text-white">−b ± √(b² − 4ac)</span> / 2a
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] bg-red-900/30 text-red-400 border border-red-900 px-2 py-0.5 rounded font-bold uppercase">Panic Mode Example</span>
+                            </div>
+                            <p class="math-code text-lg">3x² - 5x - 4 = 0</p>
+                            <p class="text-xs text-gold-300/60 italic">Factors don't exist. Deploy formula immediately.</p>
+                            
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p6q1')" class="reveal-btn bg-white text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Run Calculation
+                                </button>
+                                <div id="p6q1" class="step-hidden bg-slate-950 p-4 rounded-xl border border-gold-900/30 text-sm space-y-2">
+                                    <p><span class="text-gold-500">Inputs:</span> a=3, b=-5, c=-4</p>
+                                    <p><span class="text-gold-500">Discrim (Δ):</span> (-5)² - 4(3)(-4) = 25 + 48 = 73</p>
+                                    <p><span class="text-gold-500">Solution:</span> <span class="math-code">x = (5 ± √73) / 6</span></p>
+                                    <p class="text-white font-bold">∴ x ≈ 2,26 OR x ≈ -0,59</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 7: SIMULTANEOUS DEPLOYMENT -->
+            <section class="glass-card rounded-2xl overflow-hidden" id="p7">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-gold-600">07</span> Simultaneous Substitution
+                            </h3>
+                            <p class="text-sm text-gold-400/80">Finding intersection points of two different functions.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="space-y-3">
+                            <p class="math-code text-sm">
+                                (1) y - 2x = -1<br>
+                                (2) x² + xy = 3
+                            </p>
+                            
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p7q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Reveal Substitution
+                                </button>
+                                <div id="p7q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl space-y-2 text-sm">
+                                    <p><span class="text-gold-500">Step 1:</span> Solve (1) for y &rarr; <span class="math-code">y = 2x - 1</span></p>
+                                    <p><span class="text-gold-500">Step 2:</span> Plug into (2) &rarr; <span class="math-code">x² + x(2x - 1) = 3</span></p>
+                                    <p><span class="text-gold-500">Step 3:</span> <span class="math-code">x² + 2x² - x - 3 = 0 &rarr; 3x² - x - 3 = 0</span></p>
+                                    <p class="text-white font-bold italic">Solve for x using Formula, then find y.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 8: EXPONENTIAL COMMAND -->
+            <section class="glass-card rounded-2xl overflow-hidden" id="p8">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-gold-600">08</span> Exponential Protocol
+                            </h3>
+                            <p class="text-sm text-gold-400/80">When x is in the ceiling. Match the bases.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="space-y-3">
+                            <p class="math-code text-lg">2<sup>x + 1</sup> = 16</p>
+                            <div class="space-y-2">
+                                <button onclick="toggleReveal('p8q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                    Sync Base
+                                </button>
+                                <div id="p8q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl text-sm">
+                                    <p><span class="text-gold-500">Protocol:</span> <span class="math-code">2<sup>x+1</sup> = 2<sup>4</sup></span></p>
+                                    <p><span class="text-gold-500">Equation:</span> <span class="math-code">x + 1 = 4</span></p>
+                                    <p class="text-white font-bold">∴ x = 3</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 9: SURD EXTRACTION -->
+            <section class="glass-card rounded-2xl overflow-hidden border-l-4 border-gold-500" id="p9">
+                <div class="p-6 md:p-8 space-y-6">
+                    <h3 class="text-xl font-bold text-white"><span class="text-gold-600">09</span> Surd Extraction</h3>
+                    <p class="math-code text-lg">√(x + 5) = x - 1</p>
+                    <div class="space-y-2">
+                        <button onclick="toggleReveal('p9q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                            Square Protocol
+                        </button>
+                        <div id="p9q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl space-y-2 text-sm">
+                            <p><span class="text-gold-500">Move:</span> Square both sides &rarr; <span class="math-code">x + 5 = (x - 1)²</span></p>
+                            <p><span class="text-gold-500">Expand:</span> <span class="math-code">x + 5 = x² - 2x + 1</span></p>
+                            <p><span class="text-gold-500">Standard Form:</span> <span class="math-code">x² - 3x - 4 = 0</span></p>
+                            <p><span class="text-gold-500">Solve:</span> <span class="math-code">(x-4)(x+1)=0</span> &rarr; x=4 (x=-1 is invalid)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOCOL 10: INEQUALITY CURVE -->
+            <section class="glass-card rounded-2xl overflow-hidden bg-gradient-to-br from-gold-900/10 to-slate-950" id="p10">
+                <div class="p-6 md:p-8 space-y-6">
+                    <h3 class="text-xl font-bold text-white uppercase tracking-tighter"><span class="text-gold-600">10</span> Quadratic Inequalities</h3>
+                    <p class="text-xs text-gold-400 font-mono italic">"Where is the diver underwater?"</p>
+                    
+                    <div class="space-y-4">
+                        <p class="math-code text-lg">x² - 9 < 0</p>
+                        <div class="space-y-2">
+                            <button onclick="toggleReveal('p10q1')" class="reveal-btn bg-gold-700 hover:bg-gold-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-widest">
+                                Reveal Analysis
+                            </button>
+                            <div id="p10q1" class="step-hidden bg-slate-950/50 p-4 rounded-xl space-y-4 text-sm">
+                                <p><span class="text-gold-500 font-bold">Critical Values:</span> x = 3, x = -3 (The Splashes)</p>
+                                <div class="p-3 bg-gold-900/20 rounded-lg border border-gold-900/50 italic text-gold-300">
+                                    "Since it's less than zero, we want the range BETWEEN the roots."
+                                </div>
+                                <p class="text-white font-bold text-center text-lg">∴ -3 < x < 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- FINAL REFLECTION -->
+        <footer class="pt-12 pb-24 text-center space-y-6">
+            <div class="w-16 h-1 gold-gradient mx-auto rounded-full"></div>
+            <h4 class="text-xl font-bold text-white">The Build Continues</h4>
+            <p class="text-sm text-gold-300/60 italic max-w-sm mx-auto leading-relaxed">
+                "You are no longer a victim of numbers. You are the Architect of the solution. Every x solved is a brick laid for your future."
+            </p>
+            <p class="text-[10px] text-gray-500 font-mono tracking-widest uppercase py-10">
+                Designed & Developed by Sankofa Digital & LoAppxs
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        /**
+         * Toggle Reveal Component
+         * 12-year-old explanation: This function finds a box by its name, 
+         * and if it's hidden, it shows it. If it's shown, it hides it!
+         */
+        function toggleReveal(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+                el.classList.add('animate-in', 'fade-in', 'duration-500');
+            }
+        }
+
+        // Analytics: Just log that the Architect is ready
+        console.log("Sankofa Gold: Protocol Loaded. Status: Elite.");
+    </script>
+
+</body>
+</html>

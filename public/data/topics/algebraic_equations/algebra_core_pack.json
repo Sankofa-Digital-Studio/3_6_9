@@ -1,0 +1,20 @@
+{
+  "topicId": "algebra_core_pack",
+  "topicTitle": "Algebra Core Skills",
+  "questions": [
+    {
+      "id": "A1",
+      "patternKey": "algebra_simplify",
+      "problem": "Simplify:  (2x<sup>2</sup> - 4 - 8x) / (4x)",
+      "domain": "x != 0",
+      "answer": "(x - 4)/2",
+      "steps": [
+        { "k": "domain", "t": "State domain: denominator 4x != 0, so x != 0." },
+        { "k": "factor", "t": "Factor numerator: 2x<sup>2</sup> - 8x = 2x(x - 4)." },
+        { "k": "cancel", "t": "Cancel common factor: [2x(x-4)]/(4x) = (x-4)/2." },
+        { "k": "check", "t": "Keep domain restriction x != 0 (cancelling does not remove restriction)." }
+      ],
+      "defaultOrder": ["domain","factor","cancel","check"]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title title="NSC Maths Mastery: The k-method & Quadratic Protocol">NSC Maths Mastery: The k-method & Quadratic Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F9E27E;
+            --amber-deep: #FFBF00;
+            --amber-dark: #B8860B;
+            --grace-cream: #FFFDF5;
+            --text-dark: #2D2401;
+        }
+
+        body {
+            background-color: var(--grace-cream);
+            color: var(--text-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, var(--gold-primary), var(--amber-deep));
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(184, 134, 11, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .step-tag {
+            background: var(--amber-deep);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .math-box {
+            background: #fdf6e3;
+            border-left: 4px solid var(--amber-dark);
+            padding: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .interactive-chip {
+            border: 2px solid var(--gold-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .interactive-chip:active {
+            transform: scale(0.95);
+        }
+
+        .selected {
+            background-color: var(--gold-primary);
+            color: white;
+        }
+
+        .matched {
+            background-color: #4CAF50 !important;
+            border-color: #4CAF50 !important;
+            color: white;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .tip-box {
+            background: linear-gradient(to right, #FFF9C4, #FFFDE7);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 1px dashed var(--amber-dark);
+        }
+
+        h1, h2, h3 {
+            color: var(--amber-dark);
+            font-weight: 800;
+        }
+
+        sup { font-size: 0.75em; }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+
+    <!-- Header Section -->
+    <header class="max-w-4xl mx-auto text-center mb-12">
+        <div class="inline-block gold-gradient p-2 rounded-2xl mb-4 shadow-lg">
+            <h1 class="text-3xl md:text-5xl text-white px-6 py-2" title="Sankofa Digital Mastery Header">Maths Mastery</h1>
+        </div>
+        <p class="text-xl font-medium text-amber-800" title="Course Title">Advanced k-method & Quadratic Protocol</p>
+        <p class="text-sm italic mt-2" title="Author Credit">Designed by Sankofa Digital for the Class of 2026</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto space-y-12">
+
+        <!-- Unified Encouragement -->
+        <section class="card p-6 md:p-10 border-l-8 border-amber-500" title="Message for Student and Student">
+            <h2 class="text-2xl mb-4 flex items-center text-amber-900">
+                <span class="mr-2">👋</span> To Our Rising Star
+            </h2>
+            <p class="text-lg">
+                Student, your precision in the last exercise was outstanding! You showed that you can handle standard quadratics with ease. Now, we are moving from the practice field to the <strong>Real World</strong>. These next challenges are "ugly," but remember: <b>the k-method is your superpower to make the ugly look simple.</b>
+            </p>
+        </section>
+
+        <!-- Pass 1: The Blueprint -->
+        <section class="card p-6 md:p-10" title="Pass 1: Concept">
+            <div class="step-tag mb-2">Pass 1: The Conceptual Blueprint</div>
+            <h2 class="text-2xl mb-4">Identity & Zero Protocol</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold">1. Identity (The Power of <b>2</b>)</h3>
+                    <p>When you see an exponent of <b>2</b> (like <b>x<sup>2</sup></b>), the equation is <strong>Quadratic</strong>. This identity tells you to expect two values for <b>x</b>.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold">2. Zero Protocol</h3>
+                    <p>No 0, no solution! Before you factorize, everything must move to one side so the equation equals <b>0</b>.</p>
+                    <div class="math-box" title="Standard Form">Standard Form: <b>ax<sup>2</sup> + bx + c = 0</b></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive: Vocabulary Challenge -->
+        <section id="vocab-challenge" class="card p-6 md:p-10 bg-amber-50" title="Vocabulary Step Challenge">
+            <h2 class="text-xl mb-4 font-bold text-center">🧠 Step Challenge: Match the Definition</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div id="terms" class="flex flex-wrap gap-2 justify-center">
+                    <div class="interactive-chip" data-match="1" title="Select Zero Protocol">Zero Protocol</div>
+                    <div class="interactive-chip" data-match="2" title="Select Identity">Identity</div>
+                    <div class="interactive-chip" data-match="3" title="Select C Value">The "C" value</div>
+                    <div class="interactive-chip" data-match="4" title="Select Middle Term">Middle Term (b)</div>
+                </div>
+                <div id="defs" class="flex flex-col gap-2">
+                    <div class="interactive-chip text-sm" data-match="2" title="Match for Identity">The exponent is 2, signaling a Quadratic.</div>
+                    <div class="interactive-chip text-sm" data-match="4" title="Match for Middle Term">The sum of two numbers (m + n).</div>
+                    <div class="interactive-chip text-sm" data-match="1" title="Match for Zero Protocol">The equation must always equal 0.</div>
+                    <div class="interactive-chip text-sm" data-match="3" title="Match for C value">The constant number at the end.</div>
+                </div>
+            </div>
+            <div id="feedback" class="mt-4 text-center font-bold text-green-600 hidden" title="Success Feedback">Excellent! You speak the language of Math!</div>
+        </section>
+
+        <!-- Pass 2: The Strategist -->
+        <section class="card p-6 md:p-10 border-t-8 border-amber-600" title="Pass 2: Strategy">
+            <div class="step-tag mb-2">Pass 2: The Mechanical Strategist</div>
+            <h2 class="text-2xl mb-4">The AC Method & Mapping</h2>
+            <p>We use the <b>AC Method</b> to split the middle term. It's the safety net for every NSC student.</p>
+
+            <div class="bg-white border-2 border-amber-200 p-4 rounded-xl my-6">
+                <h3 class="text-amber-800 font-bold mb-2">Mapping: <b>3x<sup>2</sup> + 10x + 8 = 0</b></h3>
+                <div class="grid grid-cols-2 gap-2 text-sm font-mono bg-amber-50 p-4 rounded-lg">
+                    <div title="a coefficient"><b>a</b> = 3</div>
+                    <div title="b coefficient"><b>b</b> = 10</div>
+                    <div title="c constant"><b>c</b> = 8</div>
+                    <div title="A times C"><b>A.C</b> = 24</div>
+                    <div title="Sum of m and n"><b>m + n</b> = 10</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pass 3: The Master -->
+        <section class="card p-6 md:p-10 border-t-8 border-amber-700" title="Pass 3: Master">
+            <div class="step-tag mb-2">Pass 3: The Pattern Master</div>
+            <h2 class="text-2xl mb-4">The Check & The k-method</h2>
+            <p>Always check your factors by multiplying <strong>Outer</strong> and <strong>Inner</strong> values. They must sum to <b>bx</b>.</p>
+
+            <div class="tip-box" title="The k-method secret">
+                <strong>Master Tip:</strong> The <b>k-method</b> is just a pair of glasses. In your exam, you <strong>don't have to write "Let k = ..."</strong> if you can see the answer without it. But if the equation is "Ugly," use the <b>k</b> to clear your vision!
+            </div>
+        </section>
+
+        <!-- The Ugly 4 Challenge -->
+        <section class="space-y-6" title="The Ugly 4 Challenges">
+            <h2 class="text-3xl text-center font-black text-amber-900">🌪️ THE UGLY 4 CHALLENGE</h2>
+            <p class="text-center italic mb-8">No explanations. Use your k-method glasses. Identify the pattern and solve for <b>x</b>.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card p-6 border-t-4 border-amber-500" title="Challenge 1">
+                    <h3 class="font-bold text-amber-800">1. The Classic Repeat</h3>
+                    <div class="math-box"><b>(x<sup>2</sup> + x)<sup>2</sup> - 8(x<sup>2</sup> + x) + 12 = 0</b></div>
+                </div>
+                <div class="card p-6 border-t-4 border-amber-500" title="Challenge 2">
+                    <h3 class="font-bold text-amber-800">2. The Fraction Trap</h3>
+                    <div class="math-box"><b>(x<sup>2</sup> - 2) + 12 / (x<sup>2</sup> - 2) = 7</b></div>
+                </div>
+                <div class="card p-6 border-t-4 border-amber-500" title="Challenge 3">
+                    <h3 class="font-bold text-amber-800">3. The Square Root Boss</h3>
+                    <div class="math-box"><b>x - 3&radic;x - 4 = 0</b></div>
+                </div>
+                <div class="card p-6 border-t-4 border-amber-500" title="Challenge 4">
+                    <h3 class="font-bold text-amber-800">4. The Triple Threat</h3>
+                    <div class="math-box"><b>2(x + 3) + 5&radic;(x + 3) = 12</b></div>
+                </div>
+            </div>
+
+            <div class="card p-10 gold-gradient text-white text-center shadow-2xl mt-12">
+                <h2 class="text-2xl font-black mb-4">🏆 FINAL SUBMISSION</h2>
+                <p class="mb-6">Student, Student—Choose one of the "Ugly 4" above. Show me the light!</p>
+                <div class="bg-white text-amber-900 inline-block px-8 py-4 rounded-full font-bold shadow-lg cursor-pointer" title="WhatsApp Submission Action">
+                    📸 Take a photo of your working and WhatsApp me!
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-4xl mx-auto mt-20 mb-10 text-center text-amber-900/40 text-sm" title="Footer Information">
+        &copy; 2026 Sankofa Digital | Designed with Grace for the future of South Africa.
+    </footer>
+
+    <script>
+        let selectedTerm = null;
+        let matchesFound = 0;
+        const totalMatches = 4;
+
+        document.querySelectorAll('.interactive-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                if (this.classList.contains('matched')) return;
+                const parent = this.parentElement.id;
+                if (selectedTerm) {
+                    if (selectedTerm.parentElement.id !== parent && selectedTerm.dataset.match === this.dataset.match) {
+                        this.classList.add('matched');
+                        selectedTerm.classList.add('matched');
+                        selectedTerm = null;
+                        matchesFound++;
+                        if (matchesFound === totalMatches) document.getElementById('feedback').classList.remove('hidden');
+                    } else {
+                        selectedTerm.classList.remove('selected');
+                        this.classList.add('selected');
+                        selectedTerm = this;
+                    }
+                } else {
+                    this.classList.add('selected');
+                    selectedTerm = this;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

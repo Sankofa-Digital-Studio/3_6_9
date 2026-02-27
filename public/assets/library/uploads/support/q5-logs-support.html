@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student – Q5 Logs Support (Let’s Cook)</title>
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --panel: rgba(255,255,255,.06);
+      --line: rgba(212,160,23,.35);
+      --amber:#d4a017;
+      --ink:#f6f2e8;
+      --muted:#d7d2c6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --ok:#2e7d32;
+      --warn:#b26a00;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 800px at 12% 0%, rgba(212,160,23,.18), transparent 55%),
+        radial-gradient(900px 700px at 90% 5%, rgba(212,160,23,.10), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    header{max-width:920px; margin:0 auto; padding:1.1rem 1rem .7rem;}
+    main{max-width:920px; margin:0 auto; padding:.25rem 1rem 2rem; display:grid; gap:.85rem;}
+    h1{margin:.15rem 0 .35rem; font-size:1.2rem;}
+    .sub{margin:0; color:var(--muted); font-size:.95rem}
+    .badge{
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:.25rem .6rem;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(212,160,23,.08);
+      color:#ffe9b8;
+      font-size:.85rem;
+      margin: .25rem .35rem .25rem 0;
+      white-space:nowrap;
+    }
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+    h2{margin:.1rem 0 .6rem; font-size:1.05rem; color:#ffe3a0}
+    h3{margin:1rem 0 .35rem; font-size:1rem; color:#ffe3a0}
+    p{margin:.4rem 0}
+    .mini{color:var(--muted); font-size:.92rem}
+    .note{
+      border-left:4px solid rgba(212,160,23,.75);
+      background: rgba(212,160,23,.07);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffeec9;
+    }
+    .warning{
+      border-left:4px solid rgba(178,106,0,.75);
+      background: rgba(178,106,0,.12);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffe6c2;
+    }
+    .ok{
+      border-left:4px solid rgba(46,125,50,.8);
+      background: rgba(46,125,50,.12);
+      padding:.6rem .8rem;
+      border-radius:10px;
+      color:#dff7e0;
+    }
+    .math{
+      background:#0f0f0f;
+      border:1px solid rgba(212,160,23,.35);
+      border-radius:12px;
+      padding:.75rem .85rem;
+      font-family: var(--mono);
+      color:#eaeaea;
+      overflow:auto;
+    }
+    .pill{
+      display:inline-block;
+      padding:.18rem .55rem;
+      border-radius:999px;
+      border:1px solid rgba(212,160,23,.45);
+      background: rgba(212,160,23,.10);
+      color:#ffe7b7;
+      font-size:.85rem;
+      margin: .2rem .35rem .2rem 0;
+    }
+    .meta{display:flex; gap:.5rem; flex-wrap:wrap; margin:.35rem 0 .65rem;}
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius:12px;
+      padding:.65rem .8rem;
+      margin:.55rem 0;
+    }
+    summary{cursor:pointer; font-weight:850; color:#ffe3a0}
+    ul{margin:.35rem 0 .35rem 1.15rem}
+    li{margin:.25rem 0}
+    .kbd{
+      font-family: var(--mono);
+      border:1px solid rgba(255,255,255,.18);
+      padding:.05rem .35rem;
+      border-radius:8px;
+      background: rgba(255,255,255,.08);
+      color:#fff3d3;
+      white-space:nowrap;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <span class="badge">🍯 Sankofa Support</span>
+  <span class="badge">📌 Q5 Logs</span>
+  <span class="badge">🧠 No-Guessing Method</span>
+  <h1>Student – Q5 Logs (Math Part)</h1>
+  <p class="sub">This page starts at “Let’s cook” and focuses only on Q5. Clean steps. No guessing. 💛</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Let’s cook 🍳</h2>
+
+    <p><b>Q5:</b> <span class="kbd">log(2<sup>x</sup>) = 3</span></p>
+
+    <div class="meta">
+      <span class="pill">Tool: Power Law</span>
+      <span class="pill">Goal: simplify → then solve</span>
+      <span class="pill">Trap: freezing because of “= 3”</span>
+    </div>
+
+    <div class="note">
+      <p><b>Key idea:</b> Log laws work even when there’s an equals sign.</p>
+      <p>The equals sign just means: after simplifying, you must switch into <b>solve mode</b>.</p>
+    </div>
+
+    <h3>Step 1 — Identify the shape (no guessing)</h3>
+    <p>When you see <span class="kbd">log(a<sup>x</sup>)</span>, that shape tells you: <b>Power Law</b>.</p>
+    <div class="math">
+      <p>Power Law: log(a<sup>x</sup>) = x·log(a)</p>
+    </div>
+
+    <h3>Step 2 — Apply the Power Law</h3>
+    <div class="math">
+      <p>log(2<sup>x</sup>) = 3</p>
+      <p>⇒ x·log(2) = 3</p>
+    </div>
+
+    <h3>Step 3 — Solve (this is where the “= 3” matters)</h3>
+    <p>Now you’re solving for <b>x</b>. Divide both sides by <span class="kbd">log(2)</span>:</p>
+
+    <div class="math">
+      <p>x·log(2) = 3</p>
+      <p>⇒ x = 3 / log(2)</p>
+    </div>
+
+    <div class="warning">
+      <p><b>Stop here.</b> This is 60% guidance — enough to lock the method. ✅</p>
+      <p class="mini">If a calculator is allowed, you can evaluate later. But the exam skill is reaching this line cleanly.</p>
+    </div>
+
+    <details>
+      <summary>Two traps to watch (one common, one “you-specific”)</summary>
+      <ul>
+        <li><b>Common trap:</b> learners think laws are only for simplifying, then panic when it becomes an equation.</li>
+        <li><b>Your trap (based on your message):</b> you look for “have I seen this exact equation before?” and doubt the tool when the shape feels new.</li>
+      </ul>
+      <p class="mini">New shapes are normal. Your superpower is: <b>identify shape → choose tool → do one step</b>.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Your turn (same law, no help)</h2>
+    <p>Solve:</p>
+    <div class="math">
+      <p>log(5<sup>x</sup>) = 2</p>
+    </div>
+    <p class="mini">Rule: identify the shape first. If stuck: write <span class="kbd">Stuck at: shape / law / solve</span> and move on.</p>
+  </section>
+
+  <section class="card">
+    <h2>3 out-the-box tips (good for thought)</h2>
+    <p class="mini">These aren’t “math tricks.” They’re brain-tricks for exam pressure.</p>
+
+    <div class="ok">
+      <p><b>1) The Gear-Shift Ritual (10 seconds)</b></p>
+      <p>Say this out loud before you continue: <span class="kbd">“Simplify gear off. Solve gear on.”</span></p>
+      <p class="mini">Your confusion happened exactly at the equals sign. This ritual trains your brain to switch modes on purpose.</p>
+    </div>
+
+    <div class="note">
+      <p><b>2) The “Shape Flash” method</b></p>
+      <p>Before you touch your pen, point at the expression and name it:</p>
+      <ul>
+        <li><span class="kbd">log(a<sup>x</sup>)</span> = Power Law</li>
+        <li><span class="kbd">log(A)+log(B)</span> = Product Law</li>
+        <li><span class="kbd">log(A)−log(B)</span> = Quotient Law</li>
+        <li><span class="kbd">log(A)=log(B)</span> = One-to-one (equate insides)</li>
+      </ul>
+      <p class="mini">Your brain relaxes when it has a label. Labels reduce panic.</p>
+    </div>
+
+    <div class="warning">
+      <p><b>3) The “One-Step Win” rule</b></p>
+      <p>When you feel overwhelmed, your only job is to complete <b>one</b> correct step — nothing more.</p>
+      <p class="mini">Example for Q5: the “one-step win” is reaching <span class="kbd">x·log(2)=3</span>. After that, solving is routine.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

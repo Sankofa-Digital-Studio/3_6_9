@@ -1,0 +1,1027 @@
+const $ = (id) => document.getElementById(id);
+
+const PASS_THRESHOLD = 80;
+const WHATSAPP_NUMBER = "27680101289";
+
+const state = {
+  mode: "student", // student | lecturer
+  activeTab: "overview",
+  studentToken: "",
+  lecturerToken: "",
+  studentProfile: null,
+  students: [],
+  selectedStudentCode: "",
+  blueprint: null,
+  portalData: null,
+  comfortItems: [],
+  comfortDraft: new Map(),
+  roadmap: null,
+  attempts: [],
+  stepConfig: {
+    paperId: "",
+    topicId: "",
+    questionId: "",
+    mode: "practice",
+    testLevel: "level4",
+    selections: [],
+  },
+  timerStartAt: null,
+  timerInterval: null,
+  latestFeedback: null,
+  resourceQuery: "",
+  resourceKind: "",
+};
+
+function escapeHtml(value) {
+  return String(value || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function formatDate(value) {
+  if (!value) return "--";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "--";
+  return d.toLocaleString();
+}
+
+function setStatus(message, kind = "info") {
+  const box = $("statusBar");
+  if (!box) return;
+  box.className = `status ${kind}`;
+  box.textContent = message;
+}
+
+function currentAuthMode() {
+  return state.mode === "student" ? "student" : "lecturer";
+}
+
+async function api(path, { method = "GET", body, auth = "none" } = {}) {
+  const headers = {};
+  if (auth === "student" || auth === "either") {
+    if (state.studentToken) headers["x-student-token"] = state.studentToken;
+  }
+  if (auth === "lecturer" || auth === "either") {
+    if (state.lecturerToken) headers["x-lecturer-token"] = state.lecturerToken;
+  }
+  const init = { method, headers };
+  if (typeof body !== "undefined") {
+    init.headers["Content-Type"] = "application/json";
+    init.body = JSON.stringify(body);
+  }
+
+  const resp = await fetch(path, init);
+  const text = await resp.text();
+  let parsed = null;
+  try { parsed = text ? JSON.parse(text) : null; } catch { parsed = null; }
+  if (!resp.ok) {
+    const message = parsed?.error || parsed?.detail || text || `Request failed (${resp.status})`;
+    throw new Error(message);
+  }
+  return parsed || {};
+}
+
+function setMode(mode) {
+  state.mode = mode === "lecturer" ? "lecturer" : "student";
+  $("modeStudentBtn")?.classList.toggle("active", state.mode === "student");
+  $("modeLecturerBtn")?.classList.toggle("active", state.mode === "lecturer");
+  $("studentLoginForm")?.classList.toggle("hidden", state.mode !== "student");
+  $("lecturerLoginForm")?.classList.toggle("hidden", state.mode !== "lecturer");
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  for (const btn of document.querySelectorAll("[data-tab]")) {
+    btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+  }
+  for (const section of document.querySelectorAll("[data-tab-section]")) {
+    section.classList.toggle("hidden", section.getAttribute("data-tab-section") !== tab);
+  }
+}
+
+function getBlueprintTopics() {
+  return Array.isArray(state.blueprint?.topics) ? state.blueprint.topics : [];
+}
+
+function getBlueprintPapers() {
+  return Array.isArray(state.blueprint?.papers) ? state.blueprint.papers : [];
+}
+
+function getTopicById(topicId) {
+  return getBlueprintTopics().find((t) => t.topic_id === topicId) || null;
+}
+
+function getQuestionByIds(topicId, questionId) {
+  const topic = getTopicById(topicId);
+  if (!topic) return null;
+  return (topic.questions || []).find((q) => q.id === questionId) || null;
+}
+
+function studentCodeForContext() {
+  if (state.mode === "student") return state.studentProfile?.student_code || "";
+  return state.selectedStudentCode || "";
+}
+
+function updateWhatsAppLink() {
+  const fab = $("whatsappFab");
+  if (!fab) return;
+  const code = studentCodeForContext() || "student_code";
+  const msg = [
+    `NSC Script Upload | ${code}`,
+    "Please attach clear photos/PDF of your written paper script.",
+    "Include: paper, topic, date, and question numbers.",
+    "Portal uses your upload for lecturer review + corrective feedback.",
+  ].join("\n");
+  fab.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+function clearTimer() {
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+function timerSeconds() {
+  if (!state.timerStartAt) return 0;
+  return Math.max(0, Math.floor((Date.now() - state.timerStartAt) / 1000));
+}
+
+function renderTimer() {
+  const t = timerSeconds();
+  const mm = String(Math.floor(t / 60)).padStart(2, "0");
+  const ss = String(t % 60).padStart(2, "0");
+  $("timerDisplay").textContent = `${mm}:${ss}`;
+}
+
+function ensureStepDefaults() {
+  const papers = getBlueprintPapers();
+  const topics = getBlueprintTopics();
+  if (!state.stepConfig.paperId && papers[0]) state.stepConfig.paperId = papers[0].id;
+
+  const paperTopics = topics.filter((t) => t.paper_id === state.stepConfig.paperId);
+  if (!paperTopics.some((t) => t.topic_id === state.stepConfig.topicId)) {
+    state.stepConfig.topicId = paperTopics[0]?.topic_id || "";
+  }
+
+  const currentTopic = getTopicById(state.stepConfig.topicId);
+  const topicQuestions = Array.isArray(currentTopic?.questions) ? currentTopic.questions : [];
+  if (!topicQuestions.some((q) => q.id === state.stepConfig.questionId)) {
+    state.stepConfig.questionId = topicQuestions[0]?.id || "";
+  }
+
+  const question = getQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
+  const slotCount = Array.isArray(question?.correct_order) ? question.correct_order.length : 0;
+  if (slotCount !== state.stepConfig.selections.length) {
+    state.stepConfig.selections = Array.from({ length: slotCount }, (_, i) => state.stepConfig.selections[i] || "");
+  }
+}
+
+async function loadStudentBundle() {
+  const [me, blueprint, portal, comfort, roadmap, attempts] = await Promise.all([
+    api("/api/students-me", { auth: "student" }),
+    api("/api/mastery-blueprint", { auth: "student" }),
+    api("/api/portal-student", { auth: "student" }),
+    api("/api/comfort-list", { auth: "student" }),
+    api("/api/roadmap", { auth: "student" }),
+    api("/api/step-attempts-list?limit=40", { auth: "student" }),
+  ]);
+
+  state.studentProfile = me.student || null;
+  state.blueprint = blueprint;
+  state.portalData = portal;
+  state.comfortItems = comfort.items || [];
+  state.roadmap = roadmap;
+  state.attempts = attempts.items || [];
+  state.selectedStudentCode = state.studentProfile?.student_code || "";
+  state.comfortDraft.clear();
+  ensureStepDefaults();
+}
+
+async function loadLecturerBase() {
+  const [studentsResp, blueprint] = await Promise.all([
+    api("/api/students-list", { auth: "lecturer" }),
+    api("/api/mastery-blueprint", { auth: "lecturer" }),
+  ]);
+  state.students = studentsResp.students || [];
+  state.blueprint = blueprint;
+  if (!state.selectedStudentCode) {
+    state.selectedStudentCode = state.students[0]?.student_code || "";
+  }
+}
+
+async function loadLecturerStudentBundle(studentCode) {
+  const code = studentCode || state.selectedStudentCode;
+  if (!code) return;
+  const q = `student_code=${encodeURIComponent(code)}`;
+  const [portal, comfort, roadmap, attempts] = await Promise.all([
+    api(`/api/portal-lecturer?${q}`, { auth: "lecturer" }),
+    api(`/api/comfort-list?${q}`, { auth: "lecturer" }),
+    api(`/api/roadmap?${q}`, { auth: "lecturer" }),
+    api(`/api/step-attempts-list?${q}&limit=60`, { auth: "lecturer" }),
+  ]);
+  state.portalData = portal;
+  state.comfortItems = comfort.items || [];
+  state.roadmap = roadmap;
+  state.attempts = attempts.items || [];
+  state.selectedStudentCode = code;
+  state.comfortDraft.clear();
+  ensureStepDefaults();
+}
+
+function renderStudentPicker() {
+  const wrap = $("studentSelectorWrap");
+  const select = $("studentPicker");
+  if (!wrap || !select) return;
+  wrap.classList.toggle("hidden", state.mode !== "lecturer");
+  if (state.mode !== "lecturer") return;
+  const options = state.students
+    .map(
+      (s) =>
+        `<option value="${escapeHtml(s.student_code)}">${escapeHtml(s.display_name)} (${escapeHtml(
+          s.student_code
+        )})</option>`
+    )
+    .join("");
+  select.innerHTML = options;
+  if (state.selectedStudentCode) select.value = state.selectedStudentCode;
+}
+
+function renderOverview() {
+  const metrics = $("overviewMetrics");
+  const warningsBox = $("overviewWarnings");
+  if (!metrics || !warningsBox) return;
+
+  const overall = Number(state.roadmap?.overall_score || 0);
+  const passGap = Math.max(0, PASS_THRESHOLD - overall);
+  const attemptCount = Array.isArray(state.attempts) ? state.attempts.length : 0;
+  const tier = state.roadmap?.tier;
+  const tierLabel = tier?.label || "--";
+  const tierIntent = tier?.intent || "No tier yet. Complete first step attempt.";
+
+  metrics.innerHTML = `
+    <article class="metric">
+      <h3>Overall Mastery</h3>
+      <div class="value">${overall}%</div>
+    </article>
+    <article class="metric">
+      <h3>Pass Gap to 80%</h3>
+      <div class="value">${passGap}%</div>
+    </article>
+    <article class="metric">
+      <h3>Step Attempts Logged</h3>
+      <div class="value">${attemptCount}</div>
+    </article>
+  `;
+
+  $("tierBadge").textContent = tierLabel;
+  $("tierIntent").textContent = tierIntent;
+  $("passRuleText").textContent = state.roadmap?.repeat_rule || "System pass is 80%. Repeat sections below 80%.";
+
+  const warningSet = [
+    ...(state.portalData?.warnings || []),
+    ...(state.roadmap?.warnings || []),
+  ];
+  if (!warningSet.length) {
+    warningsBox.innerHTML = `<div class="ok-item">No service warnings. Live routes responding.</div>`;
+  } else {
+    warningsBox.innerHTML = warningSet.map((w) => `<div class="warning-item">${escapeHtml(w)}</div>`).join("");
+  }
+}
+
+function comfortRecordFor(topicId) {
+  return state.comfortDraft.get(topicId) || state.comfortItems.find((c) => c.topic_id === topicId) || null;
+}
+
+function renderDiagnose() {
+  const comfortGrid = $("comfortGrid");
+  if (!comfortGrid) return;
+  const papers = getBlueprintPapers();
+  const topics = getBlueprintTopics();
+
+  const blocks = papers.map((paper) => {
+    const paperTopics = topics.filter((t) => t.paper_id === paper.id);
+    const topicCards = paperTopics
+      .map((topic) => {
+        const c = comfortRecordFor(topic.topic_id);
+        const comfortable = c?.comfortable === true;
+        const confidence = Number.isFinite(Number(c?.confidence)) ? Number(c.confidence) : 50;
+        const note = c?.note || "";
+        return `
+          <article class="card" data-topic-card="${escapeHtml(topic.topic_id)}">
+            <h3>${escapeHtml(topic.title)}</h3>
+            <p>${escapeHtml(topic.exam_weight || "Medium")} weight</p>
+            <div class="grid two" style="margin-top:8px;">
+              <div>
+                <label>Comfortable?</label>
+                <select data-comfortable="${escapeHtml(topic.topic_id)}">
+                  <option value="false"${comfortable ? "" : " selected"}>Not yet</option>
+                  <option value="true"${comfortable ? " selected" : ""}>Yes</option>
+                </select>
+              </div>
+              <div>
+                <label>Confidence (0-100)</label>
+                <input data-confidence="${escapeHtml(topic.topic_id)}" type="number" min="0" max="100" value="${confidence}" />
+              </div>
+            </div>
+            <label style="margin-top:8px;">Note</label>
+            <textarea data-note="${escapeHtml(topic.topic_id)}">${escapeHtml(note)}</textarea>
+          </article>
+        `;
+      })
+      .join("");
+    return `
+      <section>
+        <div class="section-head">
+          <h3>${escapeHtml(paper.title)}</h3>
+          <span class="pill">${escapeHtml(paper.exam_focus || "")}</span>
+        </div>
+        <div class="grid">${topicCards}</div>
+      </section>
+    `;
+  });
+  comfortGrid.innerHTML = blocks.join("");
+}
+
+function renderStepLabSelectors() {
+  ensureStepDefaults();
+  const papers = getBlueprintPapers();
+  const topics = getBlueprintTopics();
+  const paperSelect = $("paperSelect");
+  const topicSelect = $("topicSelect");
+  const questionSelect = $("questionSelect");
+  if (!paperSelect || !topicSelect || !questionSelect) return;
+
+  paperSelect.innerHTML = papers
+    .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)}</option>`)
+    .join("");
+  paperSelect.value = state.stepConfig.paperId || papers[0]?.id || "";
+
+  const paperTopics = topics.filter((t) => t.paper_id === state.stepConfig.paperId);
+  topicSelect.innerHTML = paperTopics
+    .map((t) => `<option value="${escapeHtml(t.topic_id)}">${escapeHtml(t.title)}</option>`)
+    .join("");
+  topicSelect.value = state.stepConfig.topicId || paperTopics[0]?.topic_id || "";
+
+  const topic = getTopicById(state.stepConfig.topicId);
+  const questions = topic?.questions || [];
+  questionSelect.innerHTML = questions
+    .map((q) => `<option value="${escapeHtml(q.id)}">${escapeHtml(q.prompt)}</option>`)
+    .join("");
+  questionSelect.value = state.stepConfig.questionId || questions[0]?.id || "";
+
+  $("attemptMode").value = state.stepConfig.mode;
+  $("testLevel").value = state.stepConfig.testLevel;
+}
+
+function renderStepLabQuestion() {
+  ensureStepDefaults();
+  const topic = getTopicById(state.stepConfig.topicId);
+  const question = getQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
+  const prompt = $("questionPrompt");
+  const slots = $("stepSlots");
+  if (!prompt || !slots) return;
+
+  if (!question || !topic) {
+    prompt.textContent = "Select topic/question.";
+    slots.innerHTML = `<div class="empty">No question loaded.</div>`;
+    return;
+  }
+
+  prompt.textContent = question.prompt || "Question prompt unavailable.";
+  const pool = Array.isArray(question.step_pool) ? question.step_pool : [];
+  const slotCount = Array.isArray(question.correct_order) ? question.correct_order.length : 0;
+  const rows = [];
+  for (let i = 0; i < slotCount; i += 1) {
+    const selected = state.stepConfig.selections[i] || "";
+    const options = [`<option value="">Select step...</option>`]
+      .concat(pool.map((step) => `<option value="${escapeHtml(step)}"${selected === step ? " selected" : ""}>${escapeHtml(step)}</option>`))
+      .join("");
+    rows.push(`
+      <div class="step-slot">
+        <div class="slot-title">Step Slot ${i + 1}</div>
+        <select data-step-slot="${i}">${options}</select>
+      </div>
+    `);
+  }
+  slots.innerHTML = rows.join("");
+}
+
+function renderStepFeedback() {
+  const box = $("stepFeedbackBox");
+  if (!box) return;
+  const f = state.latestFeedback;
+  if (!f) {
+    box.className = "empty";
+    box.textContent = "Submit a step-order attempt to get feedback.";
+    return;
+  }
+
+  const badgeClass = f.passed ? "pill ok" : "pill err";
+  box.className = "card";
+  box.innerHTML = `
+    <div class="section-head">
+      <h3>Score: ${escapeHtml(f.score)}% (Pass target ${escapeHtml(f.pass_threshold)}%)</h3>
+      <span class="${badgeClass}">${f.passed ? "passed" : "repeat required"}</span>
+    </div>
+    <p>${escapeHtml(f.encouragement || "")}</p>
+    <div class="grid two" style="margin-top:8px;">
+      <section>
+        <h3>What You Did Right</h3>
+        <ul>${(f.what_you_did_right || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None yet</li>"}</ul>
+      </section>
+      <section>
+        <h3>Where Doubt Crept In</h3>
+        <ul>${(f.where_doubt_crept_in || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>No ordering leaks detected</li>"}</ul>
+      </section>
+      <section>
+        <h3>Correct Step Order</h3>
+        <ol>${(f.corrective_order || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ol>
+      </section>
+      <section>
+        <h3>Toolbox + Mini Drills</h3>
+        <ul>${(f.toolbox || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+        <ul>${(f.mini_drills || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </section>
+    </div>
+    <div class="card" style="margin-top:8px;">
+      <h3>CBT Frame</h3>
+      <p><strong>Thought:</strong> ${escapeHtml(f.cbt_frame?.thought || "--")}</p>
+      <p><strong>Evidence:</strong> ${escapeHtml(f.cbt_frame?.evidence || "--")}</p>
+      <p><strong>Reframe:</strong> ${escapeHtml(f.cbt_frame?.reframe || "--")}</p>
+      <p><strong>Next Action:</strong> ${escapeHtml(f.cbt_frame?.next_action || "--")}</p>
+    </div>
+    <div class="card" style="margin-top:8px;">
+      <h3>Leakage Impact (If Not Fixed)</h3>
+      <ul>${(f.leakage_impact || []).map((l) => `<li>${escapeHtml(l.topic_id)}: ${escapeHtml(l.impact)}</li>`).join("") || "<li>No cross-topic leak noted.</li>"}</ul>
+    </div>
+  `;
+}
+
+function renderRoadmap() {
+  const quick = $("roadmapQuickWins");
+  const papersBox = $("roadmapPapers");
+  if (!quick || !papersBox) return;
+  if (!state.roadmap) {
+    quick.innerHTML = `<div class="empty">Roadmap unavailable.</div>`;
+    papersBox.innerHTML = "";
+    return;
+  }
+
+  const wins = state.roadmap.rescue_quick_wins || [];
+  const boosts = state.roadmap.distinction_boosters || [];
+  quick.innerHTML = `
+    <div class="grid two">
+      <article class="card">
+        <h3>Rescue Quick Wins (10-20% -> Pass Path)</h3>
+        <ul>${wins.map((w) => `<li>${escapeHtml(w.title)}: ${escapeHtml(w.action)}</li>`).join("") || "<li>No pending rescue topics.</li>"}</ul>
+      </article>
+      <article class="card">
+        <h3>Distinction Boosters (50-60% -> 80%+)</h3>
+        <ul>${boosts.map((w) => `<li>${escapeHtml(w.title)}: ${escapeHtml(w.action)}</li>`).join("") || "<li>Complete more pass-level topics first.</li>"}</ul>
+      </article>
+    </div>
+  `;
+
+  const papers = state.roadmap.paper_roadmaps || [];
+  papersBox.innerHTML = papers
+    .map((paper) => {
+      const topicCards = (paper.topics || [])
+        .map((t) => {
+          const badgeClass =
+            t.state === "mastered"
+              ? "pill ok"
+              : t.state === "repeat_to_80"
+                ? "pill err"
+                : "pill warn";
+          return `
+            <article class="card">
+              <div class="section-head">
+                <h3>${escapeHtml(t.title)}</h3>
+                <span class="${badgeClass}">${escapeHtml(t.state)}</span>
+              </div>
+              <p>${escapeHtml(t.next_action)}</p>
+              <p class="meta">Latest: ${Number.isFinite(t.latest_score) ? `${t.latest_score}%` : "--"} | Target: ${PASS_THRESHOLD}%</p>
+            </article>
+          `;
+        })
+        .join("");
+      return `
+        <section class="card">
+          <h3>${escapeHtml(paper.paper_title)}</h3>
+          <p>${escapeHtml(paper.exam_focus || "")}</p>
+          <div class="grid" style="margin-top:8px;">${topicCards}</div>
+        </section>
+      `;
+    })
+    .join("");
+}
+
+function renderFeedbackPanel() {
+  const panel = $("feedbackPanel");
+  if (!panel) return;
+  const feedbackHistory = state.mode === "student" ? [state.portalData?.feedback_latest].filter(Boolean) : state.portalData?.feedback || [];
+  const attempts = state.attempts.slice(0, 6);
+
+  const feedbackHtml = feedbackHistory.length
+    ? feedbackHistory
+      .map(
+        (f) => `
+          <article class="card">
+            <h3>${escapeHtml(f.title || "Feedback")}</h3>
+            <p>${escapeHtml(f.intro || "")}</p>
+            <div class="meta">${escapeHtml(formatDate(f.created_at))}</div>
+          </article>
+        `
+      )
+      .join("")
+    : `<div class="empty">No feedback published yet.</div>`;
+
+  const attemptHtml = attempts.length
+    ? attempts
+      .map(
+        (a) => `
+          <article class="card">
+            <div class="section-head">
+              <h3>${escapeHtml(a.topic_id || "topic")} / ${escapeHtml(a.question_id || "question")}</h3>
+              <span class="pill ${a.passed ? "ok" : "err"}">${a.passed ? "pass" : "repeat"}</span>
+            </div>
+            <p>Score: ${Number.isFinite(Number(a.score)) ? `${a.score}%` : "--"} | Mode: ${escapeHtml(a.mode || "--")}</p>
+            <div class="meta">${escapeHtml(formatDate(a.created_at))}</div>
+          </article>
+        `
+      )
+      .join("")
+    : `<div class="empty">No step attempts yet.</div>`;
+
+  panel.innerHTML = `
+    <div class="grid">
+      <section>
+        <h3>Published Feedback</h3>
+        ${feedbackHtml}
+      </section>
+      <section>
+        <h3>Recent Step Attempts</h3>
+        ${attemptHtml}
+      </section>
+    </div>
+  `;
+}
+
+function renderResources() {
+  const list = $("resourceList");
+  if (!list) return;
+  const resources = state.portalData?.resources || [];
+  const q = state.resourceQuery.trim().toLowerCase();
+  const kind = state.resourceKind.trim().toLowerCase();
+
+  const filtered = resources.filter((r) => {
+    const kindMatch = !kind || String(r.kind || "").toLowerCase() === kind;
+    const qMatch =
+      !q ||
+      String(r.title || "").toLowerCase().includes(q) ||
+      String(r.path || "").toLowerCase().includes(q) ||
+      (Array.isArray(r.tags) && r.tags.some((t) => String(t).toLowerCase().includes(q)));
+    return kindMatch && qMatch;
+  });
+
+  list.innerHTML = filtered.length
+    ? filtered
+      .map(
+        (r) => `
+          <article class="card">
+            <div class="section-head">
+              <h3>${escapeHtml(r.title || "Resource")}</h3>
+              <span class="pill">${escapeHtml(r.kind || "resource")}</span>
+            </div>
+            <p>${escapeHtml((r.tags || []).join(", "))}</p>
+            <a class="btn small" href="${escapeHtml(r.url_path || "#")}" target="_blank" rel="noopener noreferrer">Open</a>
+          </article>
+        `
+      )
+      .join("")
+    : `<div class="empty">No resources match this filter.</div>`;
+}
+
+function renderLecturerDesk() {
+  $("lecturerDesk").classList.toggle("hidden", state.mode !== "lecturer");
+}
+
+function renderIdentity() {
+  $("roleBadge").textContent = state.mode.toUpperCase();
+  $("currentUserLabel").textContent =
+    state.mode === "student"
+      ? state.studentProfile?.display_name || state.studentProfile?.student_code || "Student"
+      : state.selectedStudentCode || "Lecturer";
+}
+
+function renderAll() {
+  $("portalShell").classList.remove("hidden");
+  $("authCard").classList.add("collapsed");
+  renderIdentity();
+  renderStudentPicker();
+  renderOverview();
+  renderDiagnose();
+  renderStepLabSelectors();
+  renderStepLabQuestion();
+  renderStepFeedback();
+  renderRoadmap();
+  renderFeedbackPanel();
+  renderResources();
+  renderLecturerDesk();
+  renderTimer();
+  updateWhatsAppLink();
+}
+
+async function refreshRoadmapAndAttempts() {
+  const code = studentCodeForContext();
+  if (!code) return;
+  const q = `student_code=${encodeURIComponent(code)}`;
+  const auth = currentAuthMode();
+  const [roadmap, attempts] = await Promise.all([
+    api(state.mode === "student" ? "/api/roadmap" : `/api/roadmap?${q}`, { auth }),
+    api(state.mode === "student" ? "/api/step-attempts-list?limit=40" : `/api/step-attempts-list?${q}&limit=60`, { auth }),
+  ]);
+  state.roadmap = roadmap;
+  state.attempts = attempts.items || [];
+}
+
+async function onStudentLogin(e) {
+  e.preventDefault();
+  try {
+    setStatus("Signing in student...", "info");
+    const student_code = $("studentCodeInput").value.trim();
+    const password = $("studentPasswordInput").value;
+    const auth = await api("/api/student-auth", {
+      method: "POST",
+      body: { student_code, password },
+    });
+    state.studentToken = auth.token || "";
+    state.lecturerToken = "";
+    state.mode = "student";
+    switchTab("overview");
+    await loadStudentBundle();
+    renderAll();
+    setStatus("Student portal loaded. Write on paper, then submit step order.", "ok");
+  } catch (err) {
+    setStatus(`Student login failed: ${err.message}`, "error");
+  }
+}
+
+
+async function onStudentSignup(e) {
+  e.preventDefault();
+  try {
+    setStatus("Creating student account...", "info");
+    const display_name = $("signupNameInput")?.value?.trim() || "";
+    const student_code = $("signupCodeInput")?.value?.trim() || "";
+    const password = $("signupPasswordInput")?.value || "";
+
+    const out = await api("/api/student-signup", {
+      method: "POST",
+      body: { display_name, student_code, password },
+    });
+
+    $("studentCodeInput").value = out?.student?.student_code || student_code;
+    $("studentPasswordInput").value = password;
+    if ($("signupNameInput")) $("signupNameInput").value = "";
+    if ($("signupCodeInput")) $("signupCodeInput").value = "";
+    if ($("signupPasswordInput")) $("signupPasswordInput").value = "";
+
+    setStatus("Account created. Signing in...", "ok");
+    await onStudentLogin(new Event("submit"));
+  } catch (err) {
+    setStatus(`Student sign up failed: ${err.message}`, "error");
+  }
+}
+
+async function onLecturerLogin(e) {
+  e.preventDefault();
+  try {
+    setStatus("Signing in lecturer...", "info");
+    const password = $("lecturerPasswordInput").value;
+    const auth = await api("/api/lecturer-auth", {
+      method: "POST",
+      body: { password },
+    });
+    state.lecturerToken = auth.token || "";
+    state.studentToken = "";
+    state.mode = "lecturer";
+    switchTab("overview");
+    await loadLecturerBase();
+    await loadLecturerStudentBundle(state.selectedStudentCode);
+    renderAll();
+    setStatus("Lecturer desk loaded.", "ok");
+  } catch (err) {
+    setStatus(`Lecturer login failed: ${err.message}`, "error");
+  }
+}
+
+function gatherComfortDraftFromDom() {
+  const draft = new Map();
+  for (const topic of getBlueprintTopics()) {
+    const topicId = topic.topic_id;
+    const comfortableEl = document.querySelector(`[data-comfortable="${CSS.escape(topicId)}"]`);
+    const confidenceEl = document.querySelector(`[data-confidence="${CSS.escape(topicId)}"]`);
+    const noteEl = document.querySelector(`[data-note="${CSS.escape(topicId)}"]`);
+    if (!comfortableEl || !confidenceEl || !noteEl) continue;
+
+    draft.set(topicId, {
+      topic_id: topicId,
+      paper_id: topic.paper_id,
+      comfortable: String(comfortableEl.value) === "true",
+      confidence: Number(confidenceEl.value),
+      note: noteEl.value || "",
+    });
+  }
+  state.comfortDraft = draft;
+}
+
+async function onSaveComfort() {
+  try {
+    gatherComfortDraftFromDom();
+    setStatus("Saving comfort map...", "info");
+    const code = studentCodeForContext();
+    if (!code) throw new Error("No student selected.");
+    const auth = currentAuthMode();
+    const tasks = [];
+    for (const [topicId, item] of state.comfortDraft.entries()) {
+      tasks.push(
+        api("/api/comfort-save", {
+          method: "POST",
+          auth,
+          body: {
+            student_code: code,
+            topic_id: topicId,
+            paper_id: item.paper_id,
+            comfortable: item.comfortable,
+            confidence: item.confidence,
+            note: item.note,
+          },
+        })
+      );
+    }
+    await Promise.all(tasks);
+    const q = `student_code=${encodeURIComponent(code)}`;
+    const comfortResp = await api(state.mode === "student" ? "/api/comfort-list" : `/api/comfort-list?${q}`, { auth });
+    state.comfortItems = comfortResp.items || [];
+    await refreshRoadmapAndAttempts();
+    renderAll();
+    setStatus("Comfort map saved. Roadmap updated.", "ok");
+  } catch (err) {
+    setStatus(`Comfort save failed: ${err.message}`, "error");
+  }
+}
+
+function selectedStepsFromUi() {
+  const out = [];
+  for (const select of document.querySelectorAll("[data-step-slot]")) {
+    const idx = Number(select.getAttribute("data-step-slot"));
+    out[idx] = select.value || "";
+  }
+  return out;
+}
+
+function startTimer() {
+  clearTimer();
+  state.timerStartAt = Date.now();
+  state.timerInterval = setInterval(renderTimer, 1000);
+  renderTimer();
+  setStatus("Timer started. Write on paper, then submit step order.", "info");
+}
+
+async function onSubmitStepAssessment() {
+  try {
+    const code = studentCodeForContext();
+    if (!code) throw new Error("No student selected.");
+    const topicId = state.stepConfig.topicId;
+    const questionId = state.stepConfig.questionId;
+    const paperId = state.stepConfig.paperId;
+    if (!topicId || !questionId || !paperId) throw new Error("Select paper/topic/question first.");
+
+    const selections = selectedStepsFromUi();
+    state.stepConfig.selections = selections;
+    if (!selections.length || selections.some((s) => !s)) {
+      throw new Error("Complete all step slots before submitting.");
+    }
+
+    const auth = currentAuthMode();
+    const duration = timerSeconds();
+    setStatus("Evaluating step order...", "info");
+    const resp = await api("/api/step-assessment-submit", {
+      method: "POST",
+      auth,
+      body: {
+        student_code: code,
+        paper_id: paperId,
+        topic_id: topicId,
+        question_id: questionId,
+        selected_steps: selections,
+        mode: state.stepConfig.mode,
+        test_level: state.stepConfig.testLevel,
+        duration_sec: duration,
+      },
+    });
+
+    state.latestFeedback = resp.feedback || null;
+    clearTimer();
+    state.timerStartAt = null;
+    await refreshRoadmapAndAttempts();
+    renderAll();
+    setStatus(
+      resp.feedback?.passed
+        ? "Section passed at 80%+."
+        : "Below 80%. Repeat this section until pass.",
+      resp.feedback?.passed ? "ok" : "warn"
+    );
+  } catch (err) {
+    setStatus(`Step submission failed: ${err.message}`, "error");
+  }
+}
+
+async function onSaveLecturerFeedback() {
+  try {
+    const studentCode = studentCodeForContext();
+    if (!studentCode) throw new Error("Select a student.");
+    setStatus("Publishing lecturer feedback...", "info");
+    await api("/api/feedback-save", {
+      method: "POST",
+      auth: "lecturer",
+      body: {
+        student_code: studentCode,
+        title: $("fbTitle").value.trim(),
+        intro: $("fbIntro").value.trim(),
+        did_right_html: $("fbDid").value.trim(),
+        hesitated_html: $("fbHesitated").value.trim(),
+        why_html: $("fbWhy").value.trim(),
+        visible: $("fbVisible").checked,
+      },
+    });
+    await loadLecturerStudentBundle(studentCode);
+    renderAll();
+    setStatus("Feedback published.", "ok");
+  } catch (err) {
+    setStatus(`Feedback publish failed: ${err.message}`, "error");
+  }
+}
+
+function resetSession() {
+  clearTimer();
+  state.studentToken = "";
+  state.lecturerToken = "";
+  state.studentProfile = null;
+  state.students = [];
+  state.selectedStudentCode = "";
+  state.blueprint = null;
+  state.portalData = null;
+  state.comfortItems = [];
+  state.comfortDraft.clear();
+  state.roadmap = null;
+  state.attempts = [];
+  state.latestFeedback = null;
+  state.stepConfig = {
+    paperId: "",
+    topicId: "",
+    questionId: "",
+    mode: "practice",
+    testLevel: "level4",
+    selections: [],
+  };
+  state.timerStartAt = null;
+}
+
+function logout() {
+  resetSession();
+  $("portalShell").classList.add("hidden");
+  $("authCard").classList.remove("collapsed");
+  setMode("student");
+  switchTab("overview");
+  renderTimer();
+  setStatus("Logged out.", "info");
+}
+
+async function refreshCurrent() {
+  try {
+    setStatus("Refreshing live data...", "info");
+    if (state.mode === "student") {
+      await loadStudentBundle();
+    } else {
+      await loadLecturerBase();
+      await loadLecturerStudentBundle(state.selectedStudentCode);
+    }
+    renderAll();
+    setStatus("Live data refreshed.", "ok");
+  } catch (err) {
+    setStatus(`Refresh failed: ${err.message}`, "error");
+  }
+}
+
+async function runHealthCheck() {
+  try {
+    setStatus("Running deep health check...", "info");
+    const data = await api("/api/dev-health?deep=1");
+    $("healthOutput").textContent = JSON.stringify(data, null, 2);
+    setStatus(data.ok ? "Deep health ready for live test." : "Deep health found blockers.", data.ok ? "ok" : "warn");
+  } catch (err) {
+    setStatus(`Health check failed: ${err.message}`, "error");
+  }
+}
+
+function bindStepLabEvents() {
+  $("paperSelect")?.addEventListener("change", (e) => {
+    state.stepConfig.paperId = e.target.value || "";
+    state.stepConfig.topicId = "";
+    state.stepConfig.questionId = "";
+    ensureStepDefaults();
+    renderStepLabSelectors();
+    renderStepLabQuestion();
+  });
+  $("topicSelect")?.addEventListener("change", (e) => {
+    state.stepConfig.topicId = e.target.value || "";
+    state.stepConfig.questionId = "";
+    ensureStepDefaults();
+    renderStepLabSelectors();
+    renderStepLabQuestion();
+  });
+  $("questionSelect")?.addEventListener("change", (e) => {
+    state.stepConfig.questionId = e.target.value || "";
+    ensureStepDefaults();
+    renderStepLabQuestion();
+  });
+  $("attemptMode")?.addEventListener("change", (e) => {
+    state.stepConfig.mode = e.target.value || "practice";
+  });
+  $("testLevel")?.addEventListener("change", (e) => {
+    state.stepConfig.testLevel = e.target.value || "level4";
+  });
+  $("stepSlots")?.addEventListener("change", (e) => {
+    const target = e.target.closest("[data-step-slot]");
+    if (!target) return;
+    const idx = Number(target.getAttribute("data-step-slot"));
+    state.stepConfig.selections[idx] = target.value || "";
+  });
+}
+
+function bindMainEvents() {
+  $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
+  $("modeLecturerBtn")?.addEventListener("click", () => setMode("lecturer"));
+  $("studentLoginForm")?.addEventListener("submit", onStudentLogin);
+  $("studentSignupForm")?.addEventListener("submit", onStudentSignup);
+  $("lecturerLoginForm")?.addEventListener("submit", onLecturerLogin);
+  $("logoutBtn")?.addEventListener("click", logout);
+  $("refreshBtn")?.addEventListener("click", refreshCurrent);
+  $("healthBtn")?.addEventListener("click", runHealthCheck);
+  $("saveComfortBtn")?.addEventListener("click", onSaveComfort);
+  $("startTimerBtn")?.addEventListener("click", startTimer);
+  $("submitStepBtn")?.addEventListener("click", onSubmitStepAssessment);
+  $("refreshRoadmapBtn")?.addEventListener("click", async () => {
+    await refreshRoadmapAndAttempts();
+    renderAll();
+  });
+  $("saveFeedbackBtn")?.addEventListener("click", onSaveLecturerFeedback);
+
+  $("resourceSearch")?.addEventListener("input", (e) => {
+    state.resourceQuery = e.target.value || "";
+    renderResources();
+  });
+  $("resourceKind")?.addEventListener("change", (e) => {
+    state.resourceKind = e.target.value || "";
+    renderResources();
+  });
+
+  $("loadStudentBtn")?.addEventListener("click", async () => {
+    const code = $("studentPicker").value;
+    if (!code) {
+      setStatus("Select a student first.", "warn");
+      return;
+    }
+    try {
+      setStatus("Loading student context...", "info");
+      await loadLecturerStudentBundle(code);
+      renderAll();
+      setStatus("Student context loaded.", "ok");
+    } catch (err) {
+      setStatus(`Could not load student: ${err.message}`, "error");
+    }
+  });
+
+  for (const btn of document.querySelectorAll("[data-tab]")) {
+    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+  }
+
+  bindStepLabEvents();
+}
+
+function boot() {
+  bindMainEvents();
+  setMode("student");
+  switchTab("overview");
+  setStatus("Ready. Login and start deliberate paper-first practice.", "info");
+  renderTimer();
+  updateWhatsAppLink();
+}
+
+boot();

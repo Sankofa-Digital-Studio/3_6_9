@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="NSC Matric Rewrite Maths portal with step-order drills, CBT feedback, roadmap guidance, and live progress." />
+  <title>NSC Rewrite Maths Portal</title>
+  <style>
+    :root {
+      --bg: #f2efe8;
+      --surface: #fffdf7;
+      --line: #d9d2c5;
+      --ink: #1f2a37;
+      --muted: #5f6673;
+      --brand: #005aa3;
+      --brand-soft: #d9ebff;
+      --ok: #13753f;
+      --warn: #8a5f00;
+      --err: #b12233;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0 0, #ebe4d8 0, transparent 40%),
+        radial-gradient(circle at 100% 100%, #dce9f7 0, transparent 45%),
+        var(--bg);
+    }
+
+    .app {
+      width: min(1120px, 94vw);
+      margin: 0 auto;
+      padding: 12px 0 38px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(22, 28, 38, 0.07);
+      margin-top: 10px;
+      padding: 12px;
+    }
+
+    h1 { margin: 0; font-size: 1.15rem; }
+    h2 { margin: 0 0 8px; font-size: 1rem; }
+    h3 { margin: 0; font-size: 0.92rem; }
+    p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .space { justify-content: space-between; }
+
+    .grid { display: grid; gap: 10px; }
+    .grid.two { grid-template-columns: 1fr; }
+    .grid.three { grid-template-columns: 1fr; }
+
+    label { font-size: 0.77rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn:hover { border-color: #c6bcab; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.active { background: var(--brand-soft); border-color: #bdd8f7; color: #0c4a85; }
+    .btn.small { padding: 7px 9px; font-size: 0.8rem; }
+
+    .status {
+      margin-top: 8px;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .status.info { background: #edf4fb; color: #27425d; }
+    .status.ok { background: #e7f7ee; color: var(--ok); }
+    .status.warn { background: #fff3dc; color: var(--warn); }
+    .status.error { background: #ffe9ec; color: var(--err); }
+
+    .hidden { display: none !important; }
+    .collapsed .auth-content { display: none; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid #cadcf3;
+      background: #edf4ff;
+      color: #1d548d;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pill.ok { border-color: #c6e1cb; background: #e8f6ec; color: #1b6738; }
+    .pill.warn { border-color: #f1deaf; background: #fff6e1; color: #825700; }
+    .pill.err { border-color: #efc1c8; background: #ffecee; color: #9c1c2c; }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 10px;
+    }
+    .metric h3 { font-size: 0.77rem; color: var(--muted); margin-bottom: 4px; }
+    .metric .value { font-size: 1.25rem; font-weight: 700; color: #15406b; }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 10px;
+    }
+    .card p { margin-top: 4px; }
+    .card .meta { color: var(--muted); font-size: 0.78rem; margin-top: 6px; }
+    .card ul { margin: 7px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.82rem; }
+    .card li { margin-bottom: 4px; }
+
+    .warning-item,
+    .ok-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 0.8rem;
+      margin-top: 5px;
+    }
+    .warning-item { background: #fff4e5; color: #7a4f00; }
+    .ok-item { background: #edf8f0; color: #1a6238; }
+
+    .empty {
+      border: 1px dashed #cec5b6;
+      border-radius: 10px;
+      background: #fffdfa;
+      color: var(--muted);
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+
+    .step-slot {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fff;
+    }
+    .step-slot .slot-title {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp-fab {
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      z-index: 40;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid #22a557;
+      background: #25d366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 0;
+      border-radius: 10px;
+      background: #0f1a2d;
+      color: #dce9ff;
+      padding: 9px;
+      font-size: 0.74rem;
+      overflow: auto;
+      max-height: 220px;
+    }
+
+    @media (min-width: 780px) {
+      .app { padding-top: 18px; }
+      h1 { font-size: 1.34rem; }
+      .grid.two { grid-template-columns: 1fr 1fr; }
+      .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="row space">
+        <div>
+          <h1>NSC Rewrite Maths Expert Portal</h1>
+          <p>Paper-first mastery engine: step-order drills, CBT coaching, timed section gates, roadmap to 80%+.</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="healthBtn" type="button">Deep Health</button>
+          <button class="btn" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </div>
+      <div class="status info" id="statusBar">Ready. Run health check, then login.</div>
+    </header>
+
+    <section class="panel" id="authCard">
+      <div class="auth-content">
+        <div class="row">
+          <button class="btn active" id="modeStudentBtn" type="button">Student</button>
+          <button class="btn" id="modeLecturerBtn" type="button">Lecturer</button>
+        </div>
+
+        <form id="studentLoginForm" class="grid" autocomplete="on">
+          <h2>Student Login</h2>
+          <div>
+            <label for="studentCodeInput">Student code</label>
+            <input id="studentCodeInput" name="student_code" type="text" required />
+          </div>
+          <div>
+            <label for="studentPasswordInput">Password</label>
+            <input id="studentPasswordInput" name="student_password" type="password" required />
+          </div>
+          <button class="btn primary" type="submit">Open Student Portal</button>
+        </form>
+
+        <form id="studentSignupForm" class="grid" autocomplete="on">
+          <h2>Student Sign Up</h2>
+          <div>
+            <label for="signupNameInput">Display name</label>
+            <input id="signupNameInput" name="display_name" type="text" placeholder="Optional" />
+          </div>
+          <div>
+            <label for="signupCodeInput">Student code</label>
+            <input id="signupCodeInput" name="student_code" type="text" required />
+          </div>
+          <div>
+            <label for="signupPasswordInput">Password</label>
+            <input id="signupPasswordInput" name="password" type="password" minlength="6" required />
+          </div>
+          <button class="btn" type="submit">Create student account</button>
+        </form>
+
+        <form id="lecturerLoginForm" class="grid hidden" autocomplete="on">
+          <h2>Lecturer Login</h2>
+          <div>
+            <label for="lecturerPasswordInput">Lecturer password</label>
+            <input id="lecturerPasswordInput" name="lecturer_password" type="password" required />
+          </div>
+          <button class="btn primary" type="submit">Open Lecturer Desk</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="portalShell">
+      <div class="row space">
+        <div class="row">
+          <span class="pill" id="roleBadge">student</span>
+          <strong id="currentUserLabel">--</strong>
+        </div>
+        <div id="studentSelectorWrap" class="row hidden">
+          <select id="studentPicker"></select>
+          <button class="btn small" id="loadStudentBtn" type="button">Load</button>
+        </div>
+      </div>
+
+      <div class="tabs" style="margin-top:8px;">
+        <button class="btn active" data-tab="overview" type="button">Overview</button>
+        <button class="btn" data-tab="diagnose" type="button">Diagnose</button>
+        <button class="btn" data-tab="steplab" type="button">Step Lab</button>
+        <button class="btn" data-tab="roadmap" type="button">Roadmap</button>
+        <button class="btn" data-tab="support" type="button">Support</button>
+      </div>
+
+      <section data-tab-section="overview" class="grid" style="margin-top:10px;">
+        <div class="grid three" id="overviewMetrics"></div>
+        <div class="card">
+          <div class="section-head">
+            <h2>Tier and Pass Rule</h2>
+            <span class="pill" id="tierBadge">--</span>
+          </div>
+          <p id="tierIntent">--</p>
+          <p class="meta" id="passRuleText">--</p>
+        </div>
+        <div id="overviewWarnings"></div>
+      </section>
+
+      <section data-tab-section="diagnose" class="hidden grid" style="margin-top:10px;">
+        <div class="section-head">
+          <h2>Comfort Mapping (Flexible, Not Forced)</h2>
+          <button class="btn primary" id="saveComfortBtn" type="button">Save Comfort Map</button>
+        </div>
+        <div class="empty">Mark what you are comfortable with. Comfortable topics still get timed gate tests. Topics below 80% repeat until passed.</div>
+        <div id="comfortGrid" class="grid two"></div>
+      </section>
+
+      <section data-tab-section="steplab" class="hidden grid" style="margin-top:10px;">
+        <div class="card">
+          <div class="section-head">
+            <h2>Paper Step Lab (Write on Paper, Submit Steps Here)</h2>
+            <div class="row">
+              <button class="btn small" id="startTimerBtn" type="button">Start Timer</button>
+              <button class="btn small" id="submitStepBtn" type="button">Submit Step Order</button>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div>
+              <label for="paperSelect">Paper</label>
+              <select id="paperSelect"></select>
+            </div>
+            <div>
+              <label for="topicSelect">Topic</label>
+              <select id="topicSelect"></select>
+            </div>
+            <div>
+              <label for="questionSelect">Question</label>
+              <select id="questionSelect"></select>
+            </div>
+            <div>
+              <label for="attemptMode">Mode</label>
+              <select id="attemptMode">
+                <option value="practice">Practice</option>
+                <option value="timed">Timed</option>
+              </select>
+            </div>
+            <div>
+              <label for="testLevel">NSC Test Level</label>
+              <select id="testLevel">
+                <option value="level4">Level 4</option>
+                <option value="level5">Level 5</option>
+              </select>
+            </div>
+            <div>
+              <label>Timer</label>
+              <div class="pill" id="timerDisplay">00:00</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:8px;">
+            <h3>Question Prompt</h3>
+            <p id="questionPrompt">Select a topic and question.</p>
+          </div>
+
+          <div class="grid" id="stepSlots" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Immediate Feedback Coach</h2>
+          <div id="stepFeedbackBox" class="empty">Submit a step-order attempt to get feedback.</div>
+        </div>
+      </section>
+
+      <section data-tab-section="roadmap" class="hidden grid" style="margin-top:10px;">
+        <div class="section-head">
+          <h2>Roadmap to Pass and Distinction</h2>
+          <button class="btn" id="refreshRoadmapBtn" type="button">Refresh Roadmap</button>
+        </div>
+        <div id="roadmapQuickWins"></div>
+        <div id="roadmapPapers" class="grid two"></div>
+      </section>
+
+      <section data-tab-section="support" class="hidden grid" style="margin-top:10px;">
+        <div class="grid two">
+          <div>
+            <h2>Feedback + CBT</h2>
+            <div id="feedbackPanel"></div>
+          </div>
+          <div>
+            <h2>Resources and Script Upload</h2>
+            <div class="card">
+              <label for="resourceSearch">Search resources</label>
+              <input id="resourceSearch" type="text" placeholder="k-method, trig, geometry..." />
+              <label for="resourceKind" style="margin-top:8px;">Type</label>
+              <select id="resourceKind">
+                <option value="">All</option>
+                <option value="resource">resource</option>
+                <option value="feedback">feedback</option>
+                <option value="answers">answers</option>
+                <option value="tool">tool</option>
+              </select>
+            </div>
+            <div id="resourceList" class="grid" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div id="lecturerDesk" class="card hidden">
+          <h2>Lecturer Feedback Publish</h2>
+          <div class="grid two">
+            <div>
+              <label for="fbTitle">Title</label>
+              <input id="fbTitle" type="text" />
+            </div>
+            <div>
+              <label for="fbIntro">Intro</label>
+              <input id="fbIntro" type="text" />
+            </div>
+            <div>
+              <label for="fbDid">What student did right (HTML allowed)</label>
+              <textarea id="fbDid"></textarea>
+            </div>
+            <div>
+              <label for="fbHesitated">Where doubt crept in (HTML allowed)</label>
+              <textarea id="fbHesitated"></textarea>
+            </div>
+            <div>
+              <label for="fbWhy">Corrective toolbox/steps (HTML allowed)</label>
+              <textarea id="fbWhy"></textarea>
+            </div>
+            <div class="grid">
+              <label class="row" style="justify-content:flex-start;">
+                <input id="fbVisible" type="checkbox" checked style="width:auto;" />
+                Publish to student
+              </label>
+              <button class="btn primary" id="saveFeedbackBtn" type="button">Save Feedback</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>Health JSON</h2>
+      <pre id="healthOutput">{}</pre>
+    </section>
+  </main>
+
+  <a id="whatsappFab" class="whatsapp-fab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Send script via WhatsApp">w</a>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

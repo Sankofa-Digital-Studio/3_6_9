@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title title="Student's Path to Advanced Algebra Mastery">The Master’s Vault: Logs & Inequalities ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --amber-deep: #FFBF00;
+            --amber-dark: #B8860B;
+            --grace-cream: #FFFDF5;
+            --text-dark: #2D2401;
+        }
+        body { 
+            background-color: var(--grace-cream); 
+            color: var(--text-dark); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            scroll-behavior: smooth;
+        }
+        .gold-gradient { background: linear-gradient(135deg, var(--gold-primary), var(--amber-deep)); }
+        
+        .card { 
+            background: white; 
+            border-radius: 1.5rem; 
+            box-shadow: 0 10px 25px rgba(184, 134, 11, 0.1); 
+            border: 1px solid rgba(212, 175, 55, 0.2); 
+            margin-bottom: 2rem; 
+            transition: all 0.3s ease;
+        }
+
+        .math-box { 
+            background: #fdf6e3; 
+            border-left: 4px solid var(--amber-dark); 
+            padding: 1.25rem; 
+            font-family: 'Courier New', Courier, monospace; 
+            font-weight: bold; 
+            overflow-x: auto; 
+            border-radius: 0 1rem 1rem 0;
+        }
+
+        .step-tag { 
+            background: var(--amber-dark); 
+            color: white; 
+            padding: 4px 12px; 
+            border-radius: 6px; 
+            font-size: 0.8rem; 
+            font-weight: bold; 
+            margin-bottom: 12px; 
+            display: inline-block; 
+        }
+
+        sup { font-size: 0.75em; vertical-align: super; }
+        sub { font-size: 0.75em; vertical-align: sub; }
+
+        .why-box { 
+            background-color: #fefce8; 
+            border: 1px dashed var(--amber-dark); 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-top: 15px; 
+            font-size: 0.95rem; 
+        }
+
+        .graph-container {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            border: 1px solid #eee;
+        }
+
+        .motivation-spark {
+            cursor: pointer;
+            background: white;
+            border: 2px solid var(--gold-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            font-weight: bold;
+            color: var(--amber-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .motivation-spark:hover {
+            background: var(--gold-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .content-break {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .content-break::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(184, 134, 11, 0.15);
+            z-index: 1;
+        }
+
+        .message-banner {
+            background: linear-gradient(to right, #ffffff, #fffdf0);
+            border-left: 8px solid var(--gold-primary);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--amber-dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        #toast.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @-webkit-keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @-webkit-keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body class="p-4 md:p-12 flex flex-col items-center">
+
+    <div id="toast" title="Motivation Message Pop-up">Message</div>
+
+    <main class="max-w-4xl w-full">
+        <header class="text-center mb-8">
+            <div class="inline-block gold-gradient p-3 rounded-2xl mb-4 shadow-xl">
+                <h1 class="text-3xl md:text-5xl text-white px-8 py-3" title="Mastery Header">The Master’s Vault</h1>
+            </div>
+            <p class="text-xl text-amber-900 font-bold italic" title="Greeting to Student">"Student, Algebra is the DNA of your success."</p>
+        </header>
+
+        <!-- Message from the Heart -->
+        <section class="message-banner shadow-sm" title="A Personal Message for Student">
+            <h2 class="text-2xl font-black text-amber-900 mb-2">I See You, Student ✨</h2>
+            <p class="text-lg text-amber-800">
+                Don't let the scary names confuse you. Math is just a story told in shapes and numbers. If you feel overwhelmed, look at the graphs—they will show you the truth before the numbers even start. 
+                <strong>You are already winning, one visual at a time.</strong>
+            </p>
+        </section>
+
+        <!-- The Toolbox -->
+        <section class="card p-8 md:p-10" title="Algebraic Toolbox">
+            <h2 class="text-2xl font-black text-amber-900 mb-6">🧰 The Master's Toolbox</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div title="Log Laws Table">
+                    <h3 class="font-bold text-amber-700 underline mb-2">Logarithmic Laws</h3>
+                    <ul class="text-sm space-y-1 font-mono bg-amber-50/50 p-3 rounded-lg">
+                        <li>1. <b>log<sub>b</sub> (x &times; y) = log<sub>b</sub> x + log<sub>b</sub> y</b></li>
+                        <li>2. <b>log<sub>b</sub> (x / y) = log<sub>b</sub> x - log<sub>b</sub> y</b></li>
+                        <li>3. <b>log<sub>b</sub> (x<sup>p</sup>) = p &times; log<sub>b</sub> x</b></li>
+                        <li>4. <b>log<sub>b</sub> x = y &harr; b<sup>y</sup> = x</b></li>
+                    </ul>
+                </div>
+                <div title="Inequality Protocols Table">
+                    <h3 class="font-bold text-amber-700 underline mb-2">The "CV" Decoder</h3>
+                    <div class="bg-amber-50/50 p-3 rounded-lg text-sm">
+                        <p class="mb-2"><strong>What are Critical Values (CVs)?</strong></p>
+                        <p>Think of CVs as <b>Border Posts</b>. They are the exact spots on the x-axis where your graph crosses the line. We find them by setting the brackets to 0!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The 6 Ascension Questions -->
+        <section class="space-y-4" title="Ascension Challenge Path">
+            <h2 class="text-3xl text-center font-black text-amber-900 underline mt-12 mb-8">THE ASCENSION PATH</h2>
+
+            <!-- Q1 -->
+            <div class="card p-6 md:p-10 border-t-4 border-amber-400" title="Question 1: Easy Logs">
+                <span class="step-tag">Q1: EASY (Logs)</span>
+                <h3 class="font-bold text-lg mb-4">Solve for <b>x</b>: <b>log<sub>x</sub> 16 = 4</b></h3>
+                <div class="math-box">
+                    <b>x<sup>4</sup> = 16</b><br>
+                    <b>x<sup>4</sup> = 2<sup>4</sup></b><br>
+                    <b>x = 2</b>
+                </div>
+                <div class="why-box">
+                    <b>The Why:</b> We turn the Log into a power. Once the "Log Glasses" are off, we see that 2 is the only number that turns into 16 when multiplied by itself 4 times!
+                </div>
+            </div>
+
+            <!-- Content Break 1 -->
+            <div class="content-break">
+                <button class="motivation-spark z-10" onclick="showMotivation('Level 1 cleared! You are building mental muscle.')" title="Click for motivation">
+                    <span>✨</span> Click for a Spark
+                </button>
+            </div>
+
+            <!-- Q2 -->
+            <div class="card p-6 md:p-10 border-t-4 border-amber-400" title="Question 2: Easy Inequalities">
+                <span class="step-tag">Q2: EASY (Inequality Graph)</span>
+                <h3 class="font-bold text-lg mb-4">Solve for <b>x</b>: <b>x<sup>2</sup> - 9 &ge; 0</b></h3>
+                
+                <div class="graph-container">
+                    <svg width="240" height="120" viewBox="0 0 240 120" title="Parabola Graph for Q2">
+                        <!-- X-axis -->
+                        <line x1="10" y1="80" x2="230" y2="80" stroke="#333" stroke-width="2" />
+                        <!-- Parabola path -->
+                        <path d="M 40,20 Q 120,160 200,20" fill="none" stroke="#D4AF37" stroke-width="3" />
+                        <!-- CVs -->
+                        <circle cx="70" cy="80" r="4" fill="#B8860B" />
+                        <text x="60" y="100" font-size="12" font-weight="bold">-3</text>
+                        <circle cx="170" cy="80" r="4" fill="#B8860B" />
+                        <text x="165" y="100" font-size="12" font-weight="bold">3</text>
+                        <!-- Shading indicators -->
+                        <path d="M 20,20 L 70,80 L 20,80 Z" fill="rgba(212, 175, 55, 0.2)" />
+                        <path d="M 220,20 L 170,80 L 220,80 Z" fill="rgba(212, 175, 55, 0.2)" />
+                    </svg>
+                </div>
+
+                <div class="math-box">
+                    <b>(x - 3)(x + 3) &ge; 0</b><br>
+                    CVs (Border Posts): <b>-3</b> and <b>3</b><br>
+                    Answer: <b>x &le; -3</b> OR <b>x &ge; 3</b>
+                </div>
+                <div class="why-box">
+                    <b>Look at the Graph:</b> The yellow regions are "above" the line (Greater than 0). This happens when <b>x</b> is smaller than -3 or bigger than 3!
+                </div>
+            </div>
+
+            <!-- Content Break 2 -->
+            <div class="content-break">
+                <button class="motivation-spark z-10" onclick="showMotivation('Trust the shape. If you see the graph, the math follows!')" title="Click for motivation">
+                    <span>🧘</span> Take a Breather
+                </button>
+            </div>
+
+            <!-- Q3 -->
+            <div class="card p-6 md:p-10 border-t-4 border-amber-500" title="Question 3: Medium Logs">
+                <span class="step-tag">Q3: MEDIUM (Log Laws)</span>
+                <h3 class="font-bold text-lg mb-4">Solve for <b>x</b>: <b>log<sub>2</sub> x + log<sub>2</sub> (x - 2) = 3</b></h3>
+                <div class="math-box">
+                    <b>log<sub>2</sub> [x(x - 2)] = 3</b><br>
+                    <b>x<sup>2</sup> - 2x = 2<sup>3</sup> = 8</b><br>
+                    <b>(x - 4)(x + 2) = 0</b><br>
+                    <b>x = 4</b> (We reject -2 because logs must be positive!)
+                </div>
+                <div class="why-box">
+                    <b>The Why:</b> We use Law 1 to compress the logs into one. Always remember to check if your final answer makes the original Log "unhappy" (negative).
+                </div>
+            </div>
+
+            <!-- Content Break 3 -->
+            <div class="content-break">
+                <button class="motivation-spark z-10" onclick="showMotivation('You have the focus of a distinction student. Keep it up!')" title="Click for motivation">
+                    <span>🚀</span> You're Winning
+                </button>
+            </div>
+
+            <!-- Q4 -->
+            <div class="card p-6 md:p-10 border-t-4 border-amber-500" title="Question 4: Rational Inequality">
+                <span class="step-tag">Q4: MEDIUM (Rational Graph)</span>
+                <h3 class="font-bold text-lg mb-4">Solve for <b>x</b>: <b>(x - 1) / (x + 2) &le; 0</b></h3>
+                
+                <div class="graph-container">
+                    <svg width="240" height="60" viewBox="0 0 240 60" title="Number Line for Q4">
+                        <line x1="20" y1="30" x2="220" y2="30" stroke="#ccc" stroke-width="2" />
+                        <!-- Negative region shade -->
+                        <rect x="70" y="25" width="100" height="10" fill="rgba(212, 175, 55, 0.3)" />
+                        <!-- CVs -->
+                        <circle cx="70" cy="30" r="5" fill="none" stroke="#B8860B" stroke-width="2" /> <!-- Open circle for -2 -->
+                        <text x="60" y="55" font-size="12" font-weight="bold">-2</text>
+                        <circle cx="170" cy="30" r="5" fill="#B8860B" /> <!-- Closed circle for 1 -->
+                        <text x="165" y="55" font-size="12" font-weight="bold">1</text>
+                    </svg>
+                </div>
+
+                <div class="math-box">
+                    CVs (Border Posts): <b>1</b> and <b>-2</b>.<br>
+                    Answer: <b>-2 < x &le; 1</b>
+                </div>
+                <div class="why-box">
+                    <b>The Why:</b> Why the open circle at <b>-2</b>? Because if <b>x</b> is -2, we divide by zero, and the math breaks! But at <b>1</b>, it’s exactly zero, so we use a solid circle.
+                </div>
+            </div>
+
+            <!-- Content Break 4 -->
+            <div class="content-break">
+                <button class="motivation-spark z-10" onclick="showMotivation('Even the hardest problems are just small ones stacked together.')" title="Click for motivation">
+                    <span>💎</span> Stay Focused
+                </button>
+            </div>
+
+            <!-- Q5 -->
+            <div class="card p-6 md:p-10 border-t-4 border-amber-600" title="Question 5: Hard Logs">
+                <span class="step-tag">Q5: HARD (Logs + k-method)</span>
+                <h3 class="font-bold text-lg mb-4">Solve for <b>x</b>: <b>(log<sub>3</sub> x)<sup>2</sup> - log<sub>3</sub> x - 6 = 0</b></h3>
+                <div class="math-box">
+                    Let <b>k = log<sub>3</sub> x</b><br>
+                    <b>k<sup>2</sup> - k - 6 = 0</b> &rarr; <b>(k - 3)(k + 2) = 0</b><br>
+                    <b>k = 3 &rarr; x = 27</b><br>
+                    <b>k = -2 &rarr; x = <sup>1</sup>/<sub>9</sub></b>
+                </div>
+                <div class="why-box">
+                    <b>The Why:</b> Use the <b>k-method</b> when you see a "chunk" repeating. It makes the scary part disappear so you can factorize with confidence!
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="card p-6 md:p-10 border-t-4 border-amber-700 bg-amber-50 shadow-2xl" title="Question 6: Expert NSC Level">
+                <span class="step-tag bg-red-700 text-white">Q6: EXPERT (Combined Master)</span>
+                <h3 class="font-bold text-lg mb-4">Find the domain of <b>f(x) = &radic;(log<sub>2</sub>(x - 1))</b></h3>
+                
+                <div class="graph-container">
+                    <svg width="240" height="60" viewBox="0 0 240 60" title="Domain Overlap for Q6">
+                        <line x1="20" y1="30" x2="220" y2="30" stroke="#ccc" stroke-width="2" />
+                        <!-- Combined domain shade -->
+                        <rect x="120" y="25" width="100" height="10" fill="rgba(212, 175, 55, 0.4)" />
+                        <!-- Border posts -->
+                        <line x1="80" y1="20" x2="80" y2="40" stroke="#B8860B" stroke-dasharray="2" />
+                        <text x="75" y="55" font-size="12" font-weight="bold">1</text>
+                        <circle cx="120" cy="30" r="5" fill="#B8860B" />
+                        <text x="115" y="55" font-size="12" font-weight="bold">2</text>
+                    </svg>
+                </div>
+
+                <div class="math-box">
+                    Root: <b>log<sub>2</sub>(x - 1) &ge; 0 &rarr; x &ge; 2</b><br>
+                    Log: <b>x - 1 > 0 &rarr; x > 1</b><br>
+                    Final: <b>x &ge; 2</b>
+                </div>
+                <div class="why-box">
+                    <b>The Why:</b> This is "Expert Mode" because you have two bosses to satisfy at once. The Root needs <b>x &ge; 2</b>, and the Log needs <b>x > 1</b>. We pick <b>x &ge; 2</b> because it makes <i>everyone</i> happy.
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Encouragement -->
+        <footer class="text-center pb-20 mt-16 space-y-6" title="Footer Motivation">
+            <div class="inline-block px-10 py-5 gold-gradient rounded-full shadow-2xl text-white font-bold text-lg cursor-pointer" onclick="showMotivation('November belongs to you, Student!')" title="Click for a final message">
+                🚀 Student, you are ready for the November fire!
+            </div>
+            <p class="text-amber-800/60 text-sm">
+                Designed by Sankofa Digital | Class of 2026 Mastery Series <br>
+                <i>"Mastering the DNA of your Distinction."</i>
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        function showMotivation(msg) {
+            const toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student – Q4 Functions + Logs Support (Composition)</title>
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --panel: rgba(255,255,255,.06);
+      --line: rgba(212,160,23,.35);
+      --amber:#d4a017;
+      --ink:#f6f2e8;
+      --muted:#d7d2c6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --ok:#2e7d32;
+      --warn:#b26a00;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 800px at 12% 0%, rgba(212,160,23,.18), transparent 55%),
+        radial-gradient(900px 700px at 90% 5%, rgba(212,160,23,.10), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    header{max-width:920px; margin:0 auto; padding:1.1rem 1rem .7rem;}
+    main{max-width:920px; margin:0 auto; padding:.25rem 1rem 2rem; display:grid; gap:.85rem;}
+    h1{margin:.15rem 0 .35rem; font-size:1.2rem;}
+    .sub{margin:0; color:var(--muted); font-size:.95rem}
+    .badge{
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:.25rem .6rem;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(212,160,23,.08);
+      color:#ffe9b8;
+      font-size:.85rem;
+      margin: .25rem .35rem .25rem 0;
+      white-space:nowrap;
+    }
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+    h2{margin:.1rem 0 .6rem; font-size:1.05rem; color:#ffe3a0}
+    h3{margin:1rem 0 .35rem; font-size:1rem; color:#ffe3a0}
+    p{margin:.4rem 0}
+    .mini{color:var(--muted); font-size:.92rem}
+    .note{
+      border-left:4px solid rgba(212,160,23,.75);
+      background: rgba(212,160,23,.07);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffeec9;
+    }
+    .warning{
+      border-left:4px solid rgba(178,106,0,.75);
+      background: rgba(178,106,0,.12);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffe6c2;
+    }
+    .ok{
+      border-left:4px solid rgba(46,125,50,.8);
+      background: rgba(46,125,50,.12);
+      padding:.6rem .8rem;
+      border-radius:10px;
+      color:#dff7e0;
+    }
+    .math{
+      background:#0f0f0f;
+      border:1px solid rgba(212,160,23,.35);
+      border-radius:12px;
+      padding:.75rem .85rem;
+      font-family: var(--mono);
+      color:#eaeaea;
+      overflow:auto;
+    }
+    .pill{
+      display:inline-block;
+      padding:.18rem .55rem;
+      border-radius:999px;
+      border:1px solid rgba(212,160,23,.45);
+      background: rgba(212,160,23,.10);
+      color:#ffe7b7;
+      font-size:.85rem;
+      margin: .2rem .35rem .2rem 0;
+    }
+    .meta{display:flex; gap:.5rem; flex-wrap:wrap; margin:.35rem 0 .65rem;}
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius:12px;
+      padding:.65rem .8rem;
+      margin:.55rem 0;
+    }
+    summary{cursor:pointer; font-weight:850; color:#ffe3a0}
+    ul{margin:.35rem 0 .35rem 1.15rem}
+    li{margin:.25rem 0}
+    .kbd{
+      font-family: var(--mono);
+      border:1px solid rgba(255,255,255,.18);
+      padding:.05rem .35rem;
+      border-radius:8px;
+      background: rgba(255,255,255,.08);
+      color:#fff3d3;
+      white-space:nowrap;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <span class="badge">🍯 Sankofa Support</span>
+  <span class="badge">📌 Q4 Functions</span>
+  <span class="badge">🧠 Composition</span>
+  <h1>Student – Q4 (Functions + Logs)</h1>
+  <p class="sub">We’re doing the same support style as Q5. This one is not “functions vs you” — it’s just a machine order problem. 💛</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Reframe (before maths)</h2>
+    <div class="note">
+      <p>When you say “functions are my biggest enemy”… that’s a loud sentence. Let’s soften it and make it true:</p>
+      <p><b>Better sentence:</b> <span class="kbd">“Functions are a language I’m learning.”</span></p>
+      <p class="mini">Enemies are big. Languages are learnable. And you’re already learning.</p>
+    </div>
+
+    <div class="ok">
+      <p><b>Also:</b> fractions are tiny. They look scary, but they’re just <b>division</b>.</p>
+      <p class="mini">In functions, the “big fear” is not the numbers. It’s the <b>order</b>. Once order is correct, even fractions behave.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Let’s cook 🍳 (Q4)</h2>
+
+    <p><b>Given:</b></p>
+    <div class="math">
+      <p>f(z) = 2<sup>z</sup></p>
+      <p>g(x) = log(x)</p>
+      <p>Find: g(f(3))</p>
+    </div>
+
+    <div class="meta">
+      <span class="pill">Tool: composition</span>
+      <span class="pill">Idea: do inside first</span>
+      <span class="pill">Trap: doing g first</span>
+    </div>
+
+    <h3>Step 1 — Translate the brackets (no guessing)</h3>
+    <p><span class="kbd">g(f(3))</span> means:</p>
+    <div class="math">
+      <p>“First do f(3). Then put that answer into g( ).”</p>
+    </div>
+    <p class="mini">Inside first. Always. Like nested cups 🥤 inside 🥤.</p>
+
+    <h3>Step 2 — Compute the inside: f(3)</h3>
+    <div class="math">
+      <p>f(3) = 2<sup>3</sup></p>
+      <p>f(3) = 8</p>
+    </div>
+
+    <h3>Step 3 — Now apply g to that result</h3>
+    <p>Replace the inside with 8:</p>
+    <div class="math">
+      <p>g(f(3)) = g(8)</p>
+      <p>g(8) = log(8)</p>
+    </div>
+
+    <div class="warning">
+      <p><b>Stop here.</b> This is ~70% guidance.</p>
+      <p class="mini">If the question wants a decimal, you use a calculator at the end. If not, <span class="kbd">log(8)</span> is a valid exact form.</p>
+    </div>
+
+    <details>
+      <summary>Two traps (common + “you-specific”)</summary>
+      <ul>
+        <li><b>Common trap:</b> doing the outer function first (trying g(3) before f(3)).</li>
+        <li><b>Your trap:</b> seeing “functions” and panicking before translating the brackets into an instruction.</li>
+      </ul>
+      <p class="mini">Your fix: every time you see brackets, say: <span class="kbd">“Inside first. Then outside.”</span></p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>3 similar questions (no help)</h2>
+    <p class="mini">Same method. Same order. If stuck: write <span class="kbd">Stuck at: translate / inside / outside</span> and move on.</p>
+
+    <details>
+      <summary>Practice A</summary>
+      <div class="math">
+        <p>f(x) = 3<sup>x</sup>,  g(x) = log(x)</p>
+        <p>Find: g(f(2))</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Practice B</summary>
+      <div class="math">
+        <p>f(x) = 2<sup>x</sup>,  g(x) = log(x)</p>
+        <p>Find: g(f(5))</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Practice C</summary>
+      <div class="math">
+        <p>f(x) = 10<sup>x</sup>,  g(x) = log(x)</p>
+        <p>Find: g(f(1/2))</p>
+      </div>
+    </details>
+
+    <div class="note">
+      <p><b>Why Practice C?</b> It shows fractions are tiny:</p>
+      <p class="mini"><span class="kbd">1/2</span> just means “half”. In powers it often becomes a root idea (like a square root).</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 out-the-box tips (good for thought)</h2>
+
+    <div class="ok">
+      <p><b>1) The “Machine Story” tip</b></p>
+      <p>Imagine <span class="kbd">f</span> and <span class="kbd">g</span> are two machines in a factory line.</p>
+      <p class="mini">You can’t put a product into Machine 2 before Machine 1 makes it. That’s why inside-first is non-negotiable.</p>
+    </div>
+
+    <div class="note">
+      <p><b>2) The “Bracket Translation” habit</b></p>
+      <p>Before you calculate, rewrite the question in words:</p>
+      <p class="mini"><span class="kbd">g(f(3))</span> → “Do f on 3, then do g on that answer.”</p>
+      <p>This removes 80% of confusion instantly.</p>
+    </div>
+
+    <div class="warning">
+      <p><b>3) The “Tiny Fractions” lens</b></p>
+      <p>Whenever you see a fraction like <span class="kbd">1/2</span>, replace it with a word:</p>
+      <ul>
+        <li><span class="kbd">1/2</span> = “half”</li>
+        <li><span class="kbd">1/3</span> = “a third”</li>
+        <li><span class="kbd">3/2</span> = “one and a half”</li>
+      </ul>
+      <p class="mini">Words calm the brain. Then the maths becomes normal again.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

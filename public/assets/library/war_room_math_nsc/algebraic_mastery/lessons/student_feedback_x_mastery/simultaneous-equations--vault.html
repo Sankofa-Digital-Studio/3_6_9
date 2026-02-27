@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title title="Student's Path to Advanced Algebra Mastery">The Master’s Vault: Algebra & Systems ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --amber-deep: #FFBF00;
+            --amber-dark: #B8860B;
+            --grace-cream: #FFFDF5;
+            --text-dark: #2D2401;
+        }
+        body { 
+            background-color: var(--grace-cream); 
+            color: var(--text-dark); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            scroll-behavior: smooth;
+        }
+        .gold-gradient { background: linear-gradient(135deg, var(--gold-primary), var(--amber-deep)); }
+        
+        .card { 
+            background: white; 
+            border-radius: 1.5rem; 
+            box-shadow: 0 10px 25px rgba(184, 134, 11, 0.1); 
+            border: 1px solid rgba(212, 175, 55, 0.2); 
+            margin-bottom: 2rem; 
+            transition: all 0.3s ease;
+        }
+
+        .math-box { 
+            background: #fdf6e3; 
+            border-left: 4px solid var(--amber-dark); 
+            padding: 1.25rem; 
+            font-family: 'Courier New', Courier, monospace; 
+            font-weight: bold; 
+            overflow-x: auto; 
+            border-radius: 0 1rem 1rem 0;
+        }
+
+        .step-tag { 
+            background: var(--amber-dark); 
+            color: white; 
+            padding: 4px 12px; 
+            border-radius: 6px; 
+            font-size: 0.8rem; 
+            font-weight: bold; 
+            margin-bottom: 12px; 
+            display: inline-block; 
+        }
+
+        sup { font-size: 0.75em; vertical-align: super; }
+        sub { font-size: 0.75em; vertical-align: sub; }
+
+        .why-box { 
+            background-color: #fefce8; 
+            border: 1px dashed var(--amber-dark); 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-top: 15px; 
+            font-size: 0.95rem; 
+        }
+
+        .graph-container {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            border: 1px solid #eee;
+        }
+
+        /* Interactive Reel Styling */
+        .master-reel {
+            background: white;
+            border: 2px solid var(--gold-primary);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .reel-text {
+            transition: opacity 0.4s ease;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--amber-dark);
+            font-weight: 600;
+        }
+
+        .reel-label {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-primary);
+            font-weight: 800;
+        }
+
+        .message-banner {
+            background: linear-gradient(to right, #ffffff, #fffdf0);
+            border-left: 8px solid var(--gold-primary);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .mistake-tag {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+
+        .compact-cta {
+            background: white;
+            border: 2px solid var(--gold-primary);
+            padding: 1rem;
+            border-radius: 1.25rem;
+            max-width: 400px;
+            margin: 2rem auto;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--amber-dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        #toast.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @-webkit-keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @-webkit-keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body class="p-4 md:p-12 flex flex-col items-center">
+
+    <div id="toast" title="Notification Toast Container">Message</div>
+
+    <main class="max-w-4xl w-full">
+        <header class="text-center mb-8">
+            <div class="inline-block gold-gradient p-3 rounded-2xl mb-4 shadow-xl">
+                <h1 class="text-3xl md:text-5xl text-white px-8 py-3" title="Sankofa Digital Master Header">The Master’s Vault</h1>
+            </div>
+            <p class="text-xl text-amber-900 font-bold italic" title="Personal Greeting to Student">"Student, Algebra is the DNA of your success."</p>
+        </header>
+
+        <!-- Message from the Heart -->
+        <section class="message-banner shadow-sm" title="Introductory Support Banner">
+            <h2 class="text-2xl font-black text-amber-900 mb-2">I See You, Student ✨</h2>
+            <p class="text-lg text-amber-800">
+                The path to distinction is built on clarity. You asked for help with the <b>Elimination Method</b>, so I have designed a specific breakdown for you. Trust your tools, and use the <b>Master's Reel</b> to reset your mind between topics.
+            </p>
+        </section>
+
+        <!-- Simultaneous Equations Section -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-black text-amber-900 mb-6 text-center" title="Simultaneous Mastery Section Title">Simultaneous Mastery</h2>
+
+            <section class="card p-8 md:p-10" title="Toolbox for Simultaneous Equations">
+                <h2 class="text-2xl font-black text-amber-900 mb-6">🧰 The Master's Toolbox: Systems</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div title="Substitution Strategy Guidance">
+                        <h3 class="font-bold text-amber-700 underline mb-2">The Substitution Strategy</h3>
+                        <p class="text-sm italic mb-2">Best for: One lonely variable.</p>
+                        <ul class="text-sm space-y-1 bg-amber-50/50 p-3 rounded-lg">
+                            <li>1. Isolate the simplest letter (e.g., <b>y = ...</b>).</li>
+                            <li>2. Plug that entire bracket into equation 2.</li>
+                            <li>3. Solve for the first letter.</li>
+                            <li>4. Find the second letter.</li>
+                        </ul>
+                    </div>
+                    <div title="Elimination Strategy Guidance">
+                        <h3 class="font-bold text-amber-700 underline mb-2">The Elimination Strategy</h3>
+                        <p class="text-sm italic mb-2">Best for: Two standard equations.</p>
+                        <ul class="text-sm space-y-1 bg-amber-50/50 p-3 rounded-lg">
+                            <li>1. Line them up: <b>x</b> under <b>x</b>, <b>y</b> under <b>y</b>.</li>
+                            <li>2. Multiply to make coefficients match.</li>
+                            <li>3. Add/Subtract to "kill" one variable.</li>
+                            <li>4. Solve for the survivor!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card p-8 md:p-10 border-l-8 border-amber-600" title="Detailed Elimination Explanation">
+                <h2 class="text-2xl font-bold text-amber-900 mb-4">Mastering Elimination 🛡️</h2>
+                <div class="why-box" title="Elimination Example Breakdown">
+                    <p class="font-bold mb-2">Example: <b>2x + y = 7</b> and <b>3x - y = 3</b></p>
+                    <ol class="list-decimal ml-6 space-y-2 text-sm">
+                        <li><b>Opposites:</b> <b>+y</b> and <b>-y</b> are ready to be cancelled.</li>
+                        <li><b>Action:</b> Add them! <b>(2x + 3x) = (7 + 3)</b> &rarr; <b>5x = 10</b>.</li>
+                        <li><b>Result:</b> <b>x = 2</b>. Plug back to get <b>y = 3</b>.</li>
+                    </ol>
+                </div>
+                <div class="mistake-tag" title="Elimination Common Errors">
+                    <b>Mistake Alert:</b> If coefficients are same-sign (<b>+2y</b> and <b>+2y</b>), you must <b>Subtract</b> the whole bottom equation!
+                </div>
+            </section>
+
+            <div class="space-y-4 mb-8">
+                <div class="card p-5" title="Sub Question 1"><span class="step-tag">Substitution</span> <p class="math-box"><b>y = x + 1</b>; <b>x + y = 3</b></p></div>
+                <div class="card p-5" title="Elim Question 1"><span class="step-tag">Elimination</span> <p class="math-box"><b>x + y = 10</b>; <b>x - y = 2</b></p></div>
+            </div>
+
+            <div class="card p-6 gold-gradient text-white shadow-xl" title="Expert Level Systems">
+                <h3 class="text-xl font-black mb-4">🏆 EXPERT SIMULTANEOUS</h3>
+                <div class="bg-white/10 p-4 rounded-lg font-mono text-sm"><b>Boss: log<sub>2</sub> x + log<sub>2</sub> y = 3</b> AND <b>x - y = 2</b></div>
+            </div>
+        </div>
+
+        <!-- NEW INTERACTIVE REEL -->
+        <section class="mb-12" title="The Master's Motivational Reel">
+            <div class="master-reel" id="reel" onclick="nextReel()" title="Click to shuffle the Master's Reel">
+                <span class="reel-label">Master's Reel • Click to Shuffle</span>
+                <p class="reel-text" id="reel-text">"You are the architect of your own distinction."</p>
+            </div>
+        </section>
+
+        <!-- Logs & Inequalities Section -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-black text-amber-900 mb-6 text-center" title="Logs and Inequalities Mastery Section Title">Logs & Inequalities Mastery</h2>
+
+            <section class="card p-8 md:p-10" title="Toolbox for Core Laws">
+                <h2 class="text-2xl font-black text-amber-900 mb-6">🧰 The Master's Toolbox: Core Laws</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div title="Summary of Log Laws">
+                        <h3 class="font-bold text-amber-700 underline mb-2">Logarithmic Laws</h3>
+                        <ul class="text-sm space-y-1 font-mono bg-amber-50/50 p-3 rounded-lg">
+                            <li>1. <b>log<sub>b</sub> (x &times; y) = log<sub>b</sub> x + log<sub>b</sub> y</b></li>
+                            <li>2. <b>log<sub>b</sub> (x / y) = log<sub>b</sub> x - log<sub>b</sub> y</b></li>
+                            <li>3. <b>log<sub>b</sub> x = y &harr; b<sup>y</sup> = x</b></li>
+                        </ul>
+                    </div>
+                    <div title="Critical Value Explanation">
+                        <h3 class="font-bold text-amber-700 underline mb-2">The "CV" Decoder</h3>
+                        <div class="bg-amber-50/50 p-3 rounded-lg text-sm">
+                            <p>CVs are <b>Border Posts</b>. They are the exact spots on the x-axis where your graph crosses the line and changes its sign!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="space-y-6">
+                <div class="card p-6 border-t-4 border-amber-400" title="Log Problem 1"><span class="step-tag">Q1</span> <p class="math-box"><b>log<sub>x</sub> 16 = 4</b></p></div>
+                
+                <div class="card p-6 border-t-4 border-amber-400" title="Inequality Problem with Graph">
+                    <span class="step-tag">Q2: SHAPE</span>
+                    <h4 class="font-bold mb-2"><b>x<sup>2</sup> - 9 &ge; 0</b></h4>
+                    <div class="graph-container">
+                        <svg width="200" height="80" viewBox="0 0 200 80" title="Parabola Graph Visual">
+                            <line x1="10" y1="60" x2="190" y2="60" stroke="#333" stroke-width="2" />
+                            <path d="M 40,10 Q 100,120 160,10" fill="none" stroke="#D4AF37" stroke-width="2" />
+                            <circle cx="65" cy="60" r="3" fill="#B8860B" /><circle cx="145" cy="60" r="3" fill="#B8860B" />
+                        </svg>
+                    </div>
+                    <p class="text-xs italic">Look at the shape—we want the "high" parts!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compact CTA -->
+        <div class="compact-cta" title="Final Submission Checkpoint">
+            <p class="font-bold text-amber-900 mb-2">Mastery Checkpoint</p>
+            <button class="gold-gradient text-white px-6 py-2 rounded-full font-bold text-sm shadow-md" onclick="showMotivation('I am waiting for your photo on WhatsApp, Champion!')" title="WhatsApp Submission Button">
+                📸 Send your work!
+            </button>
+        </div>
+
+        <footer class="text-center pb-12 text-xs text-amber-800/40" title="Footer Credits">
+            &copy; 2026 Sankofa Digital | Designing the DNA of Distinction
+        </footer>
+
+    </main>
+
+    <script>
+        const reelContents = [
+            "\"You are the architect of your own distinction.\"",
+            "Fact: The word 'Algebra' comes from the Arabic 'al-jabr', meaning 'restoration'.",
+            "\"Mastery is not a destination, it is a process of refinement.\"",
+            "Fact: Logarithms were invented to simplify astronomical calculations. They are literally star-charts!",
+            "\"Discipline is the bridge between goals and accomplishment.\"",
+            "Fact: Inequalities help GPS systems calculate the best region for your arrival.",
+            "\"Your only competition is who you were yesterday.\""
+        ];
+        let reelIndex = 0;
+
+        function nextReel() {
+            const reelText = document.getElementById("reel-text");
+            reelText.style.opacity = 0;
+            setTimeout(() => {
+                reelIndex = (reelIndex + 1) % reelContents.length;
+                reelText.innerText = reelContents[reelIndex];
+                reelText.style.opacity = 1;
+            }, 400);
+        }
+
+        // Auto-rotate every 10 seconds
+        setInterval(nextReel, 10000);
+
+        function showMotivation(msg) {
+            const toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>

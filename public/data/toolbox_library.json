@@ -1,0 +1,13 @@
+[
+  {"key":"domain_check","name":"Domain check","formula":"Denominator != 0, log argument > 0","use":"Protect restrictions before and after solving."},
+  {"key":"factor_cancel","name":"Factor then cancel","formula":"(ax)(bx)/(ax) -> b","use":"Cancel factors only, never cancel terms."},
+  {"key":"log_product_quotient","name":"Log product/quotient","formula":"log A + log B = log(AB); log A - log B = log(A/B)","use":"Combine logs with the same base."},
+  {"key":"log_def_swap","name":"Definition swap","formula":"log_b(A) = C  <->  b^C = A","use":"Convert log equations into exponential form."},
+  {"key":"log_power","name":"Power law","formula":"log(M^n) = n·log(M)","use":"Bring an exponent down to solve."},
+  {"key":"log_change_base","name":"Change of base","formula":"log_b(A) = log(A)/log(b)","use":"Use when calculator only has log/ln."},
+  {"key":"same_base","name":"Same base rule","formula":"a^x = a^y -> x = y","use":"Rewrite to the same base before equating exponents."},
+  {"key":"kmethod_split","name":"K-method split","formula":"Find m+n=b and m·n=ac","use":"Split the middle term for grouping."},
+  {"key":"factor_by_grouping","name":"Grouping","formula":"ax^2+mx+nx+c","use":"Group in pairs and factor common binomial."},
+  {"key":"composition_inside_first","name":"Inside first","formula":"g(f(x)) = g( f(x) )","use":"Compute the inner function before the outer."},
+  {"key":"fraction_lcm","name":"LCM clearing","formula":"Multiply every term by LCM","use":"Remove denominators before solving."}
+]

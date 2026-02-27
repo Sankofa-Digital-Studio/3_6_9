@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Grace Honey | Sequences V2 | Lecturer Rebuild</title>
+
+<style>
+/* ===== Golden Grace Honey Theme (LOCKED) ===== */
+@layer components {
+  .bg-honeycomb {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  .glow-amber {
+    position: relative;
+  }
+  .glow-amber::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .golden-filter {
+    filter: brightness(0.92) contrast(1.08) saturate(1.1);
+  }
+}
+
+/* ===== Base UI ===== */
+:root{
+  --amber:#f59e0b;
+  --deep:#a87400;
+  --ink:#1e1e1e;
+  --danger:#8b0000;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  overflow:hidden;
+}
+
+.swipe{
+  display:flex;
+  height:100vh;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+}
+
+.slide{
+  min-width:100vw;
+  height:100vh;
+  padding:1.2rem;
+  scroll-snap-align:start;
+  overflow-y:auto;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:1.2rem;
+  margin-bottom:1rem;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+h1,h2,h3{margin-top:0}
+h2{border-left:6px solid var(--amber);padding-left:.6rem}
+
+.board{
+  background:#fffaf0;
+  border:2px dashed var(--amber);
+  border-radius:14px;
+  padding:1rem;
+  font-family:"Courier New",monospace;
+  margin:.8rem 0;
+}
+
+.say{
+  background:#f7f7f7;
+  border-left:6px solid #555;
+  border-radius:14px;
+  padding:1rem;
+}
+
+.rule{
+  background:#fff3cd;
+  border-left:6px solid var(--deep);
+  border-radius:14px;
+  padding:1rem;
+  font-weight:600;
+}
+
+.danger{
+  background:#ffe6e6;
+  border-left:6px solid var(--danger);
+  border-radius:14px;
+  padding:1rem;
+}
+
+details{
+  background:#fff;
+  border-radius:14px;
+  padding:1rem;
+  margin-top:.6rem;
+}
+summary{font-weight:700;cursor:pointer}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid-3{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:720px){
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="swipe bg-honeycomb">
+
+<!-- SLIDE 1: LECTURER ORIENTATION -->
+<section class="slide">
+  <div class="card glow-amber">
+    <h1>Sequences & Series — V2 (Lecturer)</h1>
+    <p>
+      This is a control surface.<br>
+      It governs pace, pressure, and protection of learner dignity.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="rule">
+      Outcomes were sent before class.<br>
+      Do not reteach them.<br>
+      Acknowledge. Proceed.
+    </div>
+
+    <details>
+      <summary>Why this is non-negotiable</summary>
+      <p>
+        Repetition trains dependency.<br>
+        Structure trains self-trust.
+      </p>
+    </details>
+  </div>
+</section>
+
+<!-- SLIDE 2: OPENING SCRIPT -->
+<section class="slide">
+  <div class="card glow-amber">
+    <h2>Opening Script (2–3 minutes)</h2>
+
+    <div class="say">
+      “We are not starting a topic.<br>
+      We are upgrading how work is done in this room.
+      <br><br>
+      From today, structure outranks effort.<br>
+      Claims without proof will not be rescued.
+      <br><br>
+      The work will speak.<br>
+      I will listen.”
+    </div>
+
+    <details>
+      <summary>CBT rationale</summary>
+      <p>
+        Clear rules reduce anxiety.<br>
+        Inconsistent help increases it.
+      </p>
+    </details>
+  </div>
+</section>
+
+<!-- SLIDE 3: PATTERN DISCIPLINE -->
+<section class="slide">
+  <div class="card">
+    <h2>Pattern Discipline (No Algebra Yet)</h2>
+
+    <div class="board golden-filter">
+2 ; 5 ; 8 ; 11 ; …
+    </div>
+
+    <div class="say">
+      “Do not give a formula.<br>
+      Tell me what refuses to change.”
+    </div>
+
+    <details>
+      <summary>What you add live</summary>
+      <div class="board">+3   +3   +3</div>
+      <p>
+        This trains invariance detection.<br>
+        Speed is irrelevant here.
+      </p>
+    </details>
+
+    <div class="board golden-filter">
+1 ; 4 ; 9 ; 16 ; …
+    </div>
+
+    <details>
+      <summary>Exam trap neutralised</summary>
+      <div class="board">
++3   +5   +7
+  +2   +2
+      </div>
+      <p>
+        Surface arithmetic fails.<br>
+        Second-order structure wins.
+      </p>
+    </details>
+  </div>
+</section>
+
+<!-- SLIDE 4: FORMULA JURISDICTION -->
+<section class="slide">
+  <div class="card">
+    <h2>Formulas Have Jurisdiction</h2>
+
+    <div class="grid-2">
+
+      <div class="card">
+        <h3>Tₙ = a + (n − 1)d</h3>
+        <details>
+          <summary>WHEN this formula is legal</summary>
+          Constant difference proven.
+        </details>
+        <details>
+          <summary>WHY this beats listing</summary>
+          It generalises position without memory load.
+        </details>
+        <details>
+          <summary>TRAPS it defeats</summary>
+          Miscounting terms, misusing sums, skipping structure.
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Tₙ = a·rⁿ⁻¹</h3>
+        <details>
+          <summary>WHEN this formula is legal</summary>
+          Constant ratio proven.
+        </details>
+        <details>
+          <summary>WHY exponents appear</summary>
+          Repeated multiplication is exponential by nature.
+        </details>
+        <details>
+          <summary>TRAPS it defeats</summary>
+          Adding instead of multiplying, wrong power of n.
+        </details>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: TIERED RESISTANCE -->
+<section class="slide">
+  <div class="card">
+    <h2>Tiered Proof (No Claims Allowed)</h2>
+
+    <div class="grid-3">
+
+      <div class="card">
+        <h3>Tier 1 — Orientation</h3>
+        <div class="board">5 ; 9 ; 13 ; …</div>
+        <details>
+          <summary>Resolution</summary>
+          a = 5, d = 4 → Tₙ = 4n + 1
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Tier 2 — Resistance</h3>
+        <div class="board">2 ; 6 ; 18 ; …</div>
+        <details>
+          <summary>Resolution</summary>
+          r = 3 → Tₙ = 2·3ⁿ⁻¹
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Tier 3 — Exam Hostile</h3>
+        <div class="board">
+Which term of Tₙ = 4n − 1
+has value 199?
+        </div>
+        <details>
+          <summary>Resolution</summary>
+          4n − 1 = 199 → n = 50
+        </details>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: ENFORCEMENT WITH CARE -->
+<section class="slide">
+  <div class="card glow-amber">
+    <h2>Order Without Cruelty</h2>
+
+    <div class="rule">
+      No effort without structure earns help.<br>
+      No submission exits the learning arc.
+    </div>
+
+    <details>
+      <summary>Why this is loving</summary>
+      <p>
+        Boundaries stabilise identity.<br>
+        Rescue erodes agency.
+      </p>
+    </details>
+
+    <div class="danger">
+      Catch-up work is harder by design.<br>
+      Dignity is restored through mastery.
+    </div>
+  </div>
+</section>
+
+</div>
+
+</body>
+</html>

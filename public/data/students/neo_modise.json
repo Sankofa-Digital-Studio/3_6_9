@@ -1,0 +1,12 @@
+{
+  "id": "neo_modise",
+  "studentName": "Neo",
+  "feedback": {
+    "title": "Ms. Modise - we are building clean habits.",
+    "intro": "This app is your training ground: same steps, different questions. Discipline beats panic.",
+    "didRightHtml": "<strong>What you did right</strong><br>- You engage with the work.<br>- You are not scared to try.",
+    "hesitatedHtml": "<strong>Where you hesitated</strong><br>When the question changes shape, you doubt yourself. We fix that by mastering 'shape recognition'.",
+    "whyHtml": "<strong>Wizard path</strong><br><span class='kbd'>Recognise -> Choose rule -> Execute -> Check</span>",
+    "mantra": "Mantra: 'I recognise the shape.'"
+  }
+}

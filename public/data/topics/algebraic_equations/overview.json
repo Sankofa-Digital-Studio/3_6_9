@@ -1,0 +1,20 @@
+﻿{
+  "topicId": "overview",
+  "topicTitle": "Course Overview (How To Use The Wizard)",
+  "questions": [
+    {
+      "id": "OV1",
+      "patternKey": "overview",
+      "problem": "Welcome. Use this pack once to learn the workflow. Build the correct order for the steps below.",
+      "domain": "N/A",
+      "answer": "Follow the cycle: Select -> Practice -> Check -> Review -> Repeat.",
+      "steps": [
+        { "k": "select", "t": "Select your student profile and the current cycle." },
+        { "k": "practice", "t": "Practice packs: drag the steps into the Answer Path before checking." },
+        { "k": "review", "t": "Use Review to track readiness, cycle closure, analysis, imports, and lecturer feedback." },
+        { "k": "repeat", "t": "Repeat daily: small sessions, accurate method-order, and honest domain checks." }
+      ],
+      "defaultOrder": ["select", "practice", "review", "repeat"]
+    }
+  ]
+}

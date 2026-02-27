@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Key: Granular Logic | Sankofa Digital</title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --border: #ecf0f1; 
+            --info: #2980b9;
+            --elite: #6c5ce7;
+            --step-bg: #f8f9fa;
+            --tool-bg: #e1f5fe;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; padding: 20px; line-height: 1.6; color: var(--main); }
+        .key-container { max-width: 950px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 10px solid var(--elite); }
+        
+        h1 { text-transform: uppercase; border-bottom: 2px solid var(--elite); padding-bottom: 10px; margin-bottom: 30px; font-size: 1.5em; }
+        h2 { color: var(--accent); font-size: 1.1em; text-transform: uppercase; margin-top: 40px; border-bottom: 1px solid #eee; }
+        
+        .accordion { background-color: #fdfefe; border: 1px solid var(--border); color: var(--main); cursor: pointer; padding: 15px; width: 100%; text-align: left; font-size: 1em; font-weight: bold; margin-top: 10px; border-radius: 5px; display: flex; justify-content: space-between; transition: 0.3s; }
+        .active, .accordion:hover { background-color: #f1f1f1; border-color: var(--elite); }
+        
+        .panel { padding: 20px; display: none; overflow: hidden; border-left: 4px solid var(--elite); background: #fff; margin-bottom: 10px; border-right: 1px solid #eee; border-bottom: 1px solid #eee; }
+
+        .tool-association { background: var(--tool-bg); border-left: 5px solid var(--info); padding: 10px 15px; margin-bottom: 15px; border-radius: 4px; font-size: 0.9em; font-weight: bold; color: #01579b; }
+        .logic-block { background: var(--step-bg); border-radius: 5px; padding: 15px; margin-bottom: 20px; }
+        
+        .step-row { display: flex; margin-bottom: 12px; align-items: flex-start; }
+        .step-num { background: var(--main); color: white; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7em; flex-shrink: 0; margin-right: 12px; margin-top: 4px; }
+        .step-desc { font-size: 0.95em; flex-grow: 1; }
+        
+        .math-line { display: block; font-family: 'Courier New', monospace; background: #e0e0e0; padding: 8px 12px; border-radius: 4px; margin: 8px 0; font-weight: bold; color: #b71c1c; font-size: 1em; }
+        .explanation-bubble { font-size: 0.85em; color: #555; background: #fff; border: 1px solid #ddd; padding: 5px 10px; border-radius: 10px; display: inline-block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="key-container">
+    <h1>Facilitator Master Key: Line-by-Line</h1>
+    <p>Use this dashboard to track exactly how a problem transforms from "Complex" to "Solved."</p>
+
+    <h2>Section 3: Simultaneous with Fractions</h2>
+
+    <button class="accordion">Q1: 1/x + 1/y = 5/6 AND y - x = 1</button>
+    <div class="panel">
+        <div class="tool-association">Tools Used: Substitution Method & LCD Removal</div>
+        <div class="logic-block">
+            <div class="step-row">
+                <div class="step-num">1</div>
+                <div class="step-desc">Isolate one variable from the simple equation. Let's get y by itself.
+                <span class="math-line">y = x + 1</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">2</div>
+                <div class="step-desc">Substitute this new definition of y into the fraction equation.
+                <span class="math-line">1/x + 1/(x + 1) = 5/6</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">3</div>
+                <div class="step-desc">Find the Lowest Common Denominator (LCD). In this case, multiply all three denominators together.
+                <span class="math-line">LCD = 6 . x . (x + 1)</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">4</div>
+                <div class="step-desc">Multiply every single term by the LCD to "kill" the fractions.
+                <span class="math-line">[6x(x+1)] . 1/x + [6x(x+1)] . 1/(x+1) = [6x(x+1)] . 5/6</span>
+                <span class="explanation-bubble">The denominator 'x' cancels out in the first term, '(x+1)' in the second, and '6' in the third.</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">5</div>
+                <div class="step-desc">Simplify the remaining pieces.
+                <span class="math-line">6(x + 1) + 6x = 5x(x + 1)</span>
+                <span class="math-line">6x + 6 + 6x = 5x<sup>2</sup> + 5x</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">6</div>
+                <div class="step-desc">Move everything to one side to reach Standard Form.
+                <span class="math-line">12x + 6 = 5x<sup>2</sup> + 5x</span>
+                <span class="math-line">0 = 5x<sup>2</sup> - 7x - 6</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">7</div>
+                <div class="step-desc">Factor the trinomial. (5 &times; -6 = -30. Find factors of -30 that add to -7 &rarr; -10 and 3).
+                <span class="math-line">(5x + 3)(x - 2) = 0</span>
+                <span class="math-line">x = -3/5 OR x = 2</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">8</div>
+                <div class="step-desc">Substitute x-values back into Step 1 to find y.
+                <span class="math-line">If x = 2, y = 2 + 1 = 3</span>
+                <span class="math-line">If x = -0,6, y = -0,6 + 1 = 0,4</span></div>
+            </div>
+        </div>
+    </div>
+
+    <h2>Section 2: Logarithmic Hybrids</h2>
+
+    <button class="accordion">Q8: log<sub>2</sub>(9<sup>x-1</sup> + 7) = 2 + log<sub>2</sub>(3<sup>x-1</sup> + 1)</button>
+    <div class="panel">
+        <div class="tool-association">Tools Used: Identity Law, Product Law & Exponential K-Method</div>
+        <div class="logic-block">
+            <div class="step-row">
+                <div class="step-num">1</div>
+                <div class="step-desc">Turn the number 2 into a log so it matches the others. 2 is log<sub>2</sub>(2<sup>2</sup>).
+                <span class="math-line">log<sub>2</sub>(9<sup>x-1</sup> + 7) = log<sub>2</sub>(4) + log<sub>2</sub>(3<sup>x-1</sup> + 1)</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">2</div>
+                <div class="step-desc">Combine the right side using the Product Law (Addition becomes Multiplication).
+                <span class="math-line">log<sub>2</sub>(9<sup>x-1</sup> + 7) = log<sub>2</sub> [ 4 . (3<sup>x-1</sup> + 1) ]</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">3</div>
+                <div class="step-desc">Drop the logs from both sides.
+                <span class="math-line">9<sup>x-1</sup> + 7 = 4(3<sup>x-1</sup>) + 4</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">4</div>
+                <div class="step-desc">Understand that 9<sup>x-1</sup> is (3<sup>2</sup>)<sup>x-1</sup>, which is (3<sup>x-1</sup>)<sup>2</sup>. Mask with <strong>k</strong>.
+                <span class="math-line">Let k = 3<sup>x-1</sup></span>
+                <span class="math-line">k<sup>2</sup> + 7 = 4k + 4</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">5</div>
+                <div class="step-desc">Standard form and Solve.
+                <span class="math-line">k<sup>2</sup> - 4k + 3 = 0</span>
+                <span class="math-line">(k - 3)(k - 1) = 0 &rarr; k = 3 OR k = 1</span></div>
+            </div>
+            <div class="step-row">
+                <div class="step-num">6</div>
+                <div class="step-desc">Unmask to find x.
+                <span class="math-line">3<sup>x-1</sup> = 3<sup>1</sup> &rarr; x - 1 = 1 &rarr; x = 2</span>
+                <span class="math-line">3<sup>x-1</sup> = 3<sup>0</sup> &rarr; x - 1 = 0 &rarr; x = 1</span></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            panel.style.display = (panel.style.display === "block") ? "none" : "block";
+        });
+    }
+</script>
+
+</body>
+</html>

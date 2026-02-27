@@ -2,7 +2,8 @@
   "name": "nsc-wizard",
   "private": true,
   "scripts": {
-    "build": "npm run build:css",
+    "build": "npm run build:css && npm run build:public",
+    "build:public": "node scripts/build-public-output.js",
     "live": "vercel dev --yes",
     "test:e2e": "node scripts/run-cypress.js run",
     "test:e2e:open": "node scripts/run-cypress.js open",
@@ -14,7 +15,7 @@
     "build:library": "node scripts/build-library-manifest.js",
     "pdf:extract": "node scripts/extract_pdf.js",
     "local": "python -m http.server 8080",
-    "vercel-build": "npm run build:css",
+    "vercel-build": "npm run build",
     "vercel-dev": "vercel dev --yes",
     "vercel-deploy": "vercel deploy",
     "vercel-deploy-prod": "vercel deploy --prod",

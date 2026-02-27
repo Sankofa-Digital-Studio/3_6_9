@@ -1,0 +1,12 @@
+{
+  "id": "mamello_mokhele",
+  "studentName": "Mamello",
+  "feedback": {
+    "title": "Ms. Mokhele - we are building consistency, not perfection.",
+    "intro": "You are capable. Our goal is to stop marks leaking from missing steps and rushed checks.",
+    "didRightHtml": "<b>What you did right</b><br>- You show effort and pattern recognition.<br>- You try - that is the raw material of improvement.",
+    "hesitatedHtml": "<b>Where you hesitated</b><br>Small algebra slips early can explode later. We slow down at the start so the ending becomes easy.",
+    "whyHtml": "<b>Wizard path</b><br><span class='kbd'>Domain -> Method -> Solve -> Check</span>",
+    "mantra": "Mantra: 'Slow is smooth. Smooth is fast.'"
+  }
+}

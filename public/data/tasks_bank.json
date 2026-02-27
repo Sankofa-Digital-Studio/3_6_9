@@ -1,0 +1,229 @@
+[
+  {
+    "id": "task_log_domain",
+    "title": "Logs: Domain First Drill",
+    "why": "Most lost marks come from missing the restriction step.",
+    "steps": [
+      "State domain",
+      "Combine logs",
+      "Swap to exponential",
+      "Check domain again"
+    ],
+    "patternKey": "log_domain",
+    "topicId": "logs_pack_01",
+    "core": true,
+    "cbt": {
+      "thought": "I must rush or I will run out of time.",
+      "evidence": "Rushing causes domain mistakes; slow steps save marks.",
+      "reframe": "Calm steps are faster than redoing mistakes.",
+      "next": "Write domain before combining logs."
+    }
+  },
+  {
+    "id": "task_log_laws",
+    "title": "Logs: Combine Law Accuracy",
+    "why": "Plus means multiply, minus means divide. The base must match.",
+    "steps": [
+      "Check bases",
+      "Apply product/quotient",
+      "Solve",
+      "Verify"
+    ],
+    "patternKey": "log_laws",
+    "topicId": "logs_pack_01",
+    "cbt": {
+      "thought": "I keep mixing plus and minus laws.",
+      "evidence": "The law is fixed; I can check signs line by line.",
+      "reframe": "One rule at a time protects me.",
+      "next": "Say: plus=multiply, minus=divide."
+    }
+  },
+  {
+    "id": "task_exponentials_same_base",
+    "title": "Exponentials: Same Base Routine",
+    "why": "Matching bases reduces the problem to a linear equation.",
+    "steps": [
+      "Rewrite base",
+      "Equate exponents",
+      "Solve",
+      "Check"
+    ],
+    "patternKey": "exp_same_base",
+    "topicId": "exponentials_pack_01",
+    "core": true
+  },
+  {
+    "id": "task_exponentials_take_logs",
+    "title": "Exponentials: Take Logs Safely",
+    "why": "When bases do not match, logs unlock the exponent.",
+    "steps": [
+      "Apply log",
+      "Use power law",
+      "Solve",
+      "Estimate"
+    ],
+    "patternKey": "exp_log_take",
+    "topicId": "exponentials_pack_01"
+  },
+  {
+    "id": "task_kmethod",
+    "title": "K-Method: Split Middle Term",
+    "why": "The ac-check removes guessing and keeps the method clean.",
+    "steps": [
+      "Find a,b,c",
+      "Compute ac",
+      "Find m,n",
+      "Group + solve"
+    ],
+    "patternKey": "kmethod_middle_term",
+    "topicId": "kmethod_pack_01",
+    "core": true,
+    "cbt": {
+      "thought": "If I can't see factors, I'm stuck.",
+      "evidence": "ac-check gives a systematic path.",
+      "reframe": "I follow the AC method before deciding it's hard.",
+      "next": "Write a,b,c and compute ac."
+    }
+  },
+  {
+    "id": "task_fraction_lcm",
+    "title": "Fractions: LCM Broom",
+    "why": "Clear denominators first, then solve calmly.",
+    "steps": [
+      "Find LCM",
+      "Multiply all terms",
+      "Simplify",
+      "Check restrictions"
+    ],
+    "patternKey": "fraction_lcm",
+    "core": true
+  },
+  {
+    "id": "task_function_composition",
+    "title": "Functions: Inside First",
+    "why": "Most errors come from reversing the order.",
+    "steps": [
+      "Do inside",
+      "Substitute",
+      "Simplify",
+      "Check domain"
+    ],
+    "patternKey": "function_composition_order",
+    "core": true
+  },
+  {
+    "id": "task_algebra_simplify",
+    "title": "Algebra: Cancel Correctly",
+    "why": "Cancel factors, not terms. Keep the domain restriction.",
+    "steps": [
+      "State restrictions",
+      "Factor fully",
+      "Cancel factors",
+      "Restate domain"
+    ],
+    "patternKey": "algebra_simplify",
+    "core": true
+  },
+  {
+    "id": "task_sequences_linear",
+    "title": "Number Patterns: Linear (1st Differences)",
+    "why": "Constant difference means a linear rule.",
+    "steps": [
+      "Find first differences",
+      "Write T(n)=a+(n-1)d",
+      "Solve for a,d",
+      "Check"
+    ],
+    "core": true,
+    "cbt": {
+      "thought": "Patterns confuse me; I don't know the rule.",
+      "evidence": "Differences show the rule clearly.",
+      "reframe": "I can always test differences first.",
+      "next": "Compute first differences."
+    }
+  },
+  {
+    "id": "task_sequences_quadratic",
+    "title": "Number Patterns: Quadratic (2nd Differences)",
+    "why": "Constant second difference means quadratic rule.",
+    "steps": [
+      "Find 1st differences",
+      "Find 2nd differences",
+      "Use T(n)=an^2+bn+c",
+      "Solve a,b,c"
+    ],
+    "core": true
+  },
+  {
+    "id": "task_series_ap",
+    "title": "Series: Arithmetic Sum",
+    "why": "Many marks come from clean substitution into formulas.",
+    "steps": [
+      "Identify a,d",
+      "Use S(n)=n/2(2a+(n-1)d)",
+      "Substitute",
+      "Check"
+    ],
+    "core": true
+  },
+  {
+    "id": "task_series_gp",
+    "title": "Series: Geometric Sum",
+    "why": "Correctly use r and handle r<1 or r>1.",
+    "steps": [
+      "Identify a,r",
+      "Use S(n)=a(1-r^n)/(1-r)",
+      "Substitute",
+      "Check"
+    ],
+    "core": true
+  },
+  {
+    "id": "task_finance_simple",
+    "title": "Finance: Simple Interest",
+    "why": "Linear growth: A=P(1+i?n).",
+    "steps": [
+      "Identify P,i,n",
+      "Substitute",
+      "Solve",
+      "Round at end"
+    ],
+    "core": true
+  },
+  {
+    "id": "task_finance_compound",
+    "title": "Finance: Compound Interest",
+    "why": "Exponential growth: A=P(1+i)^n.",
+    "steps": [
+      "Convert time",
+      "Substitute",
+      "Solve",
+      "Round"
+    ],
+    "core": true
+  },
+  {
+    "id": "task_probability_basic",
+    "title": "Probability: Basic Events",
+    "why": "Translate words to events before calculating.",
+    "steps": [
+      "Define events",
+      "Compute totals",
+      "Use probability rule",
+      "Check"
+    ],
+    "core": true
+  },
+  {
+    "id": "task_probability_tree",
+    "title": "Probability: Tree Diagram",
+    "why": "Trees prevent missing outcomes.",
+    "steps": [
+      "List outcomes",
+      "Multiply along branches",
+      "Add relevant outcomes",
+      "Check total"
+    ],
+    "core": true
+  }
+]
