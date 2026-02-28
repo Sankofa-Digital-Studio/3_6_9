@@ -55,6 +55,41 @@ function setStatus(message, kind = "info") {
   box.textContent = message;
 }
 
+function setButtonBusy(button, busy, busyLabel = "Working...") {
+  if (!button) return () => {};
+  if (busy) {
+    if (!button.dataset.defaultLabel) button.dataset.defaultLabel = button.textContent || "";
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    button.classList.add("loading");
+    button.textContent = busyLabel;
+    return () => setButtonBusy(button, false);
+  }
+  button.disabled = false;
+  button.removeAttribute("aria-busy");
+  button.classList.remove("loading");
+  if (button.dataset.defaultLabel) {
+    button.textContent = button.dataset.defaultLabel;
+  }
+  return () => {};
+}
+
+function escapeForSelector(value) {
+  const raw = String(value || "");
+  if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
+    return CSS.escape(raw);
+  }
+  return raw.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+}
+
+function debounce(fn, delayMs = 180) {
+  let timer = null;
+  return (...args) => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delayMs);
+  };
+}
+
 function currentAuthMode() {
   return state.mode === "student" ? "student" : "lecturer";
 }
@@ -154,7 +189,8 @@ function renderTimer() {
   const t = timerSeconds();
   const mm = String(Math.floor(t / 60)).padStart(2, "0");
   const ss = String(t % 60).padStart(2, "0");
-  $("timerDisplay").textContent = `${mm}:${ss}`;
+  const timerEl = $("timerDisplay");
+  if (timerEl) timerEl.textContent = `${mm}:${ss}`;
 }
 
 function ensureStepDefaults() {
@@ -651,6 +687,11 @@ async function refreshRoadmapAndAttempts() {
 
 async function onStudentLogin(e) {
   e.preventDefault();
+  const resetBusy = setButtonBusy(
+    document.querySelector("#studentLoginForm button[type='submit']"),
+    true,
+    "Signing in..."
+  );
   try {
     setStatus("Signing in student...", "info");
     const student_code = $("studentCodeInput").value.trim();
@@ -668,12 +709,19 @@ async function onStudentLogin(e) {
     setStatus("Student portal loaded. Write on paper, then submit step order.", "ok");
   } catch (err) {
     setStatus(`Student login failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
 
 async function onStudentSignup(e) {
   e.preventDefault();
+  const resetBusy = setButtonBusy(
+    document.querySelector("#studentSignupForm button[type='submit']"),
+    true,
+    "Creating..."
+  );
   try {
     setStatus("Creating student account...", "info");
     const display_name = $("signupNameInput")?.value?.trim() || "";
@@ -695,11 +743,18 @@ async function onStudentSignup(e) {
     await onStudentLogin(new Event("submit"));
   } catch (err) {
     setStatus(`Student sign up failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
 async function onLecturerLogin(e) {
   e.preventDefault();
+  const resetBusy = setButtonBusy(
+    document.querySelector("#lecturerLoginForm button[type='submit']"),
+    true,
+    "Signing in..."
+  );
   try {
     setStatus("Signing in lecturer...", "info");
     const password = $("lecturerPasswordInput").value;
@@ -717,6 +772,8 @@ async function onLecturerLogin(e) {
     setStatus("Lecturer desk loaded.", "ok");
   } catch (err) {
     setStatus(`Lecturer login failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
@@ -724,9 +781,10 @@ function gatherComfortDraftFromDom() {
   const draft = new Map();
   for (const topic of getBlueprintTopics()) {
     const topicId = topic.topic_id;
-    const comfortableEl = document.querySelector(`[data-comfortable="${CSS.escape(topicId)}"]`);
-    const confidenceEl = document.querySelector(`[data-confidence="${CSS.escape(topicId)}"]`);
-    const noteEl = document.querySelector(`[data-note="${CSS.escape(topicId)}"]`);
+    const escapedTopicId = escapeForSelector(topicId);
+    const comfortableEl = document.querySelector(`[data-comfortable="${escapedTopicId}"]`);
+    const confidenceEl = document.querySelector(`[data-confidence="${escapedTopicId}"]`);
+    const noteEl = document.querySelector(`[data-note="${escapedTopicId}"]`);
     if (!comfortableEl || !confidenceEl || !noteEl) continue;
 
     draft.set(topicId, {
@@ -741,6 +799,7 @@ function gatherComfortDraftFromDom() {
 }
 
 async function onSaveComfort() {
+  const resetBusy = setButtonBusy($("saveComfortBtn"), true, "Saving...");
   try {
     gatherComfortDraftFromDom();
     setStatus("Saving comfort map...", "info");
@@ -773,6 +832,8 @@ async function onSaveComfort() {
     setStatus("Comfort map saved. Roadmap updated.", "ok");
   } catch (err) {
     setStatus(`Comfort save failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
@@ -794,6 +855,7 @@ function startTimer() {
 }
 
 async function onSubmitStepAssessment() {
+  const resetBusy = setButtonBusy($("submitStepBtn"), true, "Submitting...");
   try {
     const code = studentCodeForContext();
     if (!code) throw new Error("No student selected.");
@@ -839,10 +901,13 @@ async function onSubmitStepAssessment() {
     );
   } catch (err) {
     setStatus(`Step submission failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
 async function onSaveLecturerFeedback() {
+  const resetBusy = setButtonBusy($("saveFeedbackBtn"), true, "Publishing...");
   try {
     const studentCode = studentCodeForContext();
     if (!studentCode) throw new Error("Select a student.");
@@ -865,6 +930,8 @@ async function onSaveLecturerFeedback() {
     setStatus("Feedback published.", "ok");
   } catch (err) {
     setStatus(`Feedback publish failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
@@ -904,6 +971,7 @@ function logout() {
 }
 
 async function refreshCurrent() {
+  const resetBusy = setButtonBusy($("refreshBtn"), true, "Refreshing...");
   try {
     setStatus("Refreshing live data...", "info");
     if (state.mode === "student") {
@@ -916,10 +984,13 @@ async function refreshCurrent() {
     setStatus("Live data refreshed.", "ok");
   } catch (err) {
     setStatus(`Refresh failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
 async function runHealthCheck() {
+  const resetBusy = setButtonBusy($("healthBtn"), true, "Checking...");
   try {
     setStatus("Running deep health check...", "info");
     const data = await api("/api/dev-health?deep=1");
@@ -927,6 +998,8 @@ async function runHealthCheck() {
     setStatus(data.ok ? "Deep health ready for live test." : "Deep health found blockers.", data.ok ? "ok" : "warn");
   } catch (err) {
     setStatus(`Health check failed: ${err.message}`, "error");
+  } finally {
+    resetBusy();
   }
 }
 
@@ -983,9 +1056,10 @@ function bindMainEvents() {
   });
   $("saveFeedbackBtn")?.addEventListener("click", onSaveLecturerFeedback);
 
+  const debouncedResourceRender = debounce(() => renderResources(), 150);
   $("resourceSearch")?.addEventListener("input", (e) => {
     state.resourceQuery = e.target.value || "";
-    renderResources();
+    debouncedResourceRender();
   });
   $("resourceKind")?.addEventListener("change", (e) => {
     state.resourceKind = e.target.value || "";
@@ -993,9 +1067,11 @@ function bindMainEvents() {
   });
 
   $("loadStudentBtn")?.addEventListener("click", async () => {
+    const resetBusy = setButtonBusy($("loadStudentBtn"), true, "Loading...");
     const code = $("studentPicker").value;
     if (!code) {
       setStatus("Select a student first.", "warn");
+      resetBusy();
       return;
     }
     try {
@@ -1005,6 +1081,8 @@ function bindMainEvents() {
       setStatus("Student context loaded.", "ok");
     } catch (err) {
       setStatus(`Could not load student: ${err.message}`, "error");
+    } finally {
+      resetBusy();
     }
   });
 

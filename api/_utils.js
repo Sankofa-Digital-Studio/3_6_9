@@ -86,8 +86,10 @@ function writeDevStudentsRegistry(registry) {
 }
 
 function getEnv(name, fallback = "") {
-  const envValue = process.env[name];
-  if (typeof envValue === "string" && envValue.trim()) return envValue;
+  if (Object.prototype.hasOwnProperty.call(process.env, name)) {
+    const raw = process.env[name];
+    return typeof raw === "string" ? raw : fallback;
+  }
 
   const local = readLocalEnvFiles();
   const localValue = local[name];
