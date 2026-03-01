@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="NSC Matric Rewrite Maths portal with step-order drills, CBT feedback, roadmap guidance, and live progress." />
-  <title>NSC Rewrite Maths Portal</title>
+  <meta name="description" content="NSC Maths support portal with guided practice, feedback, and steady progress tracking." />
+  <title>NSC Maths Support Portal</title>
   <style>
     :root {
-      --bg: #f2efe8;
-      --surface: #fffdf7;
-      --line: #d9d2c5;
-      --ink: #1f2a37;
-      --muted: #5f6673;
-      --brand: #005aa3;
-      --brand-soft: #d9ebff;
-      --ok: #13753f;
-      --warn: #8a5f00;
-      --err: #b12233;
+      --bg: #050608;
+      --surface: rgba(12, 12, 14, 0.72);
+      --line: rgba(212, 160, 23, 0.24);
+      --ink: #f3efe6;
+      --muted: #c9c4b7;
+      --brand: #f59e0b;
+      --brand-soft: rgba(245, 158, 11, 0.16);
+      --ok: #7fd59a;
+      --warn: #f2c066;
+      --err: #f69aa7;
       --radius: 14px;
     }
 
@@ -24,11 +24,11 @@
     body {
       margin: 0;
       color: var(--ink);
-      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-family: "Bahnschrift", "Avenir Next", "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 0 0, #ebe4d8 0, transparent 40%),
-        radial-gradient(circle at 100% 100%, #dce9f7 0, transparent 45%),
-        var(--bg);
+        radial-gradient(900px 600px at 20% 10%, rgba(212, 160, 23, 0.24), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(212, 160, 23, 0.14), transparent 65%),
+        linear-gradient(180deg, #050608, #07090d 46%, #090b10 100%);
     }
 
     .app {
@@ -42,12 +42,13 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      box-shadow: 0 8px 24px rgba(22, 28, 38, 0.07);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
       margin-top: 10px;
       padding: 12px;
     }
 
-    h1 { margin: 0; font-size: 1.15rem; }
+    h1 { margin: 0; font-size: 1.15rem; color: #f5c96b; letter-spacing: 0.03em; }
     h2 { margin: 0 0 8px; font-size: 1rem; }
     h3 { margin: 0; font-size: 0.92rem; }
     p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
@@ -67,14 +68,14 @@
       padding: 9px 10px;
       font: inherit;
       color: var(--ink);
-      background: #fff;
+      background: rgba(7, 7, 9, 0.72);
     }
     textarea { min-height: 90px; resize: vertical; }
 
     .btn {
       appearance: none;
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(8, 8, 10, 0.62);
       color: var(--ink);
       border-radius: 10px;
       padding: 9px 11px;
@@ -86,9 +87,9 @@
       justify-content: center;
       gap: 5px;
     }
-    .btn:hover { border-color: #c6bcab; }
-    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .btn.active { background: var(--brand-soft); border-color: #bdd8f7; color: #0c4a85; }
+    .btn:hover { border-color: rgba(245, 158, 11, 0.46); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #201506; font-weight: 700; }
+    .btn.active { background: var(--brand-soft); border-color: rgba(245, 158, 11, 0.42); color: #ffd78a; }
     .btn.small { padding: 7px 9px; font-size: 0.8rem; }
     .btn:disabled { cursor: not-allowed; opacity: 0.72; }
     .btn.loading { position: relative; }
@@ -110,13 +111,164 @@
       font-size: 0.83rem;
       font-weight: 600;
     }
-    .status.info { background: #edf4fb; color: #27425d; }
-    .status.ok { background: #e7f7ee; color: var(--ok); }
-    .status.warn { background: #fff3dc; color: var(--warn); }
-    .status.error { background: #ffe9ec; color: var(--err); }
+    .status.info { background: rgba(11, 21, 36, 0.64); color: #cfddf0; border: 1px solid rgba(116, 153, 211, 0.26); }
+    .status.ok { background: rgba(17, 42, 28, 0.64); color: var(--ok); border: 1px solid rgba(127, 213, 154, 0.28); }
+    .status.warn { background: rgba(55, 38, 12, 0.7); color: var(--warn); border: 1px solid rgba(242, 192, 102, 0.34); }
+    .status.error { background: rgba(61, 18, 25, 0.68); color: var(--err); border: 1px solid rgba(246, 154, 167, 0.32); }
 
     .hidden { display: none !important; }
     .collapsed .auth-content { display: none; }
+
+    .hero-actions {
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .auth-shell {
+      padding: 14px;
+    }
+
+    .auth-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .auth-intro {
+      border: 1px solid rgba(212, 160, 23, 0.24);
+      border-radius: 12px;
+      background: linear-gradient(140deg, rgba(15, 20, 30, 0.76) 0%, rgba(9, 10, 14, 0.82) 100%);
+      padding: 12px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: rgba(245, 158, 11, 0.92);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .auth-intro ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: #d5cbb6;
+      font-size: 0.82rem;
+    }
+
+    .auth-main {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(10, 10, 12, 0.64);
+      padding: 12px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .auth-mode-hint {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: #d4c5a4;
+    }
+
+    .auth-form {
+      border: 1px solid rgba(212, 160, 23, 0.2);
+      border-radius: 10px;
+      background: rgba(12, 12, 14, 0.62);
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .auth-form h2 {
+      margin-bottom: 6px;
+    }
+
+    .auth-divider {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(212, 160, 23, 0.28);
+    }
+
+    .signup-state {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .signup-toggle {
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    .btn.ghost {
+      background: rgba(10, 10, 12, 0.68);
+      border-color: rgba(212, 160, 23, 0.34);
+      color: #f3d79b;
+    }
+
+    .password-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 160, 23, 0.34);
+      background: rgba(10, 10, 12, 0.75);
+      color: #ffd78a;
+      font-size: 0.95rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #d9cfbb;
+      margin-top: 2px;
+    }
+
+    .remember-row input[type="checkbox"] {
+      width: auto;
+      accent-color: #f59e0b;
+    }
+
+    .pw-rules {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 2px;
+      font-size: 0.75rem;
+      color: #d8c29a;
+    }
+
+    .pw-rules li.bad {
+      color: #f3a6b2;
+    }
+
+    .pw-rules li.good {
+      color: #9ce1b4;
+    }
 
     .tabs {
       display: grid;
@@ -235,6 +387,7 @@
       h1 { font-size: 1.34rem; }
       .grid.two { grid-template-columns: 1fr 1fr; }
       .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .auth-grid { grid-template-columns: minmax(240px, 0.95fr) minmax(420px, 1.2fr); }
     }
 
     @keyframes spin {
@@ -247,63 +400,114 @@
     <header class="hero">
       <div class="row space">
         <div>
-          <h1>NSC Rewrite Maths Expert Portal</h1>
-          <p>Paper-first mastery engine: step-order drills, CBT coaching, timed section gates, roadmap to 80%+.</p>
+          <h1>NSC Maths Sankofa Portal</h1>
+          <p>Sankofa means "go back and get it": revisit gaps, repair method, and build confidence step by step.</p>
         </div>
-        <div class="row">
-          <button class="btn" id="healthBtn" type="button">Deep Health</button>
-          <button class="btn" id="refreshBtn" type="button">Refresh</button>
-          <button class="btn" id="logoutBtn" type="button">Logout</button>
+        <div class="row hero-actions">
+          <button class="btn hidden" id="healthBtn" type="button">Deep Health</button>
+          <div class="row hidden" id="sessionActions">
+            <button class="btn" id="refreshBtn" type="button">Refresh</button>
+            <button class="btn" id="logoutBtn" type="button">Logout</button>
+          </div>
         </div>
       </div>
       <div class="status info" id="statusBar">Ready. Run health check, then login.</div>
     </header>
 
-    <section class="panel" id="authCard">
-      <div class="auth-content">
-        <div class="row">
-          <button class="btn active" id="modeStudentBtn" type="button">Student</button>
-          <button class="btn" id="modeLecturerBtn" type="button">Lecturer</button>
+    <section class="panel auth-shell" id="authCard">
+      <div class="auth-content auth-grid">
+        <aside class="auth-intro">
+          <p class="eyebrow" id="authIntroEyebrow">Student Path</p>
+          <h2 id="authIntroTitle">Access</h2>
+          <p id="authIntroBody">Choose your role and sign in.</p>
+          <ul id="authIntroList">
+            <li>Sign in, practise, and track progress.</li>
+          </ul>
+        </aside>
+
+        <div class="auth-main">
+          <div class="mode-switch">
+            <button class="btn active" id="modeStudentBtn" type="button">Student</button>
+            <button class="btn" id="modeLecturerBtn" type="button">Lecturer</button>
+          </div>
+          <p class="auth-mode-hint" id="authModeHint">Student mode: sign in with student code and password.</p>
+
+          <form id="studentLoginForm" class="grid auth-form" autocomplete="on">
+            <h2>Student Login</h2>
+            <div>
+              <label for="studentCodeInput">Student code</label>
+              <input id="studentCodeInput" name="student_code" type="text" autocomplete="username" readonly required />
+            </div>
+            <div>
+              <label for="studentPasswordInput">Password</label>
+              <div class="password-row">
+                <input id="studentPasswordInput" name="student_password" type="password" autocomplete="current-password" required />
+                <button class="icon-btn" id="studentPasswordToggleBtn" type="button" aria-label="Show student password">&#128065;</button>
+                <button class="icon-btn" id="studentPasswordFillBtn" type="button" aria-label="Use remembered student password">&#8635;</button>
+              </div>
+            </div>
+            <label class="remember-row">
+              <input id="studentRememberPassword" name="student_remember_password" type="checkbox" />
+              Remember password on this device
+            </label>
+            <button class="btn primary" id="studentLoginSubmitBtn" type="submit" disabled>Open Student Portal</button>
+          </form>
+
+          <div class="signup-toggle" id="signupToggleWrap">
+            <button class="btn ghost small" id="signupToggleBtn" type="button" aria-expanded="false" aria-controls="studentSignupForm">
+              Create student account
+            </button>
+          </div>
+
+          <form id="studentSignupForm" class="grid auth-form auth-divider hidden" autocomplete="on">
+            <h2>Create Student Account</h2>
+            <div>
+              <label for="signupNameInput">Display name</label>
+              <input id="signupNameInput" name="display_name" type="text" placeholder="Optional" />
+            </div>
+            <div>
+              <label for="signupCodeInput">Student code</label>
+              <input id="signupCodeInput" name="student_code" type="text" autocomplete="username" required />
+            </div>
+            <div>
+              <label for="signupPasswordInput">Password</label>
+              <div class="password-row">
+                <input id="signupPasswordInput" name="password" type="password" minlength="8" autocomplete="new-password" required />
+                <button class="icon-btn" id="signupPasswordToggleBtn" type="button" aria-label="Show sign-up password">&#128065;</button>
+                <button class="icon-btn" id="signupPasswordFillBtn" type="button" aria-label="Use remembered student password">&#8635;</button>
+              </div>
+              <ul class="pw-rules" id="signupPasswordRules" aria-live="polite">
+                <li data-rule="length" class="bad">At least 8 characters</li>
+                <li data-rule="upper" class="bad">At least one uppercase letter</li>
+                <li data-rule="lower" class="bad">At least one lowercase letter</li>
+                <li data-rule="digit" class="bad">At least one number</li>
+                <li data-rule="symbol" class="bad">At least one symbol</li>
+              </ul>
+            </div>
+            <label class="remember-row">
+              <input id="signupRememberPassword" name="signup_remember_password" type="checkbox" />
+              Save this password for next login
+            </label>
+            <button class="btn" id="studentSignupSubmitBtn" type="submit" disabled>Create student account</button>
+          </form>
+
+          <form id="lecturerLoginForm" class="grid auth-form hidden" autocomplete="on">
+            <h2>Lecturer Login</h2>
+            <div>
+              <label for="lecturerPasswordInput">Lecturer password</label>
+              <div class="password-row">
+                <input id="lecturerPasswordInput" name="lecturer_password" type="password" autocomplete="current-password" required />
+                <button class="icon-btn" id="lecturerPasswordToggleBtn" type="button" aria-label="Show lecturer password">&#128065;</button>
+                <button class="icon-btn" id="lecturerPasswordFillBtn" type="button" aria-label="Use remembered lecturer password">&#8635;</button>
+              </div>
+            </div>
+            <label class="remember-row">
+              <input id="lecturerRememberPassword" name="lecturer_remember_password" type="checkbox" />
+              Remember password on this device
+            </label>
+            <button class="btn primary" id="lecturerLoginSubmitBtn" type="submit" disabled>Open Lecturer Desk</button>
+          </form>
         </div>
-
-        <form id="studentLoginForm" class="grid" autocomplete="on">
-          <h2>Student Login</h2>
-          <div>
-            <label for="studentCodeInput">Student code</label>
-            <input id="studentCodeInput" name="student_code" type="text" required />
-          </div>
-          <div>
-            <label for="studentPasswordInput">Password</label>
-            <input id="studentPasswordInput" name="student_password" type="password" required />
-          </div>
-          <button class="btn primary" type="submit">Open Student Portal</button>
-        </form>
-
-        <form id="studentSignupForm" class="grid" autocomplete="on">
-          <h2>Student Sign Up</h2>
-          <div>
-            <label for="signupNameInput">Display name</label>
-            <input id="signupNameInput" name="display_name" type="text" placeholder="Optional" />
-          </div>
-          <div>
-            <label for="signupCodeInput">Student code</label>
-            <input id="signupCodeInput" name="student_code" type="text" required />
-          </div>
-          <div>
-            <label for="signupPasswordInput">Password</label>
-            <input id="signupPasswordInput" name="password" type="password" minlength="6" required />
-          </div>
-          <button class="btn" type="submit">Create student account</button>
-        </form>
-
-        <form id="lecturerLoginForm" class="grid hidden" autocomplete="on">
-          <h2>Lecturer Login</h2>
-          <div>
-            <label for="lecturerPasswordInput">Lecturer password</label>
-            <input id="lecturerPasswordInput" name="lecturer_password" type="password" required />
-          </div>
-          <button class="btn primary" type="submit">Open Lecturer Desk</button>
-        </form>
       </div>
     </section>
 
@@ -474,13 +678,13 @@
       </section>
     </section>
 
-    <section class="panel">
+    <section class="panel hidden" id="healthPanel">
       <h2>Health JSON</h2>
       <pre id="healthOutput">{}</pre>
     </section>
   </main>
 
-  <a id="whatsappFab" class="whatsapp-fab" href="#" target="_blank" rel="noopener noreferrer" aria-label="Send script via WhatsApp">w</a>
+  <a id="whatsappFab" class="whatsapp-fab hidden" href="#" target="_blank" rel="noopener noreferrer" aria-label="Send script via WhatsApp">w</a>
 
   <script type="module" src="./src/main.js"></script>
 </body>

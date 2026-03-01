@@ -8,7 +8,7 @@
     "test:e2e": "node scripts/run-cypress.js run",
     "test:e2e:open": "node scripts/run-cypress.js open",
     "test:live": "node scripts/live-smoke-test.js",
-    "test:contracts": "node scripts/test-analysis-ingest-contract.js && node scripts/test-auth-contract.js && node scripts/test-feedback-get-auth.js && node scripts/test-students-api-contract.js",
+    "test:contracts": "node scripts/test-analysis-ingest-contract.js && node scripts/test-auth-contract.js && node scripts/test-feedback-get-auth.js && node scripts/test-students-api-contract.js && node scripts/test-student-signup-contract.js",
     "build:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --minify",
     "dev:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --watch",
     "sanitize:library": "node scripts/sanitize-library-pii.js",

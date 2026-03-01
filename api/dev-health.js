@@ -9,6 +9,22 @@ function isJsonObject(value) {
   }
 }
 
+function parseBooleanish(value, fallback = false) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value !== 0;
+  const text = String(value || "").trim().toLowerCase();
+  if (!text) return fallback;
+  if (["1", "true", "yes", "on", "enabled"].includes(text)) return true;
+  if (["0", "false", "no", "off", "disabled"].includes(text)) return false;
+  return fallback;
+}
+
+function isSignupEnabled() {
+  const raw = getEnv("ALLOW_STUDENT_SIGNUP");
+  if (raw) return parseBooleanish(raw, false);
+  return process.env.NODE_ENV !== "production";
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
     return json(res, 405, { error: "Method not allowed" });
@@ -79,6 +95,7 @@ module.exports = async function handler(req, res) {
   const authConfigured = authMissing.length === 0 && invalidJson.length === 0;
   const secretsReady = placeholderEnv.length === 0;
   const tablesReady = !deep || Object.values(tableChecks).every(Boolean);
+  const studentSignupEnabled = isSignupEnabled();
 
   return json(res, 200, {
     ok: authConfigured && supabaseConfigured && secretsReady && tablesReady,
@@ -91,10 +108,14 @@ module.exports = async function handler(req, res) {
     missing_env: authMissing,
     invalid_json_env: invalidJson,
     placeholder_env: placeholderEnv,
+    features: {
+      student_signup_enabled: studentSignupEnabled,
+    },
     table_checks: tableChecks,
     notes: [
       "Auth endpoints require all auth env vars.",
       "Supabase-backed endpoints require SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or accepted aliases).",
+      "Student self-sign-up can be controlled via ALLOW_STUDENT_SIGNUP.",
       "Use /api/dev-health?deep=1 before full live testing to verify required tables.",
     ],
   });

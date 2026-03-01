@@ -2,12 +2,17 @@ const $ = (id) => document.getElementById(id);
 
 const PASS_THRESHOLD = 80;
 const WHATSAPP_NUMBER = "27680101289";
+const LS_STUDENT_PASSWORDS = "nsc_portal_saved_student_passwords";
+const LS_LECTURER_PASSWORD = "nsc_portal_saved_lecturer_password";
+const LS_STUDENT_CODE = "nsc_portal_student_code";
 
 const state = {
   mode: "student", // student | lecturer
   activeTab: "overview",
   studentToken: "",
   lecturerToken: "",
+  signupEnabled: true,
+  signupExpanded: false,
   studentProfile: null,
   students: [],
   selectedStudentCode: "",
@@ -121,10 +126,277 @@ async function api(path, { method = "GET", body, auth = "none" } = {}) {
 
 function setMode(mode) {
   state.mode = mode === "lecturer" ? "lecturer" : "student";
-  $("modeStudentBtn")?.classList.toggle("active", state.mode === "student");
-  $("modeLecturerBtn")?.classList.toggle("active", state.mode === "lecturer");
-  $("studentLoginForm")?.classList.toggle("hidden", state.mode !== "student");
-  $("lecturerLoginForm")?.classList.toggle("hidden", state.mode !== "lecturer");
+  const isStudentMode = state.mode === "student";
+  const canUseSignup = isStudentMode && state.signupEnabled;
+  const lecturerToolsVisible = isLecturerSession();
+  $("modeStudentBtn")?.classList.toggle("active", isStudentMode);
+  $("modeLecturerBtn")?.classList.toggle("active", !isStudentMode);
+  $("studentLoginForm")?.classList.toggle("hidden", !isStudentMode);
+  $("lecturerLoginForm")?.classList.toggle("hidden", isStudentMode);
+  $("signupToggleWrap")?.classList.toggle("hidden", !canUseSignup);
+  $("healthBtn")?.classList.toggle("hidden", !lecturerToolsVisible);
+  $("healthPanel")?.classList.toggle("hidden", !lecturerToolsVisible);
+  setSignupExpanded(canUseSignup && state.signupExpanded);
+
+  const modeHint = $("authModeHint");
+  if (modeHint) {
+    modeHint.textContent = isStudentMode
+      ? "Student mode: sign in with student code and password."
+      : "Lecturer mode: sign in with lecturer password to manage student context.";
+  }
+
+  const introEyebrow = $("authIntroEyebrow");
+  const introTitle = $("authIntroTitle");
+  const introBody = $("authIntroBody");
+  const introList = $("authIntroList");
+  if (introEyebrow && introTitle && introBody && introList) {
+    if (isStudentMode) {
+      introEyebrow.textContent = "Student Path";
+      introTitle.textContent = "Access";
+      introBody.textContent = "Sign in and continue your next focused practice step.";
+      introList.innerHTML = "<li>Build confidence through steady, corrected method.</li>";
+    } else {
+      introEyebrow.textContent = "Lecturer Desk";
+      introTitle.textContent = "Session Access";
+      introBody.textContent = "Sign in to guide student sessions and monitor progress patterns.";
+      introList.innerHTML = "<li>Support method recovery and confidence with guided review.</li>";
+    }
+  }
+
+  updateAuthSubmitButtons();
+
+}
+
+function setSignupExpanded(expanded) {
+  const allowed = state.mode === "student" && state.signupEnabled;
+  const next = allowed ? !!expanded : false;
+  state.signupExpanded = next;
+  $("studentSignupForm")?.classList.toggle("hidden", !next);
+  const btn = $("signupToggleBtn");
+  if (btn) {
+    btn.textContent = next ? "Hide create account" : "Create student account";
+    btn.setAttribute("aria-expanded", String(next));
+  }
+}
+
+function parseBooleanish(value, fallback = false) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value !== 0;
+  const text = String(value || "").trim().toLowerCase();
+  if (!text) return fallback;
+  if (["1", "true", "yes", "on", "enabled"].includes(text)) return true;
+  if (["0", "false", "no", "off", "disabled"].includes(text)) return false;
+  return fallback;
+}
+
+function readLocalJson(key, fallbackValue) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallbackValue;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : fallbackValue;
+  } catch {
+    return fallbackValue;
+  }
+}
+
+function writeLocalJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore storage quota/privacy-mode errors
+  }
+}
+
+function normalizeStudentCode(code) {
+  return String(code || "").trim().toLowerCase();
+}
+
+function getSavedStudentPasswords() {
+  return readLocalJson(LS_STUDENT_PASSWORDS, {});
+}
+
+function getSavedStudentPassword(code) {
+  const map = getSavedStudentPasswords();
+  return String(map[normalizeStudentCode(code)] || "");
+}
+
+function saveStudentPassword(code, password, remember) {
+  const map = getSavedStudentPasswords();
+  const key = normalizeStudentCode(code);
+  if (!key) return;
+  if (remember) map[key] = String(password || "");
+  else delete map[key];
+  writeLocalJson(LS_STUDENT_PASSWORDS, map);
+}
+
+function getSavedLecturerPassword() {
+  try {
+    return String(localStorage.getItem(LS_LECTURER_PASSWORD) || "");
+  } catch {
+    return "";
+  }
+}
+
+function saveLecturerPassword(password, remember) {
+  try {
+    if (remember) localStorage.setItem(LS_LECTURER_PASSWORD, String(password || ""));
+    else localStorage.removeItem(LS_LECTURER_PASSWORD);
+  } catch {
+    // ignore storage quota/privacy-mode errors
+  }
+}
+
+function updateAutofillButtons() {
+  const studentCode = normalizeStudentCode($("studentCodeInput")?.value);
+  const signupCode = normalizeStudentCode($("signupCodeInput")?.value) || studentCode;
+  const studentSaved = getSavedStudentPassword(studentCode);
+  const signupSaved = getSavedStudentPassword(signupCode);
+  const lecturerSaved = getSavedLecturerPassword();
+
+  const studentFillBtn = $("studentPasswordFillBtn");
+  if (studentFillBtn) studentFillBtn.disabled = !studentSaved;
+  const signupFillBtn = $("signupPasswordFillBtn");
+  if (signupFillBtn) signupFillBtn.disabled = !signupSaved;
+  const lecturerFillBtn = $("lecturerPasswordFillBtn");
+  if (lecturerFillBtn) lecturerFillBtn.disabled = !lecturerSaved;
+}
+
+function togglePasswordVisibility(inputId, buttonId) {
+  const input = $(inputId);
+  const btn = $(buttonId);
+  if (!input || !btn) return;
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+}
+
+function evaluatePasswordPolicy(password) {
+  const value = String(password || "");
+  return {
+    length: value.length >= 8,
+    upper: /[A-Z]/.test(value),
+    lower: /[a-z]/.test(value),
+    digit: /[0-9]/.test(value),
+    symbol: /[^A-Za-z0-9]/.test(value),
+  };
+}
+
+function isPasswordPolicyValid(password) {
+  const p = evaluatePasswordPolicy(password);
+  return p.length && p.upper && p.lower && p.digit && p.symbol;
+}
+
+function renderSignupPasswordRules(password) {
+  const list = $("signupPasswordRules");
+  const input = $("signupPasswordInput");
+  if (!list || !input) return true;
+  const policy = evaluatePasswordPolicy(password);
+  for (const li of list.querySelectorAll("[data-rule]")) {
+    const key = li.getAttribute("data-rule");
+    const pass = !!policy[key];
+    li.classList.toggle("good", pass);
+    li.classList.toggle("bad", !pass);
+  }
+  const valid = isPasswordPolicyValid(password);
+  const message = valid
+    ? ""
+    : "Password must be 8+ chars with uppercase, lowercase, number, and symbol.";
+  input.setCustomValidity(message);
+  return valid;
+}
+
+function resolveLockedStudentCode() {
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const fromUrl = normalizeStudentCode(params.get("student") || "");
+    if (fromUrl) return fromUrl;
+  } catch {
+    // ignore URL parsing issues
+  }
+
+  try {
+    const fromLocal = normalizeStudentCode(localStorage.getItem(LS_STUDENT_CODE) || "");
+    if (fromLocal) return fromLocal;
+  } catch {
+    // ignore storage read issues
+  }
+
+  const saved = getSavedStudentPasswords();
+  return Object.keys(saved)[0] || "";
+}
+
+function persistLockedStudentCode(code) {
+  const normalized = normalizeStudentCode(code);
+  if (!normalized) return;
+  try {
+    localStorage.setItem(LS_STUDENT_CODE, normalized);
+  } catch {
+    // ignore storage quota/privacy-mode errors
+  }
+}
+
+function hydrateSavedCredentials() {
+  const studentCodeInput = $("studentCodeInput");
+  const studentPasswordInput = $("studentPasswordInput");
+  const studentRemember = $("studentRememberPassword");
+  if (studentCodeInput && studentPasswordInput && studentRemember) {
+    const code = resolveLockedStudentCode();
+    if (code) {
+      studentCodeInput.value = code;
+      studentPasswordInput.value = getSavedStudentPassword(code);
+      studentRemember.checked = !!studentPasswordInput.value;
+    }
+  }
+
+  const lecturerPasswordInput = $("lecturerPasswordInput");
+  const lecturerRemember = $("lecturerRememberPassword");
+  if (lecturerPasswordInput && lecturerRemember) {
+    const saved = getSavedLecturerPassword();
+    if (saved) {
+      lecturerPasswordInput.value = saved;
+      lecturerRemember.checked = true;
+    }
+  }
+
+  updateAutofillButtons();
+  renderSignupPasswordRules($("signupPasswordInput")?.value || "");
+  updateAuthSubmitButtons();
+}
+
+function updateAuthSubmitButtons() {
+  const studentCode = normalizeStudentCode($("studentCodeInput")?.value || "");
+  const studentPw = String($("studentPasswordInput")?.value || "");
+  const lecturerPw = String($("lecturerPasswordInput")?.value || "");
+  const signupCode = normalizeStudentCode($("signupCodeInput")?.value || "");
+  const signupPw = String($("signupPasswordInput")?.value || "");
+
+  const studentReady = !!studentCode && studentPw.length > 0;
+  const lecturerReady = lecturerPw.length > 0;
+  const signupReady = state.signupEnabled && !!signupCode && isPasswordPolicyValid(signupPw);
+
+  const studentLoginSubmitBtn = $("studentLoginSubmitBtn");
+  if (studentLoginSubmitBtn) studentLoginSubmitBtn.disabled = !studentReady;
+  const lecturerLoginSubmitBtn = $("lecturerLoginSubmitBtn");
+  if (lecturerLoginSubmitBtn) lecturerLoginSubmitBtn.disabled = !lecturerReady;
+  const studentSignupSubmitBtn = $("studentSignupSubmitBtn");
+  if (studentSignupSubmitBtn) studentSignupSubmitBtn.disabled = !signupReady;
+}
+
+function hasSession() {
+  return !!(state.studentToken || state.lecturerToken);
+}
+
+function isLecturerSession() {
+  return state.mode === "lecturer" && !!state.lecturerToken;
+}
+
+function syncSessionChrome() {
+  const loggedIn = hasSession();
+  $("portalShell")?.classList.toggle("hidden", !loggedIn);
+  $("authCard")?.classList.toggle("collapsed", loggedIn);
+  $("sessionActions")?.classList.toggle("hidden", !loggedIn);
+  $("whatsappFab")?.classList.toggle("hidden", !loggedIn);
 }
 
 function switchTab(tab) {
@@ -655,8 +927,7 @@ function renderIdentity() {
 }
 
 function renderAll() {
-  $("portalShell").classList.remove("hidden");
-  $("authCard").classList.add("collapsed");
+  syncSessionChrome();
   renderIdentity();
   renderStudentPicker();
   renderOverview();
@@ -696,27 +967,57 @@ async function onStudentLogin(e) {
     setStatus("Signing in student...", "info");
     const student_code = $("studentCodeInput").value.trim();
     const password = $("studentPasswordInput").value;
+    if (!student_code) throw new Error("Student code is not configured for this device.");
+    const rememberPassword = !!$("studentRememberPassword")?.checked;
     const auth = await api("/api/student-auth", {
       method: "POST",
       body: { student_code, password },
     });
+    persistLockedStudentCode(student_code);
+    saveStudentPassword(student_code, password, rememberPassword);
+    updateAutofillButtons();
+    updateAuthSubmitButtons();
     state.studentToken = auth.token || "";
     state.lecturerToken = "";
-    state.mode = "student";
+    setMode("student");
+    setSignupExpanded(false);
     switchTab("overview");
-    await loadStudentBundle();
+
+    const [bundleResult, healthResult] = await Promise.allSettled([
+      loadStudentBundle(),
+      api("/api/dev-health?deep=1"),
+    ]);
+
+    if (bundleResult.status !== "fulfilled") {
+      throw bundleResult.reason;
+    }
+    if (healthResult.status === "fulfilled") {
+      state.signupEnabled = parseBooleanish(healthResult.value?.features?.student_signup_enabled, state.signupEnabled);
+      setMode(state.mode);
+      $("healthOutput").textContent = JSON.stringify(healthResult.value, null, 2);
+    }
+
     renderAll();
-    setStatus("Student portal loaded. Write on paper, then submit step order.", "ok");
+    if (healthResult.status === "fulfilled" && healthResult.value && healthResult.value.ok === false) {
+      setStatus("Student portal loaded. Some services are limited right now.", "warn");
+    } else {
+      setStatus("Student portal loaded. Write on paper, then submit step order.", "ok");
+    }
   } catch (err) {
     setStatus(`Student login failed: ${err.message}`, "error");
   } finally {
     resetBusy();
+    updateAuthSubmitButtons();
   }
 }
 
 
 async function onStudentSignup(e) {
   e.preventDefault();
+  if (!state.signupEnabled) {
+    setStatus("Student sign up is disabled on this environment.", "warn");
+    return;
+  }
   const resetBusy = setButtonBusy(
     document.querySelector("#studentSignupForm button[type='submit']"),
     true,
@@ -727,6 +1028,10 @@ async function onStudentSignup(e) {
     const display_name = $("signupNameInput")?.value?.trim() || "";
     const student_code = $("signupCodeInput")?.value?.trim() || "";
     const password = $("signupPasswordInput")?.value || "";
+    const rememberSignupPassword = !!$("signupRememberPassword")?.checked;
+    if (!renderSignupPasswordRules(password)) {
+      throw new Error("Password must be 8+ chars with uppercase, lowercase, number, and symbol.");
+    }
 
     const out = await api("/api/student-signup", {
       method: "POST",
@@ -735,16 +1040,31 @@ async function onStudentSignup(e) {
 
     $("studentCodeInput").value = out?.student?.student_code || student_code;
     $("studentPasswordInput").value = password;
+    if ($("studentRememberPassword")) $("studentRememberPassword").checked = rememberSignupPassword;
     if ($("signupNameInput")) $("signupNameInput").value = "";
     if ($("signupCodeInput")) $("signupCodeInput").value = "";
     if ($("signupPasswordInput")) $("signupPasswordInput").value = "";
+    if ($("signupRememberPassword")) $("signupRememberPassword").checked = false;
+    if (rememberSignupPassword) {
+      saveStudentPassword(student_code, password, true);
+      updateAutofillButtons();
+    }
+    persistLockedStudentCode(student_code);
+    updateAuthSubmitButtons();
+    setSignupExpanded(false);
 
     setStatus("Account created. Signing in...", "ok");
     await onStudentLogin(new Event("submit"));
   } catch (err) {
+    if (String(err?.message || "").toLowerCase().includes("sign-up is disabled")) {
+      state.signupEnabled = false;
+      state.signupExpanded = false;
+      setMode("student");
+    }
     setStatus(`Student sign up failed: ${err.message}`, "error");
   } finally {
     resetBusy();
+    updateAuthSubmitButtons();
   }
 }
 
@@ -758,22 +1078,40 @@ async function onLecturerLogin(e) {
   try {
     setStatus("Signing in lecturer...", "info");
     const password = $("lecturerPasswordInput").value;
+    const rememberPassword = !!$("lecturerRememberPassword")?.checked;
     const auth = await api("/api/lecturer-auth", {
       method: "POST",
       body: { password },
     });
+    saveLecturerPassword(password, rememberPassword);
+    updateAutofillButtons();
+    updateAuthSubmitButtons();
     state.lecturerToken = auth.token || "";
     state.studentToken = "";
-    state.mode = "lecturer";
+    setMode("lecturer");
     switchTab("overview");
     await loadLecturerBase();
-    await loadLecturerStudentBundle(state.selectedStudentCode);
+    let bundleWarning = "";
+    try {
+      await loadLecturerStudentBundle(state.selectedStudentCode);
+    } catch (bundleErr) {
+      state.portalData = state.portalData || { ok: false, warnings: [] };
+      state.comfortItems = [];
+      state.roadmap = null;
+      state.attempts = [];
+      bundleWarning = bundleErr?.message || String(bundleErr || "Failed to load lecturer data.");
+    }
     renderAll();
-    setStatus("Lecturer desk loaded.", "ok");
+    if (bundleWarning) {
+      setStatus(`Lecturer signed in, but live data is limited: ${bundleWarning}`, "warn");
+    } else {
+      setStatus("Lecturer desk loaded.", "ok");
+    }
   } catch (err) {
     setStatus(`Lecturer login failed: ${err.message}`, "error");
   } finally {
     resetBusy();
+    updateAuthSubmitButtons();
   }
 }
 
@@ -962,8 +1300,7 @@ function resetSession() {
 
 function logout() {
   resetSession();
-  $("portalShell").classList.add("hidden");
-  $("authCard").classList.remove("collapsed");
+  syncSessionChrome();
   setMode("student");
   switchTab("overview");
   renderTimer();
@@ -990,16 +1327,35 @@ async function refreshCurrent() {
 }
 
 async function runHealthCheck() {
+  if (!isLecturerSession()) {
+    setStatus("Deep health is available to authenticated lecturer sessions only.", "warn");
+    return;
+  }
   const resetBusy = setButtonBusy($("healthBtn"), true, "Checking...");
   try {
     setStatus("Running deep health check...", "info");
     const data = await api("/api/dev-health?deep=1");
+    state.signupEnabled = parseBooleanish(data?.features?.student_signup_enabled, state.signupEnabled);
+    setMode(state.mode);
     $("healthOutput").textContent = JSON.stringify(data, null, 2);
     setStatus(data.ok ? "Deep health ready for live test." : "Deep health found blockers.", data.ok ? "ok" : "warn");
   } catch (err) {
     setStatus(`Health check failed: ${err.message}`, "error");
   } finally {
     resetBusy();
+  }
+}
+
+async function loadAuthCapabilities() {
+  try {
+    const health = await api("/api/dev-health");
+    state.signupEnabled = parseBooleanish(health?.features?.student_signup_enabled, true);
+    $("healthOutput").textContent = JSON.stringify(health, null, 2);
+  } catch {
+    // If unavailable, default to enabled so local static work is not blocked.
+    state.signupEnabled = true;
+  } finally {
+    setMode(state.mode);
   }
 }
 
@@ -1041,6 +1397,53 @@ function bindStepLabEvents() {
 function bindMainEvents() {
   $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
   $("modeLecturerBtn")?.addEventListener("click", () => setMode("lecturer"));
+  $("signupToggleBtn")?.addEventListener("click", () => setSignupExpanded(!state.signupExpanded));
+  $("studentPasswordToggleBtn")?.addEventListener("click", () => togglePasswordVisibility("studentPasswordInput", "studentPasswordToggleBtn"));
+  $("signupPasswordToggleBtn")?.addEventListener("click", () => togglePasswordVisibility("signupPasswordInput", "signupPasswordToggleBtn"));
+  $("lecturerPasswordToggleBtn")?.addEventListener("click", () => togglePasswordVisibility("lecturerPasswordInput", "lecturerPasswordToggleBtn"));
+
+  $("studentPasswordFillBtn")?.addEventListener("click", () => {
+    const code = $("studentCodeInput")?.value || "";
+    const saved = getSavedStudentPassword(code);
+    if (!saved) return;
+    $("studentPasswordInput").value = saved;
+    if ($("studentRememberPassword")) $("studentRememberPassword").checked = true;
+    updateAuthSubmitButtons();
+  });
+  $("signupPasswordFillBtn")?.addEventListener("click", () => {
+    const code = $("signupCodeInput")?.value || $("studentCodeInput")?.value || "";
+    const saved = getSavedStudentPassword(code);
+    if (!saved) return;
+    $("signupPasswordInput").value = saved;
+    renderSignupPasswordRules(saved);
+    updateAuthSubmitButtons();
+  });
+  $("lecturerPasswordFillBtn")?.addEventListener("click", () => {
+    const saved = getSavedLecturerPassword();
+    if (!saved) return;
+    $("lecturerPasswordInput").value = saved;
+    if ($("lecturerRememberPassword")) $("lecturerRememberPassword").checked = true;
+    updateAuthSubmitButtons();
+  });
+
+  $("studentCodeInput")?.addEventListener("input", () => {
+    const code = normalizeStudentCode($("studentCodeInput")?.value);
+    const saved = getSavedStudentPassword(code);
+    if ($("studentRememberPassword")) $("studentRememberPassword").checked = !!saved;
+    updateAutofillButtons();
+    updateAuthSubmitButtons();
+  });
+  $("studentPasswordInput")?.addEventListener("input", updateAuthSubmitButtons);
+  $("lecturerPasswordInput")?.addEventListener("input", updateAuthSubmitButtons);
+  $("signupCodeInput")?.addEventListener("input", () => {
+    updateAutofillButtons();
+    updateAuthSubmitButtons();
+  });
+  $("signupPasswordInput")?.addEventListener("input", (e) => {
+    renderSignupPasswordRules(e.target.value || "");
+    updateAuthSubmitButtons();
+  });
+
   $("studentLoginForm")?.addEventListener("submit", onStudentLogin);
   $("studentSignupForm")?.addEventListener("submit", onStudentSignup);
   $("lecturerLoginForm")?.addEventListener("submit", onLecturerLogin);
@@ -1096,10 +1499,14 @@ function bindMainEvents() {
 function boot() {
   bindMainEvents();
   setMode("student");
+  setSignupExpanded(false);
+  hydrateSavedCredentials();
+  syncSessionChrome();
   switchTab("overview");
   setStatus("Ready. Login and start deliberate paper-first practice.", "info");
   renderTimer();
   updateWhatsAppLink();
+  loadAuthCapabilities();
 }
 
 boot();

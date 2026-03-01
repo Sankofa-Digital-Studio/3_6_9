@@ -27,8 +27,36 @@ function getPasswordsMap() {
   return parseObjectEnv("STUDENT_PASSWORDS_JSON");
 }
 
+function parseBooleanish(value, fallback = false) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value !== 0;
+  const text = String(value || "").trim().toLowerCase();
+  if (!text) return fallback;
+  if (["1", "true", "yes", "on", "enabled"].includes(text)) return true;
+  if (["0", "false", "no", "off", "disabled"].includes(text)) return false;
+  return fallback;
+}
+
+function isSignupEnabled() {
+  const raw = getEnv("ALLOW_STUDENT_SIGNUP");
+  if (raw) return parseBooleanish(raw, false);
+  return process.env.NODE_ENV !== "production";
+}
+
+function isStrongPassword(value) {
+  const pw = String(value || "");
+  return (
+    pw.length >= 8 &&
+    /[A-Z]/.test(pw) &&
+    /[a-z]/.test(pw) &&
+    /[0-9]/.test(pw) &&
+    /[^A-Za-z0-9]/.test(pw)
+  );
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "Method not allowed" });
+  if (!isSignupEnabled()) return json(res, 403, { error: "Student sign-up is disabled in this environment" });
 
   if (!rateLimit(req, res, { keyPrefix: "student-signup", limit: 20, windowMs: 10 * 60 * 1000 })) {
     return json(res, 429, { error: "Too many attempts. Try again later." });
@@ -43,8 +71,10 @@ module.exports = async function handler(req, res) {
     if (!/^[a-z0-9_-]{3,32}$/.test(code)) {
       return json(res, 400, { error: "student_code must be 3-32 chars [a-z0-9_-]" });
     }
-    if (pw.length < 6) {
-      return json(res, 400, { error: "password must be at least 6 characters" });
+    if (!isStrongPassword(pw)) {
+      return json(res, 400, {
+        error: "password must be 8+ chars and include uppercase, lowercase, number, and symbol",
+      });
     }
 
     const envProfiles = getProfilesMap();

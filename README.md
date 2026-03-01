@@ -1,4 +1,4 @@
-# NSC Algebra Portal (Live API)
+# NSC Maths Sankofa Portal (Live API)
 
 Mobile-first portal with live backend flows for:
 - learning (lessons + tasks)
@@ -8,6 +8,13 @@ Mobile-first portal with live backend flows for:
 - comfort mapping (topic readiness + confidence)
 - step-order assessment engine (compact select-based capture)
 - roadmap generation (rescue-to-distinction progression)
+
+## Auth UX baseline
+- Student code is auto-populated per device context and treated as read-only on login.
+- Password fields include show/hide and saved-password autofill controls.
+- Submit buttons stay disabled until required form fields are complete.
+- Student sign-up password policy: at least 8 chars, uppercase, lowercase, number, and symbol.
+- Optional "remember password on this device" is available for student and lecturer login forms.
 
 ## Quick start
 1. Install dependencies: `npm install`
@@ -97,4 +104,6 @@ Accepted aliases (still supported):
 ## Local sign-up flow
 - Student self-sign-up is available in local/dev via `POST /api/student-signup`.
 - New accounts are saved in `storage/dev-students.json` and can immediately sign in via `POST /api/student-auth`.
-- In production, keep managed student records in environment vars/DB and restrict sign-up as needed.
+- Password policy is enforced in frontend and backend: `8+ chars`, `uppercase`, `lowercase`, `number`, and `symbol`.
+- Control sign-up availability with `ALLOW_STUDENT_SIGNUP` (`true`/`false`). Default behavior is enabled outside production and disabled in production when unset.
+- In production, keep managed student records in environment vars/DB and keep sign-up disabled unless explicitly needed.
