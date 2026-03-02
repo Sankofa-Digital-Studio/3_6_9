@@ -732,11 +732,90 @@ function comfortRecordFor(topicId) {
   return state.comfortDraft.get(topicId) || state.comfortItems.find((c) => c.topic_id === topicId) || null;
 }
 
+function summarizeDiagnoseTopics({ fromDom = false } = {}) {
+  const topics = getBlueprintTopics();
+  let comfortableCount = 0;
+  let confidenceTotal = 0;
+  let confidenceCount = 0;
+  let notesCount = 0;
+
+  for (const topic of topics) {
+    const topicId = topic.topic_id;
+    let comfortable = false;
+    let confidence = 50;
+    let note = "";
+
+    if (fromDom) {
+      const escapedTopicId = escapeForSelector(topicId);
+      const comfortableEl = document.querySelector(`[data-comfortable="${escapedTopicId}"]`);
+      const confidenceEl = document.querySelector(`[data-confidence="${escapedTopicId}"]`);
+      const noteEl = document.querySelector(`[data-note="${escapedTopicId}"]`);
+      if (comfortableEl) comfortable = String(comfortableEl.value) === "true";
+      if (confidenceEl) confidence = Number(confidenceEl.value || 0);
+      if (noteEl) note = String(noteEl.value || "").trim();
+    } else {
+      const c = comfortRecordFor(topicId);
+      comfortable = c?.comfortable === true;
+      confidence = Number.isFinite(Number(c?.confidence)) ? Number(c.confidence) : 50;
+      note = String(c?.note || "").trim();
+    }
+
+    if (comfortable) comfortableCount += 1;
+    if (Number.isFinite(confidence)) {
+      confidenceTotal += confidence;
+      confidenceCount += 1;
+    }
+    if (note) notesCount += 1;
+  }
+
+  return {
+    topicCount: topics.length,
+    comfortableCount,
+    confidenceAvg: confidenceCount ? Math.round(confidenceTotal / confidenceCount) : 0,
+    notesCount,
+  };
+}
+
+function renderDiagnoseSummary({ fromDom = false } = {}) {
+  const summaryEl = $("diagnoseSummary");
+  const saveBtn = $("saveComfortBtn");
+  if (!summaryEl) return;
+  const summary = summarizeDiagnoseTopics({ fromDom });
+  const pendingCount = Math.max(0, summary.topicCount - summary.comfortableCount);
+  summaryEl.innerHTML = `
+    <article class="roadmap-stat">
+      <div class="label">Topics Loaded</div>
+      <div class="value">${summary.topicCount}</div>
+    </article>
+    <article class="roadmap-stat">
+      <div class="label">Comfortable</div>
+      <div class="value">${summary.comfortableCount}</div>
+    </article>
+    <article class="roadmap-stat">
+      <div class="label">Need Support</div>
+      <div class="value">${pendingCount}</div>
+    </article>
+    <article class="roadmap-stat">
+      <div class="label">Avg Confidence</div>
+      <div class="value">${summary.confidenceAvg}%</div>
+    </article>
+  `;
+  if (saveBtn) saveBtn.disabled = summary.topicCount === 0;
+}
+
 function renderDiagnose() {
+  const summaryEl = $("diagnoseSummary");
   const comfortGrid = $("comfortGrid");
-  if (!comfortGrid) return;
+  if (!comfortGrid || !summaryEl) return;
   const papers = getBlueprintPapers();
   const topics = getBlueprintTopics();
+
+  if (!topics.length) {
+    summaryEl.innerHTML = `<div class="empty">No topic blueprint loaded yet.</div>`;
+    comfortGrid.innerHTML = `<div class="empty">Diagnose panel will activate after blueprint loads.</div>`;
+    if ($("saveComfortBtn")) $("saveComfortBtn").disabled = true;
+    return;
+  }
 
   const blocks = papers.map((paper) => {
     const paperTopics = topics.filter((t) => t.paper_id === paper.id);
@@ -746,9 +825,14 @@ function renderDiagnose() {
         const comfortable = c?.comfortable === true;
         const confidence = Number.isFinite(Number(c?.confidence)) ? Number(c.confidence) : 50;
         const note = c?.note || "";
+        const badgeClass = comfortable ? "pill ok" : "pill warn";
+        const badgeLabel = comfortable ? "comfortable" : "needs support";
         return `
           <article class="card" data-topic-card="${escapeHtml(topic.topic_id)}">
-            <h3>${escapeHtml(topic.title)}</h3>
+            <div class="section-head">
+              <h3>${escapeHtml(topic.title)}</h3>
+              <span class="${badgeClass}">${badgeLabel}</span>
+            </div>
             <p>${escapeHtml(topic.exam_weight || "Medium")} weight</p>
             <div class="grid two" style="margin-top:8px;">
               <div>
@@ -780,6 +864,7 @@ function renderDiagnose() {
     `;
   });
   comfortGrid.innerHTML = blocks.join("");
+  renderDiagnoseSummary({ fromDom: false });
 }
 
 function renderStepLabSelectors() {
@@ -1802,6 +1887,8 @@ function bindMainEvents() {
     state.resourceKind = e.target.value || "";
     renderResources();
   });
+  $("comfortGrid")?.addEventListener("input", () => renderDiagnoseSummary({ fromDom: true }));
+  $("comfortGrid")?.addEventListener("change", () => renderDiagnoseSummary({ fromDom: true }));
 
   $("studentPicker")?.addEventListener("change", async (e) => {
     if (state.mode !== "lecturer") return;
