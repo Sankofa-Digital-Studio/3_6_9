@@ -89,6 +89,14 @@ async function run() {
     assert.equal(vout.body.ok, true);
   }
 
+  {
+    const req = makeReqJson({ method: "POST", url: "/api/lecturer-auth", body: { password: " pw " } });
+    const res = makeRes();
+    const out = await call(lecturerAuth, req, res);
+    assert.equal(out.status, 200);
+    assert.ok(out.body.token && typeof out.body.token === "string");
+  }
+
   // ---- Student auth requires explicit secret ----
   process.env.STUDENT_PASSWORDS_JSON = JSON.stringify({ s1: "p1" });
   process.env.STUDENT_JWT_SECRET = "";
@@ -110,6 +118,18 @@ async function run() {
       method: "POST",
       url: "/api/student-auth",
       body: { student_code: "s1", password: "p1" },
+    });
+    const res = makeRes();
+    const out = await call(studentAuth, req, res);
+    assert.equal(out.status, 200);
+    assert.ok(out.body.token && typeof out.body.token === "string");
+  }
+
+  {
+    const req = makeReqJson({
+      method: "POST",
+      url: "/api/student-auth",
+      body: { student_code: "S1", password: " p1 " },
     });
     const res = makeRes();
     const out = await call(studentAuth, req, res);

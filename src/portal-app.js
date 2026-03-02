@@ -100,6 +100,15 @@ function currentAuthMode() {
   return state.mode === "student" ? "student" : "lecturer";
 }
 
+function togglePasswordInputVisibility(inputId, btn) {
+  const input = $(inputId);
+  if (!input || !btn) return;
+  const nextVisible = input.type === "password";
+  input.type = nextVisible ? "text" : "password";
+  btn.setAttribute("aria-label", nextVisible ? "Hide password" : "Show password");
+  btn.dataset.visible = nextVisible ? "true" : "false";
+}
+
 async function api(path, { method = "GET", body, auth = "none" } = {}) {
   const headers = {};
   if (auth === "student" || auth === "either") {
@@ -985,16 +994,17 @@ async function onStudentLogin(e) {
   );
   try {
     setStatus("Signing in student...", "info");
-    const student_code = $("studentCodeInput").value.trim();
+    const student_code = normalizeStudentCode($("studentCodeInput").value);
     const password = $("studentPasswordInput").value;
+    const passwordForAuth = String(password || "").trim();
     if (!student_code) throw new Error("Student code is not configured for this device.");
     const rememberPassword = !!$("studentRememberPassword")?.checked;
     const auth = await api("/api/student-auth", {
       method: "POST",
-      body: { student_code, password },
+      body: { student_code, password: passwordForAuth },
     });
     persistLockedStudentCode(student_code);
-    saveStudentPassword(student_code, password, rememberPassword);
+    saveStudentPassword(student_code, passwordForAuth, rememberPassword);
     updateAutofillButtons();
     updateAuthSubmitButtons();
     state.studentToken = auth.token || "";
@@ -1101,7 +1111,7 @@ async function onLecturerLogin(e) {
   );
   try {
     setStatus("Signing in lecturer...", "info");
-    const password = $("lecturerPasswordInput").value;
+    const password = String($("lecturerPasswordInput").value || "").trim();
     const rememberPassword = !!$("lecturerRememberPassword")?.checked;
     const auth = await api("/api/lecturer-auth", {
       method: "POST",
@@ -1375,6 +1385,10 @@ async function loadAuthCapabilities() {
     const health = await api("/api/dev-health");
     state.signupEnabled = parseBooleanish(health?.features?.student_signup_enabled, true);
     $("healthOutput").textContent = JSON.stringify(health, null, 2);
+    const placeholders = Array.isArray(health?.placeholder_env) ? health.placeholder_env : [];
+    if (placeholders.includes("LECTURER_PASSWORD")) {
+      setStatus("Login uses configured environment credentials. If login fails, verify .env secrets first.", "warn");
+    }
   } catch {
     // If unavailable, default to enabled so local static work is not blocked.
     state.signupEnabled = true;
@@ -1419,6 +1433,11 @@ function bindStepLabEvents() {
 }
 
 function bindMainEvents() {
+  for (const btn of document.querySelectorAll("[data-toggle-password]")) {
+    const inputId = btn.getAttribute("data-toggle-password") || "";
+    btn.addEventListener("click", () => togglePasswordInputVisibility(inputId, btn));
+  }
+
   $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
   $("modeLecturerBtn")?.addEventListener("click", () => setMode("lecturer"));
   $("signupToggleBtn")?.addEventListener("click", () => setSignupExpanded(!state.signupExpanded));

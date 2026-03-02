@@ -218,6 +218,43 @@
       align-items: center;
     }
 
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-input-wrap input {
+      padding-right: 44px;
+    }
+
+    .password-reveal-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 160, 23, 0.34);
+      background: rgba(10, 10, 12, 0.8);
+      color: #ffd78a;
+      font-size: 0.9rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .password-reveal-btn:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+      display: none;
+    }
+
     .icon-btn {
       min-width: 36px;
       height: 36px;
@@ -441,8 +478,11 @@
             <div>
               <label for="studentPasswordInput">Password</label>
               <div class="password-row">
-                <input id="studentPasswordInput" name="student_password" type="password" autocomplete="current-password" required />
-                <button class="icon-btn" id="studentPasswordFillBtn" type="button" aria-label="Use remembered student password">&#8635;</button>
+                <div class="password-input-wrap">
+                  <input id="studentPasswordInput" name="student_password" type="password" autocomplete="current-password" required />
+                  <button class="password-reveal-btn" data-toggle-password="studentPasswordInput" type="button" aria-label="Show password">&#128065;</button>
+                </div>
+                <button class="icon-btn" id="studentPasswordFillBtn" type="button" aria-label="Use remembered student password">Auto</button>
               </div>
             </div>
             <label class="remember-row">
@@ -471,8 +511,11 @@
             <div>
               <label for="signupPasswordInput">Password</label>
               <div class="password-row">
-                <input id="signupPasswordInput" name="password" type="password" minlength="8" autocomplete="new-password" required />
-                <button class="icon-btn" id="signupPasswordFillBtn" type="button" aria-label="Use remembered student password">&#8635;</button>
+                <div class="password-input-wrap">
+                  <input id="signupPasswordInput" name="password" type="password" minlength="8" autocomplete="new-password" required />
+                  <button class="password-reveal-btn" data-toggle-password="signupPasswordInput" type="button" aria-label="Show password">&#128065;</button>
+                </div>
+                <button class="icon-btn" id="signupPasswordFillBtn" type="button" aria-label="Use remembered student password">Auto</button>
               </div>
               <ul class="pw-rules" id="signupPasswordRules" aria-live="polite">
                 <li data-rule="length" class="bad">At least 8 characters</li>
@@ -494,8 +537,11 @@
             <div>
               <label for="lecturerPasswordInput">Lecturer password</label>
               <div class="password-row">
-                <input id="lecturerPasswordInput" name="lecturer_password" type="password" autocomplete="current-password" required />
-                <button class="icon-btn" id="lecturerPasswordFillBtn" type="button" aria-label="Use remembered lecturer password">&#8635;</button>
+                <div class="password-input-wrap">
+                  <input id="lecturerPasswordInput" name="lecturer_password" type="password" autocomplete="current-password" required />
+                  <button class="password-reveal-btn" data-toggle-password="lecturerPasswordInput" type="button" aria-label="Show password">&#128065;</button>
+                </div>
+                <button class="icon-btn" id="lecturerPasswordFillBtn" type="button" aria-label="Use remembered lecturer password">Auto</button>
               </div>
             </div>
             <label class="remember-row">

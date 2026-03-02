@@ -1,5 +1,9 @@
 const { getEnv, json, readBody, signJwt, rateLimit, safeEqual, readDevStudentsRegistry } = require("./_utils");
 
+function normalizeCode(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
 function getStudentPasswords(){
   const raw = getEnv("STUDENT_PASSWORDS_JSON");
   let obj = {};
@@ -17,10 +21,15 @@ function getStudentPasswords(){
   for (const [code, item] of Object.entries(devStudents)) {
     if (!item || typeof item !== "object") continue;
     if (!item.password) continue;
-    obj[String(code)] = String(item.password);
+    obj[normalizeCode(code)] = String(item.password);
   }
 
-  return obj;
+  const normalized = {};
+  for (const [code, pw] of Object.entries(obj)) {
+    normalized[normalizeCode(code)] = String(pw);
+  }
+
+  return normalized;
 }
 
 module.exports = async function handler(req, res) {
@@ -34,17 +43,20 @@ module.exports = async function handler(req, res) {
 
   try {
     const { student_code, password } = await readBody(req);
-    if(!student_code || !password){
+    const code = normalizeCode(student_code);
+    const givenPassword = String(password || "");
+    if(!code || !givenPassword){
       return json(res, 400, { error: "student_code and password required" });
     }
 
     const passwords = getStudentPasswords();
 
-    const expected = passwords[String(student_code)] || "";
+    const expected = String(passwords[code] || "");
     if(!expected){
       return json(res, 401, { error: "Invalid credentials" });
     }
-    if(!safeEqual(String(password), String(expected))){
+    const passOk = safeEqual(givenPassword, expected) || safeEqual(givenPassword.trim(), expected.trim());
+    if(!passOk){
       return json(res, 401, { error: "Invalid credentials" });
     }
 
@@ -53,7 +65,7 @@ module.exports = async function handler(req, res) {
     if(!secret) return json(res, 500, { error: "STUDENT_JWT_SECRET not set" });
 
     const token = signJwt(
-      { role: "student", student_code: String(student_code) },
+      { role: "student", student_code: code },
       secret,
       7 * 24 * 60 * 60
     );

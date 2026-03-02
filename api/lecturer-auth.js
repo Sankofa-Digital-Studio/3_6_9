@@ -16,7 +16,9 @@ module.exports = async function handler(req, res) {
       return json(res, 500, { error: "LECTURER_PASSWORD not set" });
     }
 
-    if (!safeEqual(password, expected)) {
+    const given = String(password || "");
+    const passOk = safeEqual(given, expected) || safeEqual(given.trim(), String(expected).trim());
+    if (!passOk) {
       return json(res, 401, { error: "Invalid password" });
     }
 
