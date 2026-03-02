@@ -586,6 +586,54 @@
       font-weight: 600;
     }
 
+    .roadmap-shell {
+      gap: 12px;
+    }
+
+    .roadmap-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .roadmap-stat {
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 10px;
+      background: rgba(12, 13, 18, 0.82);
+      padding: 10px;
+    }
+
+    .roadmap-stat .label {
+      font-size: 0.74rem;
+      color: #cfbf9a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .roadmap-stat .value {
+      font-size: 1.05rem;
+      color: #f6e3ba;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .roadmap-paper-card {
+      border-color: rgba(245, 158, 11, 0.3);
+      background: linear-gradient(150deg, rgba(19, 20, 28, 0.84) 0%, rgba(12, 13, 18, 0.9) 100%);
+    }
+
+    .roadmap-topic-card {
+      border-color: rgba(245, 158, 11, 0.22);
+      background: rgba(10, 11, 16, 0.74);
+    }
+
+    .roadmap-topic-actions {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
     .whatsapp-fab {
       position: fixed;
       right: 15px;
@@ -629,6 +677,7 @@
     @media (min-width: 980px) {
       .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
       .overview-landing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .roadmap-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     @keyframes spin {
@@ -865,7 +914,7 @@
         </div>
       </section>
 
-      <section data-tab-section="roadmap" class="hidden grid" style="margin-top:10px;">
+      <section data-tab-section="roadmap" class="hidden grid roadmap-shell" style="margin-top:10px;">
         <div class="section-head">
           <h2>Roadmap to Pass and Distinction</h2>
           <button class="btn" id="refreshRoadmapBtn" type="button">Refresh Roadmap</button>

@@ -958,22 +958,52 @@ function renderRoadmap() {
     return;
   }
 
+  const papers = state.roadmap.paper_roadmaps || [];
+  const allTopics = papers.flatMap((paper) => paper.topics || []);
+  const masteredCount = allTopics.filter((t) => t.state === "mastered").length;
+  const repeatCount = allTopics.filter((t) => t.state === "repeat_to_80").length;
+  const warmCount = allTopics.filter((t) => t.state === "warming_up").length;
   const wins = state.roadmap.rescue_quick_wins || [];
   const boosts = state.roadmap.distinction_boosters || [];
   quick.innerHTML = `
+    <div class="roadmap-summary">
+      <article class="roadmap-stat">
+        <div class="label">Papers Active</div>
+        <div class="value">${papers.length}</div>
+      </article>
+      <article class="roadmap-stat">
+        <div class="label">Mastered Topics</div>
+        <div class="value">${masteredCount}</div>
+      </article>
+      <article class="roadmap-stat">
+        <div class="label">Repeat Required</div>
+        <div class="value">${repeatCount}</div>
+      </article>
+      <article class="roadmap-stat">
+        <div class="label">Warming Up</div>
+        <div class="value">${warmCount}</div>
+      </article>
+    </div>
     <div class="grid two">
       <article class="card">
         <h3>Rescue Quick Wins (10-20% -> Pass Path)</h3>
+        <p class="meta">Start with one targeted repeat loop, then verify in Step Lab.</p>
         <ul>${wins.map((w) => `<li>${escapeHtml(w.title)}: ${escapeHtml(w.action)}</li>`).join("") || "<li>No pending rescue topics.</li>"}</ul>
+        <div class="roadmap-topic-actions">
+          <button class="btn quick small" type="button" data-nav-tab="steplab">Open Step Lab</button>
+        </div>
       </article>
       <article class="card">
         <h3>Distinction Boosters (50-60% -> 80%+)</h3>
+        <p class="meta">Use Diagnose to lock confidence gaps before timed runs.</p>
         <ul>${boosts.map((w) => `<li>${escapeHtml(w.title)}: ${escapeHtml(w.action)}</li>`).join("") || "<li>Complete more pass-level topics first.</li>"}</ul>
+        <div class="roadmap-topic-actions">
+          <button class="btn quick small" type="button" data-nav-tab="diagnose">Open Diagnose</button>
+        </div>
       </article>
     </div>
   `;
 
-  const papers = state.roadmap.paper_roadmaps || [];
   papersBox.innerHTML = papers
     .map((paper) => {
       const topicCards = (paper.topics || [])
@@ -984,20 +1014,30 @@ function renderRoadmap() {
               : t.state === "repeat_to_80"
                 ? "pill err"
                 : "pill warn";
+          const stateLabel = String(t.state || "warming_up").replaceAll("_", " ");
+          const nextTab = t.state === "repeat_to_80" ? "steplab" : t.state === "mastered" ? "support" : "diagnose";
+          const nextLabel = t.state === "repeat_to_80"
+            ? "Retry in Step Lab"
+            : t.state === "mastered"
+              ? "Publish reinforcement"
+              : "Refine in Diagnose";
           return `
-            <article class="card">
+            <article class="card roadmap-topic-card">
               <div class="section-head">
                 <h3>${escapeHtml(t.title)}</h3>
-                <span class="${badgeClass}">${escapeHtml(t.state)}</span>
+                <span class="${badgeClass}">${escapeHtml(stateLabel)}</span>
               </div>
               <p>${escapeHtml(t.next_action)}</p>
-              <p class="meta">Latest: ${Number.isFinite(t.latest_score) ? `${t.latest_score}%` : "--"} | Target: ${PASS_THRESHOLD}%</p>
+              <p class="meta">Latest: ${Number.isFinite(t.latest_score) ? `${t.latest_score}%` : "No attempt yet"} | Target: ${PASS_THRESHOLD}%</p>
+              <div class="roadmap-topic-actions">
+                <button class="btn quick small" type="button" data-nav-tab="${nextTab}">${nextLabel}</button>
+              </div>
             </article>
           `;
         })
         .join("");
       return `
-        <section class="card">
+        <section class="card roadmap-paper-card">
           <h3>${escapeHtml(paper.paper_title)}</h3>
           <p>${escapeHtml(paper.exam_focus || "")}</p>
           <div class="grid" style="margin-top:8px;">${topicCards}</div>
@@ -1668,6 +1708,20 @@ function bindMainEvents() {
     const target = event.target.closest("[data-quick-tab]");
     if (!target) return;
     const tab = target.getAttribute("data-quick-tab");
+    if (!tab) return;
+    switchTab(tab);
+  });
+  $("roadmapQuickWins")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-nav-tab]");
+    if (!target) return;
+    const tab = target.getAttribute("data-nav-tab");
+    if (!tab) return;
+    switchTab(tab);
+  });
+  $("roadmapPapers")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-nav-tab]");
+    if (!target) return;
+    const tab = target.getAttribute("data-nav-tab");
     if (!tab) return;
     switchTab(tab);
   });
