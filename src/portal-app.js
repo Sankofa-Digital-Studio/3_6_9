@@ -1042,8 +1042,50 @@ function renderResources() {
     : `<div class="empty">No resources match this filter.</div>`;
 }
 
+function selectedStudentProfile() {
+  return state.students.find((s) => s.student_code === state.selectedStudentCode)
+    || (state.selectedStudentCode
+      ? { student_code: state.selectedStudentCode, display_name: state.selectedStudentCode }
+      : null);
+}
+
+function updateLecturerFeedbackFormState() {
+  const saveBtn = $("saveFeedbackBtn");
+  const hint = $("lecturerDeskHint");
+  const student = selectedStudentProfile();
+  const hasStudent = !!(student && student.student_code);
+  const title = String($("fbTitle")?.value || "").trim();
+  const intro = String($("fbIntro")?.value || "").trim();
+  const did = String($("fbDid")?.value || "").trim();
+  const hesitated = String($("fbHesitated")?.value || "").trim();
+  const why = String($("fbWhy")?.value || "").trim();
+  const hasBody = !!(did || hesitated || why);
+  const ready = state.mode === "lecturer" && hasStudent && !!title && !!intro && hasBody;
+
+  if (saveBtn) saveBtn.disabled = !ready;
+  if (hint) {
+    if (!hasStudent) {
+      hint.textContent = "Select a learner first, then prepare targeted feedback.";
+    } else if (!title || !intro) {
+      hint.textContent = "Add a clear title and intro to frame this intervention.";
+    } else if (!hasBody) {
+      hint.textContent = "Add at least one guidance section before publishing.";
+    } else {
+      hint.textContent = "Ready to publish this feedback to the selected learner.";
+    }
+  }
+}
+
 function renderLecturerDesk() {
-  $("lecturerDesk").classList.toggle("hidden", state.mode !== "lecturer");
+  const desk = $("lecturerDesk");
+  if (!desk) return;
+  desk.classList.toggle("hidden", state.mode !== "lecturer");
+  if (state.mode !== "lecturer") return;
+  const student = selectedStudentProfile();
+  if ($("lecturerDeskStudent")) {
+    $("lecturerDeskStudent").textContent = String(student?.student_code || "--").toUpperCase();
+  }
+  updateLecturerFeedbackFormState();
 }
 
 function renderIdentity() {
@@ -1379,6 +1421,11 @@ async function onSubmitStepAssessment() {
 }
 
 async function onSaveLecturerFeedback() {
+  updateLecturerFeedbackFormState();
+  if ($("saveFeedbackBtn")?.disabled) {
+    setStatus("Complete title, intro, and at least one guidance section before publishing.", "warn");
+    return;
+  }
   const resetBusy = setButtonBusy($("saveFeedbackBtn"), true, "Publishing...");
   try {
     const studentCode = studentCodeForContext();
@@ -1397,6 +1444,11 @@ async function onSaveLecturerFeedback() {
         visible: $("fbVisible").checked,
       },
     });
+    if ($("fbTitle")) $("fbTitle").value = "";
+    if ($("fbIntro")) $("fbIntro").value = "";
+    if ($("fbDid")) $("fbDid").value = "";
+    if ($("fbHesitated")) $("fbHesitated").value = "";
+    if ($("fbWhy")) $("fbWhy").value = "";
     await loadLecturerStudentBundle(studentCode);
     renderAll();
     setStatus("Feedback published.", "ok");
@@ -1404,6 +1456,7 @@ async function onSaveLecturerFeedback() {
     setStatus(`Feedback publish failed: ${err.message}`, "error");
   } finally {
     resetBusy();
+    updateLecturerFeedbackFormState();
   }
 }
 
@@ -1622,6 +1675,11 @@ function bindMainEvents() {
     renderAll();
   });
   $("saveFeedbackBtn")?.addEventListener("click", onSaveLecturerFeedback);
+  $("fbTitle")?.addEventListener("input", updateLecturerFeedbackFormState);
+  $("fbIntro")?.addEventListener("input", updateLecturerFeedbackFormState);
+  $("fbDid")?.addEventListener("input", updateLecturerFeedbackFormState);
+  $("fbHesitated")?.addEventListener("input", updateLecturerFeedbackFormState);
+  $("fbWhy")?.addEventListener("input", updateLecturerFeedbackFormState);
 
   const debouncedResourceRender = debounce(() => renderResources(), 150);
   $("resourceSearch")?.addEventListener("input", (e) => {

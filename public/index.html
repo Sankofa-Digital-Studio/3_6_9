@@ -412,14 +412,73 @@
       align-items: start;
     }
 
+    .support-columns > div > h2 {
+      margin-bottom: 8px;
+    }
+
+    .support-filter {
+      border-color: rgba(245, 158, 11, 0.26);
+      background: rgba(10, 11, 15, 0.74);
+    }
+
     #lecturerDesk {
       margin-top: 12px;
       background: linear-gradient(150deg, rgba(19, 21, 30, 0.86) 0%, rgba(12, 13, 18, 0.9) 100%);
       border-color: rgba(245, 158, 11, 0.3);
+      padding: 14px;
     }
 
     #lecturerDesk textarea {
       min-height: 100px;
+    }
+
+    .lecturer-desk-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .desk-helper {
+      margin-top: 5px;
+      color: #cdbf9d;
+      font-size: 0.8rem;
+    }
+
+    .desk-fields,
+    .desk-sections {
+      margin-top: 8px;
+    }
+
+    .desk-wide {
+      grid-column: 1 / -1;
+    }
+
+    .desk-actions {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px dashed rgba(245, 158, 11, 0.28);
+      padding-top: 10px;
+    }
+
+    .desk-actions .btn {
+      min-width: 190px;
+    }
+
+    .toggle-line {
+      color: #dcc99e;
+      font-size: 0.82rem;
+    }
+
+    .toggle-line input[type="checkbox"] {
+      accent-color: #f59e0b;
+      width: auto;
     }
 
     #healthPanel {
@@ -775,14 +834,14 @@
       </section>
 
       <section data-tab-section="support" class="hidden grid" style="margin-top:10px;">
-        <div class="grid two">
+        <div class="grid two support-columns">
           <div>
             <h2>Feedback + CBT</h2>
             <div id="feedbackPanel"></div>
           </div>
           <div>
             <h2>Resources and Script Upload</h2>
-            <div class="card">
+            <div class="card support-filter">
               <label for="resourceSearch">Search resources</label>
               <input id="resourceSearch" type="text" placeholder="k-method, trig, geometry..." />
               <label for="resourceKind" style="margin-top:8px;">Type</label>
@@ -799,35 +858,46 @@
         </div>
 
         <div id="lecturerDesk" class="card hidden">
-          <h2>Lecturer Feedback Publish</h2>
-          <div class="grid two">
+          <div class="lecturer-desk-head">
+            <div>
+              <h2>Lecturer Feedback Publish</h2>
+              <p class="desk-helper" id="lecturerDeskHint">Compose targeted feedback for the selected learner.</p>
+            </div>
+            <span class="pill" id="lecturerDeskStudent">--</span>
+          </div>
+
+          <div class="grid two desk-fields">
             <div>
               <label for="fbTitle">Title</label>
-              <input id="fbTitle" type="text" />
+              <input id="fbTitle" type="text" placeholder="Example: Function notation confidence reset" />
             </div>
             <div>
               <label for="fbIntro">Intro</label>
-              <input id="fbIntro" type="text" />
+              <input id="fbIntro" type="text" placeholder="One-sentence framing for this learner" />
+            </div>
+          </div>
+
+          <div class="grid two desk-sections">
+            <div>
+              <label for="fbDid">What learner did right</label>
+              <textarea id="fbDid" placeholder="Capture accurate method or reasoning steps they executed well."></textarea>
             </div>
             <div>
-              <label for="fbDid">What student did right (HTML allowed)</label>
-              <textarea id="fbDid"></textarea>
+              <label for="fbHesitated">Where doubt crept in</label>
+              <textarea id="fbHesitated" placeholder="Name hesitation points, decision misses, and confidence leaks."></textarea>
             </div>
-            <div>
-              <label for="fbHesitated">Where doubt crept in (HTML allowed)</label>
-              <textarea id="fbHesitated"></textarea>
+            <div class="desk-wide">
+              <label for="fbWhy">Corrective toolbox and next steps</label>
+              <textarea id="fbWhy" placeholder="Provide corrected sequence, tool choice, and mini-drills for next attempt."></textarea>
             </div>
-            <div>
-              <label for="fbWhy">Corrective toolbox/steps (HTML allowed)</label>
-              <textarea id="fbWhy"></textarea>
-            </div>
-            <div class="grid">
-              <label class="row" style="justify-content:flex-start;">
-                <input id="fbVisible" type="checkbox" checked style="width:auto;" />
+          </div>
+
+          <div class="desk-actions">
+            <label class="row toggle-line" style="justify-content:flex-start;">
+                <input id="fbVisible" type="checkbox" checked />
                 Publish to student
-              </label>
-              <button class="btn primary" id="saveFeedbackBtn" type="button">Save Feedback</button>
-            </div>
+            </label>
+            <button class="btn primary" id="saveFeedbackBtn" type="button" disabled>Publish Feedback</button>
           </div>
         </div>
       </section>
