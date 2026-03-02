@@ -429,13 +429,26 @@ function syncSessionChrome() {
   $("whatsappFab")?.classList.toggle("hidden", !loggedIn);
 }
 
-function switchTab(tab) {
+function switchTab(tab, { focusTop = false } = {}) {
   state.activeTab = tab;
+  let activeSection = null;
   for (const btn of document.querySelectorAll("[data-tab]")) {
-    btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+    const isActive = btn.getAttribute("data-tab") === tab;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", isActive ? "true" : "false");
   }
   for (const section of document.querySelectorAll("[data-tab-section]")) {
-    section.classList.toggle("hidden", section.getAttribute("data-tab-section") !== tab);
+    const isActive = section.getAttribute("data-tab-section") === tab;
+    section.classList.toggle("hidden", !isActive);
+    if (isActive) activeSection = section;
+  }
+  if (focusTop && activeSection) {
+    try {
+      activeSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      // ignore browser scroll option support issues
+      activeSection.scrollIntoView();
+    }
   }
 }
 
@@ -586,6 +599,16 @@ function renderStudentPicker() {
     .join("");
   select.innerHTML = options;
   if (state.selectedStudentCode) select.value = state.selectedStudentCode;
+  updateStudentPickerActionState();
+}
+
+function updateStudentPickerActionState() {
+  const select = $("studentPicker");
+  const btn = $("loadStudentBtn");
+  if (!select || !btn) return;
+  const selected = String(select.value || "").trim();
+  const active = String(state.selectedStudentCode || "").trim();
+  btn.disabled = state.mode !== "lecturer" || !selected || selected === active;
 }
 
 async function loadLecturerContext(studentCode, { startMessage = "", successMessage = "" } = {}) {
@@ -1794,21 +1817,21 @@ function bindMainEvents() {
     if (!target) return;
     const tab = target.getAttribute("data-quick-tab");
     if (!tab) return;
-    switchTab(tab);
+    switchTab(tab, { focusTop: true });
   });
   $("roadmapQuickWins")?.addEventListener("click", (event) => {
     const target = event.target.closest("[data-nav-tab]");
     if (!target) return;
     const tab = target.getAttribute("data-nav-tab");
     if (!tab) return;
-    switchTab(tab);
+    switchTab(tab, { focusTop: true });
   });
   $("roadmapPapers")?.addEventListener("click", (event) => {
     const target = event.target.closest("[data-nav-tab]");
     if (!target) return;
     const tab = target.getAttribute("data-nav-tab");
     if (!tab) return;
-    switchTab(tab);
+    switchTab(tab, { focusTop: true });
   });
 
   $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
@@ -1893,6 +1916,7 @@ function bindMainEvents() {
   $("studentPicker")?.addEventListener("change", async (e) => {
     if (state.mode !== "lecturer") return;
     const code = String(e.target.value || "").trim();
+    updateStudentPickerActionState();
     if (!code || code === state.selectedStudentCode) return;
     const ok = await loadLecturerContext(code, {
       startMessage: "Switching learner context...",
@@ -1901,6 +1925,7 @@ function bindMainEvents() {
     if (!ok && $("studentPicker")) {
       $("studentPicker").value = state.selectedStudentCode || "";
     }
+    updateStudentPickerActionState();
   });
 
   $("loadStudentBtn")?.addEventListener("click", async () => {
@@ -1911,10 +1936,11 @@ function bindMainEvents() {
       successMessage: "Student context loaded.",
     });
     resetBusy();
+    updateStudentPickerActionState();
   });
 
   for (const btn of document.querySelectorAll("[data-tab]")) {
-    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"), { focusTop: true }));
   }
 
   bindStepLabEvents();
