@@ -1385,9 +1385,18 @@ async function loadAuthCapabilities() {
     const health = await api("/api/dev-health");
     state.signupEnabled = parseBooleanish(health?.features?.student_signup_enabled, true);
     $("healthOutput").textContent = JSON.stringify(health, null, 2);
+    const missing = Array.isArray(health?.missing_env) ? health.missing_env : [];
+    const invalidJson = Array.isArray(health?.invalid_json_env) ? health.invalid_json_env : [];
     const placeholders = Array.isArray(health?.placeholder_env) ? health.placeholder_env : [];
-    if (placeholders.includes("LECTURER_PASSWORD")) {
-      setStatus("Login uses configured environment credentials. If login fails, verify .env secrets first.", "warn");
+    if (missing.length || invalidJson.length || placeholders.length) {
+      const issues = [
+        missing.length ? `missing: ${missing.join(", ")}` : "",
+        invalidJson.length ? `invalid json: ${invalidJson.join(", ")}` : "",
+        placeholders.length ? `placeholder values: ${placeholders.join(", ")}` : "",
+      ]
+        .filter(Boolean)
+        .join(" | ");
+      setStatus(`Auth setup needs attention (${issues}).`, "warn");
     }
   } catch {
     // If unavailable, default to enabled so local static work is not blocked.
