@@ -813,6 +813,54 @@ function renderStepLabSelectors() {
   $("testLevel").value = state.stepConfig.testLevel;
 }
 
+function getStepLabSelectionSummary() {
+  const selections = Array.isArray(state.stepConfig.selections) ? state.stepConfig.selections : [];
+  const normalized = selections.map((s) => String(s || "").trim()).filter(Boolean);
+  const counts = new Map();
+  for (const step of normalized) {
+    counts.set(step, (counts.get(step) || 0) + 1);
+  }
+  const duplicates = Array.from(counts.entries())
+    .filter(([, count]) => count > 1)
+    .map(([step]) => step);
+  return {
+    total: selections.length,
+    filled: normalized.length,
+    duplicates,
+  };
+}
+
+function updateStepLabActionState() {
+  const completion = $("stepCompletionLabel");
+  const duplicate = $("stepDuplicateLabel");
+  const submitBtn = $("submitStepBtn");
+  const summary = getStepLabSelectionSummary();
+  const done = summary.total > 0 && summary.filled === summary.total;
+  const hasDupes = summary.duplicates.length > 0;
+
+  if (completion) {
+    completion.textContent = `${summary.filled}/${summary.total} slots filled`;
+    completion.className = done ? "pill ok" : "pill warn";
+  }
+  if (duplicate) {
+    duplicate.textContent = hasDupes
+      ? `Duplicate: ${summary.duplicates[0]}${summary.duplicates.length > 1 ? " +" : ""}`
+      : "No duplicate steps";
+    duplicate.className = hasDupes ? "pill err" : "pill ok";
+  }
+  if (submitBtn) {
+    submitBtn.disabled = !(done && !hasDupes);
+  }
+}
+
+function resetStepSelections({ silent = false } = {}) {
+  state.stepConfig.selections = state.stepConfig.selections.map(() => "");
+  renderStepLabQuestion();
+  if (!silent) {
+    setStatus("Step slots reset. Rebuild the method order and submit again.", "info");
+  }
+}
+
 function renderStepLabQuestion() {
   ensureStepDefaults();
   const topic = getTopicById(state.stepConfig.topicId);
@@ -824,6 +872,8 @@ function renderStepLabQuestion() {
   if (!question || !topic) {
     prompt.textContent = "Select topic/question.";
     slots.innerHTML = `<div class="empty">No question loaded.</div>`;
+    state.stepConfig.selections = [];
+    updateStepLabActionState();
     return;
   }
 
@@ -844,6 +894,7 @@ function renderStepLabQuestion() {
     `);
   }
   slots.innerHTML = rows.join("");
+  updateStepLabActionState();
 }
 
 function renderStepFeedback() {
@@ -1383,6 +1434,10 @@ async function onSubmitStepAssessment() {
     if (!selections.length || selections.some((s) => !s)) {
       throw new Error("Complete all step slots before submitting.");
     }
+    const summary = getStepLabSelectionSummary();
+    if (summary.duplicates.length) {
+      throw new Error("Duplicate steps selected. Use each step once.");
+    }
 
     const auth = currentAuthMode();
     const duration = timerSeconds();
@@ -1417,6 +1472,7 @@ async function onSubmitStepAssessment() {
     setStatus(`Step submission failed: ${err.message}`, "error");
   } finally {
     resetBusy();
+    updateStepLabActionState();
   }
 }
 
@@ -1598,6 +1654,7 @@ function bindStepLabEvents() {
     if (!target) return;
     const idx = Number(target.getAttribute("data-step-slot"));
     state.stepConfig.selections[idx] = target.value || "";
+    updateStepLabActionState();
   });
 }
 
@@ -1669,6 +1726,7 @@ function bindMainEvents() {
   $("healthBtn")?.addEventListener("click", runHealthCheck);
   $("saveComfortBtn")?.addEventListener("click", onSaveComfort);
   $("startTimerBtn")?.addEventListener("click", startTimer);
+  $("resetStepSlotsBtn")?.addEventListener("click", () => resetStepSelections({ silent: false }));
   $("submitStepBtn")?.addEventListener("click", onSubmitStepAssessment);
   $("refreshRoadmapBtn")?.addEventListener("click", async () => {
     await refreshRoadmapAndAttempts();
