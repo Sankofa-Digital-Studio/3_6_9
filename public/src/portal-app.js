@@ -11,6 +11,7 @@ const state = {
   activeTab: "overview",
   studentToken: "",
   lecturerToken: "",
+  healthPanelOpen: false,
   signupEnabled: true,
   signupExpanded: false,
   signupCodeSuffix: "",
@@ -147,7 +148,7 @@ function setMode(mode) {
   $("lecturerLoginForm")?.classList.toggle("hidden", isStudentMode);
   $("signupToggleWrap")?.classList.toggle("hidden", !canUseSignup);
   $("healthBtn")?.classList.toggle("hidden", !lecturerToolsVisible);
-  $("healthPanel")?.classList.toggle("hidden", !lecturerToolsVisible);
+  $("healthPanel")?.classList.toggle("hidden", !(lecturerToolsVisible && state.healthPanelOpen));
   setSignupExpanded(canUseSignup && state.signupExpanded);
 
   const modeHint = $("authModeHint");
@@ -1122,6 +1123,7 @@ async function onLecturerLogin(e) {
     updateAuthSubmitButtons();
     state.lecturerToken = auth.token || "";
     state.studentToken = "";
+    state.healthPanelOpen = false;
     setMode("lecturer");
     switchTab("overview");
     await loadLecturerBase();
@@ -1137,7 +1139,7 @@ async function onLecturerLogin(e) {
     }
     renderAll();
     if (bundleWarning) {
-      setStatus(`Lecturer signed in, but live data is limited: ${bundleWarning}`, "warn");
+      setStatus("Lecturer desk loaded in dev mode. Some live analytics are currently limited.", "warn");
     } else {
       setStatus("Lecturer desk loaded.", "ok");
     }
@@ -1316,6 +1318,7 @@ function resetSession() {
   state.selectedStudentCode = "";
   state.blueprint = null;
   state.portalData = null;
+  state.healthPanelOpen = false;
   state.comfortItems = [];
   state.comfortDraft.clear();
   state.roadmap = null;
@@ -1365,14 +1368,20 @@ async function runHealthCheck() {
     setStatus("Deep health is available to authenticated lecturer sessions only.", "warn");
     return;
   }
+  state.healthPanelOpen = !state.healthPanelOpen;
+  setMode(state.mode);
+  if (!state.healthPanelOpen) {
+    setStatus("Diagnostics hidden.", "info");
+    return;
+  }
   const resetBusy = setButtonBusy($("healthBtn"), true, "Checking...");
   try {
-    setStatus("Running deep health check...", "info");
+    setStatus("Running diagnostics check...", "info");
     const data = await api("/api/dev-health?deep=1");
     state.signupEnabled = parseBooleanish(data?.features?.student_signup_enabled, state.signupEnabled);
     setMode(state.mode);
     $("healthOutput").textContent = JSON.stringify(data, null, 2);
-    setStatus(data.ok ? "Deep health ready for live test." : "Deep health found blockers.", data.ok ? "ok" : "warn");
+    setStatus(data.ok ? "Diagnostics check passed." : "Diagnostics found blockers.", data.ok ? "ok" : "warn");
   } catch (err) {
     setStatus(`Health check failed: ${err.message}`, "error");
   } finally {
