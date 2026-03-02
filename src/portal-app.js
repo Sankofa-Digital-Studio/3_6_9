@@ -588,6 +588,24 @@ function renderStudentPicker() {
   if (state.selectedStudentCode) select.value = state.selectedStudentCode;
 }
 
+async function loadLecturerContext(studentCode, { startMessage = "", successMessage = "" } = {}) {
+  const code = String(studentCode || "").trim();
+  if (!code) {
+    setStatus("Select a student first.", "warn");
+    return false;
+  }
+  try {
+    if (startMessage) setStatus(startMessage, "info");
+    await loadLecturerStudentBundle(code);
+    renderAll();
+    if (successMessage) setStatus(successMessage, "ok");
+    return true;
+  } catch (err) {
+    setStatus(`Could not load student: ${err.message}`, "error");
+    return false;
+  }
+}
+
 function renderOverview() {
   const metrics = $("overviewMetrics");
   const warningsBox = $("overviewWarnings");
@@ -604,6 +622,7 @@ function renderOverview() {
   const overall = Number(state.roadmap?.overall_score || 0);
   const passGap = Math.max(0, PASS_THRESHOLD - overall);
   const attemptCount = Array.isArray(state.attempts) ? state.attempts.length : 0;
+  const hasAttempts = attemptCount > 0;
   const attemptsBelowPass = (state.attempts || []).filter((a) => Number(a.score || 0) < PASS_THRESHOLD).length;
   const feedbackCount =
     state.mode === "lecturer"
@@ -611,8 +630,22 @@ function renderOverview() {
       : (state.portalData?.feedback_latest ? 1 : 0);
   const latestAttempt = (state.attempts || [])[0] || null;
   const tier = state.roadmap?.tier;
-  const tierLabel = tier?.label || "--";
-  const tierIntent = tier?.intent || "No tier yet. Complete first step attempt.";
+  const tierLabel = tier?.label || "Not started";
+  const tierIntent = tier?.intent || "No tier yet. Run the first step attempt to establish a baseline tier.";
+  const priorityStatus = !hasAttempts
+    ? "Baseline attempt needed"
+    : (attemptsBelowPass > 0 ? `${attemptsBelowPass} below pass threshold` : "No urgent repeats");
+  const nextActionTab = !hasAttempts ? "steplab" : (attemptsBelowPass > 0 ? "steplab" : "roadmap");
+  const nextActionLabel = !hasAttempts ? "Start First Step Lab" : (attemptsBelowPass > 0 ? "Open Step Lab" : "Open Roadmap");
+  const quickActions = [
+    { tab: nextActionTab, label: nextActionLabel },
+    { tab: "support", label: "Open Support Desk" },
+    { tab: "diagnose", label: "Open Diagnose" },
+    { tab: "roadmap", label: "Open Roadmap" },
+  ].filter((item, index, all) => all.findIndex((x) => x.tab === item.tab) === index);
+  const quickActionsHtml = quickActions
+    .map((item) => `<button class="btn quick small" type="button" data-quick-tab="${item.tab}">${item.label}</button>`)
+    .join("");
 
   if (state.mode === "lecturer") {
     landing.classList.remove("hidden");
@@ -635,13 +668,11 @@ function renderOverview() {
         </article>
         <article class="overview-landing-card">
           <div class="label">Priority Status</div>
-          <div class="value">${attemptsBelowPass > 0 ? `${attemptsBelowPass} below pass threshold` : "No urgent repeats"}</div>
+          <div class="value">${priorityStatus}</div>
         </article>
       </div>
       <div class="overview-quick-actions">
-        <button class="btn quick small" type="button" data-quick-tab="support">Open Support Desk</button>
-        <button class="btn quick small" type="button" data-quick-tab="diagnose">Open Diagnose</button>
-        <button class="btn quick small" type="button" data-quick-tab="roadmap">Open Roadmap</button>
+        ${quickActionsHtml}
       </div>
     `;
     metrics.innerHTML = `
@@ -654,7 +685,7 @@ function renderOverview() {
         <div class="value">${attemptsBelowPass}</div>
       </article>
       <article class="metric">
-        <h3>Feedback Items Published</h3>
+        <h3>Recent Feedback (max 20)</h3>
         <div class="value">${feedbackCount}</div>
       </article>
     `;
@@ -681,7 +712,10 @@ function renderOverview() {
 
   $("tierBadge").textContent = tierLabel;
   $("tierIntent").textContent = tierIntent;
-  $("passRuleText").textContent = state.roadmap?.repeat_rule || "System pass is 80%. Repeat sections below 80%.";
+  $("passRuleText").textContent = state.roadmap?.repeat_rule
+    || (hasAttempts
+      ? "System pass is 80%. Repeat sections below 80%."
+      : "System pass is 80%. First attempt sets baseline and next intervention.");
 
   const warningSet = [
     ...(state.portalData?.warnings || []),
@@ -1599,24 +1633,27 @@ function bindMainEvents() {
     renderResources();
   });
 
+  $("studentPicker")?.addEventListener("change", async (e) => {
+    if (state.mode !== "lecturer") return;
+    const code = String(e.target.value || "").trim();
+    if (!code || code === state.selectedStudentCode) return;
+    const ok = await loadLecturerContext(code, {
+      startMessage: "Switching learner context...",
+      successMessage: "Learner context switched.",
+    });
+    if (!ok && $("studentPicker")) {
+      $("studentPicker").value = state.selectedStudentCode || "";
+    }
+  });
+
   $("loadStudentBtn")?.addEventListener("click", async () => {
     const resetBusy = setButtonBusy($("loadStudentBtn"), true, "Loading...");
-    const code = $("studentPicker").value;
-    if (!code) {
-      setStatus("Select a student first.", "warn");
-      resetBusy();
-      return;
-    }
-    try {
-      setStatus("Loading student context...", "info");
-      await loadLecturerStudentBundle(code);
-      renderAll();
-      setStatus("Student context loaded.", "ok");
-    } catch (err) {
-      setStatus(`Could not load student: ${err.message}`, "error");
-    } finally {
-      resetBusy();
-    }
+    const code = $("studentPicker")?.value;
+    await loadLecturerContext(code, {
+      startMessage: "Loading student context...",
+      successMessage: "Student context loaded.",
+    });
+    resetBusy();
   });
 
   for (const btn of document.querySelectorAll("[data-tab]")) {
