@@ -22,3 +22,14 @@
 ## If Cypress fails to launch
 - Do not call `cypress run` directly.
 - Use the wrapper command (`npm run test:e2e`) so `ELECTRON_RUN_AS_NODE` is sanitized.
+
+## Contract tests (`npm run test:contracts`)
+- `scripts/test-analysis-ingest-contract.js`
+- `scripts/test-auth-contract.js`
+- `scripts/test-feedback-get-auth.js`
+- `scripts/test-students-api-contract.js`
+- `scripts/test-student-signup-contract.js`
+
+## Auth-specific checks
+- Student sign-up rejects weak passwords and accepts compliant passwords.
+- Student sign-up respects `ALLOW_STUDENT_SIGNUP` feature gate.
