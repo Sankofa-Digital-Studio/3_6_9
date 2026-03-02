@@ -426,6 +426,74 @@
       border-color: rgba(245, 158, 11, 0.3);
     }
 
+    .overview-landing {
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(25, 18, 8, 0.62) 0%, rgba(15, 16, 21, 0.9) 100%);
+      padding: 12px;
+    }
+
+    .overview-landing-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .overview-landing-head h3 {
+      color: #ffd78a;
+      font-size: 0.98rem;
+    }
+
+    .overview-landing-sub {
+      color: #d9c9a7;
+      font-size: 0.82rem;
+    }
+
+    .overview-landing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .overview-landing-card {
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 10px;
+      background: rgba(12, 12, 16, 0.75);
+      padding: 10px;
+    }
+
+    .overview-landing-card .label {
+      font-size: 0.74rem;
+      color: #cdbf9d;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .overview-landing-card .value {
+      font-size: 1.04rem;
+      color: #f6e6c2;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .overview-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn.quick {
+      border-color: rgba(245, 158, 11, 0.38);
+      background: rgba(18, 19, 24, 0.84);
+      color: #f3d79b;
+      font-weight: 600;
+    }
+
     .whatsapp-fab {
       position: fixed;
       right: 15px;
@@ -467,6 +535,7 @@
 
     @media (min-width: 980px) {
       .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .overview-landing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @keyframes spin {
@@ -617,10 +686,11 @@
       </div>
 
       <section data-tab-section="overview" class="grid" style="margin-top:10px;">
+        <div id="overviewLanding" class="overview-landing hidden"></div>
         <div class="grid three" id="overviewMetrics"></div>
         <div class="card">
           <div class="section-head">
-            <h2>Tier and Pass Rule</h2>
+            <h2 id="overviewTierTitle">Tier and Pass Rule</h2>
             <span class="pill" id="tierBadge">--</span>
           </div>
           <p id="tierIntent">--</p>

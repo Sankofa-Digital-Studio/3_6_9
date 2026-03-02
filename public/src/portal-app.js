@@ -591,29 +591,93 @@ function renderStudentPicker() {
 function renderOverview() {
   const metrics = $("overviewMetrics");
   const warningsBox = $("overviewWarnings");
-  if (!metrics || !warningsBox) return;
+  const landing = $("overviewLanding");
+  const tierTitle = $("overviewTierTitle");
+  if (!metrics || !warningsBox || !landing || !tierTitle) return;
+
+  const selectedStudent =
+    state.students.find((s) => s.student_code === state.selectedStudentCode) ||
+    (state.selectedStudentCode
+      ? { student_code: state.selectedStudentCode, display_name: state.selectedStudentCode }
+      : null);
 
   const overall = Number(state.roadmap?.overall_score || 0);
   const passGap = Math.max(0, PASS_THRESHOLD - overall);
   const attemptCount = Array.isArray(state.attempts) ? state.attempts.length : 0;
+  const attemptsBelowPass = (state.attempts || []).filter((a) => Number(a.score || 0) < PASS_THRESHOLD).length;
+  const feedbackCount =
+    state.mode === "lecturer"
+      ? (Array.isArray(state.portalData?.feedback) ? state.portalData.feedback.length : 0)
+      : (state.portalData?.feedback_latest ? 1 : 0);
+  const latestAttempt = (state.attempts || [])[0] || null;
   const tier = state.roadmap?.tier;
   const tierLabel = tier?.label || "--";
   const tierIntent = tier?.intent || "No tier yet. Complete first step attempt.";
 
-  metrics.innerHTML = `
-    <article class="metric">
-      <h3>Overall Mastery</h3>
-      <div class="value">${overall}%</div>
-    </article>
-    <article class="metric">
-      <h3>Pass Gap to 80%</h3>
-      <div class="value">${passGap}%</div>
-    </article>
-    <article class="metric">
-      <h3>Step Attempts Logged</h3>
-      <div class="value">${attemptCount}</div>
-    </article>
-  `;
+  if (state.mode === "lecturer") {
+    landing.classList.remove("hidden");
+    landing.innerHTML = `
+      <div class="overview-landing-head">
+        <div>
+          <h3>Lecturer Landing</h3>
+          <p class="overview-landing-sub">Guide the selected learner with quick actions and focused review.</p>
+        </div>
+        <span class="pill">${escapeHtml(selectedStudent?.student_code || "--")}</span>
+      </div>
+      <div class="overview-landing-grid">
+        <article class="overview-landing-card">
+          <div class="label">Selected Learner</div>
+          <div class="value">${escapeHtml(selectedStudent?.display_name || "No learner selected")}</div>
+        </article>
+        <article class="overview-landing-card">
+          <div class="label">Latest Attempt</div>
+          <div class="value">${escapeHtml(latestAttempt ? `${latestAttempt.topic_id || "--"} / ${latestAttempt.question_id || "--"}` : "No attempts yet")}</div>
+        </article>
+        <article class="overview-landing-card">
+          <div class="label">Priority Status</div>
+          <div class="value">${attemptsBelowPass > 0 ? `${attemptsBelowPass} below pass threshold` : "No urgent repeats"}</div>
+        </article>
+      </div>
+      <div class="overview-quick-actions">
+        <button class="btn quick small" type="button" data-quick-tab="support">Open Support Desk</button>
+        <button class="btn quick small" type="button" data-quick-tab="diagnose">Open Diagnose</button>
+        <button class="btn quick small" type="button" data-quick-tab="roadmap">Open Roadmap</button>
+      </div>
+    `;
+    metrics.innerHTML = `
+      <article class="metric">
+        <h3>Selected Learner Mastery</h3>
+        <div class="value">${overall}%</div>
+      </article>
+      <article class="metric">
+        <h3>Attempts Below 80%</h3>
+        <div class="value">${attemptsBelowPass}</div>
+      </article>
+      <article class="metric">
+        <h3>Feedback Items Published</h3>
+        <div class="value">${feedbackCount}</div>
+      </article>
+    `;
+    tierTitle.textContent = "Selected Learner Tier";
+  } else {
+    landing.classList.add("hidden");
+    landing.innerHTML = "";
+    metrics.innerHTML = `
+      <article class="metric">
+        <h3>Overall Mastery</h3>
+        <div class="value">${overall}%</div>
+      </article>
+      <article class="metric">
+        <h3>Pass Gap to 80%</h3>
+        <div class="value">${passGap}%</div>
+      </article>
+      <article class="metric">
+        <h3>Step Attempts Logged</h3>
+        <div class="value">${attemptCount}</div>
+      </article>
+    `;
+    tierTitle.textContent = "Tier and Pass Rule";
+  }
 
   $("tierBadge").textContent = tierLabel;
   $("tierIntent").textContent = tierIntent;
@@ -1455,6 +1519,14 @@ function bindMainEvents() {
     const inputId = btn.getAttribute("data-toggle-password") || "";
     btn.addEventListener("click", () => togglePasswordInputVisibility(inputId, btn));
   }
+
+  $("overviewLanding")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-quick-tab]");
+    if (!target) return;
+    const tab = target.getAttribute("data-quick-tab");
+    if (!tab) return;
+    switchTab(tab);
+  });
 
   $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
   $("modeLecturerBtn")?.addEventListener("click", () => setMode("lecturer"));
