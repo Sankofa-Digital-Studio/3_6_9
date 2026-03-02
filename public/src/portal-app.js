@@ -13,6 +13,7 @@ const state = {
   lecturerToken: "",
   signupEnabled: true,
   signupExpanded: false,
+  signupCodeSuffix: "",
   studentProfile: null,
   students: [],
   selectedStudentCode: "",
@@ -129,8 +130,10 @@ function setMode(mode) {
   const isStudentMode = state.mode === "student";
   const canUseSignup = isStudentMode && state.signupEnabled;
   const lecturerToolsVisible = isLecturerSession();
+  const lecturerTabLocked = !!state.studentToken && !state.lecturerToken;
   $("modeStudentBtn")?.classList.toggle("active", isStudentMode);
   $("modeLecturerBtn")?.classList.toggle("active", !isStudentMode);
+  if ($("modeLecturerBtn")) $("modeLecturerBtn").disabled = lecturerTabLocked;
   $("studentLoginForm")?.classList.toggle("hidden", !isStudentMode);
   $("lecturerLoginForm")?.classList.toggle("hidden", isStudentMode);
   $("signupToggleWrap")?.classList.toggle("hidden", !canUseSignup);
@@ -171,10 +174,12 @@ function setSignupExpanded(expanded) {
   const allowed = state.mode === "student" && state.signupEnabled;
   const next = allowed ? !!expanded : false;
   state.signupExpanded = next;
+  $("studentLoginForm")?.classList.toggle("hidden", !allowed || next);
   $("studentSignupForm")?.classList.toggle("hidden", !next);
+  if (next) refreshGeneratedSignupCode();
   const btn = $("signupToggleBtn");
   if (btn) {
-    btn.textContent = next ? "Hide create account" : "Create student account";
+    btn.textContent = next ? "Back to sign in" : "Create student account";
     btn.setAttribute("aria-expanded", String(next));
   }
 }
@@ -262,15 +267,6 @@ function updateAutofillButtons() {
   if (lecturerFillBtn) lecturerFillBtn.disabled = !lecturerSaved;
 }
 
-function togglePasswordVisibility(inputId, buttonId) {
-  const input = $(inputId);
-  const btn = $(buttonId);
-  if (!input || !btn) return;
-  const show = input.type === "password";
-  input.type = show ? "text" : "password";
-  btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
-}
-
 function evaluatePasswordPolicy(password) {
   const value = String(password || "");
   return {
@@ -304,6 +300,30 @@ function renderSignupPasswordRules(password) {
     : "Password must be 8+ chars with uppercase, lowercase, number, and symbol.";
   input.setCustomValidity(message);
   return valid;
+}
+
+function createSignupSuffix() {
+  return Math.random().toString(36).slice(2, 6);
+}
+
+function buildSignupCode(displayName, suffix) {
+  const rawName = String(displayName || "").toLowerCase();
+  const base = rawName
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 20);
+  const stem = base || "student";
+  const tail = String(suffix || "").replace(/[^a-z0-9]/g, "").slice(0, 6) || createSignupSuffix();
+  return `${stem}_${tail}`.slice(0, 32);
+}
+
+function refreshGeneratedSignupCode() {
+  if (!state.signupCodeSuffix) state.signupCodeSuffix = createSignupSuffix();
+  const name = $("signupNameInput")?.value || "";
+  const nextCode = buildSignupCode(name, state.signupCodeSuffix);
+  if ($("signupCodeInput")) $("signupCodeInput").value = nextCode;
+  updateAutofillButtons();
+  updateAuthSubmitButtons();
 }
 
 function resolveLockedStudentCode() {
@@ -1056,6 +1076,10 @@ async function onStudentSignup(e) {
     setStatus("Account created. Signing in...", "ok");
     await onStudentLogin(new Event("submit"));
   } catch (err) {
+    if (String(err?.message || "").toLowerCase().includes("already exists")) {
+      state.signupCodeSuffix = createSignupSuffix();
+      refreshGeneratedSignupCode();
+    }
     if (String(err?.message || "").toLowerCase().includes("sign-up is disabled")) {
       state.signupEnabled = false;
       state.signupExpanded = false;
@@ -1398,9 +1422,6 @@ function bindMainEvents() {
   $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
   $("modeLecturerBtn")?.addEventListener("click", () => setMode("lecturer"));
   $("signupToggleBtn")?.addEventListener("click", () => setSignupExpanded(!state.signupExpanded));
-  $("studentPasswordToggleBtn")?.addEventListener("click", () => togglePasswordVisibility("studentPasswordInput", "studentPasswordToggleBtn"));
-  $("signupPasswordToggleBtn")?.addEventListener("click", () => togglePasswordVisibility("signupPasswordInput", "signupPasswordToggleBtn"));
-  $("lecturerPasswordToggleBtn")?.addEventListener("click", () => togglePasswordVisibility("lecturerPasswordInput", "lecturerPasswordToggleBtn"));
 
   $("studentPasswordFillBtn")?.addEventListener("click", () => {
     const code = $("studentCodeInput")?.value || "";

@@ -213,7 +213,7 @@
 
     .password-row {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: 1fr auto;
       gap: 6px;
       align-items: center;
     }
@@ -401,7 +401,7 @@
       <div class="row space">
         <div>
           <h1>NSC Maths Sankofa Portal</h1>
-          <p>Sankofa means "go back and get it": revisit gaps, repair method, and build confidence step by step.</p>
+          <p>Sankofa is a second chance: return to what was missed, recover your method, and rise stronger with disciplined maths practice.</p>
         </div>
         <div class="row hero-actions">
           <button class="btn hidden" id="healthBtn" type="button">Deep Health</button>
@@ -442,7 +442,6 @@
               <label for="studentPasswordInput">Password</label>
               <div class="password-row">
                 <input id="studentPasswordInput" name="student_password" type="password" autocomplete="current-password" required />
-                <button class="icon-btn" id="studentPasswordToggleBtn" type="button" aria-label="Show student password">&#128065;</button>
                 <button class="icon-btn" id="studentPasswordFillBtn" type="button" aria-label="Use remembered student password">&#8635;</button>
               </div>
             </div>
@@ -467,13 +466,12 @@
             </div>
             <div>
               <label for="signupCodeInput">Student code</label>
-              <input id="signupCodeInput" name="student_code" type="text" autocomplete="username" required />
+              <input id="signupCodeInput" name="student_code" type="text" autocomplete="username" readonly required />
             </div>
             <div>
               <label for="signupPasswordInput">Password</label>
               <div class="password-row">
                 <input id="signupPasswordInput" name="password" type="password" minlength="8" autocomplete="new-password" required />
-                <button class="icon-btn" id="signupPasswordToggleBtn" type="button" aria-label="Show sign-up password">&#128065;</button>
                 <button class="icon-btn" id="signupPasswordFillBtn" type="button" aria-label="Use remembered student password">&#8635;</button>
               </div>
               <ul class="pw-rules" id="signupPasswordRules" aria-live="polite">
@@ -497,7 +495,6 @@
               <label for="lecturerPasswordInput">Lecturer password</label>
               <div class="password-row">
                 <input id="lecturerPasswordInput" name="lecturer_password" type="password" autocomplete="current-password" required />
-                <button class="icon-btn" id="lecturerPasswordToggleBtn" type="button" aria-label="Show lecturer password">&#128065;</button>
                 <button class="icon-btn" id="lecturerPasswordFillBtn" type="button" aria-label="Use remembered lecturer password">&#8635;</button>
               </div>
             </div>
