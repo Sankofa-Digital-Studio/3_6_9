@@ -1,3 +1,16 @@
+import {
+  escapeHtml,
+  formatDate,
+  setButtonBusy,
+  escapeForSelector,
+  debounce,
+  parseBooleanish,
+  evaluatePasswordPolicy,
+  isPasswordPolicyValid,
+  createSignupSuffix,
+  buildSignupCode,
+} from "./portal/utils.js";
+import { createAuthStorage } from "./portal/auth-storage.js";
 const $ = (id) => document.getElementById(id);
 
 const PASS_THRESHOLD = 80;
@@ -5,6 +18,21 @@ const WHATSAPP_NUMBER = "27680101289";
 const LS_STUDENT_PASSWORDS = "nsc_portal_saved_student_passwords";
 const LS_LECTURER_PASSWORD = "nsc_portal_saved_lecturer_password";
 const LS_STUDENT_CODE = "nsc_portal_student_code";
+
+const authStorage = createAuthStorage({
+  studentPasswordsKey: LS_STUDENT_PASSWORDS,
+  lecturerPasswordKey: LS_LECTURER_PASSWORD,
+  studentCodeKey: LS_STUDENT_CODE,
+});
+const {
+  normalizeStudentCode,
+  getSavedStudentPassword,
+  saveStudentPassword,
+  getSavedLecturerPassword,
+  saveLecturerPassword,
+  resolveLockedStudentCode,
+  persistLockedStudentCode,
+} = authStorage;
 
 const state = {
   mode: "student", // student | lecturer
@@ -39,62 +67,11 @@ const state = {
   resourceKind: "",
 };
 
-function escapeHtml(value) {
-  return String(value || "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-function formatDate(value) {
-  if (!value) return "--";
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return "--";
-  return d.toLocaleString();
-}
-
 function setStatus(message, kind = "info") {
   const box = $("statusBar");
   if (!box) return;
   box.className = `status ${kind}`;
   box.textContent = message;
-}
-
-function setButtonBusy(button, busy, busyLabel = "Working...") {
-  if (!button) return () => {};
-  if (busy) {
-    if (!button.dataset.defaultLabel) button.dataset.defaultLabel = button.textContent || "";
-    button.disabled = true;
-    button.setAttribute("aria-busy", "true");
-    button.classList.add("loading");
-    button.textContent = busyLabel;
-    return () => setButtonBusy(button, false);
-  }
-  button.disabled = false;
-  button.removeAttribute("aria-busy");
-  button.classList.remove("loading");
-  if (button.dataset.defaultLabel) {
-    button.textContent = button.dataset.defaultLabel;
-  }
-  return () => {};
-}
-
-function escapeForSelector(value) {
-  const raw = String(value || "");
-  if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
-    return CSS.escape(raw);
-  }
-  return raw.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-}
-
-function debounce(fn, delayMs = 180) {
-  let timer = null;
-  return (...args) => {
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(() => fn(...args), delayMs);
-  };
 }
 
 function currentAuthMode() {
@@ -194,74 +171,6 @@ function setSignupExpanded(expanded) {
   }
 }
 
-function parseBooleanish(value, fallback = false) {
-  if (typeof value === "boolean") return value;
-  if (typeof value === "number") return value !== 0;
-  const text = String(value || "").trim().toLowerCase();
-  if (!text) return fallback;
-  if (["1", "true", "yes", "on", "enabled"].includes(text)) return true;
-  if (["0", "false", "no", "off", "disabled"].includes(text)) return false;
-  return fallback;
-}
-
-function readLocalJson(key, fallbackValue) {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallbackValue;
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : fallbackValue;
-  } catch {
-    return fallbackValue;
-  }
-}
-
-function writeLocalJson(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // ignore storage quota/privacy-mode errors
-  }
-}
-
-function normalizeStudentCode(code) {
-  return String(code || "").trim().toLowerCase();
-}
-
-function getSavedStudentPasswords() {
-  return readLocalJson(LS_STUDENT_PASSWORDS, {});
-}
-
-function getSavedStudentPassword(code) {
-  const map = getSavedStudentPasswords();
-  return String(map[normalizeStudentCode(code)] || "");
-}
-
-function saveStudentPassword(code, password, remember) {
-  const map = getSavedStudentPasswords();
-  const key = normalizeStudentCode(code);
-  if (!key) return;
-  if (remember) map[key] = String(password || "");
-  else delete map[key];
-  writeLocalJson(LS_STUDENT_PASSWORDS, map);
-}
-
-function getSavedLecturerPassword() {
-  try {
-    return String(localStorage.getItem(LS_LECTURER_PASSWORD) || "");
-  } catch {
-    return "";
-  }
-}
-
-function saveLecturerPassword(password, remember) {
-  try {
-    if (remember) localStorage.setItem(LS_LECTURER_PASSWORD, String(password || ""));
-    else localStorage.removeItem(LS_LECTURER_PASSWORD);
-  } catch {
-    // ignore storage quota/privacy-mode errors
-  }
-}
-
 function updateAutofillButtons() {
   const studentCode = normalizeStudentCode($("studentCodeInput")?.value);
   const signupCode = normalizeStudentCode($("signupCodeInput")?.value) || studentCode;
@@ -275,22 +184,6 @@ function updateAutofillButtons() {
   if (signupFillBtn) signupFillBtn.disabled = !signupSaved;
   const lecturerFillBtn = $("lecturerPasswordFillBtn");
   if (lecturerFillBtn) lecturerFillBtn.disabled = !lecturerSaved;
-}
-
-function evaluatePasswordPolicy(password) {
-  const value = String(password || "");
-  return {
-    length: value.length >= 8,
-    upper: /[A-Z]/.test(value),
-    lower: /[a-z]/.test(value),
-    digit: /[0-9]/.test(value),
-    symbol: /[^A-Za-z0-9]/.test(value),
-  };
-}
-
-function isPasswordPolicyValid(password) {
-  const p = evaluatePasswordPolicy(password);
-  return p.length && p.upper && p.lower && p.digit && p.symbol;
 }
 
 function renderSignupPasswordRules(password) {
@@ -312,21 +205,6 @@ function renderSignupPasswordRules(password) {
   return valid;
 }
 
-function createSignupSuffix() {
-  return Math.random().toString(36).slice(2, 6);
-}
-
-function buildSignupCode(displayName, suffix) {
-  const rawName = String(displayName || "").toLowerCase();
-  const base = rawName
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 20);
-  const stem = base || "student";
-  const tail = String(suffix || "").replace(/[^a-z0-9]/g, "").slice(0, 6) || createSignupSuffix();
-  return `${stem}_${tail}`.slice(0, 32);
-}
-
 function refreshGeneratedSignupCode() {
   if (!state.signupCodeSuffix) state.signupCodeSuffix = createSignupSuffix();
   const name = $("signupNameInput")?.value || "";
@@ -334,36 +212,6 @@ function refreshGeneratedSignupCode() {
   if ($("signupCodeInput")) $("signupCodeInput").value = nextCode;
   updateAutofillButtons();
   updateAuthSubmitButtons();
-}
-
-function resolveLockedStudentCode() {
-  try {
-    const params = new URLSearchParams(window.location.search || "");
-    const fromUrl = normalizeStudentCode(params.get("student") || "");
-    if (fromUrl) return fromUrl;
-  } catch {
-    // ignore URL parsing issues
-  }
-
-  try {
-    const fromLocal = normalizeStudentCode(localStorage.getItem(LS_STUDENT_CODE) || "");
-    if (fromLocal) return fromLocal;
-  } catch {
-    // ignore storage read issues
-  }
-
-  const saved = getSavedStudentPasswords();
-  return Object.keys(saved)[0] || "";
-}
-
-function persistLockedStudentCode(code) {
-  const normalized = normalizeStudentCode(code);
-  if (!normalized) return;
-  try {
-    localStorage.setItem(LS_STUDENT_CODE, normalized);
-  } catch {
-    // ignore storage quota/privacy-mode errors
-  }
 }
 
 function hydrateSavedCredentials() {
@@ -1960,3 +1808,4 @@ function boot() {
 }
 
 boot();
+
