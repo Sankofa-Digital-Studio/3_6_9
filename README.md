@@ -13,7 +13,7 @@ Live maths coaching portal with student and lecturer flows backed by the Vercel 
 - Active Context block now carries role, learner, next-task chip, expert mode toggle, and compact workflow checklist.
 - Overview keeps one dominant guided CTA based on learner state.
 - Workflow rail persists as the explicit loop: `Context -> Baseline -> Review -> Diagnose -> Roadmap`.
-- Roadmap topic cards deep-link into exact Step Lab targets when the topic exists in the blueprint.
+- Roadmap topic cards deep-link into the weakest recorded Step Lab question for a topic, falling back to the first configured question.
 - Support includes latest-attempt handoff back into Step Lab.
 - Expert mode surfaces critic-loop metrics:
   - attempt-to-feedback time
@@ -63,3 +63,4 @@ Important: do not run prod auth E2E and prod auth visual in parallel. The visual
 - Step Lab module: `src/portal/step-lab.js`
 - Auth storage helpers: `src/portal/auth-storage.js`
 - Shared portal utils: `src/portal/utils.js`
+

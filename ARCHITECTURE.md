@@ -25,7 +25,7 @@ This loop is rendered in two places:
 - workflow rail and checklist state
 - diagnose and comfort mapping
 - Step Lab submission and feedback routing
-- roadmap rendering and topic deep-linking
+- roadmap rendering and weakest-question Step Lab deep-linking
 - support handoff back into Step Lab
 - expert mode critic-loop metrics
 
@@ -49,3 +49,4 @@ Auth visuals are screenshot-diffed per target after the corresponding auth E2E r
 1. Split more orchestration out of `src/portal-app.js`.
 2. Persist critic-loop metrics in a deliberate analytics layer if they graduate from UI-only instrumentation.
 3. Add targeted E2E coverage for lecturer roadmap deep links and support handoff completion.
+

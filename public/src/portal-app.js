@@ -1282,7 +1282,8 @@ function renderRoadmap() {
                 : "pill warn";
           const stateLabel = String(t.state || "warming_up").replaceAll("_", " ");
           const topicId = t.topic_id || "";
-          const canLaunchStepLab = !!getTopicById(topicId);
+          const stepLabTarget = getStepLabTargetForTopic(topicId);
+          const canLaunchStepLab = !!stepLabTarget?.topic;
           const fallbackTab = t.state === "repeat_to_80" ? "steplab" : t.state === "mastered" ? "support" : "diagnose";
           const fallbackLabel = t.state === "repeat_to_80" ? "Open Step Lab" : t.state === "mastered" ? "Open Support" : "Open Diagnose";
           const stepLabLabel = t.state === "repeat_to_80"
@@ -1290,6 +1291,9 @@ function renderRoadmap() {
             : t.state === "mastered"
               ? "Reinforce Exact Target"
               : "Open Exact Target";
+          const targetLabel = stepLabTarget?.question
+            ? `${stepLabTarget.question.id}: ${stepLabTarget.question.prompt}`
+            : "Default Step Lab question will open for this topic.";
           const actionButton = canLaunchStepLab
             ? `<button class="btn quick small" type="button" data-roadmap-topic="${escapeHtml(topicId)}">${stepLabLabel}</button>`
             : `<button class="btn quick small" type="button" data-nav-tab="${fallbackTab}">${fallbackLabel}</button>`;
@@ -1301,6 +1305,7 @@ function renderRoadmap() {
               </div>
               <p>${escapeHtml(t.next_action)}</p>
               <p class="meta">Latest: ${Number.isFinite(t.latest_score) ? `${t.latest_score}%` : "No attempt yet"} | Target: ${PASS_THRESHOLD}%</p>
+              <p class="meta">Step Lab target: ${escapeHtml(targetLabel)}</p>
               <div class="roadmap-topic-actions">
                 ${actionButton}
               </div>
@@ -1351,24 +1356,43 @@ function openLatestAttemptInStepLab(options) {
   return openAttemptInStepLab((state.attempts || [])[0] || null, options);
 }
 
-function openTopicInStepLab(topicId, { focusTop = true } = {}) {
+function findTargetAttemptForTopic(topicId) {
+  const attemptsForTopic = (state.attempts || []).filter((attempt) => attempt.topic_id === topicId);
+  if (!attemptsForTopic.length) return null;
+  return attemptsForTopic
+    .slice()
+    .sort((a, b) => {
+      const scoreA = Number.isFinite(Number(a?.score)) ? Number(a.score) : Number.POSITIVE_INFINITY;
+      const scoreB = Number.isFinite(Number(b?.score)) ? Number(b.score) : Number.POSITIVE_INFINITY;
+      if (scoreA !== scoreB) return scoreA - scoreB;
+      return (Date.parse(b?.created_at || 0) || 0) - (Date.parse(a?.created_at || 0) || 0);
+    })[0];
+}
+
+function getStepLabTargetForTopic(topicId) {
   const topic = getTopicById(topicId || "");
+  if (!topic) return { topic: null, attempt: null, question: null };
+  const attempt = findTargetAttemptForTopic(topic.topic_id);
+  const question = getQuestionByIds(topic.topic_id, attempt?.question_id || "") || (topic.questions || [])[0] || null;
+  return { topic, attempt, question };
+}
+
+function openTopicInStepLab(topicId, { focusTop = true } = {}) {
+  const { topic, attempt: targetAttempt, question } = getStepLabTargetForTopic(topicId);
   if (!topic) {
     setStatus("Could not find that roadmap topic in Step Lab.", "warn");
     return false;
   }
-  const latestAttempt = (state.attempts || []).find((attempt) => attempt.topic_id === topic.topic_id) || null;
-  const question = getQuestionByIds(topic.topic_id, latestAttempt?.question_id || "") || (topic.questions || [])[0] || null;
   if (!question) {
     setStatus("This topic has no Step Lab question configured yet.", "warn");
     return false;
   }
 
-  state.stepConfig.paperId = latestAttempt?.paper_id || topic.paper_id || state.stepConfig.paperId;
+  state.stepConfig.paperId = targetAttempt?.paper_id || topic.paper_id || state.stepConfig.paperId;
   state.stepConfig.topicId = topic.topic_id;
   state.stepConfig.questionId = question.id;
-  state.stepConfig.mode = latestAttempt?.mode || "practice";
-  state.stepConfig.testLevel = latestAttempt?.test_level || state.stepConfig.testLevel || "level4";
+  state.stepConfig.mode = targetAttempt?.mode || "practice";
+  state.stepConfig.testLevel = targetAttempt?.test_level || state.stepConfig.testLevel || "level4";
   state.stepConfig.selections = [];
 
   renderStepLabSelectors();
@@ -2288,3 +2312,4 @@ function boot() {
 }
 
 boot();
+
