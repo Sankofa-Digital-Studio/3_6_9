@@ -4,6 +4,7 @@
 - Entry: `src/main.js`
 - Main UI controller: `src/portal-app.js`
 - Focused helper modules under `src/portal/*`
+- Single Vercel API entrypoint in `api/index.js` with route modules under `server/`
 - Static publish step: `scripts/build-public-output.js` -> `public/`
 
 ## Lecturer coaching loop
@@ -40,7 +41,7 @@ These are lightweight frontend metrics intended to validate workflow quality bef
 
 ## Verification architecture
 Two runtime shapes are intentionally tested:
-- live Vercel dev runtime on `127.0.0.1:3000`
+- live Vercel dev runtime on `127.0.0.1:3000` via the single `api/index.js` router
 - static `public/` output on `127.0.0.1:8080`
 
 Auth visuals are screenshot-diffed per target after the corresponding auth E2E run produces screenshots.
@@ -49,4 +50,5 @@ Auth visuals are screenshot-diffed per target after the corresponding auth E2E r
 1. Split more orchestration out of `src/portal-app.js`.
 2. Persist critic-loop metrics in a deliberate analytics layer if they graduate from UI-only instrumentation.
 3. Add targeted E2E coverage for lecturer roadmap deep links and support handoff completion.
+
 
