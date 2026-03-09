@@ -66,3 +66,7 @@ supabase/.env.*
 
 # Student PII (do not commit real student records)
 data/students/*.json
+
+# Cypress visual diff reports (generated) 
+cypress/visual-report/
+

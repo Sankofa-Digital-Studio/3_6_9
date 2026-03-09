@@ -1,45 +1,27 @@
 # AI_PIPELINE
 
 ## Goal
-Provide short, safe, actionable math feedback while keeping infrastructure cost low and privacy controls explicit.
+Provide short, safe, actionable maths feedback while keeping auth, learner context, and lecturer publish controls explicit.
 
 ## Pipeline
-1. Student/lecturer submission enters app.
-2. Backend function validates payload and auth.
-3. AI analysis is generated (or cache hit is returned).
-4. Result is stored and surfaced in review panels.
+1. Student or lecturer submits work or feedback context.
+2. Backend validates auth and payload.
+3. Analysis or feedback is generated or retrieved.
+4. Result is stored and surfaced in Support and overview surfaces.
 
-## Quality controls
-- Keep prompts concise and deterministic.
-- Require JSON output with stable keys.
-- Store provenance metadata (`studentId`, `cycleId`, `questionId`, timestamp).
-- Reject malformed analysis payloads before persistence.
+## Frontend quality gate before ingest-facing changes
+- Keep lecturer actions token-protected.
+- Keep learner context explicit in Active Context.
+- Preserve the lecturer coaching loop: overview, Step Lab, support, diagnose, roadmap.
+- Run auth E2E and auth visual checks after UI changes affecting login or lecturer context.
+- Run general Cypress UI checks after structural or accessibility changes.
 
-## Frontend quality gate before ingest
-- Verify UI controls used for ingest are properly labeled and attributed.
-- Ensure lecturer actions remain token-protected.
-- Run Cypress suite after ingest UI changes (`npm run test:e2e`).
-
-## Suggested JSON contract
-```json
-[
-  {
-    "studentId": "rorisang",
-    "cycleId": "cycle_demo_v1",
-    "questionId": "L1",
-    "analysis": "Short feedback here.",
-    "score": 7,
-    "tags": ["log_domain"],
-    "visible": true,
-    "ts": "2026-02-07T10:00:00Z"
-  }
-]
-```
-
-## Endpoint
-- `POST /api/analysis-ingest` (lecturer token required)
+## Endpoint baseline
+- `POST /api/analysis-ingest` requires lecturer auth.
+- `POST /api/feedback-save` requires lecturer auth.
+- `GET /api/feedback-get` must respect current viewer auth rules.
 
 ## Security baseline
-- Never expose provider API keys in browser code.
-- Keep ingest auth server-verified.
-- Log only minimum student-identifying data needed for pedagogy.
+- Never expose provider keys in browser code.
+- Keep learner context server-verified.
+- Keep only minimum student-identifying data in UI logs and automation output.

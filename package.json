@@ -19,7 +19,13 @@
     "vercel-dev": "vercel dev --yes",
     "vercel-deploy": "vercel deploy",
     "vercel-deploy-prod": "vercel deploy --prod",
-    "supabase": "supabase start"
+    "supabase": "supabase start",
+    "test:auth:e2e:live": "node scripts/run-cypress.js run --browser electron --headless --spec cypress/e2e/auth-ux.cy.js --config baseUrl=http://127.0.0.1:3000,video=false,screenshotOnRunFailure=false --env TARGET=live",
+    "test:auth:e2e:prod": "node scripts/run-cypress.js run --browser electron --headless --spec cypress/e2e/auth-ux.cy.js --config baseUrl=http://127.0.0.1:8080,video=false,screenshotOnRunFailure=false --env TARGET=prod",
+    "test:auth:visual:live": "node scripts/auth-visual-diff.js live",
+    "test:auth:visual:prod": "node scripts/auth-visual-diff.js prod",
+    "test:auth:visual:update:live": "node scripts/auth-visual-diff.js live --update",
+    "test:auth:visual:update:prod": "node scripts/auth-visual-diff.js prod --update"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.19",

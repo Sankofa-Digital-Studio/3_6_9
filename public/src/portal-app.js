@@ -47,6 +47,7 @@ const {
 const state = {
   mode: "student", // student | lecturer
   activeTab: "overview",
+  expertMode: false,
   studentToken: "",
   lecturerToken: "",
   healthPanelOpen: false,
@@ -75,6 +76,17 @@ const state = {
   latestFeedback: null,
   resourceQuery: "",
   resourceKind: "",
+  criticMetrics: {
+    learnerCode: "",
+    sessionStartedAt: null,
+    firstInterventionAt: null,
+    handoffOffered: 0,
+    handoffCompleted: 0,
+    attemptToFeedbackMinutes: [],
+    baselinePassRate: null,
+    lastAttemptAt: null,
+    lastHandoffKey: "",
+  },
 };
 
 function setStatus(message, kind = "info") {
@@ -304,12 +316,13 @@ function switchTab(tab, { focusTop = false } = {}) {
     try {
       activeSection.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch {
-      // ignore browser scroll option support issues
       activeSection.scrollIntoView();
     }
   }
+  noteCriticIntervention(tab);
+  renderWorkflowRail();
+  renderActiveContextChecklist();
 }
-
 function getBlueprintTopics() {
   return Array.isArray(state.blueprint?.topics) ? state.blueprint.topics : [];
 }
@@ -356,6 +369,95 @@ function clearTimer() {
 function timerSeconds() {
   if (!state.timerStartAt) return 0;
   return Math.max(0, Math.floor((Date.now() - state.timerStartAt) / 1000));
+}
+
+function createCriticMetrics(learnerCode = "", baselinePassRate = null) {
+  return {
+    learnerCode,
+    sessionStartedAt: learnerCode ? Date.now() : null,
+    firstInterventionAt: null,
+    handoffOffered: 0,
+    handoffCompleted: 0,
+    attemptToFeedbackMinutes: [],
+    baselinePassRate,
+    lastAttemptAt: null,
+    lastHandoffKey: "",
+  };
+}
+
+function computePassRate(attempts) {
+  const items = Array.isArray(attempts) ? attempts : [];
+  if (!items.length) return null;
+  const passed = items.filter((attempt) => attempt?.passed === true).length;
+  return Math.round((passed / items.length) * 100);
+}
+
+function startCriticSession(learnerCode) {
+  state.criticMetrics = createCriticMetrics(learnerCode, computePassRate(state.attempts || []));
+}
+
+function noteCriticIntervention(tab) {
+  if (!isLecturerSession()) return;
+  if (!state.criticMetrics?.sessionStartedAt) return;
+  if (tab === "overview") return;
+  if (!state.criticMetrics.firstInterventionAt) {
+    state.criticMetrics.firstInterventionAt = Date.now();
+  }
+}
+
+function noteSupportHandoffOffered(attempt) {
+  if (!isLecturerSession() || !attempt) return;
+  const key = [attempt.created_at || "", attempt.topic_id || "", attempt.question_id || ""].join("|");
+  if (!key || state.criticMetrics.lastHandoffKey === key) return;
+  state.criticMetrics.lastHandoffKey = key;
+  state.criticMetrics.handoffOffered += 1;
+}
+
+function noteSupportHandoffCompleted() {
+  if (!isLecturerSession()) return;
+  state.criticMetrics.handoffCompleted += 1;
+}
+
+function noteAttemptSubmitted(previousPassRate = null) {
+  if (!isLecturerSession()) return;
+  if (state.criticMetrics.baselinePassRate === null && Number.isFinite(previousPassRate)) {
+    state.criticMetrics.baselinePassRate = previousPassRate;
+  }
+  state.criticMetrics.lastAttemptAt = Date.now();
+}
+
+function noteFeedbackPublished() {
+  if (!isLecturerSession()) return;
+  const lastAttemptAt = state.criticMetrics.lastAttemptAt;
+  if (!Number.isFinite(lastAttemptAt)) return;
+  const minutes = Math.max(0, Math.round((Date.now() - lastAttemptAt) / (60 * 1000)));
+  state.criticMetrics.attemptToFeedbackMinutes = [...state.criticMetrics.attemptToFeedbackMinutes, minutes].slice(-12);
+  state.criticMetrics.lastAttemptAt = null;
+}
+
+function getCriticMetricsSummary() {
+  const metrics = state.criticMetrics || createCriticMetrics();
+  const currentPassRate = computePassRate(state.attempts || []);
+  const attemptToFeedbackMinutes = metrics.attemptToFeedbackMinutes.length
+    ? Math.round(metrics.attemptToFeedbackMinutes.reduce((sum, value) => sum + value, 0) / metrics.attemptToFeedbackMinutes.length)
+    : null;
+  const firstInterventionMinutes = Number.isFinite(metrics.sessionStartedAt) && Number.isFinite(metrics.firstInterventionAt)
+    ? Math.max(0, Math.round((metrics.firstInterventionAt - metrics.sessionStartedAt) / (60 * 1000)))
+    : null;
+  const handoffCompletionRate = metrics.handoffOffered
+    ? Math.round((metrics.handoffCompleted / metrics.handoffOffered) * 100)
+    : null;
+  const passUplift = Number.isFinite(metrics.baselinePassRate) && Number.isFinite(currentPassRate)
+    ? Math.round(currentPassRate - metrics.baselinePassRate)
+    : null;
+  return { attemptToFeedbackMinutes, firstInterventionMinutes, handoffCompletionRate, passUplift };
+}
+
+function formatMetricDuration(minutes) {
+  if (!Number.isFinite(minutes)) return "--";
+  if (minutes < 60) return String(minutes) + "m";
+  const hours = minutes / 60;
+  return String(hours >= 10 ? Math.round(hours) : hours.toFixed(1)) + "h";
 }
 
 function renderTimer() {
@@ -425,6 +527,11 @@ async function loadLecturerStudentBundle(studentCode) {
   state.selectedStudentCode = code;
   state.comfortDraft.clear();
   ensureStepDefaults();
+  if (state.criticMetrics.learnerCode !== code || !state.criticMetrics.sessionStartedAt) {
+    startCriticSession(code);
+  } else if (state.criticMetrics.baselinePassRate === null) {
+    state.criticMetrics.baselinePassRate = computePassRate(state.attempts || []);
+  }
 }
 
 function renderStudentPicker() {
@@ -473,54 +580,302 @@ async function loadLecturerContext(studentCode, { startMessage = "", successMess
   }
 }
 
+function parseIsoTimestamp(value) {
+  const ts = Date.parse(value || "");
+  return Number.isFinite(ts) ? ts : null;
+}
+
+function computeWindowDelta(items, { dateKey = "created_at", windowDays = 7 } = {}) {
+  if (!Array.isArray(items) || !items.length) return null;
+  const now = Date.now();
+  const windowMs = windowDays * 24 * 60 * 60 * 1000;
+  const recentStart = now - windowMs;
+  const previousStart = now - windowMs * 2;
+  let recent = 0;
+  let previous = 0;
+  let observed = 0;
+
+  for (const item of items) {
+    const ts = parseIsoTimestamp(item?.[dateKey]);
+    if (!ts) continue;
+    observed += 1;
+    if (ts >= recentStart && ts <= now) {
+      recent += 1;
+    } else if (ts >= previousStart && ts < recentStart) {
+      previous += 1;
+    }
+  }
+
+  if (!observed) return null;
+  return recent - previous;
+}
+
+function computeMasteryDelta(attempts) {
+  if (!Array.isArray(attempts) || attempts.length < 2) return null;
+  const scored = attempts
+    .map((attempt) => ({
+      score: Number(attempt?.score),
+      ts: parseIsoTimestamp(attempt?.created_at) || 0,
+    }))
+    .filter((entry) => Number.isFinite(entry.score));
+
+  if (scored.length < 2) return null;
+  scored.sort((a, b) => b.ts - a.ts);
+  return Math.round(scored[0].score - scored[1].score);
+}
+
+function renderDeltaBadge(delta, { suffix = "", flatLabel = "0", invert = false } = {}) {
+  if (!Number.isFinite(delta)) {
+    return '<span class="delta-badge neutral">n/a</span>';
+  }
+  if (delta === 0) {
+    return `<span class="delta-badge flat">${flatLabel}</span>`;
+  }
+  const improved = invert ? delta < 0 : delta > 0;
+  const cls = improved ? "up" : "down";
+  const sign = delta > 0 ? "+" : "";
+  return `<span class="delta-badge ${cls}">${sign}${delta}${suffix}</span>`;
+}
+
+function computeAverageConfidence() {
+  const confidences = (state.comfortItems || [])
+    .map((item) => Number(item?.confidence))
+    .filter((value) => Number.isFinite(value));
+  if (!confidences.length) return null;
+  return Math.round(confidences.reduce((sum, value) => sum + value, 0) / confidences.length);
+}
+
+function computeConfidenceGap(overall) {
+  const averageConfidence = computeAverageConfidence();
+  if (!Number.isFinite(averageConfidence)) return null;
+  return Math.round(averageConfidence - overall);
+}
+
+function computeFeedbackLatencyHours(attempts, feedbackHistory) {
+  if (!Array.isArray(attempts) || !attempts.length) return null;
+  if (!Array.isArray(feedbackHistory) || !feedbackHistory.length) return null;
+  const latestAttemptTs = parseIsoTimestamp(attempts[0]?.created_at);
+  const latestFeedbackTs = feedbackHistory
+    .map((item) => parseIsoTimestamp(item?.created_at))
+    .filter((value) => Number.isFinite(value))
+    .sort((a, b) => b - a)[0];
+  if (!Number.isFinite(latestAttemptTs) || !Number.isFinite(latestFeedbackTs)) return null;
+  const hours = Math.round((latestFeedbackTs - latestAttemptTs) / (60 * 60 * 1000));
+  return hours >= 0 ? hours : null;
+}
+
+function resolveNextTask() {
+  const hasContext = state.mode === "student"
+    ? !!state.studentProfile?.student_code
+    : !!state.selectedStudentCode;
+  const latestAttempt = (state.attempts || [])[0] || null;
+  const overall = Number(state.roadmap?.overall_score || 0);
+  const confidenceGap = computeConfidenceGap(overall);
+
+  if (state.mode === "lecturer" && !hasContext) {
+    return {
+      label: "Load learner context",
+      tab: "overview",
+      detail: "Select a learner before starting the coaching loop.",
+      disabled: true,
+    };
+  }
+  if (!latestAttempt) {
+    return {
+      label: "Start Baseline Attempt",
+      tab: "steplab",
+      detail: "Run the first scored Step Lab attempt to place the learner correctly.",
+    };
+  }
+  if (latestAttempt.passed === false) {
+    return {
+      label: "Review Latest Attempt",
+      tab: "support",
+      detail: "Open the latest attempt, review the coaching evidence, then relaunch Step Lab.",
+    };
+  }
+  if (Number.isFinite(confidenceGap) && Math.abs(confidenceGap) >= 20) {
+    return {
+      label: "Resolve Confidence Gap",
+      tab: "diagnose",
+      detail: "Diagnose topics where confidence and actual performance are drifting apart.",
+    };
+  }
+  return {
+    label: "Open Roadmap Priorities",
+    tab: "roadmap",
+    detail: "Convert the latest evidence into a clear next assignment.",
+  };
+}
+
+function buildWorkflowSteps() {
+  const feedbackHistory = state.mode === "student"
+    ? [state.portalData?.feedback_latest].filter(Boolean)
+    : (state.portalData?.feedback || []);
+  const hasContext = state.mode === "student"
+    ? !!state.studentProfile?.student_code
+    : !!state.selectedStudentCode;
+  const hasAttempts = Array.isArray(state.attempts) && state.attempts.length > 0;
+  const hasFeedback = Array.isArray(feedbackHistory) && feedbackHistory.length > 0;
+  const hasDiagnose = Array.isArray(state.comfortItems) && state.comfortItems.length > 0;
+  const hasRoadmap = !!state.roadmap;
+
+  return [
+    {
+      tab: "overview",
+      label: "Context",
+      status: hasContext ? (state.activeTab === "overview" ? "in-progress" : "done") : "blocked",
+      statusText: hasContext ? "active" : "select learner",
+    },
+    {
+      tab: "steplab",
+      label: "Baseline",
+      status: hasAttempts ? "done" : (hasContext ? (state.activeTab === "steplab" ? "in-progress" : "pending") : "blocked"),
+      statusText: hasAttempts ? "complete" : (hasContext ? "ready" : "blocked"),
+    },
+    {
+      tab: "support",
+      label: "Review",
+      status: !hasAttempts ? "blocked" : (hasFeedback ? (state.activeTab === "support" ? "in-progress" : "done") : (state.activeTab === "support" ? "in-progress" : "pending")),
+      statusText: !hasAttempts ? "blocked" : (hasFeedback ? "feedback live" : "pending"),
+    },
+    {
+      tab: "diagnose",
+      label: "Diagnose",
+      status: !hasAttempts ? "blocked" : (hasDiagnose ? (state.activeTab === "diagnose" ? "in-progress" : "done") : (state.activeTab === "diagnose" ? "in-progress" : "pending")),
+      statusText: !hasAttempts ? "blocked" : (hasDiagnose ? "mapped" : "pending"),
+    },
+    {
+      tab: "roadmap",
+      label: "Roadmap",
+      status: !hasAttempts ? "blocked" : (hasRoadmap ? (state.activeTab === "roadmap" ? "in-progress" : "done") : "pending"),
+      statusText: !hasAttempts ? "blocked" : (hasRoadmap ? "ready" : "pending"),
+    },
+  ];
+}
+
+function renderWorkflowRail() {
+  const rail = $("workflowRail");
+  if (!rail) return;
+  const steps = buildWorkflowSteps();
+  rail.innerHTML = steps
+    .map((step, index) => `
+      <button class="workflow-step ${step.status}" type="button" data-workflow-tab="${step.tab}" ${step.status === "blocked" ? "disabled" : ""}>
+        <span class="kicker">Step ${index + 1}</span>
+        <span class="label">${escapeHtml(step.label)}</span>
+        <span class="status">${escapeHtml(step.statusText)}</span>
+      </button>
+    `)
+    .join("");
+}
+
+function renderNextTaskChip() {
+  const chip = $("nextTaskChip");
+  if (!chip) return;
+  const visible = isLecturerSession();
+  chip.classList.toggle("hidden", !visible);
+  if (!visible) return;
+  const nextTask = resolveNextTask();
+  chip.textContent = `Next: ${nextTask.label}`;
+  chip.dataset.nextTab = nextTask.tab || "overview";
+  chip.title = nextTask.detail || nextTask.label;
+  chip.disabled = !!nextTask.disabled;
+}
+
 function renderOverview() {
   const metrics = $("overviewMetrics");
   const warningsBox = $("overviewWarnings");
   const landing = $("overviewLanding");
   const tierTitle = $("overviewTierTitle");
+  const tierHelper = $("tierHelperCopy");
   if (!metrics || !warningsBox || !landing || !tierTitle) return;
 
-  const selectedStudent =
-    state.students.find((s) => s.student_code === state.selectedStudentCode) ||
-    (state.selectedStudentCode
-      ? { student_code: state.selectedStudentCode, display_name: state.selectedStudentCode }
-      : null);
-
+  const selectedStudent = selectedStudentProfile();
   const overall = Number(state.roadmap?.overall_score || 0);
   const passGap = Math.max(0, PASS_THRESHOLD - overall);
   const attemptCount = Array.isArray(state.attempts) ? state.attempts.length : 0;
   const hasAttempts = attemptCount > 0;
   const attemptsBelowPass = (state.attempts || []).filter((a) => Number(a.score || 0) < PASS_THRESHOLD).length;
-  const feedbackCount =
-    state.mode === "lecturer"
-      ? (Array.isArray(state.portalData?.feedback) ? state.portalData.feedback.length : 0)
-      : (state.portalData?.feedback_latest ? 1 : 0);
   const latestAttempt = (state.attempts || [])[0] || null;
+  const feedbackHistory = state.mode === "lecturer"
+    ? (Array.isArray(state.portalData?.feedback) ? state.portalData.feedback : [])
+    : [state.portalData?.feedback_latest].filter(Boolean);
+  const feedbackCount = feedbackHistory.length;
   const tier = state.roadmap?.tier;
   const tierLabel = tier?.label || "Not started";
   const tierIntent = tier?.intent || "No tier yet. Run the first step attempt to establish a baseline tier.";
   const priorityStatus = !hasAttempts
     ? "Baseline attempt needed"
     : (attemptsBelowPass > 0 ? `${attemptsBelowPass} below pass threshold` : "No urgent repeats");
-  const nextActionTab = !hasAttempts ? "steplab" : (attemptsBelowPass > 0 ? "steplab" : "roadmap");
-  const nextActionLabel = !hasAttempts ? "Start First Step Lab" : (attemptsBelowPass > 0 ? "Open Step Lab" : "Open Roadmap");
+  const nextTask = resolveNextTask();
+  const guidedActionTab = nextTask.tab || "overview";
+  const guidedActionLabel = nextTask.label;
+  const guidedActionHint = nextTask.detail;
+
   const quickActions = [
-    { tab: nextActionTab, label: nextActionLabel },
-    { tab: "support", label: "Open Support Desk" },
+    { tab: "steplab", label: "Open Step Lab" },
     { tab: "diagnose", label: "Open Diagnose" },
     { tab: "roadmap", label: "Open Roadmap" },
-  ].filter((item, index, all) => all.findIndex((x) => x.tab === item.tab) === index);
+    { tab: "support", label: "Open Support Desk" },
+  ].filter((item) => item.tab !== guidedActionTab);
+
   const quickActionsHtml = quickActions
     .map((item) => `<button class="btn quick small" type="button" data-quick-tab="${item.tab}">${item.label}</button>`)
     .join("");
+
+  const masteryDelta = computeMasteryDelta(state.attempts || []);
+  const attemptDelta = computeWindowDelta(state.attempts || []);
+  const feedbackDelta = computeWindowDelta(feedbackHistory || []);
+  const latestAttemptLabel = latestAttempt
+    ? `${latestAttempt.topic_id || "--"} / ${latestAttempt.question_id || "--"}`
+    : "No attempts yet";
+  const confidenceGap = computeConfidenceGap(overall);
+  const feedbackLatencyHours = computeFeedbackLatencyHours(state.attempts || [], feedbackHistory || []);
+  const repeatBurden = attemptCount ? Math.round((attemptsBelowPass / attemptCount) * 100) : null;
+  const criticMetrics = getCriticMetricsSummary();
+  const expertMetricsHtml = state.mode === "lecturer" && state.expertMode
+    ? 
+                              `
+      <article class="metric expert-metric">
+        <h3>Attempt -> Feedback</h3>
+        <div class="value">${Number.isFinite(criticMetrics.attemptToFeedbackMinutes) ? formatMetricDuration(criticMetrics.attemptToFeedbackMinutes) : (Number.isFinite(feedbackLatencyHours) ? String(feedbackLatencyHours) + "h" : "--")}</div>
+        <p class="meta">Average time from latest attempt submission to published lecturer feedback.</p>
+      </article>
+      <article class="metric expert-metric">
+        <h3>First Intervention</h3>
+        <div class="value">${formatMetricDuration(criticMetrics.firstInterventionMinutes)}</div>
+        <p class="meta">Time from learner context load to first coaching action off overview.</p>
+      </article>
+      <article class="metric expert-metric">
+        <h3>Handoff Completion</h3>
+        <div class="value">${Number.isFinite(criticMetrics.handoffCompletionRate) ? String(criticMetrics.handoffCompletionRate) + "%" : "--"}</div>
+        <p class="meta">Support handoffs reopened into Step Lab during this lecturer session.</p>
+      </article>
+      <article class="metric expert-metric">
+        <h3>80% Uplift</h3>
+        <div class="value">${Number.isFinite(criticMetrics.passUplift) ? (criticMetrics.passUplift > 0 ? "+" : "") + criticMetrics.passUplift + " pts" : "--"}</div>
+        <p class="meta">Pass-rate change against the session starting point for this learner.</p>
+      </article>
+      <article class="metric expert-metric">
+        <h3>Confidence Gap</h3>
+        <div class="value">${Number.isFinite(confidenceGap) ? (confidenceGap > 0 ? "+" : "") + confidenceGap + " pts" : "--"}</div>
+        <p class="meta">Average self-confidence minus mastery score.</p>
+      </article>
+      <article class="metric expert-metric">
+        <h3>Repeat Burden</h3>
+        <div class="value">${Number.isFinite(repeatBurden) ? String(repeatBurden) + "%" : "--"}</div>
+        <p class="meta">Share of attempts still below the 80% pass rule.</p>
+      </article>
+    `
+    : "";
 
   if (state.mode === "lecturer") {
     landing.classList.remove("hidden");
     landing.innerHTML = `
       <div class="overview-landing-head">
         <div>
-          <h3>Lecturer Landing</h3>
-          <p class="overview-landing-sub">Guide the selected learner with quick actions and focused review.</p>
+          <h3>Lecturer Overview</h3>
+          <p class="overview-landing-sub">Run one guided action, then move through the workflow rail with evidence.</p>
         </div>
         <span class="pill">${escapeHtml(selectedStudent?.student_code || "--")}</span>
       </div>
@@ -531,32 +886,55 @@ function renderOverview() {
         </article>
         <article class="overview-landing-card">
           <div class="label">Latest Attempt</div>
-          <div class="value">${escapeHtml(latestAttempt ? `${latestAttempt.topic_id || "--"} / ${latestAttempt.question_id || "--"}` : "No attempts yet")}</div>
+          <div class="value">${escapeHtml(latestAttemptLabel)}</div>
         </article>
         <article class="overview-landing-card">
           <div class="label">Priority Status</div>
-          <div class="value">${priorityStatus}</div>
+          <div class="value">${escapeHtml(priorityStatus)}</div>
         </article>
+      </div>
+      <div class="overview-guided-cta">
+        <button class="btn primary guided-cta-btn" type="button" data-quick-tab="${guidedActionTab}" ${nextTask.disabled ? "disabled" : ""}>${guidedActionLabel}</button>
+        <p class="meta">${escapeHtml(guidedActionHint)}</p>
       </div>
       <div class="overview-quick-actions">
         ${quickActionsHtml}
       </div>
     `;
+
     metrics.innerHTML = `
       <article class="metric">
         <h3>Selected Learner Mastery</h3>
-        <div class="value">${overall}%</div>
+        <div class="metric-value-row">
+          <div class="value">${overall}%</div>
+          ${renderDeltaBadge(masteryDelta, { suffix: " pts", flatLabel: "0 pts" })}
+        </div>
+        <p class="meta">Mastery delta vs previous scored attempt.</p>
       </article>
       <article class="metric">
-        <h3>Attempts Below 80%</h3>
-        <div class="value">${attemptsBelowPass}</div>
+        <h3>Step Attempts Logged</h3>
+        <div class="metric-value-row">
+          <div class="value">${attemptCount}</div>
+          ${renderDeltaBadge(attemptDelta, { flatLabel: "0" })}
+        </div>
+        <p class="meta">7-day delta vs prior week | Below 80%: ${attemptsBelowPass}</p>
       </article>
       <article class="metric">
-        <h3>Recent Feedback (max 20)</h3>
-        <div class="value">${feedbackCount}</div>
+        <h3>Feedback Touchpoints</h3>
+        <div class="metric-value-row">
+          <div class="value">${feedbackCount}</div>
+          ${renderDeltaBadge(feedbackDelta, { flatLabel: "0" })}
+        </div>
+        <p class="meta">7-day feedback delta vs prior week.</p>
       </article>
+      ${expertMetricsHtml}
     `;
     tierTitle.textContent = "Selected Learner Tier";
+    if (tierHelper) {
+      tierHelper.textContent = !hasAttempts
+        ? "Tier is the current support level. Start one baseline attempt to place this learner correctly."
+        : "Tier shows how much support is needed now. Use it to set coaching intensity.";
+    }
   } else {
     landing.classList.add("hidden");
     landing.innerHTML = "";
@@ -575,6 +953,11 @@ function renderOverview() {
       </article>
     `;
     tierTitle.textContent = "Tier and Pass Rule";
+    if (tierHelper) {
+      tierHelper.textContent = !hasAttempts
+        ? "Tier is your support level. One baseline attempt places you into the right next step."
+        : "Tier tells you how much support you need right now and what to practice next.";
+    }
   }
 
   $("tierBadge").textContent = tierLabel;
@@ -594,7 +977,6 @@ function renderOverview() {
     warningsBox.innerHTML = warningSet.map((w) => `<div class="warning-item">${escapeHtml(w)}</div>`).join("");
   }
 }
-
 function comfortRecordFor(topicId) {
   return state.comfortDraft.get(topicId) || state.comfortItems.find((c) => c.topic_id === topicId) || null;
 }
@@ -673,7 +1055,13 @@ function renderDiagnoseSummary({ fromDom = false } = {}) {
 function renderDiagnose() {
   const summaryEl = $("diagnoseSummary");
   const comfortGrid = $("comfortGrid");
+  const helper = $("diagnoseHelperCopy");
   if (!comfortGrid || !summaryEl) return;
+  if (helper) {
+    helper.textContent = state.mode === "lecturer"
+      ? "Diagnose marks where the learner feels stable vs unsure. Use it to target coaching before timed attempts."
+      : "Diagnose marks what feels solid vs shaky so your next practice targets the right gaps.";
+  }
   const papers = getBlueprintPapers();
   const topics = getBlueprintTopics();
 
@@ -893,12 +1281,18 @@ function renderRoadmap() {
                 ? "pill err"
                 : "pill warn";
           const stateLabel = String(t.state || "warming_up").replaceAll("_", " ");
-          const nextTab = t.state === "repeat_to_80" ? "steplab" : t.state === "mastered" ? "support" : "diagnose";
-          const nextLabel = t.state === "repeat_to_80"
-            ? "Retry in Step Lab"
+          const topicId = t.topic_id || "";
+          const canLaunchStepLab = !!getTopicById(topicId);
+          const fallbackTab = t.state === "repeat_to_80" ? "steplab" : t.state === "mastered" ? "support" : "diagnose";
+          const fallbackLabel = t.state === "repeat_to_80" ? "Open Step Lab" : t.state === "mastered" ? "Open Support" : "Open Diagnose";
+          const stepLabLabel = t.state === "repeat_to_80"
+            ? "Retry Exact Target"
             : t.state === "mastered"
-              ? "Publish reinforcement"
-              : "Refine in Diagnose";
+              ? "Reinforce Exact Target"
+              : "Open Exact Target";
+          const actionButton = canLaunchStepLab
+            ? `<button class="btn quick small" type="button" data-roadmap-topic="${escapeHtml(topicId)}">${stepLabLabel}</button>`
+            : `<button class="btn quick small" type="button" data-nav-tab="${fallbackTab}">${fallbackLabel}</button>`;
           return `
             <article class="card roadmap-topic-card">
               <div class="section-head">
@@ -908,7 +1302,7 @@ function renderRoadmap() {
               <p>${escapeHtml(t.next_action)}</p>
               <p class="meta">Latest: ${Number.isFinite(t.latest_score) ? `${t.latest_score}%` : "No attempt yet"} | Target: ${PASS_THRESHOLD}%</p>
               <div class="roadmap-topic-actions">
-                <button class="btn quick small" type="button" data-nav-tab="${nextTab}">${nextLabel}</button>
+                ${actionButton}
               </div>
             </article>
           `;
@@ -925,11 +1319,91 @@ function renderRoadmap() {
     .join("");
 }
 
+function openAttemptInStepLab(attempt, { focusTop = true } = {}) {
+  if (!attempt) {
+    setStatus("No latest attempt available to load into Step Lab.", "warn");
+    return false;
+  }
+  const topic = getTopicById(attempt.topic_id || "");
+  const question = getQuestionByIds(attempt.topic_id || "", attempt.question_id || "");
+  if (!topic || !question) {
+    setStatus("Could not reopen the latest attempt in Step Lab.", "warn");
+    return false;
+  }
+
+  state.stepConfig.paperId = attempt.paper_id || topic.paper_id || state.stepConfig.paperId;
+  state.stepConfig.topicId = topic.topic_id;
+  state.stepConfig.questionId = question.id;
+  state.stepConfig.mode = attempt.mode || state.stepConfig.mode || "practice";
+  state.stepConfig.testLevel = attempt.test_level || state.stepConfig.testLevel || "level4";
+  state.stepConfig.selections = [];
+
+  renderStepLabSelectors();
+  renderStepLabQuestion();
+  renderBaselineHelper();
+  updateStepLabActionState();
+  switchTab("steplab", { focusTop });
+  setStatus(`Loaded ${topic.title} / ${question.id} into Step Lab.`, "info");
+  return true;
+}
+
+function openLatestAttemptInStepLab(options) {
+  return openAttemptInStepLab((state.attempts || [])[0] || null, options);
+}
+
+function openTopicInStepLab(topicId, { focusTop = true } = {}) {
+  const topic = getTopicById(topicId || "");
+  if (!topic) {
+    setStatus("Could not find that roadmap topic in Step Lab.", "warn");
+    return false;
+  }
+  const latestAttempt = (state.attempts || []).find((attempt) => attempt.topic_id === topic.topic_id) || null;
+  const question = getQuestionByIds(topic.topic_id, latestAttempt?.question_id || "") || (topic.questions || [])[0] || null;
+  if (!question) {
+    setStatus("This topic has no Step Lab question configured yet.", "warn");
+    return false;
+  }
+
+  state.stepConfig.paperId = latestAttempt?.paper_id || topic.paper_id || state.stepConfig.paperId;
+  state.stepConfig.topicId = topic.topic_id;
+  state.stepConfig.questionId = question.id;
+  state.stepConfig.mode = latestAttempt?.mode || "practice";
+  state.stepConfig.testLevel = latestAttempt?.test_level || state.stepConfig.testLevel || "level4";
+  state.stepConfig.selections = [];
+
+  renderStepLabSelectors();
+  renderStepLabQuestion();
+  renderBaselineHelper();
+  updateStepLabActionState();
+  switchTab("steplab", { focusTop });
+  setStatus(`Loaded ${topic.title} / ${question.id} from roadmap.`, "info");
+  return true;
+}
+
 function renderFeedbackPanel() {
   const panel = $("feedbackPanel");
   if (!panel) return;
   const feedbackHistory = state.mode === "student" ? [state.portalData?.feedback_latest].filter(Boolean) : state.portalData?.feedback || [];
   const attempts = state.attempts.slice(0, 6);
+  const latestAttempt = attempts[0] || null;
+
+  if (state.mode === "lecturer" && latestAttempt) {
+    noteSupportHandoffOffered(latestAttempt);
+  }
+
+  const handoffHtml = state.mode === "lecturer" && latestAttempt
+    ? `
+      <section class="card support-handoff">
+        <div class="section-head">
+          <h3>Latest Attempt Handoff</h3>
+          <span class="pill ${latestAttempt.passed ? "ok" : "err"}">${latestAttempt.passed ? "passed" : "needs retry"}</span>
+        </div>
+        <p>Move directly from review back into Step Lab with the latest paper, topic, and question already loaded.</p>
+        <p class="meta">${escapeHtml(latestAttempt.topic_id || "topic")} / ${escapeHtml(latestAttempt.question_id || "question")} | ${Number.isFinite(Number(latestAttempt.score)) ? `${latestAttempt.score}%` : "--"}</p>
+        <button class="btn primary small" type="button" data-support-action="open-latest-attempt">Reopen In Step Lab</button>
+      </section>
+    `
+    : "";
 
   const feedbackHtml = feedbackHistory.length
     ? feedbackHistory
@@ -964,6 +1438,7 @@ function renderFeedbackPanel() {
 
   panel.innerHTML = `
     <div class="grid">
+      ${handoffHtml}
       <section>
         <h3>Published Feedback</h3>
         ${feedbackHtml}
@@ -975,7 +1450,6 @@ function renderFeedbackPanel() {
     </div>
   `;
 }
-
 function renderResources() {
   const list = $("resourceList");
   if (!list) return;
@@ -1057,22 +1531,82 @@ function renderLecturerDesk() {
   updateLecturerFeedbackFormState();
 }
 
+function renderActiveContextChecklist() {
+  const box = $("activeContextChecklist");
+  if (!box) return;
+  const visible = hasSession();
+  box.classList.toggle("hidden", !visible);
+  if (!visible) {
+    box.innerHTML = "";
+    return;
+  }
+  const steps = buildWorkflowSteps();
+  box.innerHTML = steps
+    .map((step) => `<button class="context-check-item ${step.status}" type="button" data-workflow-tab="${step.tab}" ${step.status === "blocked" ? "disabled" : ""}>${escapeHtml(step.label)}</button>`)
+    .join("");
+}
+
 function renderIdentity() {
-  $("roleBadge").textContent = state.mode.toUpperCase();
-  $("currentUserLabel").textContent =
-    state.mode === "student"
-      ? state.studentProfile?.display_name || state.studentProfile?.student_code || "Student"
-      : state.selectedStudentCode || "Lecturer";
+  const roleBadge = $("roleBadge");
+  const currentUserLabel = $("currentUserLabel");
+  const activeContextMeta = $("activeContextMeta");
+  if (roleBadge) roleBadge.textContent = state.mode.toUpperCase();
+
+  if (state.mode === "student") {
+    const learnerName = state.studentProfile?.display_name || state.studentProfile?.student_code || "Student";
+    if (currentUserLabel) currentUserLabel.textContent = learnerName;
+    if (activeContextMeta) {
+      activeContextMeta.textContent = "Student workspace active. Use Diagnose, Baseline, and Roadmap in sequence.";
+    }
+    return;
+  }
+
+  const selected = selectedStudentProfile();
+  const learnerName = selected?.display_name || selected?.student_code || "No learner selected";
+  if (currentUserLabel) currentUserLabel.textContent = "Lecturer - " + learnerName;
+  if (activeContextMeta) {
+    activeContextMeta.textContent = selected?.student_code
+      ? "Learner " + String(selected.student_code).toUpperCase() + " active for coaching and feedback."
+      : "Select a learner to activate context.";
+  }
+}
+
+function renderExpertControls() {
+  const btn = $("expertModeToggle");
+  const visible = isLecturerSession();
+  document.body.classList.toggle("expert-mode", visible && !!state.expertMode);
+  if (!btn) return;
+  btn.classList.toggle("hidden", !visible);
+  if (!visible) {
+    btn.setAttribute("aria-pressed", "false");
+    return;
+  }
+  btn.textContent = state.expertMode ? "Expert Mode: On" : "Expert Mode: Off";
+  btn.setAttribute("aria-pressed", state.expertMode ? "true" : "false");
+}
+
+function renderBaselineHelper() {
+  const helper = $("baselineHelperCopy");
+  if (!helper) return;
+  const hasAttempts = Array.isArray(state.attempts) && state.attempts.length > 0;
+  helper.textContent = hasAttempts
+    ? "Baseline is set. Use Step Lab to retest weak sections and confirm improvement."
+    : "Baseline attempt means the first scored Step Lab submission. It sets the starting tier and next intervention.";
 }
 
 function renderAll() {
   syncSessionChrome();
   renderIdentity();
+  renderExpertControls();
   renderStudentPicker();
   renderOverview();
+  renderNextTaskChip();
+  renderWorkflowRail();
+  renderActiveContextChecklist();
   renderDiagnose();
   renderStepLabSelectors();
   renderStepLabQuestion();
+  renderBaselineHelper();
   renderStepFeedback();
   renderRoadmap();
   renderFeedbackPanel();
@@ -1081,7 +1615,6 @@ function renderAll() {
   renderTimer();
   updateWhatsAppLink();
 }
-
 async function refreshRoadmapAndAttempts() {
   const code = studentCodeForContext();
   if (!code) return;
@@ -1353,6 +1886,7 @@ async function onSubmitStepAssessment() {
 
     const auth = currentAuthMode();
     const duration = timerSeconds();
+    const previousPassRate = computePassRate(state.attempts || []);
     setStatus("Evaluating step order...", "info");
     const resp = await api("/api/step-assessment-submit", {
       method: "POST",
@@ -1373,11 +1907,15 @@ async function onSubmitStepAssessment() {
     clearTimer();
     state.timerStartAt = null;
     await refreshRoadmapAndAttempts();
+    noteAttemptSubmitted(previousPassRate);
     renderAll();
+    if (isLecturerSession()) {
+      switchTab("support", { focusTop: true });
+    }
     setStatus(
       resp.feedback?.passed
-        ? "Section passed at 80%+."
-        : "Below 80%. Repeat this section until pass.",
+        ? (isLecturerSession() ? "Section passed. Review the latest attempt and publish reinforcement." : "Section passed at 80%+.")
+        : (isLecturerSession() ? "Below 80%. Review the latest attempt, then relaunch Step Lab." : "Below 80%. Repeat this section until pass."),
       resp.feedback?.passed ? "ok" : "warn"
     );
   } catch (err) {
@@ -1417,6 +1955,7 @@ async function onSaveLecturerFeedback() {
     if ($("fbDid")) $("fbDid").value = "";
     if ($("fbHesitated")) $("fbHesitated").value = "";
     if ($("fbWhy")) $("fbWhy").value = "";
+    noteFeedbackPublished();
     await loadLecturerStudentBundle(studentCode);
     renderAll();
     setStatus("Feedback published.", "ok");
@@ -1451,6 +1990,7 @@ function resetSession() {
     testLevel: "level4",
     selections: [],
   };
+  state.criticMetrics = createCriticMetrics();
   state.timerStartAt = null;
 }
 
@@ -1558,6 +2098,12 @@ function bindMainEvents() {
     switchTab(tab, { focusTop: true });
   });
   $("roadmapQuickWins")?.addEventListener("click", (event) => {
+    const topicTarget = event.target.closest("[data-roadmap-topic]");
+    if (topicTarget) {
+      const topicId = topicTarget.getAttribute("data-roadmap-topic");
+      if (topicId) openTopicInStepLab(topicId, { focusTop: true });
+      return;
+    }
     const target = event.target.closest("[data-nav-tab]");
     if (!target) return;
     const tab = target.getAttribute("data-nav-tab");
@@ -1565,6 +2111,12 @@ function bindMainEvents() {
     switchTab(tab, { focusTop: true });
   });
   $("roadmapPapers")?.addEventListener("click", (event) => {
+    const topicTarget = event.target.closest("[data-roadmap-topic]");
+    if (topicTarget) {
+      const topicId = topicTarget.getAttribute("data-roadmap-topic");
+      if (topicId) openTopicInStepLab(topicId, { focusTop: true });
+      return;
+    }
     const target = event.target.closest("[data-nav-tab]");
     if (!target) return;
     const tab = target.getAttribute("data-nav-tab");
@@ -1677,6 +2229,44 @@ function bindMainEvents() {
     updateStudentPickerActionState();
   });
 
+  $("workflowRail")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-workflow-tab]");
+    if (!target || target.disabled) return;
+    const tab = target.getAttribute("data-workflow-tab");
+    if (!tab) return;
+    switchTab(tab, { focusTop: true });
+  });
+
+  $("activeContextChecklist")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-workflow-tab]");
+    if (!target || target.disabled) return;
+    const tab = target.getAttribute("data-workflow-tab");
+    if (!tab) return;
+    switchTab(tab, { focusTop: true });
+  });
+
+  $("nextTaskChip")?.addEventListener("click", () => {
+    const targetTab = $("nextTaskChip")?.dataset.nextTab || "overview";
+    if ($("nextTaskChip")?.disabled) return;
+    switchTab(targetTab, { focusTop: true });
+  });
+
+  $("expertModeToggle")?.addEventListener("click", () => {
+    if (!isLecturerSession()) return;
+    state.expertMode = !state.expertMode;
+    renderExpertControls();
+    renderOverview();
+  });
+
+  $("feedbackPanel")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-support-action]");
+    if (!target) return;
+    const action = target.getAttribute("data-support-action");
+    if (action === "open-latest-attempt" && openLatestAttemptInStepLab({ focusTop: true })) {
+      noteSupportHandoffCompleted();
+    }
+  });
+
   for (const btn of document.querySelectorAll("[data-tab]")) {
     btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"), { focusTop: true }));
   }
@@ -1698,4 +2288,3 @@ function boot() {
 }
 
 boot();
-

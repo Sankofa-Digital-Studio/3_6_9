@@ -318,13 +318,95 @@
     }
 
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
       gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
     }
     .tabs .btn {
       min-height: 42px;
       font-weight: 700;
+      flex: 0 0 auto;
+      min-width: 132px;
+      scroll-snap-align: start;
+    }
+
+    .workflow-rail {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .workflow-step {
+      appearance: none;
+      width: 100%;
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid rgba(212, 160, 23, 0.28);
+      border-radius: 10px;
+      background: rgba(15, 16, 21, 0.76);
+      padding: 8px;
+      text-align: left;
+      color: #d9ccb0;
+      display: grid;
+      gap: 2px;
+      min-height: 66px;
+      transition: border-color 140ms ease, transform 140ms ease, background 140ms ease;
+    }
+
+    .workflow-step:hover:not(:disabled),
+    .workflow-step:focus-visible {
+      border-color: rgba(245, 158, 11, 0.52);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .workflow-step:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .workflow-step .kicker {
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #c7b48f;
+      font-weight: 700;
+    }
+
+    .workflow-step .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f2dfb8;
+    }
+
+    .workflow-step .status {
+      margin-top: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #b7aa90;
+    }
+
+    .workflow-step.done {
+      border-color: rgba(127, 213, 154, 0.34);
+      background: rgba(16, 50, 29, 0.34);
+    }
+
+    .workflow-step.in-progress {
+      border-color: rgba(245, 158, 11, 0.44);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2) inset;
+    }
+
+    .workflow-step.blocked {
+      border-color: rgba(246, 154, 167, 0.34);
+      background: rgba(68, 24, 33, 0.3);
     }
 
     .pill {
@@ -349,6 +431,41 @@
     }
     .metric h3 { font-size: 0.77rem; color: #c7c0b2; margin-bottom: 4px; }
     .metric .value { font-size: 1.25rem; font-weight: 700; color: #ffd78a; }
+    .metric-value-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .delta-badge {
+      border: 1px solid rgba(170, 196, 232, 0.34);
+      background: rgba(23, 35, 52, 0.58);
+      color: #d7e4f8;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .delta-badge.up {
+      border-color: rgba(127, 213, 154, 0.42);
+      background: rgba(17, 61, 34, 0.58);
+      color: #9be8b7;
+    }
+    .delta-badge.down {
+      border-color: rgba(246, 154, 167, 0.4);
+      background: rgba(68, 24, 33, 0.62);
+      color: #f3b4bf;
+    }
+    .delta-badge.flat {
+      border-color: rgba(242, 192, 102, 0.38);
+      background: rgba(61, 45, 17, 0.6);
+      color: #f5cc7b;
+    }
+    .delta-badge.neutral {
+      opacity: 0.82;
+    }
 
     .card {
       border: 1px solid var(--line);
@@ -443,9 +560,118 @@
       padding: 14px;
     }
 
-    #portalShell > .row.space {
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+    .active-context {
+      margin-bottom: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.26);
+      border-radius: 12px;
+      background: linear-gradient(136deg, rgba(25, 21, 10, 0.72) 0%, rgba(11, 13, 19, 0.9) 100%);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .active-context-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: min(470px, 100%);
+    }
+
+    .active-context-copy {
+      display: grid;
+      gap: 2px;
+    }
+
+    .active-context-kicker {
+      margin: 0;
+      color: #efc171;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .active-context-copy strong {
+      color: #f6e6c2;
+    }
+
+    .active-context-meta {
+      margin: 0;
+      color: #c9bb9d;
+      font-size: 0.78rem;
+    }
+
+    .context-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .context-check-item {
+      appearance: none;
+      border: 1px solid rgba(212, 160, 23, 0.26);
+      border-radius: 999px;
+      background: rgba(13, 14, 19, 0.72);
+      color: #d8cba9;
+      padding: 4px 9px;
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+    }
+
+    .context-check-item:hover:not(:disabled),
+    .context-check-item:focus-visible {
+      border-color: rgba(245, 158, 11, 0.52);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .context-check-item.done {
+      border-color: rgba(127, 213, 154, 0.34);
+      background: rgba(16, 50, 29, 0.34);
+      color: #bfe7c8;
+    }
+
+    .context-check-item.in-progress {
+      border-color: rgba(245, 158, 11, 0.44);
+      background: rgba(52, 38, 13, 0.64);
+      color: #f5d596;
+    }
+
+    .context-check-item.blocked {
+      border-color: rgba(246, 154, 167, 0.34);
+      background: rgba(68, 24, 33, 0.3);
+      color: #efb8c2;
+      cursor: not-allowed;
+      opacity: 0.76;
+    }
+
+    .active-context-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+      justify-content: flex-end;
+    }
+
+    #nextTaskChip {
+      min-width: min(360px, 100%);
+      justify-content: flex-start;
+      text-transform: none;
+      font-weight: 700;
+    }
+
+    #expertModeToggle {
+      min-width: 140px;
+      text-transform: none;
     }
 
     #studentSelectorWrap select {
@@ -464,6 +690,11 @@
     .support-filter {
       border-color: rgba(245, 158, 11, 0.26);
       background: rgba(10, 11, 15, 0.74);
+    }
+
+    .support-handoff {
+      border-color: rgba(245, 158, 11, 0.34);
+      background: linear-gradient(150deg, rgba(25, 20, 11, 0.66) 0%, rgba(15, 16, 22, 0.88) 100%);
     }
 
     #lecturerDesk {
@@ -591,6 +822,50 @@
       gap: 8px;
     }
 
+    .overview-guided-cta {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 10px;
+      position: sticky;
+      top: 12px;
+      z-index: 5;
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 10px;
+      background: rgba(10, 11, 16, 0.86);
+      padding: 10px;
+      backdrop-filter: blur(3px);
+    }
+
+    .guided-cta-btn {
+      min-width: min(330px, 100%);
+      justify-content: center;
+    }
+
+    .helper-copy {
+      margin-top: 6px;
+      color: #ccbfa4;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .baseline-helper {
+      margin: 0 0 8px;
+      color: #cdbf9d;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .expert-metric {
+      border-color: rgba(118, 165, 255, 0.32);
+      background: linear-gradient(160deg, rgba(16, 24, 44, 0.82) 0%, rgba(10, 13, 21, 0.92) 100%);
+    }
+
+    body.expert-mode #expertModeToggle {
+      border-color: rgba(118, 165, 255, 0.42);
+      background: rgba(19, 31, 56, 0.84);
+      color: #d7e7ff;
+    }
+
     .btn.quick {
       border-color: rgba(245, 158, 11, 0.38);
       background: rgba(18, 19, 24, 0.84);
@@ -699,6 +974,22 @@
       .roadmap-summary {
         grid-template-columns: 1fr;
       }
+
+      .workflow-rail {
+        grid-template-columns: 1fr;
+      }
+
+      .active-context-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      #nextTaskChip,
+      #expertModeToggle,
+      #studentSelectorWrap,
+      #studentSelectorWrap .btn {
+        width: 100%;
+      }
     }
 
     .whatsapp-fab {
@@ -741,12 +1032,181 @@
       #stepSlots { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (min-width: 980px) {
-      .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    @media (min-width: 981px) {
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        overflow: visible;
+        padding-bottom: 0;
+      }
+      .tabs .btn {
+        min-width: 0;
+      }
+      .workflow-rail {
+        grid-template-columns: repeat(5, minmax(140px, 1fr));
+      }
       .overview-landing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .roadmap-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
+    
+    /* Login/Auth tokenized responsive refinements */
+    :root {
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --space-1: 6px;
+      --space-2: 10px;
+      --space-3: 14px;
+      --space-4: 18px;
+      --control-h: 44px;
+      --touch-target: 44px;
+      --auth-shell-max: 980px;
+      --auth-gap: 14px;
+    }
+
+    input, select, textarea {
+      border-radius: var(--radius-sm);
+      min-height: var(--control-h);
+    }
+
+    .btn {
+      border-radius: var(--radius-sm);
+      min-height: var(--control-h);
+    }
+
+    .auth-shell {
+      width: min(100%, var(--auth-shell-max));
+      margin-inline: auto;
+      padding: var(--space-3);
+    }
+
+    .auth-grid {
+      gap: var(--auth-gap);
+      align-items: start;
+    }
+
+    .auth-intro {
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+
+    .auth-main {
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+
+    .mode-switch {
+      gap: var(--space-1);
+      margin-bottom: var(--space-2);
+    }
+
+    .mode-switch .btn {
+      width: 100%;
+    }
+
+    .auth-mode-hint {
+      margin: 0 0 var(--space-2);
+      overflow-wrap: anywhere;
+    }
+
+    .auth-form {
+      border-radius: var(--radius-sm);
+      padding: var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    .auth-form .btn.primary {
+      width: 100%;
+    }
+
+    .auth-divider {
+      margin-top: var(--space-2);
+      padding-top: var(--space-2);
+    }
+
+    .signup-toggle {
+      margin-top: var(--space-2);
+    }
+
+    .password-reveal-btn,
+    .icon-btn {
+      min-width: var(--touch-target);
+      height: var(--touch-target);
+    }
+
+    .remember-row {
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .auth-shell,
+      .auth-intro,
+      .auth-main,
+      .auth-form {
+        padding: var(--space-2);
+      }
+
+      .auth-grid {
+        gap: var(--space-2);
+      }
+
+      .signup-toggle .btn {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 780px) {
+      .auth-grid {
+        grid-template-columns: minmax(250px, 0.95fr) minmax(440px, 1.2fr);
+      }
+    }
+    
+    /* Auth critic pass: desktop balance + readability */
+    .status {
+      overflow-wrap: anywhere;
+    }
+
+    .auth-shell {
+      --auth-shell-max: 920px;
+    }
+
+    .auth-intro h2 {
+      margin-bottom: 8px;
+    }
+
+    .auth-intro p,
+    .auth-intro li {
+      max-width: 38ch;
+    }
+
+    .password-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: stretch;
+    }
+
+    .password-row .icon-btn {
+      align-self: center;
+    }
+
+    .signup-toggle .btn.ghost {
+      min-height: 40px;
+    }
+
+    @media (min-width: 980px) {
+      .auth-grid {
+        grid-template-columns: minmax(250px, 320px) minmax(460px, 1fr);
+        justify-content: center;
+      }
+
+      .auth-main {
+        max-width: 640px;
+      }
+
+      .auth-intro {
+        position: sticky;
+        top: 14px;
+      }
+    }
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -875,14 +1335,23 @@
     </section>
 
     <section class="panel hidden" id="portalShell">
-      <div class="row space">
-        <div class="row">
+      <div class="active-context" id="activeContextStrip">
+        <div class="active-context-main">
           <span class="pill" id="roleBadge">student</span>
-          <strong id="currentUserLabel">--</strong>
+          <div class="active-context-copy">
+            <p class="active-context-kicker">Active Context</p>
+            <strong id="currentUserLabel">--</strong>
+            <p class="active-context-meta" id="activeContextMeta">Sign in to load session context.</p>
+            <div class="context-checklist" id="activeContextChecklist" aria-live="polite"></div>
+          </div>
         </div>
-        <div id="studentSelectorWrap" class="row hidden">
-          <select id="studentPicker"></select>
-          <button class="btn small" id="loadStudentBtn" type="button">Load</button>
+        <div class="active-context-actions">
+          <button class="btn small primary" id="nextTaskChip" type="button" data-next-tab="overview" title="Next task">Next: --</button>
+          <button class="btn small ghost" id="expertModeToggle" type="button" aria-pressed="false">Expert Mode: Off</button>
+          <div id="studentSelectorWrap" class="row hidden">
+            <select id="studentPicker"></select>
+            <button class="btn small" id="loadStudentBtn" type="button">Load</button>
+          </div>
         </div>
       </div>
 
@@ -894,6 +1363,8 @@
         <button class="btn" data-tab="support" type="button" role="tab" aria-selected="false">Support</button>
       </div>
 
+      <div class="workflow-rail" id="workflowRail" aria-live="polite"></div>
+
       <section data-tab-section="overview" class="grid" style="margin-top:10px;">
         <div id="overviewLanding" class="overview-landing hidden"></div>
         <div class="grid three" id="overviewMetrics"></div>
@@ -903,6 +1374,7 @@
             <span class="pill" id="tierBadge">--</span>
           </div>
           <p id="tierIntent">--</p>
+          <p class="helper-copy" id="tierHelperCopy">Tier tells you how much support is needed right now. Baseline attempt sets the first tier.</p>
           <p class="meta" id="passRuleText">--</p>
         </div>
         <div id="overviewWarnings"></div>
@@ -913,7 +1385,7 @@
           <h2>Comfort Mapping (Flexible, Not Forced)</h2>
           <button class="btn primary" id="saveComfortBtn" type="button">Save Comfort Map</button>
         </div>
-        <div class="empty">Mark what you are comfortable with. Comfortable topics still get timed gate tests. Topics below 80% repeat until passed.</div>
+        <div class="empty helper-copy" id="diagnoseHelperCopy">Diagnose is a confidence map, not an exam. Mark what feels stable and what needs support so coaching can target the right gaps.</div>
         <div id="diagnoseSummary" class="roadmap-summary diagnose-summary"></div>
         <div id="comfortGrid" class="grid two"></div>
       </section>
@@ -929,6 +1401,7 @@
             </div>
           </div>
           <p class="steplab-helper">Write your full method on paper first, then map your reasoning order here for coaching feedback.</p>
+          <p class="baseline-helper" id="baselineHelperCopy">Baseline attempt means the first scored Step Lab submission. It sets your starting tier and immediate next action.</p>
 
           <div class="steplab-progress">
             <span class="pill warn" id="stepCompletionLabel">0/0 slots filled</span>

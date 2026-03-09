@@ -1,27 +1,51 @@
 # ARCHITECTURE
 
-## Current shape
-- Runtime entry: `src/main.js` (imports legacy `app.js`).
-- Legacy orchestrator: `app.js`.
-- Extracted modules: `src/modules/*`, `src/ui/*`, `src/state/*`, `src/features/*`.
-- Theme source: `src/tailwind.css` -> compiled `assets/tailwind.css`.
+## Runtime shape
+- Entry: `src/main.js`
+- Main UI controller: `src/portal-app.js`
+- Focused helper modules under `src/portal/*`
+- Static publish step: `scripts/build-public-output.js` -> `public/`
 
-## Design token layer
-Primary tokens are defined in `src/tailwind.css` under `:root`:
-- typography tokens
-- semantic surface/border/text/accent tokens
-- radius/elevation/focus tokens
+## Lecturer coaching loop
+The premium lecturer workflow is now modeled explicitly in UI state:
+1. Context
+2. Baseline
+3. Review
+4. Diagnose
+5. Roadmap
 
-Rule: component classes should consume tokens, not raw color literals, unless intentionally one-off.
+This loop is rendered in two places:
+- persistent compact checklist in Active Context
+- full workflow rail under the tabs
 
-## Completed in this pass
-- Added semantic UI token set and applied tokens to common components (`panel`, `chip`, `status`, `pill`, `cardStep`, `zone`, `problem`).
-- Added Cypress runner wrapper (`scripts/run-cypress.js`) to sanitize environment and avoid Electron launch failure when `ELECTRON_RUN_AS_NODE=1`.
-- Added Cypress support file (`cypress/support/e2e.js`).
-- Expanded and stabilized E2E checks in `cypress/e2e/app.cy.js`.
+## Major frontend responsibilities in `src/portal-app.js`
+- auth/session orchestration
+- learner context loading
+- overview CTA resolution
+- workflow rail and checklist state
+- diagnose and comfort mapping
+- Step Lab submission and feedback routing
+- roadmap rendering and topic deep-linking
+- support handoff back into Step Lab
+- expert mode critic-loop metrics
 
-## Architecture tasks (ordered)
-1. Split remaining boot/wiring logic from `app.js` into `src/app/*`.
-2. Continue replacing global state with explicit modules under `src/state/*`.
-3. Add API contract tests for `api/*` routes.
-4. Keep Cypress focused on UX + accessibility + token presence.
+## Premium lecturer instrumentation
+Current expert-mode metrics are session-based and tied to lecturer workflow behavior:
+- first intervention time after learner context load
+- support handoff completion rate
+- attempt-to-feedback time
+- pass-rate uplift from the session baseline
+
+These are lightweight frontend metrics intended to validate workflow quality before deeper analytics move server-side.
+
+## Verification architecture
+Two runtime shapes are intentionally tested:
+- live Vercel dev runtime on `127.0.0.1:3000`
+- static `public/` output on `127.0.0.1:8080`
+
+Auth visuals are screenshot-diffed per target after the corresponding auth E2E run produces screenshots.
+
+## Next technical cleanup
+1. Split more orchestration out of `src/portal-app.js`.
+2. Persist critic-loop metrics in a deliberate analytics layer if they graduate from UI-only instrumentation.
+3. Add targeted E2E coverage for lecturer roadmap deep links and support handoff completion.

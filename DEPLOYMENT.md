@@ -1,48 +1,39 @@
 # DEPLOYMENT
 
-Log every production deployment here.
+Log production-shaping releases and verification here.
 
-## 2026-02-13 - v0.7.2
-
-Changes:
-- Improved UI accessibility semantics in `index.html` (explicit labels, form names, ARIA metadata).
-- Updated menu ARIA expanded-state behavior in `src/ui/menu.js`.
-- Standardized theme/accessibility tokens in `src/tailwind.css` and rebuilt `assets/tailwind.css`.
-- Expanded Cypress E2E suite for UI standards + accessibility checks.
-- Refreshed all project documentation to reflect architecture and test strategy.
-
-Why:
-- Raise UI quality and keyboard/screen-reader baseline.
-- Catch regressions in form semantics early.
-- Keep architecture and QA docs aligned with the shipped app behavior.
-
-Steps:
-1. Build CSS (`npm run build:css`).
-2. Run app smoke checks locally.
-3. Run Cypress E2E suite.
-4. Deploy preview and verify lecturer/student flows.
-
-Verification:
-- Dashboard, practice, and review flows are reachable after access gate.
-- Menu button toggles `aria-expanded` and overlay `aria-hidden` correctly.
-- Input/select/textarea controls retain expected labels and attributes.
-
-Rollback:
-- Revert commit containing v0.7.2 accessibility/theme/test changes and redeploy previous artifact.
-
-## YYYY-MM-DD - vX.Y.Z
+## 2026-03-09 - Lecturer Overview Pass B
 
 Changes:
--
+- Added premium lecturer Active Context treatment with compact checklist and next-task chip.
+- Added workflow rail state for `Context -> Baseline -> Review -> Diagnose -> Roadmap`.
+- Added roadmap topic deep links into exact Step Lab targets.
+- Added support handoff back into Step Lab.
+- Added expert-mode critic-loop metrics in overview.
+- Rebuilt static `public/` output and reran auth E2E and visual checks for live and prod targets.
 
 Why:
--
-
-Steps:
-1.
+- Reduce lecturer decision friction.
+- Make the coaching loop explicit instead of implied.
+- Turn roadmap and support from read-only views into action surfaces.
+- Give expert users session-level loop quality signals.
 
 Verification:
--
+1. `npm run build:public`
+2. `npm run test:auth:e2e:live`
+3. `npm run test:auth:visual:live`
+4. `npm run test:auth:e2e:prod`
+5. `npm run test:auth:visual:prod`
+
+Result:
+- live auth E2E: pass
+- live auth visual: pass
+- prod auth E2E: pass
+- prod auth visual: pass
+
+Notes:
+- Prod visual diff must be run after prod auth E2E so the current screenshots exist.
+- Local Vercel review should use `npm run live`.
 
 Rollback:
--
+- Revert the Lecturer Overview Pass A/B UI changes in `index.html` and `src/portal-app.js`, rebuild `public/`, and redeploy the previous working artifact.
