@@ -1,215 +1,312 @@
-﻿describe("NSC Wizard v0.7.3", () => {
-  const labeledControls = [
-    "studentSelect",
-    "cycleSelect",
-    "confBefore",
-    "confAfter",
-    "analysisText",
-    "analysisFile",
-    "analysisLink",
-    "pdfFile",
-    "pdfSource",
-    "pdfPages",
-    "pdfType",
-    "pdfTitle",
-    "pdfTopic",
-    "pdfExtract",
-    "cbtThought",
-    "cbtEvidence",
-    "cbtReframe",
-    "cbtNext"
-  ];
+const authBase = {
+  studentCode: "01ab",
+  studentName: "Student One",
+};
 
+const blueprint = {
+  papers: [
+    { id: "paper_1", title: "Paper 1", exam_focus: "Core methods" },
+  ],
+  topics: [
+    {
+      paper_id: "paper_1",
+      topic_id: "alg_linear",
+      title: "Linear Equations",
+      exam_weight: "High",
+      questions: [
+        {
+          id: "q1",
+          prompt: "Solve 2x + 3 = 11",
+          step_pool: ["Subtract 3", "Divide by 2"],
+          correct_order: ["Subtract 3", "Divide by 2"],
+        },
+      ],
+    },
+  ],
+};
+
+const roadmap = {
+  overall_score: 62,
+  repeat_rule: "System pass is 80%. Repeat sections below 80%.",
+  tier: { label: "Recovery", intent: "Lock the method, then raise speed." },
+  warnings: [],
+  rescue_quick_wins: [{ title: "Linear Equations", action: "Repeat step order twice." }],
+  distinction_boosters: [{ title: "Timed Accuracy", action: "Run one timed set at 80%+." }],
+  paper_roadmaps: [
+    {
+      paper_title: "Paper 1",
+      exam_focus: "Core methods",
+      topics: [
+        {
+          topic_id: "alg_linear",
+          title: "Linear Equations",
+          state: "repeat_to_80",
+          next_action: "Retry with corrected order.",
+          latest_score: 62,
+        },
+      ],
+    },
+  ],
+};
+
+const studentPortal = {
+  ok: true,
+  warnings: [],
+  feedback_latest: {
+    title: "Latest feedback",
+    intro: "Keep your steps explicit.",
+    created_at: "2026-03-05T00:00:00.000Z",
+  },
+  feedback: [
+    {
+      title: "Latest feedback",
+      intro: "Keep your steps explicit.",
+      created_at: "2026-03-05T00:00:00.000Z",
+    },
+  ],
+  resources: [
+    { title: "Linear practice", kind: "worksheet", tags: ["algebra"], url_path: "#" },
+  ],
+};
+
+const attempts = {
+  items: [
+    {
+      paper_id: "paper_1",
+      topic_id: "alg_linear",
+      question_id: "q1",
+      score: 62,
+      passed: false,
+      mode: "practice",
+      test_level: "level4",
+      created_at: "2026-03-05T00:00:00.000Z",
+    },
+  ],
+};
+
+function installPortalStubs() {
+  cy.intercept("GET", "**/api/dev-health?deep=1*", {
+    statusCode: 200,
+    body: {
+      ok: true,
+      features: { student_signup_enabled: true },
+      missing_env: [],
+      invalid_json_env: [],
+      placeholder_env: [],
+    },
+  }).as("devHealthDeep");
+
+  cy.intercept("GET", "**/api/dev-health*", {
+    statusCode: 200,
+    body: {
+      ok: true,
+      features: { student_signup_enabled: true },
+      missing_env: [],
+      invalid_json_env: [],
+      placeholder_env: [],
+    },
+  }).as("devHealth");
+
+  cy.intercept("POST", "**/api/student-auth", {
+    statusCode: 200,
+    body: { token: "student-token" },
+  }).as("studentAuth");
+
+  cy.intercept("POST", "**/api/student-signup", {
+    statusCode: 200,
+    body: {
+      ok: true,
+      student: {
+        student_code: authBase.studentCode,
+        display_name: authBase.studentName,
+      },
+    },
+  }).as("studentSignup");
+
+  cy.intercept("POST", "**/api/lecturer-auth", {
+    statusCode: 200,
+    body: { token: "lecturer-token" },
+  }).as("lecturerAuth");
+
+  cy.intercept("GET", "**/api/students-me*", {
+    statusCode: 200,
+    body: {
+      ok: true,
+      student: {
+        student_code: authBase.studentCode,
+        display_name: authBase.studentName,
+      },
+    },
+  }).as("studentsMe");
+
+  cy.intercept("GET", "**/api/students-list*", {
+    statusCode: 200,
+    body: {
+      ok: true,
+      students: [
+        { student_code: authBase.studentCode, display_name: authBase.studentName },
+      ],
+    },
+  }).as("studentsList");
+
+  cy.intercept("GET", "**/api/mastery-blueprint*", {
+    statusCode: 200,
+    body: blueprint,
+  }).as("masteryBlueprint");
+
+  cy.intercept("GET", "**/api/portal-student*", {
+    statusCode: 200,
+    body: studentPortal,
+  }).as("portalStudent");
+
+  cy.intercept("GET", "**/api/portal-lecturer*", {
+    statusCode: 200,
+    body: {
+      ...studentPortal,
+      feedback_latest: null,
+    },
+  }).as("portalLecturer");
+
+  cy.intercept("GET", "**/api/comfort-list*", {
+    statusCode: 200,
+    body: { ok: true, items: [] },
+  }).as("comfortList");
+
+  cy.intercept("GET", "**/api/roadmap*", {
+    statusCode: 200,
+    body: roadmap,
+  }).as("roadmap");
+
+  cy.intercept("GET", "**/api/step-attempts-list*", {
+    statusCode: 200,
+    body: attempts,
+  }).as("stepAttempts");
+
+  cy.intercept("POST", "**/api/feedback-save", {
+    statusCode: 200,
+    body: { ok: true },
+  }).as("feedbackSave");
+
+  cy.intercept("POST", "**/api/comfort-save", {
+    statusCode: 200,
+    body: { ok: true },
+  }).as("comfortSave");
+
+  cy.intercept("POST", "**/api/step-assessment-submit", {
+    statusCode: 200,
+    body: {
+      ok: true,
+      feedback: {
+        score: 82,
+        pass_threshold: 80,
+        passed: true,
+        encouragement: "Clean method. Keep this structure.",
+        what_you_did_right: ["Step order was correct"],
+        where_doubt_crept_in: [],
+        corrective_order: ["Subtract 3", "Divide by 2"],
+        toolbox: ["Keep equation balanced"],
+        mini_drills: ["Solve 3 linear questions"],
+        cbt_frame: {
+          thought: "I can do this",
+          evidence: "Correct sequence",
+          reframe: "Focus on one step at a time",
+          next_action: "Repeat with speed",
+        },
+        leakage_impact: [],
+      },
+    },
+  }).as("stepSubmit");
+}
+
+function visitPortal() {
+  cy.visit("/?student=01ab", {
+    onBeforeLoad(win) {
+      win.localStorage.clear();
+    },
+  });
+  cy.get("#authCard", { timeout: 20000 }).should("be.visible");
+}
+
+function loginStudent() {
+  visitPortal();
+  cy.get("#studentPasswordInput").type("Strong@123");
+  cy.get("#studentLoginSubmitBtn").click();
+  cy.wait("@studentAuth");
+  cy.wait("@studentsMe");
+  cy.wait("@masteryBlueprint");
+  cy.wait("@portalStudent");
+  cy.wait("@roadmap");
+  cy.wait("@stepAttempts");
+  cy.get("#portalShell").should("be.visible");
+}
+
+function loginLecturer() {
+  visitPortal();
+  cy.get("#modeLecturerBtn").click();
+  cy.get("#lecturerPasswordInput").type("Lecturer@123");
+  cy.get("#lecturerLoginSubmitBtn").click();
+  cy.wait("@lecturerAuth");
+  cy.wait("@studentsList");
+  cy.wait("@masteryBlueprint");
+  cy.wait("@portalLecturer");
+  cy.wait("@roadmap");
+  cy.wait("@stepAttempts");
+  cy.get("#portalShell").should("be.visible");
+}
+
+describe("Portal UI scope", () => {
   beforeEach(() => {
-    cy.visit("/?student=rorisang_chaka&cycle=cycle_demo_v1", {
-      onBeforeLoad(win) {
-        win.localStorage.clear();
-        win.localStorage.setItem("nscwiz_remember", "true");
-        win.localStorage.setItem("nscwiz_active_student", "rorisang_chaka");
-        win.localStorage.setItem("nscwiz_local__rorisang_chaka__prefs", JSON.stringify({ showTutorial: false }));
-      }
-    });
-    cy.window().then((win) => {
-      win.document.getElementById("splash")?.classList.add("hidden");
-      const splash = win.document.getElementById("splash");
-      if (splash) splash.style.display = "none";
-
-      const modal = win.document.getElementById("modalOverlay");
-      if (!modal || modal.classList.contains("hidden")) return;
-
-      const studentSelect = win.document.getElementById("accessStudentSelect");
-      if (studentSelect) {
-        studentSelect.value = "rorisang_chaka";
-        win.document.getElementById("accessStudentBtn")?.click();
-      }
-
-      modal.classList.add("hidden");
-      win.document.body.classList.remove("modal-open");
-    });
-    cy.get("#dashboard", { timeout: 15000 }).should("exist");
-
-    // Wait until boot has wired UI handlers (and installed window.__NSC_TEST__). 
-    cy.get("body", { timeout: 15000 }).should("have.attr", "data-nsc-wired", "true");
-
-    // Catch async boot errors that might fire after initial DOM appears.
-    cy.wait(600);
-    cy.window().then((win) => {
-      const err = win.__NSC_LAST_ERROR__;
-      if (err) {
-        throw new Error(`App threw during boot: ${err.kind}: ${err.msg}\n${err.stack || ""}`);
-      }
-    });
-
-    // Boot should proceed without an exception; no need to depend on a global ready flag.
+    installPortalStubs();
   });
 
-  it("lands on dashboard after access", () => {
-    cy.get("#dashboard").should("be.visible");
-    cy.contains("NSC Math Wizard");
+  it("renders the auth shell and current access controls", () => {
+    visitPortal();
+    cy.get("#modeStudentBtn").should("be.visible");
+    cy.get("#modeLecturerBtn").should("be.visible");
+    cy.get("#studentLoginSubmitBtn").should("be.disabled");
+    cy.get("#signupToggleBtn").should("be.visible");
   });
 
-  it("shows practice entry points", () => {
-    cy.get("#dashboardPracticeBtn").should("exist");
-    cy.get("#navPracticeBtn").should("exist");
-    cy.get("#practice").should("exist");
-    cy.get("#problem").should("exist");
+  it("opens the student overview loop after login", () => {
+    loginStudent();
+    cy.get("#roleBadge").should("contain.text", "STUDENT");
+    cy.get("#workflowRail button").should("have.length", 5);
+    cy.get("#overviewTierTitle").should("contain.text", "Tier and Pass Rule");
+    cy.get("#tierHelperCopy").should("be.visible");
   });
 
-  it("shows review entry points", () => {
-    cy.get("#navReviewBtn").should("exist");
-    cy.get("#review").should("exist");
-    cy.get("#cycleClosureBox").should("exist");
+  it("shows lecturer premium overview controls after login", () => {
+    loginLecturer();
+    cy.get("#roleBadge").should("contain.text", "LECTURER");
+    cy.get("#nextTaskChip").should("be.visible");
+    cy.get("#expertModeToggle").should("be.visible");
+    cy.get("#activeContextChecklist button").should("have.length", 5);
+    cy.get("#workflowRail button").should("have.length", 5);
   });
 
-  it("segments review into lanes on mobile (no feature removal)", () => {
-    cy.viewport(390, 844);
-
-    cy.window().then((win) => {
-      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
-      else win.document.getElementById("navReviewBtn")?.click();
-    });
-    // Ensure the view state toggled to review (visibility can vary during transitions).
-    cy.get("#review").should("not.have.class", "hidden");
-    cy.get("#reviewSegBar").should("be.visible");
-
-    // Default segment: readiness.
-    cy.get("[data-review-seg-view='readiness']").should("be.visible");
-    cy.get("[data-review-seg-view='closure']").should("not.be.visible");
-    cy.get("[data-review-seg-view='analysis']").should("not.be.visible");
-
-    cy.contains("#reviewSegBar button", "Closure").click();
-    cy.get("[data-review-seg-view='closure']").should("be.visible");
-    cy.get("#cycleClosureBox").should("be.visible");
-
-    cy.contains("#reviewSegBar button", "Analysis").click();
-    cy.get("[data-review-seg-view='analysis']").should("be.visible");
-    cy.get("#analysisIngest").should("be.visible");
+  it("deep-links roadmap topic cards into exact Step Lab targets", () => {
+    loginLecturer();
+    cy.get("[data-tab='roadmap']").click();
+    cy.get("[data-tab-section='roadmap']").should("be.visible");
+    cy.get("[data-roadmap-topic='alg_linear']").first().click();
+    cy.get("[data-tab-section='steplab']").should("be.visible");
+    cy.get("#questionPrompt").should("contain.text", "Solve 2x + 3 = 11");
   });
 
-  it("hides lecturer/import segments in student mode", () => {
-    cy.window().then((win) => {
-      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
-      else win.document.getElementById("navReviewBtn")?.click();
-    });
-    cy.get("#review").should("not.have.class", "hidden");
-
-    // Buttons exist in DOM but are hidden via CSS in student mode.
-    cy.contains("#reviewSegBar button", "Lecturer").should("not.be.visible");
-    cy.contains("#reviewSegBar button", "Imports").should("not.be.visible");
+  it("reopens the latest support handoff into Step Lab", () => {
+    loginLecturer();
+    cy.get("[data-tab='support']").click();
+    cy.get("[data-support-action='open-latest-attempt']").click();
+    cy.get("[data-tab-section='steplab']").should("be.visible");
+    cy.get("#questionPrompt").should("contain.text", "Solve 2x + 3 = 11");
   });
 
-  it("persists lecturer feedback draft workflow state locally (timeline updates)", () => {
-    // Simulate lecturer UI without server auth (Cypress runs against static server).
-    cy.window().then((win) => {
-      win.__NSC_TEST__?.setMode?.("lecturer");
-    });
-
-    // Lecturer welcome modal can appear; ensure it does not block interactions.
-    cy.get("#modalOverlay").then(($m) => {
-      if (!$m.hasClass("hidden")) {
-        cy.get("#modalCloseBtn").click({ force: true });
-        cy.get("#modalOverlay").should("have.class", "hidden");
-      }
-    });
-
-    cy.window().then((win) => {
-      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
-      else win.document.getElementById("navReviewBtn")?.click();
-    });
-    cy.get("#review").should("not.have.class", "hidden");
-    cy.contains("#reviewSegBar button", "Lecturer").click();
-
-    cy.get("#feedbackWorkflowPanel").should("be.visible");
-    cy.get("#fbWfDraftTs").should("have.text", "--");
-
-    cy.get("#fbWfTitle").clear().type("Cycle feedback draft");
-    cy.get("#fbWfIntro").clear().type("Calm steps. One rule at a time.");
-    cy.get("#fbWfSaveDraftBtn").click();
-
-    cy.get("#fbWfDraftTs").should(($el) => {
-      expect($el.text().trim()).not.to.equal("--");
-    });
-
-    cy.reload();
-    cy.get("body", { timeout: 15000 }).should("have.attr", "data-nsc-wired", "true");
-    cy.window().then((win) => {
-      win.__NSC_TEST__?.setMode?.("lecturer");
-    });
-
-    cy.window().then((win) => {
-      if (win.__NSC_TEST__?.setView) win.__NSC_TEST__.setView("review");
-      else win.document.getElementById("navReviewBtn")?.click();
-    });
-    cy.get("#review").should("not.have.class", "hidden");
-    cy.contains("#reviewSegBar button", "Lecturer").click();
-    cy.get("#fbWfDraftTs").should(($el) => {
-      expect($el.text().trim()).not.to.equal("--");
-    });
-  });
-
-  it("uses correct form semantics for controls", () => {
-    labeledControls.forEach((id) => {
-      cy.get(`#${id}`).should("exist");
-      cy.get(`label[for='${id}']`).should("exist");
-    });
-
-    cy.get("input, select, textarea").each(($el) => {
-      const type = ($el.attr("type") || "").toLowerCase();
-      if (type !== "hidden") {
-        expect($el.attr("name"), `${$el.attr("id")} has name`).to.be.a("string").and.not.be.empty;
-      }
-    });
-
-    cy.get("#analysisFile").should("have.attr", "accept", "application/json");
-    cy.get("#pdfFile").should("have.attr", "accept", "application/pdf");
-    cy.get("#analysisLink").should("have.attr", "type", "url");
-    cy.get("#attendanceDate").should("have.attr", "type", "date");
-    cy.get("#confBefore").should("have.attr", "min", "0").and("have.attr", "max", "10");
-    cy.get("#confAfter").should("have.attr", "min", "0").and("have.attr", "max", "10");
-  });
-
-  it("keeps essential accessibility attributes on navigation and dialog", () => {
-    cy.get(".skip-link").should("have.attr", "href", "#mainContent");
-    cy.get("#menuBtn").should("have.attr", "aria-controls", "menuOverlay");
-    cy.get("#menuOverlay").should("have.attr", "aria-hidden", "true");
-    cy.get("#modalCloseBtn").should("have.attr", "aria-label", "Close dialog");
-  });
-
-  it("applies core design tokens from CSS variables", () => {
-    cy.document().then((doc) => {
-      const styles = getComputedStyle(doc.documentElement);
-      expect(styles.getPropertyValue("--font-main").trim()).not.to.equal("");
-      expect(styles.getPropertyValue("--font-display").trim()).not.to.equal("");
-      expect(styles.getPropertyValue("--color-surface-1").trim()).not.to.equal("");
-      expect(styles.getPropertyValue("--color-border-strong").trim()).not.to.equal("");
-      expect(styles.getPropertyValue("--color-text-main").trim()).not.to.equal("");
-      expect(styles.getPropertyValue("--focus-ring").trim()).not.to.equal("");
-      expect(styles.getPropertyValue("--card-elevated").trim()).not.to.equal("");
-    });
+  it("reveals expert metrics when expert mode is enabled", () => {
+    loginLecturer();
+    cy.get("#expertModeToggle").click();
+    cy.get("body").should("have.class", "expert-mode");
+    cy.contains("Attempt -> Feedback").should("be.visible");
+    cy.contains("First Intervention").should("be.visible");
+    cy.contains("Handoff Completion").should("be.visible");
   });
 });
-
-
-
-
-
