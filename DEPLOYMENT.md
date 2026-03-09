@@ -7,10 +7,11 @@ Log production-shaping releases and verification here.
 Changes:
 - Added premium lecturer Active Context treatment with compact checklist and next-task chip.
 - Added workflow rail state for `Context -> Baseline -> Review -> Diagnose -> Roadmap`.
-- Added roadmap topic deep links into exact Step Lab targets.
+- Added roadmap topic deep links into the weakest recorded Step Lab question per topic.
 - Added support handoff back into Step Lab.
 - Added expert-mode critic-loop metrics in overview.
 - Rebuilt static `public/` output and reran auth E2E and visual checks for live and prod targets.
+- Replaced the legacy Vercel `builds` config with `buildCommand` + `outputDirectory` so local and hosted builds use the current config path.
 
 Why:
 - Reduce lecturer decision friction.
@@ -37,3 +38,5 @@ Notes:
 
 Rollback:
 - Revert the Lecturer Overview Pass A/B UI changes in `index.html` and `src/portal-app.js`, rebuild `public/`, and redeploy the previous working artifact.
+
+
