@@ -8,6 +8,7 @@ Live maths coaching portal with student and lecturer flows backed by the Vercel 
 - Diagnose, Step Lab, Roadmap, Support, and feedback publish loop.
 - Lecturer Overview Pass A and Pass B premium workflow upgrades.
 - Static `public/` output for prod-shaped Cypress and visual checks.
+- Single Vercel API router to stay within Hobby deployment limits.
 
 ## Lecturer Overview Pass B
 - Active Context block now carries role, learner, next-task chip, expert mode toggle, and compact workflow checklist.
@@ -63,4 +64,5 @@ Important: do not run prod auth E2E and prod auth visual in parallel. The visual
 - Step Lab module: `src/portal/step-lab.js`
 - Auth storage helpers: `src/portal/auth-storage.js`
 - Shared portal utils: `src/portal/utils.js`
+
 
