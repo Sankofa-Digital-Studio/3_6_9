@@ -13,6 +13,7 @@ Changes:
 - Rebuilt static `public/` output and reran auth E2E and visual checks for live and prod targets.
 - Replaced the legacy Vercel `builds` config with `buildCommand` + `outputDirectory` so local and hosted builds use the current config path.
 - Moved route handlers out of `api/` so Vercel deploys one routed function instead of hitting the Hobby function-count limit.
+- Removed the legacy `vercel-build` package script and added a cross-platform CSS build wrapper so Vercel no longer double-builds and local builds stay free of Browserslist warning noise.
 
 Why:
 - Reduce lecturer decision friction.
@@ -39,6 +40,7 @@ Notes:
 
 Rollback:
 - Revert the Lecturer Overview Pass A/B UI changes in `index.html` and `src/portal-app.js`, rebuild `public/`, and redeploy the previous working artifact.
+
 
 
 
