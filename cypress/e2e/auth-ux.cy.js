@@ -83,11 +83,14 @@ const attempts = {
 };
 
 function installAuthStubs() {
+  const target = Cypress.env("TARGET") || "live";
+  const signupEnabled = target !== "live";
+
   cy.intercept("GET", "**/api/dev-health?deep=1*", {
     statusCode: 200,
     body: {
       ok: true,
-      features: { student_signup_enabled: true },
+      features: { student_signup_enabled: signupEnabled },
       missing_env: [],
       invalid_json_env: [],
       placeholder_env: [],
@@ -98,7 +101,7 @@ function installAuthStubs() {
     statusCode: 200,
     body: {
       ok: true,
-      features: { student_signup_enabled: true },
+      features: { student_signup_enabled: signupEnabled },
       missing_env: [],
       invalid_json_env: [],
       placeholder_env: [],
@@ -250,6 +253,8 @@ describe("Auth UX + Flow", () => {
   it("completes student login and logout", () => {
     visitAuth();
 
+    cy.get("#modeStudentBtn").click();
+    cy.get("#studentLoginForm").should("be.visible");
     cy.get("#studentCodeInput").should("have.value", authBase.studentCode);
     cy.get("#studentLoginSubmitBtn").should("be.disabled");
     cy.get("#studentPasswordInput").type("Strong@123");
@@ -270,9 +275,21 @@ describe("Auth UX + Flow", () => {
     cy.get("#authCard").should("not.have.class", "collapsed");
   });
 
-  it("completes student signup and autologin", () => {
+  it("respects student signup capability for the current target", () => {
     visitAuth();
 
+    cy.get("#modeStudentBtn").click();
+    cy.get("#studentLoginForm").should("be.visible");
+
+    if ((Cypress.env("TARGET") || "live") === "live") {
+      cy.get("#studentLoginForm").should("be.visible");
+      cy.get("#signupToggleWrap").should("have.class", "hidden");
+      cy.get("#studentSignupForm").should("have.class", "hidden");
+      cy.get("#authModeHint").should("contain.text", "Student mode");
+      return;
+    }
+
+    cy.get("#signupToggleWrap").should("not.have.class", "hidden");
     cy.get("#signupToggleBtn").click();
     cy.get("#studentSignupForm").should("be.visible");
 

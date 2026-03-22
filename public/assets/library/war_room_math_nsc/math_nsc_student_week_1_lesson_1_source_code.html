@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths V2.0 | Patch Notes 01</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                        accent: '#38bdf8', // Cyan
+                        success: '#10b981', // Emerald
+                        warning: '#f59e0b', // Amber
+                        water: '#0ea5e9',
+                        deep: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        mono: ['Courier New', 'monospace'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: #cbd5e1; -webkit-font-smoothing: antialiased; }
+        .code-snippet { background: #000; color: #0f0; padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.85em; }
+        
+        .diver-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPath 4s ease-out forwards;
+        }
+        @keyframes drawPath {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen items-center justify-center p-4">
+
+    <div class="w-full max-w-md space-y-8">
+
+        <section class="bg-card rounded-2xl border border-gray-700 shadow-xl overflow-hidden">
+            <div class="bg-deep p-6 border-b border-gray-700">
+                <h2 class="text-xl font-bold text-white mb-2">The Source Code</h2>
+                <p class="text-sm text-gray-400">Why are we actually doing this?</p>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    Math is not just about solving for <b>x</b>. It is the source code of reality. Once you understand the logic of math, you begin to see it everywhere in your daily life.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="w-1 bg-accent rounded-full"></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">1. Input = Output (Functions)</h4>
+                            <p class="text-xs text-gray-400 mt-1">In life, like in a function <b>f(x)</b>, you cannot change the result (<b>y</b>) without changing the input (<b>x</b>). If you want a different life, you must change your actions.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-1 bg-warning rounded-full"></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">2. The Sine Wave (Resilience)</h4>
+                            <p class="text-xs text-gray-400 mt-1">A heartbeat on a monitor goes up and down. A flat line means death. Problems (troughs) are proof that you are alive and moving forward.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-1 bg-success rounded-full"></div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">3. Proofs (Truth)</h4>
+                            <p class="text-xs text-gray-400 mt-1">In Geometry, you cannot assume a line is straight; you must prove it. In life, do not assume what others think of you. Look for the evidence.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-800">
+                    <p class="text-sm text-gray-300 italic text-center">
+                        "Math is the art of giving the same name to different things." — Henri Poincaré
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="pt-2 pb-8 w-full text-center">
+            <p class="text-xs font-bold text-accent uppercase tracking-widest mb-3">Your Mission</p>
+            <p class="text-white text-lg font-medium mb-6 px-4">Identify 3 things that Math has taught you about your own life.</p>
+            
+            <div class="inline-flex items-center justify-center px-4 py-2 bg-gray-800 rounded-full text-[10px] text-gray-400 border border-gray-700">
+                <i class="fas fa-comment-alt mr-2"></i> POST ON YOUR ANSWERS ON THE GROUP WE WILL DISCUSS ON MONDAY.
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

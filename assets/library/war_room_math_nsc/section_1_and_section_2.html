@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title title="Sankofa Digital Mastery System">: The Mathematics Mastery File</title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --panel: #fdfefe; 
+            --border: #ecf0f1; 
+            --success: #27ae60;
+            --danger: #c0392b;
+            --info: #2980b9;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; color: var(--main); margin: 0; padding: 10px; }
+        .wrapper { max-width: 1100px; margin: 20px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { border-left: 8px solid var(--accent); padding-left: 15px; text-transform: uppercase; letter-spacing: 2px; }
+        h2 { background: var(--main); color: white; padding: 12px 20px; border-radius: 4px; margin-top: 40px; display: flex; align-items: center; }
+        .section-num { background: var(--accent); color: white; padding: 2px 10px; border-radius: 4px; margin-right: 15px; font-size: 0.8em; }
+        
+        /* Layout Grids */
+        .toolbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0; }
+        .tool-card { border: 2px solid var(--main); border-radius: 8px; overflow: hidden; background: white; display: flex; flex-direction: column; }
+        .tool-header { background: var(--main); color: white; padding: 10px; font-weight: bold; text-align: center; text-transform: uppercase; font-size: 0.9em; }
+        .tool-body { padding: 15px; flex-grow: 1; }
+        .formula-display { font-size: 1.3em; color: var(--accent); text-align: center; font-weight: bold; margin: 10px 0; font-family: 'Courier New', monospace; background: #fff4ed; padding: 5px; border-radius: 4px; }
+        
+        /* Step Formatting within Toolbox */
+        .usage-tag { font-size: 0.8em; color: var(--info); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 5px; }
+        .tool-body p { margin: 5px 0; font-size: 0.9em; line-height: 1.4; }
+        .translation { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; color: #444; }
+
+        .narrative-box { background: #ebf5fb; border-left: 5px solid var(--info); padding: 20px; margin: 20px 0; border-radius: 4px; }
+        .mechanics-header { color: var(--info); border-bottom: 2px solid var(--info); display: inline-block; margin-top: 30px; text-transform: uppercase; font-size: 0.9em; letter-spacing: 1px; }
+
+        /* Refresher Styles */
+        .refresher-box { background: #fafafa; border: 1px solid #ddd; padding: 30px; border-radius: 8px; margin-top: 20px; }
+        .step-container { display: flex; flex-direction: column; gap: 20px; margin-top: 25px; }
+        .step-row { display: flex; align-items: flex-start; gap: 20px; }
+        .step-circle { background: var(--main); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; }
+        .step-content { font-size: 1.05em; line-height: 1.5; }
+        .logic-tag { background: #eee; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-weight: bold; }
+
+        /* Question Interactive UI */
+        .question { background: var(--panel); border: 1px solid var(--border); padding: 15px; margin: 10px 0; border-radius: 5px; text-align: left; }
+        .q-text { font-weight: bold; display: block; margin-bottom: 10px; }
+        .btn-group { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+        .action-btn { background: none; border: 1px solid var(--main); color: var(--main); padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 0.8em; transition: 0.2s; }
+        .action-btn:hover { background: var(--main); color: white; }
+        .sol-btn { border-color: var(--success); color: var(--success); }
+        .sol-btn:hover { background: var(--success); }
+        .toggle-box { display: none; margin-top: 15px; padding: 15px; border-radius: 4px; font-size: 0.9em; border-left: 4px solid; }
+        .sol-box { background: #e8f6ef; border-color: var(--success); color: #1b5e20; font-weight: bold; }
+        .step-box { background: #f0f4f8; border-color: var(--info); color: #2c3e50; }
+        
+        .hint-btn { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 5px 10px; cursor: pointer; border-radius: 3px; font-size: 0.8em; margin-top: 10px; }
+        .hint-text { display: none; color: #7f8c8d; font-style: italic; margin-top: 10px; border-top: 1px solid #eee; padding-top: 5px; }
+        .trap-item { color: var(--danger); font-weight: bold; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Algebra Mastery Module</h1>
+
+    <section>
+        <h2><span class="section-num">01</span> Section 1: The Quadratic Architect</h2>
+        <div class="toolbox-grid">
+            <div class="tool-card">
+                <div class="tool-header">Tool A: The Discriminant (&Delta;)</div>
+                <div class="tool-body">
+                    <div class="formula-display">b<sup>2</sup> - 4ac</div>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>&Delta; > 0:</strong> 2 Real Roots.</li>
+                        <li><strong>&Delta; = 0:</strong> 1 Real Root.</li>
+                        <li><strong>&Delta; < 0:</strong> Non-Real Roots.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-header">Tool B: The K-Method</div>
+                <div class="tool-body">
+                    <p style="text-align: center; font-weight: bold;">The "Masking" Logic</p>
+                    <p>Swap repeating expressions for 'k' to simplify the architecture.</p>
+                </div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-header">Tool C: Traps</div>
+                <div class="tool-body">
+                    <span class="trap-item">&bull; Forgetting to Unmask</span>
+                    <span class="trap-item">&bull; The Squaring Sin</span>
+                </div>
+            </div>
+        </div>
+        <div class="refresher-box">
+            <h3>Refresher: Strategic Masking</h3>
+            <p><strong>Goal:</strong> Solve (x + 2)<sup>2</sup> - 5(x + 2) + 6 = 0</p>
+            <div class="step-container">
+                <div class="step-row">
+                    <div class="step-circle">1</div>
+                    <div class="step-content"><strong>Identify:</strong> Pattern (x + 2). Let k = (x + 2).</div>
+                </div>
+                <div class="step-row">
+                    <div class="step-circle">2</div>
+                    <div class="step-content"><strong>Rewrite:</strong> k<sup>2</sup> - 5k + 6 = 0.</div>
+                </div>
+                <div class="step-row">
+                    <div class="step-circle">3</div>
+                    <div class="step-content"><strong>Factorize:</strong> (k - 3)(k - 2) = 0 &there4; k = 3 or 2.</div>
+                </div>
+                <div class="step-row">
+                    <div class="step-circle">4</div>
+                    <div class="step-content"><strong>Unmask:</strong> (x + 2) = 3 (x = 1) OR (x + 2) = 2 (x = 0).</div>
+                </div>
+            </div>
+        </div>
+        <h3>The Deep End (10 Hard Questions)</h3>
+        <div class="question">1. (x<sup>2</sup> - 2x)<sup>2</sup> - 2(x<sup>2</sup> - 2x) = 3 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = x<sup>2</sup> - 2x.</div></div>
+        <div class="question">2. x<sup>2</sup> - 3x - 10 = 4 / (x<sup>2</sup> - 3x) <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = x<sup>2</sup> - 3x.</div></div>
+        <div class="question">3. (2x<sup>2</sup> + x)<sup>2</sup> - 14(2x<sup>2</sup> + x) = -48 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = 2x<sup>2</sup> + x.</div></div>
+        <div class="question">4. x - 5&radic;x + 6 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = &radic;x.</div></div>
+        <div class="question">5. 3(x + 1)<sup>2</sup> - 5(x + 1) = 2 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = (x + 1).</div></div>
+        <div class="question">6. (x<sup>2</sup> - 5x)<sup>2</sup> + 10(x<sup>2</sup> - 5x) + 24 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">k = x<sup>2</sup> - 5x.</div></div>
+        <div class="question">7. 2(x<sup>2</sup> + 1/x<sup>2</sup>) - 9(x + 1/x) + 14 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = (x + 1/x).</div></div>
+        <div class="question">8. (x<sup>2</sup> + 2x - 5)(x<sup>2</sup> + 2x - 2) = 40 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = x<sup>2</sup> + 2x.</div></div>
+        <div class="question">9. 1 / (x<sup>2</sup> - 3x + 3) + 1 / (x<sup>2</sup> - 3x + 5) = 1/2 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = x<sup>2</sup> - 3x.</div></div>
+        <div class="question">10. x<sup>4</sup> - 13x<sup>2</sup> + 36 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = x<sup>2</sup>.</div></div>
+    </section>
+
+    <section>
+        <h2><span class="section-num">02</span> Section 2: The Logarithmic Rescue</h2>
+        
+        <div class="narrative-box">
+            <strong>The Narrative: Inverse Search</strong><br>
+            Exponentials grow upward. Logarithms search backward to find the power. If 2<sup>x</sup> = 16, the Log asks: <em>"What power did we use?"</em>
+        </div>
+
+        <div class="toolbox-grid">
+            <div class="tool-card">
+                <div class="tool-header">Tool A: Expansion & Contraction</div>
+                <div class="tool-body">
+                    <span class="usage-tag">When to use:</span>
+                    <p>1. Combine multiple log terms into a single log.</p>
+                    <p>2. Simplify an equation to remove logs by having one log on each side.</p>
+                    <div class="formula-display">log(A) + log(B) = log(AB)</div>
+                    <div class="translation">
+                        <p>1. Adding logs is the same as multiplying the values inside.</p>
+                        <p>2. Subtracting logs is the same as dividing the values inside.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-header">Tool B: Definition Swap</div>
+                <div class="tool-body">
+                    <span class="usage-tag">When to use:</span>
+                    <p>1. Convert a log equation into an exponential equation.</p>
+                    <p>2. Solve for a variable trapped inside the log argument.</p>
+                    <div class="formula-display">log<sub>b</sub>(A) = P &rarr; b<sup>P</sup> = A</div>
+                    <div class="translation">
+                        <p>1. The base of the log becomes the base of the exponent.</p>
+                        <p>2. The result of the log becomes the exponent (the power).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-header">Tool C: Power Law</div>
+                <div class="tool-body">
+                    <span class="usage-tag">When to use:</span>
+                    <p>1. Bring a variable down from the exponent to solve linear equations.</p>
+                    <p>2. Move a coefficient in front of a log back inside as a power.</p>
+                    <div class="formula-display">log(M<sup>n</sup>) = n.log(M)</div>
+                    <div class="translation">
+                        <p>1. Any power inside the log can slide to the front as a multiplier.</p>
+                        <p>2. This is essential for converting exponential problems into solvable ones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <h3 class="mechanics-header">Toolbox Mechanics (Fundamental Practice)</h3>
+        <div class="question">
+            <span class="q-text">1. [Tool A] Simplify: log(25) + log(4)</span>
+            <div class="btn-group"><button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button><button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button></div>
+            <div class="toggle-box step-box">
+                <p>1. Identify addition.</p>
+                <p>2. Multiply: log(25x4) = log(100).</p>
+                <p>3. log<sub>10</sub>100 = 2.</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: 2</div>
+        </div>
+        <div class="question">
+            <span class="q-text">2. [Tool A] Condense: log<sub>2</sub>(x) + log<sub>2</sub>(3) - log<sub>2</sub>(y)</span>
+            <div class="btn-group"><button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button><button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button></div>
+            <div class="toggle-box step-box">
+                <p>1. Additive logs multiply: log<sub>2</sub>(3x).</p>
+                <p>2. Subtraction divides: log<sub>2</sub>(3x/y).</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: log<sub>2</sub>(3x/y)</div>
+        </div>
+        <div class="question">
+            <span class="q-text">3. [Tool B] Solve: log<sub>5</sub>(x) = 3</span>
+            <div class="btn-group"><button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button><button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button></div>
+            <div class="toggle-box step-box">
+                <p>1. Identify Base(5), Power(3).</p>
+                <p>2. Convert: 5<sup>3</sup> = x.</p>
+                <p>3. 125 = x.</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: x = 125</div>
+        </div>
+        <div class="question">
+            <span class="q-text">4. [Tool B] Solve: log<sub>x</sub>16 = 2</span>
+            <div class="btn-group"><button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button><button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button></div>
+            <div class="toggle-box step-box">
+                <p>1. Convert: x<sup>2</sup> = 16.</p>
+                <p>2. x = &radic;16.</p>
+                <p>3. x = 4 (Base must be > 0).</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: x = 4</div>
+        </div>
+        <div class="question">
+            <span class="q-text">5. [Tool C] Express: log(&radic;x)</span>
+            <div class="btn-group"><button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button><button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button></div>
+            <div class="toggle-box step-box">
+                <p>1. &radic;x = x<sup>1/2</sup>.</p>
+                <p>2. Move exponent to front: 1/2.log(x).</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: 1/2.log(x)</div>
+        </div>
+        <div class="question">
+            <span class="q-text">6. [Tool C] Evaluate: log<sub>2</sub>32</span>
+            <div class="btn-group"><button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button><button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button></div>
+            <div class="toggle-box step-box">
+                <p>1. 32 = 2<sup>5</sup>.</p>
+                <p>2. 5.log<sub>2</sub>2.</p>
+                <p>3. log<sub>2</sub>2 = 1. Result = 5.</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: 5</div>
+        </div>
+
+        <h3>The Challenge (15 Hybrid Questions)</h3>
+        <div class="question">1. log<sub>3</sub>(x-2) + log<sub>3</sub>(x+6) = 2 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Product law: x<sup>2</sup>+4x-12 = 3<sup>2</sup>.</div></div>
+        <div class="question">2. (log x)<sup>2</sup> - log(x<sup>3</sup>) + 2 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = log x.</div></div>
+        <div class="question">3. 2<sup>2x</sup> - 6(2<sup>x</sup>) + 8 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = 2<sup>x</sup>.</div></div>
+        <div class="question">4. log<sub>2</sub>x + 4.log<sub>x</sub>2 = 5 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">log<sub>x</sub>2 = 1/log<sub>2</sub>x.</div></div>
+        <div class="question">5. 3<sup>x+1</sup> - 3<sup>x-1</sup> = 24 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Factor 3<sup>x</sup>.</div></div>
+        <div class="question">6. log(x+3) = log(x) + log(3) <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">log(x+3) = log(3x).</div></div>
+        <div class="question">7. 5<sup>2x</sup> - 24(5<sup>x</sup>) - 25 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">K-method.</div></div>
+        <div class="question">8. log<sub>2</sub>(9<sup>x-1</sup>+7) = 2+log<sub>2</sub>(3<sup>x-1</sup>+1) <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">2 = log<sub>2</sub>4.</div></div>
+        <div class="question">9. x<sup>log x</sup> = 100x <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Log both sides.</div></div>
+        <div class="question">10. log<sub>x</sub>2 + log<sub>x</sub>8 = 4 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">log<sub>x</sub>16 = 4.</div></div>
+        <div class="question">11. e<sup>2x</sup> - 4e<sup>x</sup> - 5 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = e<sup>x</sup>.</div></div>
+        <div class="question">12. log<sub>2</sub>(log<sub>3</sub> x) = 1 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">log<sub>3</sub> x = 2.</div></div>
+        <div class="question">13. 4<sup>x</sup> - 3.2<sup>x+1</sup> + 8 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">4<sup>x</sup> = (2<sup>x</sup>)<sup>2</sup>.</div></div>
+        <div class="question">14. 2.log<sub>3</sub>x - log<sub>3</sub>(x-2) = 2 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Quotient law.</div></div>
+        <div class="question">15. 7<sup>x</sup> = 50 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">x = log 50 / log 7.</div></div>
+    </section>
+
+
+    
+</div>
+
+<script>
+    function t(btn) {
+        var txt = btn.nextElementSibling;
+        txt.style.display = (txt.style.display === 'block') ? 'none' : 'block';
+    }
+    function toggleElem(btn, type) {
+        const parent = btn.closest('.question');
+        const solBox = parent.querySelector('.sol-box');
+        const stepBox = parent.querySelector('.step-box');
+        if(type === 'sol') {
+            solBox.style.display = solBox.style.display === 'block' ? 'none' : 'block';
+            stepBox.style.display = 'none';
+        } else {
+            stepBox.style.display = stepBox.style.display === 'block' ? 'none' : 'block';
+            solBox.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>

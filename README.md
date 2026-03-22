@@ -66,3 +66,26 @@ Important: do not run prod auth E2E and prod auth visual in parallel. The visual
 - Shared portal utils: `src/portal/utils.js`
 
 
+
+
+## Planning Pack
+- Build spec: `PASS_C_BUILD_SPEC.md`
+- Pilot plan: `V1_PILOT_PLAN.md`
+- Word document pack: `output/doc/Pass_C_Planning_Pack.docx`
+- Export script: `scripts/export_planning_docx.py`
+- Diagnostics and provisioning monitor: `src/portal/health-monitor.js`
+- Accordion controller: `src/portal/accordion.js`
+
+## Question Bank
+- Generated Paper 1 bank: `data/question_bank/`
+- Topic generators: `scripts/question-bank/topics/*.js`
+- Build question bank: `npm run build:questions`
+- Validate question bank: `npm run test:questions`
+- Contract and review notes: `QUESTION_BANK.md`
+
+## Expanded Question Bank
+- Generated expanded bank: `data/question_bank_expanded/`
+- Expanded topic generators: `scripts/question-bank/expanded-topics/*.js`
+- Build expanded bank: `cmd /c npm run build:questions:expanded`
+- Validate expanded bank: `cmd /c npm run test:questions:expanded`
+- Contract and review notes: `QUESTION_BANK_EXPANDED.md`

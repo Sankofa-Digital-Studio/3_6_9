@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Confidence Builder Pack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#2563eb',
+                        level1: '#10b981', // Green
+                        level2: '#f59e0b', // Orange
+                        level3: '#ef4444', // Red
+                        board: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .handwritten { font-family: 'Courier New', monospace; }
+        .teacher-note { border-left: 4px solid #3b82f6; background-color: #eff6ff; }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+    <div class="max-w-4xl mx-auto mb-8 text-center">
+        <h1 class="text-3xl font-bold text-gray-800">The "Confidence Builder" Pack</h1>
+        <p class="text-gray-500">Train yourself to identify what type of quadratic you are dealing with and then apply the correct method</p>
+    </div>
+
+    <section class="max-w-4xl mx-auto bg-white rounded-lg shadow-sm border border-gray-200 mb-8 overflow-hidden">
+        <div class="bg-level1 text-white px-6 py-3 flex justify-between items-center">
+            <h2 class="font-bold text-lg"><i class="fas fa-check-circle mr-2"></i> LEVEL 1: The "Duh" Moments</h2>
+            <span class="text-xs bg-green-800 px-2 py-1 rounded">GOAL: Instant Success</span>
+        </div>
+        <div class="p-6 grid md:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-4 text-gray-700"><strong>Inner Voice:</strong> "Don't overthink these. The brackets are already there. The hard work is done. Just tell me the answer."</p>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between bg-gray-50 p-3 rounded">
+                        <span class="font-mono text-lg">(x - 2)(x + 7) = 0</span>
+                        <span class="text-green-600 font-bold">x = 2 or x = -7</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-gray-50 p-3 rounded">
+                        <span class="font-mono text-lg">x(x + 4) = 0</span>
+                        <span class="text-green-600 font-bold">x = 0 or x = -4</span>
+                    </div>
+                </div>
+            </div>
+            <div class="teacher-note p-4 text-sm rounded">
+                <h4 class="font-bold text-blue-800 mb-1">Inner Voice Tip</h4>
+                <p>Watch out for the second one (x outside). Often students forget <strong>x = 0</strong>. Remember: "The 'x' outside is just a lonely bracket."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto bg-white rounded-lg shadow-sm border border-gray-200 mb-8 overflow-hidden">
+        <div class="bg-level2 text-white px-6 py-3 flex justify-between items-center">
+            <h2 class="font-bold text-lg"><i class="fas fa-arrows-alt-h mr-2"></i> LEVEL 2: The "Move It" Squad</h2>
+            <span class="text-xs bg-yellow-700 px-2 py-1 rounded">GOAL: Standard Form</span>
+        </div>
+        <div class="p-6">
+            <p class="mb-4 text-gray-700 text-center"><strong>Inner Voice:</strong> "These are broken. They don't equal zero. Fix the syntax before you solve."</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-board rounded-lg p-4 text-center">
+                    <div class="text-gray-400 text-xs mb-2">PROBLEM</div>
+                    <div class="handwritten text-xl text-white">x² = 5x + 6</div>
+                    <div class="text-yellow-400 text-2xl my-2">⬇</div>
+                    <div class="handwritten text-xl text-green-400">x² - 5x - 6 = 0</div>
+                    <div class="text-gray-400 text-xs mt-2">(x-6)(x+1) = 0</div>
+                </div>
+
+                <div class="bg-board rounded-lg p-4 text-center">
+                    <div class="text-gray-400 text-xs mb-2">PROBLEM</div>
+                    <div class="handwritten text-xl text-white">2x² = 8x</div>
+                    <div class="text-yellow-400 text-2xl my-2">⬇</div>
+                    <div class="handwritten text-xl text-green-400">2x² - 8x = 0</div>
+                    <div class="text-gray-400 text-xs mt-2">2x(x - 4) = 0</div>
+                </div>
+            </div>
+            
+            <div class="mt-4 bg-red-50 border-l-4 border-red-400 p-4 text-sm">
+                <strong><i class="fas fa-exclamation-triangle"></i> The Trap:</strong> In this second example, students try to divide by x. <br>
+                <strong>Me2Me:</strong> "If you divide by x, you are deleting an answer. Never delete x. Just move him."
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto bg-white rounded-lg shadow-sm border border-gray-200 mb-8 overflow-hidden">
+        <div class="bg-level3 text-white px-6 py-3 flex justify-between items-center">
+            <h2 class="font-bold text-lg"><i class="fas fa-shield-alt mr-2"></i> LEVEL 3: The Safety Net</h2>
+            <span class="text-xs bg-red-800 px-2 py-1 rounded">GOAL: Using the Tool</span>
+        </div>
+        <div class="p-6 grid md:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-4 text-gray-700"><strong>Inner Voice:</strong> "I bet you can't factorise this in 10 seconds. Go."</p>
+                <div class="bg-gray-100 p-4 rounded text-center mb-4">
+                    <span class="text-2xl font-bold text-gray-800">3x² + 5x - 1 = 0</span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    <strong>Why?</strong> Factors of 3 are 3 & 1. No way to get 5. <br>
+                    <strong>Action:</strong> Don't struggle. Grab the Formula.
+                </p>
+            </div>
+            <div class="bg-board rounded-lg p-6 relative">
+                <span class="absolute top-2 right-2 text-gray-500 text-xs">WHITEBOARD</span>
+                <div class="text-white font-mono text-sm space-y-2">
+                    <div>a = 3</div>
+                    <div>b = 5</div>
+                    <div>c = -1 <span class="text-red-400">(Watch the negative!)</span></div>
+                    <hr class="border-gray-600">
+                    <div class="text-green-400">Δ = (5)² - 4(3)(-1)</div>
+                    <div class="text-green-400">Δ = 25 + 12 = 37</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

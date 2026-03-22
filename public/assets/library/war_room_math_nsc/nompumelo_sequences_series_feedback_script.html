@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nompumelo – Sequences and Series Feedback Script</title>
+<style>
+:root{
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+  --card:#ffffff;
+  --soft:#f8fafc;
+  --accent:#0f172a;
+  --good:#16a34a;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--ink);
+  background: linear-gradient(180deg,#ffffff 0%,#f8fafc 60%,#ffffff 100%);
+}
+header{
+  padding:28px 16px 14px;
+  border-bottom:1px solid var(--line);
+  background:#fff;
+  position:sticky; top:0; z-index:10;
+}
+.wrap{max-width:980px; margin:0 auto;}
+h1{font-size:20px; margin:0 0 6px;}
+.sub{color:var(--muted); font-size:13px; line-height:1.4;}
+nav{
+  margin-top:12px;
+  display:flex; flex-wrap:wrap; gap:8px;
+}
+nav a{
+  text-decoration:none;
+  color:var(--ink);
+  border:1px solid var(--line);
+  background:var(--soft);
+  padding:8px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+nav a:hover{background:#fff}
+main{padding:18px 16px 60px;}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  box-shadow: 0 1px 0 rgba(15,23,42,.04);
+  margin:12px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:12px;
+}
+@media (min-width:900px){
+  .grid.two{grid-template-columns: 1fr 1fr;}
+}
+.badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:999px;
+  font-size:12px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--muted);
+}
+.kpi{
+  display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;
+}
+.kpi .pill{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  background:var(--soft);
+  min-width:210px;
+}
+.pill b{display:block; font-size:12px; color:var(--muted); margin-bottom:4px;}
+.pill span{font-size:14px;}
+hr{border:none; border-top:1px dashed var(--line); margin:12px 0;}
+ul{margin:8px 0 0 18px;}
+li{margin:6px 0; color:var(--ink);}
+.note{color:var(--muted); font-size:13px; line-height:1.55;}
+.callout{
+  border-left:4px solid var(--accent);
+  padding:10px 12px;
+  background: #ffffff;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+.good{border-left-color: var(--good);}
+.warn{border-left-color: var(--warn);}
+.bad{border-left-color: var(--bad);}
+.small{font-size:13px; color:var(--muted);}
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:10px;
+}
+@media (min-width:700px){
+  .gallery{grid-template-columns: repeat(3, 1fr);}
+}
+.thumb{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  background:#fff;
+}
+.thumb img{width:100%; height:180px; object-fit:cover; display:block;}
+.thumb .cap{padding:8px 10px; font-size:12px; color:var(--muted);}
+details{
+  border:1px solid var(--line);
+  background:var(--soft);
+  border-radius:12px;
+  padding:10px 12px;
+}
+details summary{cursor:pointer; font-weight:600;}
+.q{
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  margin:10px 0;
+}
+.q h4{margin:0 0 6px; font-size:14px;}
+.steps ol{margin:6px 0 0 18px;}
+.steps li{margin:6px 0;}
+.footer{
+  margin-top:24px;
+  color:var(--muted);
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Nompumelo – Sequences and Series Feedback (Script + Next Drills)</h1>
+    <div class="sub">
+      Focus: arithmetic sequences, geometric sequences, sums of series, infinite geometric series, and “exam wording discipline”.
+      <br><span class="small">No external libraries. All maths shown with plain text and HTML superscripts.</span>
+    </div>
+    <nav>
+      <a href="#quick">Quick read</a>
+      <a href="#wins">Wins</a>
+      <a href="#fixes">Fixes</a>
+      <a href="#script">Image script</a>
+      <a href="#drill">Correction drill</a>
+      <a href="#exam">NSC style mini section</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section id="quick" class="card">
+  <div class="badge">Coach lens</div>
+  <h2 style="margin:8px 0 6px; font-size:16px;">Quick read</h2>
+  <div class="kpi">
+    <div class="pill"><b>What’s working</b><span>Formula selection is mostly correct and your substitution is clean.</span></div>
+    <div class="pill"><b>Where marks leak</b><span>Mixing up arithmetic vs geometric language (d vs r) and not stating restrictions.</span></div>
+    <div class="pill"><b>Fastest upgrade</b><span>Write the “type check” line first: arithmetic or geometric, then list a, d or a, r.</span></div>
+  </div>
+  <hr>
+  <p class="note">
+    Overall you’re not “lost” — you’re close. Your work shows you know the tools. The next level is
+    <b>discipline</b>: naming the sequence correctly, using the correct symbols, and giving final answers in the form the question asked for.
+  </p>
+</section>
+
+<section id="wins" class="card">
+  <div class="badge">Strengths</div>
+  <h2 style="margin:8px 0 6px; font-size:16px;">What you did well (keep these habits)</h2>
+  <ul>
+    <li><b>Arithmetic general term:</b> You correctly used <span class="badge">Tn = a + (n − 1)d</span> and substituted neatly.</li>
+    <li><b>Geometric sum:</b> You correctly used <span class="badge">Sn = a(r<sup>n</sup> − 1)/(r − 1)</span> and handled the arithmetic cleanly.</li>
+    <li><b>Infinite series decision:</b> You used the correct rule <span class="badge">|r| &lt; 1</span> and the correct sum formula <span class="badge">S infinity = a/(1 − r)</span>.</li>
+    <li><b>Speed and neatness:</b> Your lines are readable. That saves marks because the marker can follow your logic.</li>
+  </ul>
+</section>
+
+<section id="fixes" class="card">
+  <div class="badge">Mark rescue</div>
+  <h2 style="margin:8px 0 6px; font-size:16px;">What to fix next (small, but high impact)</h2>
+
+  <div class="callout warn">
+    <b>Fix 1: Stop mixing arithmetic and geometric symbols.</b>
+    <div class="note">
+      Arithmetic uses <b>d</b> (common difference). Geometric uses <b>r</b> (common ratio).
+      In your working you sometimes wrote “d” when the question was geometric. That can cost marks even if the final number is correct.
+    </div>
+  </div>
+
+  <div style="height:10px"></div>
+
+  <div class="callout warn">
+    <b>Fix 2: Always write the “type check” line.</b>
+    <div class="note">
+      First line should be one of these:
+      <ul>
+        <li><b>Arithmetic:</b> a = …, d = …, n = …</li>
+        <li><b>Geometric:</b> a = …, r = …, n = …</li>
+      </ul>
+      This is exam discipline. It tells the marker you know what you’re doing before the algebra starts.
+    </div>
+  </div>
+
+  <div style="height:10px"></div>
+
+  <div class="callout good">
+    <b>Fix 3: Final answer format.</b>
+    <div class="note">
+      If the question says “find <b>n</b>” then your final line must be <b>n = …</b>.
+      If it says “find <b>T100</b>” then your final line must be <b>T100 = …</b>. Not just a number floating by itself.
+    </div>
+  </div>
+</section>
+
+<section id="script" class="card">
+  <div class="badge">Use these photos as your script</div>
+  <h2 style="margin:8px 0 6px; font-size:16px;">Image script gallery</h2>
+  <p class="note">
+    Each image below is included so you can teach from it (or so Nompumelo can rewatch her thinking). Tap a tile to jump to the full page.
+  </p>
+  <div class="gallery">
+    
+    <a class="thumb" href="#imgIMG_20260210_104409jpg" aria-label="Page 1 – Arithmetic intro + common ratio work">
+      <img src="IMG_20260210_104409.jpg" alt="Page 1 – Arithmetic intro + common ratio work">
+      <div class="cap">Page 1 – Arithmetic intro + common ratio work</div>
+    </a>
+    
+
+    <a class="thumb" href="#imgIMG_20260210_104415jpg" aria-label="Page 2 – Arithmetic/Geometric formulas + S10">
+      <img src="IMG_20260210_104415.jpg" alt="Page 2 – Arithmetic/Geometric formulas + S10">
+      <div class="cap">Page 2 – Arithmetic/Geometric formulas + S10</div>
+    </a>
+    
+
+    <a class="thumb" href="#imgIMG_20260210_104419jpg" aria-label="Page 3 – Geometric sum S8 + infinite series S infinity">
+      <img src="IMG_20260210_104419.jpg" alt="Page 3 – Geometric sum S8 + infinite series S infinity">
+      <div class="cap">Page 3 – Geometric sum S8 + infinite series S infinity</div>
+    </a>
+    
+
+    <a class="thumb" href="#imgIMG_20260210_104423jpg" aria-label="Page 4 – Short sums + arithmetic general term + geometric first term">
+      <img src="IMG_20260210_104423.jpg" alt="Page 4 – Short sums + arithmetic general term + geometric first term">
+      <div class="cap">Page 4 – Short sums + arithmetic general term + geometric first term</div>
+    </a>
+    
+
+    <a class="thumb" href="#imgIMG_20260210_104426jpg" aria-label="Page 5 – Mixed sequences: solve for d, n, S40">
+      <img src="IMG_20260210_104426.jpg" alt="Page 5 – Mixed sequences: solve for d, n, S40">
+      <div class="cap">Page 5 – Mixed sequences: solve for d, n, S40</div>
+    </a>
+    
+
+    <a class="thumb" href="#imgIMG_20260210_104432jpg" aria-label="Page 6 – Duplicate view (checks)">
+      <img src="IMG_20260210_104432.jpg" alt="Page 6 – Duplicate view (checks)">
+      <div class="cap">Page 6 – Duplicate view (checks)</div>
+    </a>
+    
+
+    <a class="thumb" href="#imgIMG_20260210_104434jpg" aria-label="Page 7 – Blank / continuation">
+      <img src="IMG_20260210_104434.jpg" alt="Page 7 – Blank / continuation">
+      <div class="cap">Page 7 – Blank / continuation</div>
+    </a>
+    
+  </div>
+</section>
+
+
+    <section id="imgIMG_20260210_104409jpg" class="card">
+      <div class="badge">Image script</div>
+      <h2 style="margin:8px 0 6px; font-size:16px;">Page 1 – Arithmetic intro + common ratio work</h2>
+      <p class="note">Use this page as the “chalkboard script”. Pause after each boxed step and ask Nompumelo to explain the reason for the step.</p>
+      <img src="IMG_20260210_104409.jpg" alt="Page 1 – Arithmetic intro + common ratio work" style="width:100%; border-radius:12px; border:1px solid var(--line);">
+    </section>
+    
+
+    <section id="imgIMG_20260210_104415jpg" class="card">
+      <div class="badge">Image script</div>
+      <h2 style="margin:8px 0 6px; font-size:16px;">Page 2 – Arithmetic/Geometric formulas + S10</h2>
+      <p class="note">Use this page as the “chalkboard script”. Pause after each boxed step and ask Nompumelo to explain the reason for the step.</p>
+      <img src="IMG_20260210_104415.jpg" alt="Page 2 – Arithmetic/Geometric formulas + S10" style="width:100%; border-radius:12px; border:1px solid var(--line);">
+    </section>
+    
+
+    <section id="imgIMG_20260210_104419jpg" class="card">
+      <div class="badge">Image script</div>
+      <h2 style="margin:8px 0 6px; font-size:16px;">Page 3 – Geometric sum S8 + infinite series S infinity</h2>
+      <p class="note">Use this page as the “chalkboard script”. Pause after each boxed step and ask Nompumelo to explain the reason for the step.</p>
+      <img src="IMG_20260210_104419.jpg" alt="Page 3 – Geometric sum S8 + infinite series S infinity" style="width:100%; border-radius:12px; border:1px solid var(--line);">
+    </section>
+    
+
+    <section id="imgIMG_20260210_104423jpg" class="card">
+      <div class="badge">Image script</div>
+      <h2 style="margin:8px 0 6px; font-size:16px;">Page 4 – Short sums + arithmetic general term + geometric first term</h2>
+      <p class="note">Use this page as the “chalkboard script”. Pause after each boxed step and ask Nompumelo to explain the reason for the step.</p>
+      <img src="IMG_20260210_104423.jpg" alt="Page 4 – Short sums + arithmetic general term + geometric first term" style="width:100%; border-radius:12px; border:1px solid var(--line);">
+    </section>
+    
+
+    <section id="imgIMG_20260210_104426jpg" class="card">
+      <div class="badge">Image script</div>
+      <h2 style="margin:8px 0 6px; font-size:16px;">Page 5 – Mixed sequences: solve for d, n, S40</h2>
+      <p class="note">Use this page as the “chalkboard script”. Pause after each boxed step and ask Nompumelo to explain the reason for the step.</p>
+      <img src="IMG_20260210_104426.jpg" alt="Page 5 – Mixed sequences: solve for d, n, S40" style="width:100%; border-radius:12px; border:1px solid var(--line);">
+    </section>
+    
+
+    <section id="imgIMG_20260210_104432jpg" class="card">
+      <div class="badge">Image script</div>
+      <h2 style="margin:8px 0 6px; font-size:16px;">Page 6 – Duplicate view (checks)</h2>
+      <p class="note">Use this page as the “chalkboard script”. Pause after each boxed step and ask Nompumelo to explain the reason for the step.</p>
+      <img src="IMG_20260210_104432.jpg" alt="Page 6 – Duplicate view (checks)" style="width:100%; border-radius:12px; border:1px solid var(--line);">
+    </section>
+    
+
+    <section id="imgIMG_20260210_104434jpg" class="card">
+      <div class="badge">Image script</div>
+      <h2 style="margin:8px 0 6px; font-size:16px;">Page 7 – Blank / continuation</h2>
+      <p class="note">Use this page as the “chalkboard script”. Pause after each boxed step and ask Nompumelo to explain the reason for the step.</p>
+      <img src="IMG_20260210_104434.jpg" alt="Page 7 – Blank / continuation" style="width:100%; border-radius:12px; border:1px solid var(--line);">
+    </section>
+    
+
+<section id="drill" class="card">
+  <div class="badge">Correction drill (weak spots only)</div>
+  <h2 style="margin:8px 0 6px; font-size:16px;">Correction drill pack – do these in order</h2>
+  <p class="note">
+    Rules: Write the <b>type check</b> line first. Then write the formula. Then substitute. No skipping.
+    If you use the wrong symbol (d vs r), restart that question.
+  </p>
+
+  <div class="q">
+    <h4>Drill A: Type check discipline (short and sharp)</h4>
+    <div class="steps">
+      <ol>
+        <li>State whether each sequence is arithmetic or geometric: 5, 9, 13, 17, …</li>
+        <li>State whether each sequence is arithmetic or geometric: 81, 27, 9, 3, …</li>
+        <li>For each, write down a and d or a and r.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q">
+    <h4>Drill B: Arithmetic term and sum (NSC style build up)</h4>
+    <div class="steps">
+      <ol>
+        <li>Given an arithmetic sequence with a = −4 and d = 6, find T12.</li>
+        <li>For the same sequence, find S12.</li>
+        <li>Find n if Tn = 92 for this sequence.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q">
+    <h4>Drill C: Geometric term and sum (watch r)</h4>
+    <div class="steps">
+      <ol>
+        <li>Given a geometric sequence with a = 3 and r = 2, find T9.</li>
+        <li>Find S9 for the same sequence.</li>
+        <li>Find n if Tn = 1536 for the same sequence.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q">
+    <h4>Drill D: Infinite series decision</h4>
+    <div class="steps">
+      <ol>
+        <li>Decide if the series has a sum to infinity: 12 + 6 + 3 + 1.5 + …</li>
+        <li>If it does, find S infinity.</li>
+        <li>Decide if the series has a sum to infinity: 5 + 7.5 + 11.25 + …</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="exam" class="card">
+  <div class="badge">Mini NSC style section</div>
+  <h2 style="margin:8px 0 6px; font-size:16px;">Mini NSC section – sequences and series (no calculator tricks)</h2>
+  <p class="note">
+    Attempt these like a real paper: show steps, label a, d or a, r, and keep your final answer line clean.
+  </p>
+
+  <div class="q">
+    <h4>Question 1 (Arithmetic)</h4>
+    <div class="steps">
+      <ol>
+        <li>The third term of an arithmetic sequence is 11 and the seventh term is 27. Find a and d.</li>
+        <li>Hence write Tn.</li>
+        <li>Find S20.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q">
+    <h4>Question 2 (Geometric)</h4>
+    <div class="steps">
+      <ol>
+        <li>A geometric sequence has T2 = 18 and T5 = 486. Find r and a.</li>
+        <li>Find T10.</li>
+        <li>Find S10.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q">
+    <h4>Question 3 (Sum to infinity)</h4>
+    <div class="steps">
+      <ol>
+        <li>The first term of a geometric series is 20 and r = −0.3. Determine whether S infinity exists.</li>
+        <li>If it exists, calculate S infinity.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <b>Marker lens:</b>
+    <div class="note">
+      You get marks for (1) choosing correct formula, (2) correct substitution, (3) correct simplification,
+      (4) correct final answer form. Many learners lose marks at step (1) by mixing d and r. You’re fixing that here.
+    </div>
+  </div>
+
+  <div class="footer">
+    Prepared as a teaching script using your own work images. Keep going — this is the kind of topic where discipline turns into free marks fast. 💪
+  </div>
+</section>
+
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr Dandiso  — Functions Feedback Pack (GGH)</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --text:#e7eefc;
+      --muted:#a9b7d0;
+      --line:rgba(255,255,255,.10);
+      --gold:#f2b84b;
+      --mint:#4dd4a8;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 700px at 15% 0%, rgba(242,184,75,.12), transparent 55%),
+                  radial-gradient(1000px 600px at 90% 10%, rgba(77,212,168,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(11,15,20,.75);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:980px; margin:0 auto; padding:16px;}
+    .title{display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border:1px solid var(--line);
+      border-radius:999px; background: rgba(255,255,255,.03);
+      color:var(--muted); font-size:12px;
+    }
+    .badge b{color:var(--gold); font-weight:700;}
+    h1{margin:6px 0 4px; font-size:20px;}
+    .sub{margin:0; color:var(--muted); font-size:13px}
+    .grid{display:grid; grid-template-columns: 1fr; gap:14px; padding:18px 16px 28px; max-width:980px; margin:0 auto;}
+    @media (min-width: 920px){ .grid{grid-template-columns: 1.05fr .95fr;} }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{padding:14px 14px 10px; border-bottom:1px solid var(--line); background: rgba(255,255,255,.02);}
+    .card .bd{padding:14px;}
+    .kicker{font-family: var(--mono); color: var(--mint); font-size:12px; letter-spacing:.3px;}
+    .h2{margin:6px 0 2px; font-size:16px;}
+    .muted{color:var(--muted)}
+    .pillrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+    .pill{padding:7px 10px; border-radius:999px; border:1px solid var(--line); background: rgba(255,255,255,.03); font-size:12px; color:var(--muted);}
+    .pill.good{border-color: rgba(77,212,168,.35); color: rgba(77,212,168,.95);}
+    .pill.warn{border-color: rgba(242,184,75,.35); color: rgba(242,184,75,.95);}
+    .pill.fix{border-color: rgba(255,107,107,.35); color: rgba(255,107,107,.95);}
+    .sep{height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent); margin:12px 0;}
+    details{border:1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02); overflow:hidden;}
+    details + details{margin-top:10px;}
+    summary{cursor:pointer; padding:12px 12px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; user-select:none; font-weight:650;}
+    summary::-webkit-details-marker{display:none;}
+    .chev{width:28px; height:28px; border-radius:10px; border:1px solid var(--line); display:grid; place-items:center; color:var(--muted); background: rgba(0,0,0,.2); flex:0 0 auto;}
+    details[open] .chev{transform:rotate(90deg); transition: transform .18s ease;}
+    .acc{padding:0 12px 12px; color:var(--muted);}
+    .callout{border-left:3px solid rgba(242,184,75,.75); background: rgba(242,184,75,.08); padding:10px 12px; border-radius: 12px; color: var(--text); margin:10px 0;}
+    .callout strong{color: var(--gold)}
+    .note{border-left:3px solid rgba(122,167,255,.75); background: rgba(122,167,255,.08); padding:10px 12px; border-radius: 12px; color: var(--text); margin:10px 0;}
+    .qcard{padding:12px; border:1px dashed rgba(255,255,255,.14); border-radius: 14px; background: rgba(0,0,0,.18); margin:10px 0;}
+    .qtitle{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+    .qtitle b{color: var(--gold)}
+    .eq{font-family: var(--mono); background: rgba(255,255,255,.04); border:1px solid var(--line); padding:10px 10px; border-radius: 14px; color: var(--text); overflow:auto; white-space:nowrap;}
+    textarea{width:100%; min-height:110px; padding:10px 10px; border-radius: 14px; border:1px solid var(--line); background: rgba(255,255,255,.03); color: var(--text); font-family: var(--mono); resize:vertical; outline:none;}
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;}
+    button{border:1px solid var(--line); background: rgba(255,255,255,.03); color: var(--text); padding:10px 12px; border-radius: 14px; cursor:pointer; font-weight:650;}
+    button:hover{border-color: rgba(242,184,75,.35)}
+    .checklist{display:none; margin-top:10px; padding:10px; border-radius: 14px; border:1px solid rgba(77,212,168,.30); background: rgba(77,212,168,.08); color: var(--text);}
+    .checklist ul{margin:8px 0 0 18px; color: var(--text)}
+    footer{padding:18px 16px 26px; color: var(--muted); max-width:980px; margin:0 auto;}
+    .mini{font-size:12px; color: var(--muted);}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <div>
+          <div class="badge"><b>GGH</b> • Functions • Feedback Pack</div>
+          <h1>Mr Dandiso </h1>
+          <p class="sub">Focus: Rational functions + intercepts + inequalities + parabola turning-point form.</p>
+        </div>
+        <div class="pillrow">
+          <span class="pill good">Algebra: strong</span>
+          <span class="pill warn">Inequality logic: tighten</span>
+          <span class="pill fix">Fraction discipline: watch slips</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="hd">
+        <div class="kicker">FEEDBACK (READ FIRST)</div>
+        <div class="h2">What you did right + what to tighten 🔧</div>
+      </div>
+      <div class="bd">
+
+        <details open>
+          <summary><span>1) Rational function: solving for the x-intercept</span><span class="chev">›</span></summary>
+          <div class="acc">
+            <div class="callout">
+              <strong>Strong work:</strong> you set <span class="eq">y = 0</span>, cleared the fraction properly, and got a clean coordinate.
+            </div>
+            <div class="muted">
+              <b>Why your approach is correct:</b> An x-intercept is where the graph crosses the x-axis, so <b>y must be 0</b>.
+              Then we solve the equation carefully without losing brackets.
+            </div>
+            <div class="note">
+              <strong>Trap that other learners fall into (you avoided it):</strong>
+              they forget to multiply the “+4” part when clearing fractions, or they drop a negative sign.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>2) Domain + inequality trap: “you can’t include the asymptote”</span><span class="chev">›</span></summary>
+          <div class="acc">
+            <div class="callout">
+              <strong>Key rule:</strong> If the function has a vertical asymptote at <span class="eq">x = 3</span>, then <span class="eq">x</span> can never be 3.
+            </div>
+            <div class="muted">
+              <b>What goes wrong in class:</b> learners “guess a range” like <span class="eq">2 ≤ x ≤ 3</span>.
+              Inequalities on rational functions need a <b>sign diagram</b> (interval test).
+            </div>
+            <div class="note">
+              <strong>Discipline rule:</strong>
+              <ul>
+                <li>Move everything to one side</li>
+                <li>Find critical values (zeros + restrictions)</li>
+                <li>Test intervals</li>
+                <li>Choose correct intervals + strictness</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>3) y-intercept: fraction discipline under pressure</span><span class="chev">›</span></summary>
+          <div class="acc">
+            <div class="callout">
+              <strong>Good habit:</strong> you substituted <span class="eq">x = 0</span>. That’s the correct entry move every time.
+            </div>
+            <div class="muted">
+              <b>What to tighten:</b> when you combine fractions, rewrite whole numbers as a fraction with the same denominator first.
+            </div>
+            <div class="note">
+              <strong>Mini rule:</strong> if you see <span class="eq">4 − 4/3</span>, convert 4 first:
+              <div class="eq">4 = 12/3</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>4) Parabola (turning-point form): you handled it well ✅</span><span class="chev">›</span></summary>
+          <div class="acc">
+            <div class="callout">
+              <strong>Strong work:</strong> you used turning-point form, substituted the point, solved for <span class="eq">a</span>, and expanded cleanly.
+            </div>
+            <div class="note">
+              <strong>Trap others fall into:</strong> expanding too early and drowning in algebra.
+              Your method is clean: <b>find a first, then expand</b>.
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>5) “No real roots” for quadratics: the discriminant gate</span><span class="chev">›</span></summary>
+          <div class="acc">
+            <div class="callout">
+              <strong>Decision rule:</strong> “no real roots” means the discriminant is negative.
+              <div class="eq">b<sup>2</sup> − 4ac &lt; 0</div>
+            </div>
+            <div class="muted">
+              <b>Exam trap:</b> writing the quadratic formula is not enough — the marker wants the <b>condition</b> and the inequality in k.
+            </div>
+          </div>
+        </details>
+
+        <div class="sep"></div>
+        <p class="mini">Upgrade target: restrictions, sign diagrams, and clean fraction arithmetic. Your base is solid.</p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="hd">
+        <div class="kicker">PRACTICE (NO ANSWERS)</div>
+        <div class="h2">Drills + “Check my steps” lifeline 🧰</div>
+      </div>
+      <div class="bd">
+        <div class="callout">
+          <strong>Rule:</strong> You write your steps. Then press <b>Check my steps</b> to compare your method to the checklist. No answers in this pack.
+        </div>
+
+        <div class="qcard">
+          <div class="qtitle"><b>Q1</b><span class="muted">x-intercept (same procedure)</span></div>
+          <div class="eq">Solve for x: &nbsp; 0 = 6/(x − 2) + 3</div>
+          <div class="sep"></div>
+          <textarea placeholder="Write your steps here… (each step on a new line)"></textarea>
+          <div class="btnrow">
+            <button data-check="c1">Check my steps</button><button data-clear>Clear</button>
+          </div>
+          <div class="checklist" id="c1">
+            <div><b>Expected step checklist:</b></div>
+            <ul>
+              <li>Isolate the fraction term</li>
+              <li>Multiply both sides by (x − 2)</li>
+              <li>Solve the linear equation</li>
+              <li>State restriction: x ≠ 2</li>
+              <li>Give final x-value(s) clearly</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qcard">
+          <div class="qtitle"><b>Q2</b><span class="muted">y-intercept (fraction discipline)</span></div>
+          <div class="eq">Find the y-intercept of: &nbsp; y = 5/(x + 1) − 2</div>
+          <div class="sep"></div>
+          <textarea placeholder="Write your steps here… (each step on a new line)"></textarea>
+          <div class="btnrow">
+            <button data-check="c2">Check my steps</button><button data-clear>Clear</button>
+          </div>
+          <div class="checklist" id="c2">
+            <div><b>Expected step checklist:</b></div>
+            <ul>
+              <li>Set x = 0</li>
+              <li>Substitute into the function carefully</li>
+              <li>Combine fractions correctly (convert whole number to a fraction if needed)</li>
+              <li>Write as ordered pair (0 ; y)</li>
+              <li>State restriction: x ≠ −1</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qcard">
+          <div class="qtitle"><b>Q3</b><span class="muted">No real roots (discriminant gate)</span></div>
+          <div class="eq">Determine values of k so that: &nbsp; 2x<sup>2</sup> + 4x + k = 0 &nbsp; has no real roots.</div>
+          <div class="sep"></div>
+          <textarea placeholder="Write your steps here… (each step on a new line)"></textarea>
+          <div class="btnrow">
+            <button data-check="c3">Check my steps</button><button data-clear>Clear</button>
+          </div>
+          <div class="checklist" id="c3">
+            <div><b>Expected step checklist:</b></div>
+            <ul>
+              <li>Identify a, b, c</li>
+              <li>Write D = b<sup>2</sup> − 4ac</li>
+              <li>Apply “no real roots”: D &lt; 0</li>
+              <li>Solve inequality for k</li>
+              <li>Present k-range cleanly</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qcard">
+          <div class="qtitle"><b>Q4 (Combo)</b><span class="muted">Intersects + inequality (exam-style)</span></div>
+          <div class="eq">Given: y = 3/(x − 4) − 1</div>
+          <div class="muted" style="margin-top:10px">
+            a) Write the coordinates of M (intersection of asymptotes).<br/>
+            b) Find the x-intercept.<br/>
+            c) Determine the values of x for which y ≤ 0.
+          </div>
+          <div class="sep"></div>
+          <textarea placeholder="Write your steps here… (each step on a new line)"></textarea>
+          <div class="btnrow">
+            <button data-check="c4">Check my steps</button><button data-clear>Clear</button>
+          </div>
+          <div class="checklist" id="c4">
+            <div><b>Expected step checklist:</b></div>
+            <ul>
+              <li>a) Read asymptotes: x = 4 and y = −1 → write M as (4 ; −1)</li>
+              <li>b) Set y = 0, solve, include restriction x ≠ 4</li>
+              <li>c) One side, critical values (zero + restriction), test intervals, choose ≤ intervals</li>
+              <li>Exclude x = 4 from final inequality statement</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sep"></div>
+        <p class="mini">Steps are your lifeline. If you match the checklist and still feel stuck, submit — Coach will voice-note from your last correct step.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="mini">GGH • Functions Feedback Pack • Student: Mr Dandiso Zwelibazi</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('button[data-check]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-check');
+        const panel = document.getElementById(id);
+        const open = panel.style.display === 'block';
+        panel.style.display = open ? 'none' : 'block';
+        btn.textContent = open ? 'Check my steps' : 'Hide checklist';
+      });
+    });
+    document.querySelectorAll('button[data-clear]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.qcard').querySelector('textarea');
+        box.value = '';
+      });
+    });
+  </script>
+</body>
+</html>

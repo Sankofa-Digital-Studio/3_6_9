@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankofa Gold | Multi-Disciplinary Masterclass</title>
+    <meta name="description" content="Mastering quadratics as the foundation for Trigonometry, Geometry, and Finance.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        honey: '#F59E0B',
+                        amber: '#D97706',
+                        gold: '#fbbf24',
+                        obsidian: '#020617',
+                        slate: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        body {
+            background-color: #020617;
+            color: #fef3c7;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #fbbf24, #D4AF37, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        .reveal-box {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cross-over-badge {
+            background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+            color: #020617;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12 selection:bg-honey selection:text-obsidian">
+
+    <div class="max-w-5xl mx-auto space-y-16">
+        
+        <!-- HEADER -->
+        <header class="text-center space-y-4">
+            <h1 class="text-5xl md:text-7xl font-black tracking-tighter gold-gradient-text uppercase" title="Sankofa Masterclass">
+                The Masterclass
+            </h1>
+            <p class="text-honey/60 font-light max-w-2xl mx-auto italic">
+                "We do not learn in silos. We build in layers." 
+                Understand that the Algebra you master today is the weapon you will use in the Trigonometry and Finance battles tomorrow.
+            </p>
+        </header>
+
+        <!-- TOP LEVEL SUMMARY -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-6 rounded-2xl">
+                <i class="fas fa-chart-line text-honey mb-4 text-2xl"></i>
+                <h3 class="font-bold text-white mb-2">Functions</h3>
+                <p class="text-xs text-honey/60 italic">Quadratics determine intercepts, turning points, and intersections of graphs (35 Marks).</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl">
+                <i class="fas fa-compass text-honey mb-4 text-2xl"></i>
+                <h3 class="font-bold text-white mb-2">Trigonometry</h3>
+                <p class="text-xs text-honey/60 italic">Equations like 2sin&sup2;&theta; + sin&theta; = 1 are just quadratics in disguise (40 Marks).</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl">
+                <i class="fas fa-shapes text-honey mb-4 text-2xl"></i>
+                <h3 class="font-bold text-white mb-2">Geometry</h3>
+                <p class="text-xs text-honey/60 italic">Length and coordinate geometry often result in quadratic surds that require the formula (40 Marks).</p>
+            </div>
+        </div>
+
+        <!-- THE 10 PROTOCOLS -->
+        <div class="space-y-8">
+            <h2 class="text-xs font-black uppercase tracking-[0.5em] text-honey/40 border-b border-honey/20 pb-2">The 10 Algebraic Protocols</h2>
+
+            <!-- PROTOCOL 1: BASIC TRINOMIAL -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+                        <div>
+                            <span class="cross-over-badge mb-2 inline-block">Appears in: Functions (Intercepts)</span>
+                            <h3 class="text-2xl font-bold text-white uppercase tracking-tight">01. Standard Trinomial (a=1)</h3>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-honey/40">NSC Probability: 100%</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/60 p-4 rounded-xl font-mono text-sm border border-honey/10">
+                        <p class="text-honey">Summary: Factorize the constant term into two parts that add up to the middle coefficient.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 1.1</p>
+                            <p class="font-mono text-lg text-gold">x&sup2; - 10x + 21 = 0</p>
+                            <button title="Show steps for Q1.1" onclick="toggle('q1_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q1_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Factors of +21 that add to -10: (-7) and (-3)</p>
+                                <p>2. (x - 7)(x - 3) = 0</p>
+                                <p class="text-white font-bold">&there4; x = 7 OR x = 3</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 1.2</p>
+                            <p class="font-mono text-lg text-gold">x&sup2; + 5x - 24 = 0</p>
+                            <button title="Show steps for Q1.2" onclick="toggle('q1_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q1_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Factors of -24 that add to +5: (+8) and (-3)</p>
+                                <p>2. (x + 8)(x - 3) = 0</p>
+                                <p class="text-white font-bold">&there4; x = -8 OR x = 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 2: COMMON FACTOR -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Calculus (Derivatives)</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">02. The Common Factor Entry</h3>
+                    </div>
+                    <div class="bg-obsidian/60 p-4 rounded-xl font-mono text-sm border border-honey/10">
+                        <p class="text-honey">Summary: Always look for a common numerical or variable factor first to simplify the trinomial.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 2.1</p>
+                            <p class="font-mono text-lg text-gold">3x&sup2; - 12x = 0</p>
+                            <button title="Show steps for Q2.1" onclick="toggle('q2_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q2_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Pull out 3x: 3x(x - 4) = 0</p>
+                                <p>2. 3x = 0 or x - 4 = 0</p>
+                                <p class="text-white font-bold">&there4; x = 0 OR x = 4</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 2.2</p>
+                            <p class="font-mono text-lg text-gold">2x&sup2; + 10x + 12 = 0</p>
+                            <button title="Show steps for Q2.2" onclick="toggle('q2_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q2_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Divide by 2: x&sup2; + 5x + 6 = 0</p>
+                                <p>2. (x + 2)(x + 3) = 0</p>
+                                <p class="text-white font-bold">&there4; x = -2 OR x = -3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 3: QUADRATIC FORMULA -->
+            <div class="glass-panel rounded-3xl overflow-hidden border-2 border-honey/30 shadow-2xl shadow-honey/10">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Euclidean Geometry & Finance</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">03. The Safety Net (Formula)</h3>
+                    </div>
+                    <div class="bg-obsidian/60 p-4 rounded-xl font-mono text-sm border border-honey/10">
+                        <p class="text-honey">Summary: Use when "solve for x correct to two decimal places" appears, or factors are impossible to find.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 3.1</p>
+                            <p class="font-mono text-lg text-gold">3x&sup2; - 5x - 4 = 0</p>
+                            <button title="Show steps for Q3.1" onclick="toggle('q3_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q3_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Identify: a=3, b=-5, c=-4</p>
+                                <p>2. x = [5 &plusmn; &radic;((-5)&sup2; - 4(3)(-4))] / 2(3)</p>
+                                <p>3. x = [5 &plusmn; &radic;(73)] / 6</p>
+                                <p class="text-white font-bold">&there4; x &approx; 2.26 OR x &approx; -0.59</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 3.2</p>
+                            <p class="font-mono text-lg text-gold">2x&sup2; + x - 5 = 0</p>
+                            <button title="Show steps for Q3.2" onclick="toggle('q3_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q3_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Identify: a=2, b=1, c=-5</p>
+                                <p>2. x = [-1 &plusmn; &radic;((1)&sup2; - 4(2)(-5))] / 2(2)</p>
+                                <p>3. x = [-1 &plusmn; &radic;(41)] / 4</p>
+                                <p class="text-white font-bold">&there4; x &approx; 1.35 OR x &approx; -1.85</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 4: INEQUALITIES -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Function Intervals</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">04. The Diver's Range (Inequalities)</h3>
+                    </div>
+                    <div class="bg-obsidian/60 p-4 rounded-xl font-mono text-sm border border-honey/10">
+                        <p class="text-honey">Summary: Find critical values, then determine if you need the "between" range or the "outer" range.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 4.1</p>
+                            <p class="font-mono text-lg text-gold">x&sup2; - 4 > 0</p>
+                            <button title="Show steps for Q4.1" onclick="toggle('q4_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q4_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. CV: (x-2)(x+2)=0 &implies; x=2, -2</p>
+                                <p>2. Greater than zero: Outer range.</p>
+                                <p class="text-white font-bold">&there4; x < -2 OR x > 2</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 4.2</p>
+                            <p class="font-mono text-lg text-gold">x&sup2; - 5x + 6 &le; 0</p>
+                            <button title="Show steps for Q4.2" onclick="toggle('q4_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q4_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. CV: (x-3)(x-2)=0 &implies; x=3, 2</p>
+                                <p>2. Less than zero: Between range.</p>
+                                <p class="text-white font-bold">&there4; 2 &le; x &le; 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROTOCOL 5: TRIG QUADRATICS -->
+            <div class="glass-panel rounded-3xl overflow-hidden bg-honey/5 border-honey/50">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Trigonometry (General Solution)</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">05. The Trig Costume</h3>
+                    </div>
+                    <div class="bg-obsidian/60 p-4 rounded-xl font-mono text-sm border border-honey/10">
+                        <p class="text-honey">Summary: Treat the Trig ratio (sin, cos, tan) as 'k' or 'x'. Factorize as normal, then solve the trig part.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 5.1</p>
+                            <p class="font-mono text-lg text-gold">2sin&sup2;&theta; + sin&theta; - 1 = 0</p>
+                            <button title="Show steps for Q5.1" onclick="toggle('q5_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q5_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Let k = sin&theta; &implies; 2k&sup2; + k - 1 = 0</p>
+                                <p>2. (2k - 1)(k + 1) = 0</p>
+                                <p>3. sin&theta; = 1/2 OR sin&theta; = -1</p>
+                                <p class="text-white font-bold italic">Proceed to General Solution.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 5.2</p>
+                            <p class="font-mono text-lg text-gold">cos&sup2;&theta; = 1/4</p>
+                            <button title="Show steps for Q5.2" onclick="toggle('q5_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q5_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Square Root both sides: cos&theta; = &plusmn; 1/2</p>
+                                <p>2. Case A: cos&theta; = 0.5</p>
+                                <p>3. Case B: cos&theta; = -0.5</p>
+                                <p class="text-white font-bold italic">Check quadrants for solutions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 6: SIMULTANEOUS INTERSECTION -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Intersection of Functions</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">06. The Crash Site (Simultaneous)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 6.1</p>
+                            <p class="font-mono text-lg text-gold">y = x - 2 and y = x&sup2; - 4</p>
+                            <button title="Show steps for Q6.1" onclick="toggle('q6_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q6_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Set equal: x&sup2; - 4 = x - 2</p>
+                                <p>2. x&sup2; - x - 2 = 0</p>
+                                <p>3. (x - 2)(x + 1) = 0 &implies; x=2, -1</p>
+                                <p class="text-white font-bold">Intersections at (2;0) and (-1;-3)</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 6.2</p>
+                            <p class="font-mono text-lg text-gold">x + y = 3 and x&sup2; + y&sup2; = 5</p>
+                            <button title="Show steps for Q6.2" onclick="toggle('q6_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q6_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Let y = 3 - x</p>
+                                <p>2. x&sup2; + (3 - x)&sup2; = 5</p>
+                                <p>3. x&sup2; + 9 - 6x + x&sup2; = 5 &implies; 2x&sup2; - 6x + 4 = 0</p>
+                                <p>4. x&sup2; - 3x + 2 = 0 &implies; (x-2)(x-1)=0</p>
+                                <p class="text-white font-bold">&there4; x=2, y=1 OR x=1, y=2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 7: EXPONENTIAL SUBSTITUTION -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Exponential Functions</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">07. The Power Play (Exponential)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 7.1</p>
+                            <p class="font-mono text-lg text-gold">2<sup>2x</sup> - 3 &middot; 2<sup>x</sup> + 2 = 0</p>
+                            <button title="Show steps for Q7.1" onclick="toggle('q7_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q7_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Let k = 2<sup>x</sup> &implies; k&sup2; - 3k + 2 = 0</p>
+                                <p>2. (k - 2)(k - 1) = 0 &implies; k=2, 1</p>
+                                <p>3. 2<sup>x</sup> = 2<sup>1</sup> &implies; x=1</p>
+                                <p>4. 2<sup>x</sup> = 2<sup>0</sup> &implies; x=0</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 7.2</p>
+                            <p class="font-mono text-lg text-gold">3<sup>2x</sup> - 10 &middot; 3<sup>x</sup> + 9 = 0</p>
+                            <button title="Show steps for Q7.2" onclick="toggle('q7_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q7_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Let k = 3<sup>x</sup> &implies; k&sup2; - 10k + 9 = 0</p>
+                                <p>2. (k - 9)(k - 1) = 0</p>
+                                <p>3. 3<sup>x</sup> = 3<sup>2</sup> &implies; x=2</p>
+                                <p>4. 3<sup>x</sup> = 3<sup>0</sup> &implies; x=0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 8: K-SUBSTITUTION -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Advanced Polynomials</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">08. The Avatar (K-Substitution)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 8.1</p>
+                            <p class="font-mono text-lg text-gold">(x&sup2; + x)&sup2; - 8(x&sup2; + x) + 12 = 0</p>
+                            <button title="Show steps for Q8.1" onclick="toggle('q8_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q8_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Let k = (x&sup2; + x) &implies; k&sup2; - 8k + 12 = 0</p>
+                                <p>2. (k - 6)(k - 2) = 0 &implies; k=6, 2</p>
+                                <p>3. x&sup2; + x - 6 = 0 &implies; (x+3)(x-2)=0 &implies; x=-3, 2</p>
+                                <p>4. x&sup2; + x - 2 = 0 &implies; (x+2)(x-1)=0 &implies; x=-2, 1</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 8.2</p>
+                            <p class="font-mono text-lg text-gold">x<sup>4</sup> - 5x&sup2; + 4 = 0</p>
+                            <button title="Show steps for Q8.2" onclick="toggle('q8_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q8_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Let k = x&sup2; &implies; k&sup2; - 5k + 4 = 0</p>
+                                <p>2. (k - 4)(k - 1) = 0 &implies; x&sup2; = 4, x&sup2; = 1</p>
+                                <p class="text-white font-bold">&there4; x = &plusmn; 2, &plusmn; 1</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 9: SURD EQUATIONS -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Analytical Geometry & Trig</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">09. The Surd Extraction</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 9.1</p>
+                            <p class="font-mono text-lg text-gold">&radic;(x + 2) = x</p>
+                            <button title="Show steps for Q9.1" onclick="toggle('q9_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q9_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Square both: x + 2 = x&sup2;</p>
+                                <p>2. x&sup2; - x - 2 = 0 &implies; (x-2)(x+1)=0</p>
+                                <p>3. Check: &radic;(2+2) = 2 (Yes). &radic;(-1+2) &ne; -1 (No).</p>
+                                <p class="text-white font-bold">&there4; x = 2</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 9.2</p>
+                            <p class="font-mono text-lg text-gold">&radic;(2x - 1) + 2 = x</p>
+                            <button title="Show steps for Q9.2" onclick="toggle('q9_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q9_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. Isolate: &radic;(2x - 1) = x - 2</p>
+                                <p>2. Square: 2x - 1 = x&sup2; - 4x + 4</p>
+                                <p>3. x&sup2; - 6x + 5 = 0 &implies; (x-5)(x-1)=0</p>
+                                <p>4. Check: &radic;(2(1)-1)+2 &ne; 1. &radic;(2(5)-1)+2 = 5.</p>
+                                <p class="text-white font-bold">&there4; x = 5</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOL 10: DIFFERENCE OF TWO SQUARES -->
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <span class="cross-over-badge mb-2 inline-block">Appears in: Trig Identities & Geometry</span>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-tight">10. The DOTS Protocol</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 10.1</p>
+                            <p class="font-mono text-lg text-gold">4x&sup2; - 25 = 0</p>
+                            <button title="Show steps for Q10.1" onclick="toggle('q10_1')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q10_1" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. (2x - 5)(2x + 5) = 0</p>
+                                <p class="text-white font-bold">&there4; x = 2.5 OR x = -2.5</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-white uppercase tracking-widest opacity-50">Question 10.2</p>
+                            <p class="font-mono text-lg text-gold">x&sup2; - (y + 1)&sup2; = 0</p>
+                            <button title="Show steps for Q10.2" onclick="toggle('q10_2')" class="text-[10px] font-bold uppercase tracking-widest text-honey border border-honey/30 px-3 py-1 rounded hover:bg-honey hover:text-obsidian transition">Reveal Execution</button>
+                            <div id="q10_2" class="reveal-box space-y-2 text-xs text-honey/80 bg-black/40 p-4 rounded-lg">
+                                <p>1. (x - (y + 1))(x + (y + 1)) = 0</p>
+                                <p>2. (x - y - 1)(x + y + 1) = 0</p>
+                                <p class="text-white font-bold italic">Useful for Trig identities like 1 - sin&sup2;&theta;.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NEW SECTION: CONFIDENTIAL AUDIT REPORT -->
+        <section id="audit-report" class="mt-24 pt-10 border-t-2 border-honey/20">
+            <h2 class="text-4xl md:text-5xl font-black text-gold mb-12 uppercase tracking-tighter text-center">
+                <i class="fas fa-file-contract mr-4"></i>Confidential Audit Report: 2023-2025
+            </h2>
+
+            <!-- Executive Summary -->
+            <div class="glass-panel p-8 rounded-3xl mb-12 border-l-8 border-gold">
+                <h3 class="text-2xl font-bold text-white mb-4">Executive Summary</h3>
+                <p class="text-lg text-white/90 leading-relaxed">
+                    <strong>Hypothesis Status: ACCEPTED.</strong><br>
+                    A forensic analysis of the NSC Mathematics papers from November 2023, November 2024, and May/June 2025 confirms that Algebraic Mastery is the single critical failure point. While the syllabus is divided into Geometry, Trigonometry, and Finance, the mechanism for awarding marks is consistently algebraic manipulation. <b>Without this engine, a student, excuse me >YOU< 👀👨 who are reading this 🫣</b>, ja <b>wena🦯🙈</b>, you're statistically guaranteed to fail.😔
+                </p>
+            </div>
+
+            <!-- PASS 1: MECHANICS -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-honey mb-6 flex items-center gap-3">
+                    <span class="bg-honey text-obsidian px-3 py-1 rounded-lg text-sm font-black">PASS 1</span>
+                    The Mechanics (Paper 1)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <h4 class="text-white font-bold mb-2">The 24-Mark Gift</h4>
+                        <p class="text-sm text-white/70 mb-4">Question 1 is pure algebra. It is the gatekeeper.</p>
+                        <ul class="space-y-3 text-xs font-mono text-gold">
+                            <li class="bg-black/40 p-3 rounded border border-white/10">
+                                <strong>2024 Nov P1 Q1.1.1:</strong> "Solve for x: x(x-3)=0"<br>
+                                <span class="text-white/50">Requires: Zero Product Property. [cite: Mathematics P1 Nov 2024 Eng.pdf]</span>
+                            </li>
+                            <li class="bg-black/40 p-3 rounded border border-white/10">
+                                <strong>2023 Nov P1 Q1.1.1:</strong> "Solve for x: x&sup2;+x-12=0"<br>
+                                <span class="text-white/50">Requires: Factorization (x-3)(x+4)=0. [cite: Mathematics P1 Nov 2023 Eng.pdf]</span>
+                            </li>
+                            <li class="bg-black/40 p-3 rounded border border-white/10">
+                                <strong>2025 June P1 Q1.1.1:</strong> "Solve for x: x&sup2;-3x-10=0"<br>
+                                <span class="text-white/50">Requires: Standard Trinomial. [cite: Mathematics P1 May-June 2025 Eng.pdf]</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl bg-red-950/20 border-red-500/20">
+                        <h4 class="text-red-400 font-bold mb-2">The Hidden Cost</h4>
+                        <p class="text-sm text-white/70 mb-4">Algebra is the prerequisite for all other sections.</p>
+                        <ul class="space-y-3 text-xs text-white/80">
+                            <li><i class="fas fa-times text-red-500 mr-2"></i><strong>Finance (Q3):</strong> You cannot calculate 'n' without Logs (Algebra).</li>
+                            <li><i class="fas fa-times text-red-500 mr-2"></i><strong>Functions (Q4-6):</strong> Intercepts require solving f(x)=0 (Algebra).</li>
+                            <li><i class="fas fa-times text-red-500 mr-2"></i><strong>Calculus (Q8):</strong> Limits and rules are algebraic manipulation.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASS 2: THE COSTUME -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-honey mb-6 flex items-center gap-3">
+                    <span class="bg-honey text-obsidian px-3 py-1 rounded-lg text-sm font-black">PASS 2</span>
+                    The Costume (Paper 2)
+                </h3>
+                <div class="glass-panel p-8 rounded-2xl">
+                    <p class="text-sm text-white/90 mb-6">
+                        Paper 2 wears the costume of shapes, but the body is Algebra.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Analytical -->
+                        <div class="bg-black/40 p-4 rounded-xl border border-white/5">
+                            <h5 class="text-gold font-bold text-sm mb-2">Analytical Geometry</h5>
+                            <p class="text-[10px] text-white/60 mb-2">It is coordinate algebra.</p>
+                            <p class="text-xs text-white font-mono">
+                                <strong>2024 Nov P2 Q3.7:</strong> Calculating coordinates requires the distance formula &#8730;((x<sub>2</sub>-x<sub>1</sub>)&sup2;...) which is pure algebraic substitution. [cite: Mathematics P2 Nov 2024 Eng.pdf]
+                            </p>
+                        </div>
+                        <!-- Trig -->
+                        <div class="bg-black/40 p-4 rounded-xl border border-white/5">
+                            <h5 class="text-gold font-bold text-sm mb-2">Trigonometry</h5>
+                            <p class="text-[10px] text-white/60 mb-2">It is algebraic equations.</p>
+                            <p class="text-xs text-white font-mono">
+                                <strong>General Solution:</strong> 2sin&sup2;x + sin x - 1 = 0 is treated exactly like 2k&sup2; + k - 1 = 0. If you can't factorize, you can't solve trig.
+                            </p>
+                        </div>
+                        <!-- Euclidean -->
+                        <div class="bg-black/40 p-4 rounded-xl border border-white/5">
+                            <h5 class="text-gold font-bold text-sm mb-2">Euclidean Geometry</h5>
+                            <p class="text-[10px] text-white/60 mb-2">It is the algebra of ratios.</p>
+                            <p class="text-xs text-white font-mono">
+                                <strong>2023 Nov P2 Q10:</strong> Proving similarity requires setting up ratios (algebraic fractions) and cross-multiplying to solve for lengths. [cite: Mathematics P2 Nov 2023 Eng.pdf]
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASS 3: FAILURE SIMULATION -->
+            <section id="simulation" class="mt-16 bg-red-950/20 border border-red-500/30 p-8 rounded-3xl">
+                <h2 class="text-2xl font-black text-red-400 mb-6 uppercase tracking-widest">Failure Simulation: The "Algebra Rejection" Pathway</h2>
+                <p class="text-sm text-white/80 mb-8 max-w-3xl">
+                    <strong>Definition:</strong> A student who memorizes definitions (theory) but lacks the skill to solve equations (algebra).<br>
+                    <strong>Assumption:</strong> Exam Performance stays capped at ~20% due to algebraic inability (18% P1 + 22% P2).<br>
+                    <strong>Formula:</strong> Final Mark = (SBA x 0.25) + (20% x 0.75)
+                </p>
+
+                <div class="space-y-4">
+                    <!-- 40% - 49% Interval -->
+                    <div class="border border-red-500/30 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion('acc-40')" class="w-full p-4 flex justify-between items-center bg-red-500/10 hover:bg-red-500/20 transition group">
+                            <span class="font-bold text-red-300">SBA Range: 40% - 49%</span>
+                            <i id="icon-acc-40" class="fas fa-chevron-down text-red-400 transition-transform duration-300 group-hover:text-red-200"></i>
+                        </button>
+                        <div id="acc-40" class="hidden p-6 bg-black/40 space-y-4 border-t border-red-500/20">
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div class="p-3 bg-red-900/20 rounded border border-red-500/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 40%</p>
+                                    <p class="text-xl font-bold text-white">25.0%</p>
+                                    <p class="text-red-500 font-bold uppercase mt-1">Fail (Level 1)</p>
+                                </div>
+                                <div class="p-3 bg-red-900/20 rounded border border-red-500/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 45%</p>
+                                    <p class="text-xl font-bold text-white">26.25%</p>
+                                    <p class="text-red-500 font-bold uppercase mt-1">Fail (Level 1)</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-red-300/70 italic text-center">Verdict: Even with a decent SBA foundation, the lack of exam algebra guarantees a fail.</p>
+                        </div>
+                    </div>
+
+                    <!-- 50% - 59% Interval -->
+                    <div class="border border-amber-600/30 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion('acc-50')" class="w-full p-4 flex justify-between items-center bg-amber-600/10 hover:bg-amber-600/20 transition group">
+                            <span class="font-bold text-amber-500">SBA Range: 50% - 59%</span>
+                            <i id="icon-acc-50" class="fas fa-chevron-down text-amber-500 transition-transform duration-300 group-hover:text-amber-300"></i>
+                        </button>
+                        <div id="acc-50" class="hidden p-6 bg-black/40 space-y-4 border-t border-amber-600/20">
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div class="p-3 bg-amber-900/20 rounded border border-amber-600/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 50%</p>
+                                    <p class="text-xl font-bold text-white">27.5%</p>
+                                    <p class="text-red-500 font-bold uppercase mt-1">Fail (Level 1)</p>
+                                </div>
+                                <div class="p-3 bg-amber-900/20 rounded border border-amber-600/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 55%</p>
+                                    <p class="text-xl font-bold text-white">28.75%</p>
+                                    <p class="text-red-500 font-bold uppercase mt-1">Fail (Level 1)</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-amber-500/70 italic text-center">Verdict: Passing your SBA does not guarantee passing the year. You are still in the danger zone.</p>
+                        </div>
+                    </div>
+
+                    <!-- 60% - 69% Interval -->
+                    <div class="border border-gold/30 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion('acc-60')" class="w-full p-4 flex justify-between items-center bg-gold/10 hover:bg-gold/20 transition group">
+                            <span class="font-bold text-gold">SBA Range: 60% - 69%</span>
+                            <i id="icon-acc-60" class="fas fa-chevron-down text-gold transition-transform duration-300 group-hover:text-yellow-200"></i>
+                        </button>
+                        <div id="acc-60" class="hidden p-6 bg-black/40 space-y-4 border-t border-gold/20">
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div class="p-3 bg-yellow-900/20 rounded border border-gold/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 60%</p>
+                                    <p class="text-xl font-bold text-white">30.0%</p>
+                                    <p class="text-amber-400 font-bold uppercase mt-1">Bare Pass (Level 2)</p>
+                                </div>
+                                <div class="p-3 bg-yellow-900/20 rounded border border-gold/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 65%</p>
+                                    <p class="text-xl font-bold text-white">31.25%</p>
+                                    <p class="text-amber-400 font-bold uppercase mt-1">Bare Pass (Level 2)</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gold/70 italic text-center">Verdict: High SBA effort is wasted. You achieve a "Bare Pass" that often excludes university entry.</p>
+                        </div>
+                    </div>
+
+                    <!-- 70% - 79% Interval -->
+                    <div class="border border-green-500/30 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion('acc-70')" class="w-full p-4 flex justify-between items-center bg-green-500/10 hover:bg-green-500/20 transition group">
+                            <span class="font-bold text-green-400">SBA Range: 70% - 79%</span>
+                            <i id="icon-acc-70" class="fas fa-chevron-down text-green-400 transition-transform duration-300 group-hover:text-green-200"></i>
+                        </button>
+                        <div id="acc-70" class="hidden p-6 bg-black/40 space-y-4 border-t border-green-500/20">
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div class="p-3 bg-green-900/20 rounded border border-green-500/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 70%</p>
+                                    <p class="text-xl font-bold text-white">32.5%</p>
+                                    <p class="text-amber-400 font-bold uppercase mt-1">Level 2</p>
+                                </div>
+                                <div class="p-3 bg-green-900/20 rounded border border-green-500/20 text-center">
+                                    <p class="text-white/50 uppercase mb-1">SBA: 75%</p>
+                                    <p class="text-xl font-bold text-white">33.75%</p>
+                                    <p class="text-amber-400 font-bold uppercase mt-1">Level 2</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-green-400/70 italic text-center">Verdict: The "Glass Ceiling." Distinction-level classwork results in a low-level pass without exam algebra.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW SECTION: THE ROAD LESS TRAVELLED -->
+                <div class="mt-12 bg-teal-950/20 border border-teal-500/30 p-8 rounded-3xl">
+                    <h3 class="text-2xl font-black text-teal-400 mb-6 uppercase tracking-widest flex items-center gap-3">
+                        <i class="fas fa-road"></i> The Road Less Travelled: Algebra Acceptance
+                    </h3>
+                    <p class="text-sm text-white/80 mb-8 max-w-3xl">
+                        <strong>Definition:</strong> A student who accepts the algebraic challenge, mastering 50-70% of the core protocols.<br>
+                        <strong>Assumption:</strong> Exam Performance rises to ~55% (Partial Mastery/Application).<br>
+                        <strong>Formula:</strong> Final Mark = (SBA x 0.25) + (55% x 0.75)
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Success Range: 40-49% -->
+                        <div class="border border-teal-500/30 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-success-40')" class="w-full p-4 flex justify-between items-center bg-teal-500/10 hover:bg-teal-500/20 transition group">
+                                <span class="font-bold text-teal-300">SBA Range: 40% - 49%</span>
+                                <i id="icon-acc-success-40" class="fas fa-chevron-down text-teal-400 transition-transform duration-300 group-hover:text-teal-200"></i>
+                            </button>
+                            <div id="acc-success-40" class="hidden p-6 bg-black/40 space-y-4 border-t border-teal-500/20">
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div class="p-3 bg-teal-900/20 rounded border border-teal-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 40%</p>
+                                        <p class="text-xl font-bold text-white">51.25%</p>
+                                        <p class="text-teal-400 font-bold uppercase mt-1">Pass (Level 4)</p>
+                                    </div>
+                                    <div class="p-3 bg-teal-900/20 rounded border border-teal-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 45%</p>
+                                        <p class="text-xl font-bold text-white">52.5%</p>
+                                        <p class="text-teal-400 font-bold uppercase mt-1">Pass (Level 4)</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-teal-300/70 italic text-center">Verdict: Algebra saves you. Even with a low SBA, partial mastery guarantees a solid pass.</p>
+                            </div>
+                        </div>
+
+                        <!-- Success Range: 50-59% -->
+                        <div class="border border-cyan-500/30 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-success-50')" class="w-full p-4 flex justify-between items-center bg-cyan-500/10 hover:bg-cyan-500/20 transition group">
+                                <span class="font-bold text-cyan-300">SBA Range: 50% - 59%</span>
+                                <i id="icon-acc-success-50" class="fas fa-chevron-down text-cyan-400 transition-transform duration-300 group-hover:text-cyan-200"></i>
+                            </button>
+                            <div id="acc-success-50" class="hidden p-6 bg-black/40 space-y-4 border-t border-cyan-500/20">
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div class="p-3 bg-cyan-900/20 rounded border border-cyan-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 50%</p>
+                                        <p class="text-xl font-bold text-white">53.75%</p>
+                                        <p class="text-cyan-400 font-bold uppercase mt-1">Pass (Level 4)</p>
+                                    </div>
+                                    <div class="p-3 bg-cyan-900/20 rounded border border-cyan-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 55%</p>
+                                        <p class="text-xl font-bold text-white">55.0%</p>
+                                        <p class="text-cyan-400 font-bold uppercase mt-1">Pass (Level 4)</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-cyan-300/70 italic text-center">Verdict: You are now competing for Bachelor access.</p>
+                            </div>
+                        </div>
+
+                        <!-- Success Range: 60-69% -->
+                        <div class="border border-blue-500/30 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-success-60')" class="w-full p-4 flex justify-between items-center bg-blue-500/10 hover:bg-blue-500/20 transition group">
+                                <span class="font-bold text-blue-300">SBA Range: 60% - 69%</span>
+                                <i id="icon-acc-success-60" class="fas fa-chevron-down text-blue-400 transition-transform duration-300 group-hover:text-blue-200"></i>
+                            </button>
+                            <div id="acc-success-60" class="hidden p-6 bg-black/40 space-y-4 border-t border-blue-500/20">
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div class="p-3 bg-blue-900/20 rounded border border-blue-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 60%</p>
+                                        <p class="text-xl font-bold text-white">56.25%</p>
+                                        <p class="text-blue-400 font-bold uppercase mt-1">Bachelor Pass (Level 4)</p>
+                                    </div>
+                                    <div class="p-3 bg-blue-900/20 rounded border border-blue-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 65%</p>
+                                        <p class="text-xl font-bold text-white">57.5%</p>
+                                        <p class="text-blue-400 font-bold uppercase mt-1">Bachelor Pass (Level 4)</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-blue-300/70 italic text-center">Verdict: The University Door Opens. Algebra creates opportunity.</p>
+                            </div>
+                        </div>
+
+                        <!-- Success Range: 70-79% -->
+                        <div class="border border-indigo-500/30 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-success-70')" class="w-full p-4 flex justify-between items-center bg-indigo-500/10 hover:bg-indigo-500/20 transition group">
+                                <span class="font-bold text-indigo-300">SBA Range: 70% - 79%</span>
+                                <i id="icon-acc-success-70" class="fas fa-chevron-down text-indigo-400 transition-transform duration-300 group-hover:text-indigo-200"></i>
+                            </button>
+                            <div id="acc-success-70" class="hidden p-6 bg-black/40 space-y-4 border-t border-indigo-500/20">
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div class="p-3 bg-indigo-900/20 rounded border border-indigo-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 70%</p>
+                                        <p class="text-xl font-bold text-white">58.75%</p>
+                                        <p class="text-indigo-400 font-bold uppercase mt-1">Bachelor Pass (Level 4)</p>
+                                    </div>
+                                    <div class="p-3 bg-indigo-900/20 rounded border border-indigo-500/20 text-center">
+                                        <p class="text-white/50 uppercase mb-1">SBA: 75%</p>
+                                        <p class="text-xl font-bold text-white">60.0%</p>
+                                        <p class="text-indigo-400 font-bold uppercase mt-1">Distinction (Level 5)</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-indigo-300/70 italic text-center">Verdict: Algebra converts your hard work into a Distinction-level result.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center pt-6 border-t border-red-500/20">
+                    <p class="text-lg font-bold text-white">
+                        <i class="fas fa-exclamation-triangle text-gold mr-2"></i>
+                        Conclusion: The Glass Ceiling
+                    </p>
+                    <p class="text-sm text-white/60 mt-2 max-w-2xl mx-auto">
+                        Without algebra, it is mathematically impossible to achieve a Bachelor's Pass, regardless of your SBA. Algebra is not just a topic; it is the currency of the examination.
+                    </p>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-10 pb-20 border-t border-honey/10">
+            <p class="text-[10px] uppercase tracking-widest text-honey/30 mb-2">Developed by Sankofa Digital & LoAppxs</p>
+            <p class="text-xs text-honey/50">"Master the root, and you master the fruit." - Phase 1 Complete.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        /**
+         * Generic toggle for reveal components.
+         */
+        function toggle(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        /**
+         * Accordion toggle for Simulation section
+         */
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                // Rotate icon to up
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                // Rotate icon back to down
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>

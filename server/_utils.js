@@ -31,7 +31,6 @@ function parseEnvText(text) {
 }
 
 function readLocalEnvFiles() {
-  if (_localEnvCache) return _localEnvCache;
   const root = path.resolve(__dirname, "..");
   const files = [".env", ".env.local"];
   const out = {};
@@ -69,6 +68,16 @@ function readProjectJsonSafe(relPath, fallbackValue) {
   } catch {
     return fallbackValue;
   }
+}
+
+function writeProjectJson(relPath, value) {
+  const key = String(relPath || "").replace(/\\/g, "/");
+  if (!key) throw new Error("writeProjectJson requires relPath");
+  const fullPath = path.resolve(__dirname, "..", key);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, `${JSON.stringify(value, null, 2)}\n`, "utf8");
+  _jsonCache.delete(key);
+  return value;
 }
 
 function readDevStudentsRegistry() {
@@ -258,6 +267,7 @@ module.exports = {
   json,
   readBody,
   readProjectJson,
+  writeProjectJson,
   readDevStudentsRegistry,
   writeDevStudentsRegistry,
   rateLimit,
@@ -266,3 +276,5 @@ module.exports = {
   safeEqual,
   supabaseFetch
 };
+
+

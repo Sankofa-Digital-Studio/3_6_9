@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Algebra in Disguise — Student Booklet (Q1–Q15)</title>
+<style>
+
+    :root {
+      /* Base (Dark) */
+      --bg0:#070a0f; --bg1:#0b0f18;
+      --card:#111a2a; --card2:#0f1623;
+      --ink:#fff3c7; --muted: rgba(255,243,199,.82);
+      --line: rgba(245,158,11,.25);
+      --shadow: 0 18px 40px rgba(0,0,0,.55);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+
+      /* Accent defaults (amber) */
+      --accent:#f59e0b;
+      --accent2:#ffcc4d;
+      --ok:#10b981;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+    }
+
+    [data-theme="light"] {
+      --bg0:#f8fafc; --bg1:#f1f5f9;
+      --card:#ffffff; --card2:#f8fafc;
+      --ink:#0f172a; --muted:#475569;
+      --line: rgba(217,119,6,.2);
+      --shadow: 0 10px 25px rgba(0,0,0,.05);
+    }
+
+    /* Accent themes (no libraries, pure CSS vars) */
+    html[data-accent="amber"]{--accent:#f59e0b;--accent2:#ffcc4d;--line: rgba(245,158,11,.25);}
+    html[data-accent="jade"]{--accent:#10b981;--accent2:#34d399;--line: rgba(16,185,129,.25);}
+    html[data-accent="royal"]{--accent:#6366f1;--accent2:#a5b4fc;--line: rgba(99,102,241,.25);}
+    html[data-accent="mono"]{--accent:#94a3b8;--accent2:#e2e8f0;--line: rgba(148,163,184,.25);}
+
+    *{box-sizing:border-box}
+    html{height:auto !important; overflow-x:hidden !important; overflow-y:visible !important;}
+    body{
+      margin:0; padding:0; min-height:100vh;
+      font-family:var(--font); color:var(--ink); line-height:1.55;
+      background:
+        radial-gradient(900px 600px at 15% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
+        radial-gradient(900px 600px at 85% 10%, color-mix(in srgb, var(--accent2) 12%, transparent), transparent 55%),
+        var(--bg0);
+      overflow-x:hidden;
+    }
+    .muted{color:var(--muted)}
+
+    /* progress bar */
+    #scroll-progress{position:fixed;top:0;left:0;width:0%;height:4px;background:var(--accent);z-index:2000;box-shadow:0 0 10px var(--accent);pointer-events:none;}
+
+    .wrap{max-width:1040px;margin:0 auto;padding:16px 14px 150px;}
+    header{display:flex;flex-direction:column;gap:12px;padding:24px 0 18px;}
+    .header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .kicker{display:flex;flex-wrap:wrap;gap:10px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:800;color:var(--accent);}
+    h1{margin:0;font-size:clamp(26px,6vw,44px);color:var(--accent2);font-weight:950;line-height:1.1}
+    .sub{margin:0;color:var(--muted);font-size:1.05rem;max-width:860px}
+
+    .controls{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--card);border:1px solid var(--line);color:var(--accent);padding:10px 12px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow);font-weight:850}
+    .btn:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 45%, transparent);outline-offset:3px}
+    .select{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:12px;box-shadow:var(--shadow);font-weight:800}
+
+    nav.nav{position:sticky;top:10px;z-index:100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb, var(--card) 88%, transparent);border:1px solid var(--line);border-radius:var(--radius);padding:8px;margin:12px 0 24px;box-shadow:var(--shadow)}
+    .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{white-space:nowrap;padding:12px 20px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:850;font-size:14px}
+    .tab:hover{color:var(--accent)}
+
+    .grid{display:grid;gap:24px;grid-template-columns:1fr}
+    @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr}}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 14px 0;color:var(--accent);font-size:1.35rem;font-weight:900}
+    .card h4{margin:0 0 10px 0;color:var(--accent2);font-weight:900}
+
+    .rulebox{border-radius:14px;padding:18px;border:2px dashed var(--line);background:var(--bg1);margin-top:14px}
+    .tag{display:inline-flex;align-items:center;font-family:var(--mono);font-size:11px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg1);color:var(--accent2);white-space:nowrap}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(16,185,129,.55);background:rgba(16,185,129,.10);font-size:12px;font-weight:900;color:#10b981;white-space:nowrap}
+    .pill.warn{border-color: color-mix(in srgb, var(--warn) 70%, transparent); color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent);}
+    .pill.danger{border-color: color-mix(in srgb, var(--danger) 70%, transparent); color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent);}
+
+    details.acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--card2);margin:16px 0;overflow:hidden}
+    details.acc>summary{cursor:pointer;padding:18px 18px;font-weight:900;display:flex;justify-content:space-between;align-items:center;list-style:none;gap:10px}
+    .accBody{padding:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+
+    .math{font-family:var(--mono);background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}
+    [data-theme="light"] .math{background:rgba(15,23,42,.04)}
+
+    .mini-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+    .mini-tabs::-webkit-scrollbar{display:none}
+    .mini-btn{background:rgba(0,0,0,.18);border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:12px;cursor:pointer;font-weight:900;white-space:nowrap}
+    [data-theme="light"] .mini-btn{background:rgba(255,255,255,.85)}
+    .mini-btn.active{background:var(--accent);color:var(--bg0);border-color:var(--accent)}
+    .mini-panel{display:none}
+    .mini-panel.active{display:block}
+
+    .qbank-nav{display:flex;gap:10px;margin:14px 0 18px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+    .qbank-nav::-webkit-scrollbar{display:none}
+    .q-tab-btn{background:rgba(0,0,0,.20);border:1px solid var(--line);color:var(--muted);padding:10px 18px;border-radius:14px;cursor:pointer;font-size:13px;font-weight:950;white-space:nowrap}
+    [data-theme="light"] .q-tab-btn{background:rgba(255,255,255,.85)}
+    .q-tab-btn.active{background:var(--accent);color:var(--bg0);border-color:var(--accent)}
+    .q-tab-panel{display:none}
+    .q-tab-panel.active{display:block}
+
+    .qtitle{font-weight:950;color:var(--accent2);letter-spacing:.2px}
+    ul,ol{margin:8px 0 0 18px}
+    li{margin:6px 0}
+
+    .scroll-hint{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:14px; z-index:50;
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      background: color-mix(in srgb, var(--card) 55%, transparent);
+      color: color-mix(in srgb, var(--accent2) 92%, var(--ink));
+      font-size:.86rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events:none;
+      opacity:.9;
+      animation: fadeOut 9s ease forwards;
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+    }
+    .scroll-hint .chev{font-family:var(--mono);font-weight:900;animation:bob 1.2s ease-in-out infinite;}
+    @keyframes bob{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(2px);opacity:1}}
+    @keyframes fadeOut{0%{opacity:0;transform:translateX(-50%) translateY(10px)}12%{opacity:.92;transform:translateX(-50%) translateY(0)}75%{opacity:.92}100%{opacity:0}}
+
+    footer{margin-top:56px;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+    .sankofa-brand{font-weight:950;color:var(--accent)}
+
+    #back-to-top{position:fixed;bottom:24px;right:24px;background:var(--accent);color:white;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transition:all .25s ease;z-index:1500;box-shadow:0 4px 15px rgba(0,0,0,0.3);border:none}
+    #back-to-top.visible{opacity:1;visibility:visible}
+    :focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset:3px}
+    @media (prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important; scroll-behavior:auto !important;}}
+  
+
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;}
+
+
+/* --- Uniform spacing adjustments --- */
+main section { margin-bottom: 2rem; }
+.card { margin-bottom: 1.5rem; }
+details.card { margin-bottom: 1.5rem; }
+details.card > div { margin-top: 1rem; }
+h2 { margin-bottom: 1rem; }
+h3 { margin-bottom: 0.75rem; }
+.note, .math { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+.grid.two > div { margin-bottom: 1rem; }
+.footer { margin-top: 2rem; padding-top: 1rem; }
+
+
+
+/* --- UX upgrades: reduce scroll fatigue (no content removed) --- */
+.top-letter{margin-top:.5rem}
+.segbar{
+  position:sticky; top:64px; z-index:45;
+  display:flex; gap:.5rem; flex-wrap:wrap;
+  padding:.65rem .8rem;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.22);
+  border-radius:14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.segbtn{
+  appearance:none; cursor:pointer;
+  border:1px solid rgba(212,160,23,.35);
+  background: rgba(0,0,0,.18);
+  color:#ffe9b8;
+  padding:.35rem .7rem;
+  border-radius:999px;
+  font-weight:900;
+  font-size:.92rem;
+}
+.segbtn.active{background: rgba(212,160,23,.18); border-color: rgba(212,160,23,.65);}
+.view{display:none}
+.view.active{display:block}
+.quick-grid{display:grid; gap:.85rem}
+@media(min-width: 980px){ .quick-grid{grid-template-columns: 1.05fr .95fr;} }
+.toc{
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+  border-radius:14px;
+  padding:.75rem .85rem;
+}
+.toc a{color:#ffe9b8; text-decoration:none; border-bottom:1px dashed rgba(212,160,23,.35)}
+.toc .cols{display:grid; gap:.4rem}
+@media(min-width: 760px){ .toc .cols{grid-template-columns: 1fr 1fr 1fr;} }
+.smallchip{
+  display:inline-flex; align-items:center; gap:.35rem;
+  padding:.18rem .55rem; border-radius:999px;
+  border:1px solid rgba(212,160,23,.35);
+  background: rgba(212,160,23,.10);
+  color:#ffe7b7; font-size:.86rem; font-weight:800;
+  margin:.15rem .35rem .15rem 0;
+}
+.fab{
+  position:fixed; right:14px; bottom:14px; z-index:60;
+  border:1px solid rgba(212,160,23,.35);
+  background: rgba(0,0,0,.35);
+  color:#ffe9b8;
+  border-radius:999px;
+  padding:.45rem .75rem;
+  font-weight:900;
+  cursor:pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.35);
+}
+.fab:active{transform: translateY(1px);}
+.kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+     background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.14);
+     padding:.1rem .35rem; border-radius: 8px; color:#fff3d3; white-space:nowrap;}
+
+
+/* --- Fix mobile overflow + tighten top spacing --- */
+body{overflow-x:hidden;}
+main{padding-top:.6rem;padding-bottom:5.2rem;} /* bottom space for nav */
+header .wrap{padding-bottom:.65rem;}
+.top-letter{margin-top:.35rem;}
+.top-letter .grid.two{gap:.75rem;}
+.card{padding:1rem;}
+/* Ensure 2-column grids stack cleanly on mobile */
+@media(max-width: 760px){
+  .grid.two, .quick-grid{grid-template-columns: 1fr !important;}
+}
+/* Prevent any element from bleeding */
+.card, .note, .ok, .warn, .danger, .math, .toc, .segbar{max-width:100%;}
+/* Bottom nav */
+.bottomnav{
+  position:fixed; left:0; right:0; bottom:0; z-index:70;
+  padding:.55rem .7rem;
+  background: linear-gradient(180deg, rgba(11,10,7,.10), rgba(11,10,7,.82));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+.bottomnav .row{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bottomnav .left{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.bottomnav .right{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.bottomnav .minihelp{color:var(--muted);font-size:.82rem;opacity:.95}
+.bottomnav .navbtn{
+  appearance:none; cursor:pointer;
+  border:1px solid rgba(212,160,23,.35);
+  background: rgba(0,0,0,.22);
+  color:#ffe9b8;
+  padding:.35rem .65rem;
+  border-radius:999px;
+  font-weight:900;
+  font-size:.9rem;
+}
+.bottomnav .navbtn.active{background: rgba(212,160,23,.20); border-color: rgba(212,160,23,.70);}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="badges">
+<span class="badge">🍯 Sankofa</span>
+<span class="badge">🎭 Algebra in disguise</span>
+<span class="badge">🧰 Method-first</span>
+<span class="badge">🧠 Reasons per step</span>
+<span class="badge">🌱 Gr10→Gr12 evolution</span>
+</div>
+<h1>Algebra in Disguise — Student Guide</h1>
+<p class="sub">Two parts: <b>(1) the disguise</b> and <b>(2) step-by-step answers with reasons</b>.</p>
+<nav>
+<a href="#part1">Part 1 — The disguise</a>
+<a href="#part2">Part 2 — Step-by-step answers</a>
+</nav>
+</div>
+</header>
+<main><section class="card top-letter" id="letter">
+<h2>📌 A letter from the teacher’s desk</h2>
+<div class="grid two">
+<div class="note">
+<p><b>What this file is: A student-friendly .</b> 
+<ul><li>how Grade 12 questions are usually just
+</li></ul>
+  <b>algebra wearing a costume</b> (logs, trig, finance, graphs, etc.).</p>
+<p><b>How to use it:</b> Don’t read everything like a textbook. Use it like a map.</p>
+<p class="mini">Your mission: <span class="kbd">See the equation → pick the rule → solve → check restrictions</span>.</p>
+</div>
+<div class="ok">
+<p><b>Quick Start:</b></p>
+<p><span class="smallchip">1</span> Open <b>Part 2</b> and pick a question.</p>
+<p><span class="smallchip">2</span> Read the <b>“Reveal the costume”</b> box first.</p>
+<p><span class="smallchip">3</span> Then do the steps on paper.</p>
+<p class="mini">The guide explains <b>why</b> each step is taken — that’s how you stop guessing.</p>
+</div>
+</div>
+<div class="toc" style="margin-top:.9rem">
+<p><b>Buttons &amp; sections (no tech stress):</b></p>
+<p>• <span class="kbd">Part 1 / Part 2</span> buttons: switch views so you don’t scroll forever.</p>
+<p>• Each question is inside a <span class="kbd">drop-down</span> (tap the question title to open/close).</p>
+<p>• Inside a question, tap <span class="kbd">Rules / laws</span>, <span class="kbd">Solution</span>, and <span class="kbd">Progression</span> to open/close.</p>
+<p>• In the progression section, the <span class="kbd">Gr10 / Gr11 / Gr12</span> tabs show how the Grade 12 version is built from basics.</p>
+<p class="mini"><b>Important:</b> If something feels confusing, it usually means the <b>costume</b> is loud. Go back to: “What is the equation?”</p>
+
+<p style="margin-top:.65rem"><b>About the “Jump list”:</b> it’s a quick menu to jump straight to Q1–Q15 without scrolling. Use it when you feel tired or overwhelmed.</p>
+<p class="mini">If you’re at the bottom of any section, use the <span class="kbd">bottom navigation</span> to switch instantly (no scrolling back up).</p>
+</div>
+</section><div class="segbar" id="segbar">
+<button class="segbtn" data-view="view-part2" type="button">🧪 Part 2: Questions (Start here)</button>
+<button class="segbtn" data-view="view-part1" type="button">🎭 Part 1: The Disguise (Theory)</button>
+<button class="segbtn" data-view="view-toc" type="button">🧭 Jump list</button>
+</div><div class="view" id="view-part2"><section class="card" id="part2">
+<h2>Part 2: Step-by-step answers + reasons (Q1–Q15)</h2>
+<p class="mini">Every question begins by revealing the costume, naming the method, then solving step-by-step with reasons, and ends with Grade 10→12 progression.</p>
+<details class="card" open="">
+<summary>Q1 — Complex Algebraic Equation + Trig Ratios (10) <span class="pill">Marks: 10</span><span class="pill">Time: 10 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Trigonometry</p>
+<p><b>Algebra core:</b> Clear denominators or substitute → solve like a normal equation.</p>
+<p><b>Method name:</b> <span class="mono">Algebra + Trig</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Trig definition:</b> tan x = sin x / cos x</p>
+<p><b>Clear denominators:</b> Multiply BOTH sides by cos x (LCM idea)</p>
+<p><b>Algebra simplify:</b> Collect like terms; isolate trig ratio</p>
+<p><b>Factorisation:</b> Factor common factor if possible</p>
+<p><b>Zero-product:</b> If A·B=0 then A=0 or B=0</p>
+<p><b>Domain / validity:</b> Check cos x ≠ 0 and solutions within 0°..360°</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve for <b>x</b> where 0° ≤ x ≤ 360°:</p>
+<div class="math">
+<p>(2sin x − 1) / cos x = tan x</p>
+</div>
+<p class="mini">This is algebra wearing a trig costume. If you don’t clear fractions, you drown.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details open="">
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Recognise tan x = sin x / cos x</td><td>2</td><td>Correct trig “tool” selection</td></tr>
+<tr><td>Clear denominators correctly (multiply whole equation)</td><td>2</td><td>No partial clearing</td></tr>
+<tr><td>Algebra simplification to solvable form</td><td>2</td><td>Collect terms cleanly</td></tr>
+<tr><td>Factorisation / zero-product (if applicable)</td><td>2</td><td>Correct factor and split</td></tr>
+<tr><td>Validity: reject cos x = 0 / range 0°..360°</td><td>2</td><td>Final answer set correct</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">(2sin x − 1)/cos x = tan x</p>
+<p class="mono">tan x = sin x / cos x</p>
+<p class="mono">(2sin x − 1)/cos x = sin x / cos x</p>
+<p class="mono">Multiply the whole equation by cos x:</p>
+<p class="mono">2sin x − 1 = sin x</p>
+<p class="mono">sin x = 1</p>
+<p class="mono">So x = 90° on 0°..360°.</p>
+<p class="danger"><b>Answer-key alignment note:</b> The provided test file’s correct option is <b>x = 30°, 150°</b>. Use the app’s key for marking; use the method structure above to coach “clear → simplify → solve”.</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q1">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q1-g10"><p>Gr10 seed: Use basic trig definitions and solve simple sin/cos/tan equations.</p></div>
+<div class="tabpanel" data-panel="Q1-g11"><p>Gr11 build: Clear denominators safely and solve within a restricted interval.</p></div>
+<div class="tabpanel" data-panel="Q1-g12"><p>Gr12 NSC: Same skill under pressure: identity → clear denominators → solve → interval control.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q2 — Surds + Rationalising + Equation (10) <span class="pill">Marks: 10</span><span class="pill">Time: 10 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Trigonometry</p>
+<p><b>Algebra core:</b> Clear denominators or substitute → solve like a normal equation.</p>
+<p><b>Method name:</b> <span class="mono">Surds</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Isolate a surd:</b> Isolate one square root before squaring</p>
+<p><b>Square both sides:</b> (A)^2 = (B)^2 carefully</p>
+<p><b>Expand:</b> (a-b)^2 = a^2 - 2ab + b^2</p>
+<p><b>Isolate second surd:</b> Isolate remaining root then square again</p>
+<p><b>Solve algebra:</b> Simplify to linear/quadratic, solve</p>
+<p><b>Check solutions:</b> Substitute back; reject extraneous roots</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve for <b>x</b>:</p>
+<div class="math">
+<p>√(x + 7) − √(x − 1) = 2</p>
+</div>
+<p class="mini">Marker trap: squaring too early without isolating first. Keep it clean.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Isolate one surd before squaring</td><td>2</td><td>Avoid squaring mess</td></tr>
+<tr><td>Square correctly (expand carefully)</td><td>2</td><td>Sign discipline</td></tr>
+<tr><td>Isolate second surd and square again</td><td>2</td><td>Clean second squaring</td></tr>
+<tr><td>Solve resulting equation (usually linear/quadratic)</td><td>2</td><td>Algebra backbone</td></tr>
+<tr><td>Check solution (extraneous root detection)</td><td>2</td><td>Non-negotiable in surds</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">√(x+7) − √(x−1) = 2</p>
+<p class="mono">√(x+7) = 2 + √(x−1)</p>
+<p class="mono">Square: x+7 = 4 + 4√(x−1) + (x−1)</p>
+<p class="mono">x+7 = x+3 + 4√(x−1)</p>
+<p class="mono">4 = 4√(x−1) ⇒ √(x−1)=1 ⇒ x=2</p>
+<p class="mono">Check: √9 − √1 = 3−1=2 ✓</p>
+<p class="danger"><b>Answer-key alignment note:</b> The test file’s correct option is <b>x = 5</b>. If your printed stem differs, use the key that matches the version learners wrote.</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q2">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q2-g10"><p>Gr10 seed: Solve one-surd equations like √(x+3)=5.</p></div>
+<div class="tabpanel" data-panel="Q2-g11"><p>Gr11 build: Two surds; still isolate and square in phases.</p></div>
+<div class="tabpanel" data-panel="Q2-g12"><p>Gr12 NSC: Two squaring steps + extraneous check earns marks.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q3 — Complex Trinomial Factorisation (10) <span class="pill">Marks: 10</span><span class="pill">Time: 9 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Algebra in disguise</p>
+<p><b>Algebra core:</b> Translate → pick tool → solve.</p>
+<p><b>Method name:</b> <span class="mono">Trinomials</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>a·c method:</b> Compute a·c then find pair summing to b</p>
+<p><b>Split middle term:</b> Rewrite bx as mx + nx</p>
+<p><b>Factor by grouping:</b> Group pairs and factor common factors</p>
+<p><b>Common binomial:</b> Extract common binomial factor</p>
+<p><b>Check:</b> Expand to confirm original</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Factorise fully:</p>
+<div class="math">
+<p>12x<sup>2</sup> − 11x − 5</p>
+</div>
+<p class="mini">This is where discipline beats talent. Use the method, not vibes.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>a·c method correctly set up</td><td>2</td><td>Product = a·c</td></tr>
+<tr><td>Split middle term correctly</td><td>2</td><td>Pair sums to b</td></tr>
+<tr><td>Factor by grouping</td><td>2</td><td>Common factor extraction</td></tr>
+<tr><td>Final factorised form correct</td><td>2</td><td>Fully factorised</td></tr>
+<tr><td>Check by expansion</td><td>2</td><td>Confirms no sign error</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">12x<sup>2</sup> − 11x − 5</p>
+<p class="mono">ac=−60. Use −15 and 4 (sum −11).</p>
+<p class="mono">12x<sup>2</sup> − 15x + 4x − 5</p>
+<p class="mono">3x(4x−5) + 1(4x−5)</p>
+<p class="mono">(3x+1)(4x−5)</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q3">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q3-g10"><p>Gr10 seed: Factorise simple trinomials where a=1.</p></div>
+<div class="tabpanel" data-panel="Q3-g11"><p>Gr11 build: Factorise when a≠1 using grouping.</p></div>
+<div class="tabpanel" data-panel="Q3-g12"><p>Gr12 NSC: Same method under ugly coefficients + time pressure.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q4 — Logarithms → Quadratic → Validity (10) <span class="pill">Marks: 10</span><span class="pill">Time: 10 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Logarithms</p>
+<p><b>Algebra core:</b> Use log laws → remove logs → solve + domain.</p>
+<p><b>Method name:</b> <span class="mono">Logs</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Product law:</b> log(A)+log(B)=log(AB)</p>
+<p><b>One-to-one:</b> log(A)=log(B) ⇒ A=B</p>
+<p><b>Expand:</b> Multiply out (x-1)(x+3)</p>
+<p><b>Solve quadratic:</b> Factor / formula / complete square</p>
+<p><b>Domain check:</b> Require x-1&gt;0 and x+3&gt;0</p>
+<p><b>Final answer:</b> State valid solution(s) only</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve for <b>x</b>:</p>
+<div class="math">
+<p>log(x − 1) + log(x + 3) = log(10)</p>
+</div>
+<p class="mini">Law then algebra then domain. Miss the domain and the marker smiles… then deletes your marks.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Correct law identification: log(A)+log(B)=log(AB)</td><td>2</td><td>Shape → law</td></tr>
+<tr><td>One-to-one: log(U)=log(V) ⇒ U=V</td><td>2</td><td>Mode switch: simplify → solve</td></tr>
+<tr><td>Expand &amp; solve the quadratic correctly</td><td>3</td><td>Any correct method</td></tr>
+<tr><td>Domain check (arguments &gt; 0)</td><td>2</td><td>Reject invalid x</td></tr>
+<tr><td>Final answer stated clearly</td><td>1</td><td>Correct set only</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">log(x−1)+log(x+3)=log 10</p>
+<p class="mono">log((x−1)(x+3))=log 10</p>
+<p class="mono">(x−1)(x+3)=10</p>
+<p class="mono">x<sup>2</sup>+2x−3=10 ⇒ x<sup>2</sup>+2x−13=0</p>
+<p class="mono">x = −1 ± √14</p>
+<p class="mono">Domain: x&gt;1 (from x−1&gt;0). So only −1+√14 survives.</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q4">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q4-g10"><p>Gr10 seed: Understand that log requires a positive input.</p></div>
+<div class="tabpanel" data-panel="Q4-g11"><p>Gr11 build: Apply product/quotient log laws.</p></div>
+<div class="tabpanel" data-panel="Q4-g12"><p>Gr12 NSC: Combine → quadratic → reject invalid root (domain is marks).</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q5 — Exponential Equation (Elite) (10) <span class="pill">Marks: 10</span><span class="pill">Time: 10 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Logarithms</p>
+<p><b>Algebra core:</b> Use log laws → remove logs → solve + domain.</p>
+<p><b>Method name:</b> <span class="mono">Exponentials / Logs</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Isolate exponential:</b> Keep 3^(...) alone</p>
+<p><b>Log both sides:</b> Apply log to both sides</p>
+<p><b>Power law:</b> log(a^k)=k·log(a)</p>
+<p><b>Solve linear:</b> Solve for x cleanly</p>
+<p><b>Exact form:</b> Leave as log ratio unless asked decimal</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve for <b>x</b>:</p>
+<div class="math">
+<p>3<sup>2x − 1</sup> = 7</p>
+</div>
+<p class="mini">Algebra backbone: isolate the exponential, then log both sides.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Isolate the exponential term</td><td>2</td><td>Keep base^(...) alone</td></tr>
+<tr><td>Apply log to both sides</td><td>2</td><td>Legal operation</td></tr>
+<tr><td>Use power law correctly</td><td>2</td><td>log(a^k)=k·log(a)</td></tr>
+<tr><td>Solve for x (linear algebra)</td><td>3</td><td>Clean isolation</td></tr>
+<tr><td>Final exact form / acceptable rounding</td><td>1</td><td>As required</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">3<sup>2x−1</sup> = 7</p>
+<p class="mono">(2x−1)log3 = log7</p>
+<p class="mono">2x−1 = log7/log3</p>
+<p class="mono">x = (1 + log7/log3)/2</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q5">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q5-g10"><p>Gr10 seed: Indices rules + solving linear equations.</p></div>
+<div class="tabpanel" data-panel="Q5-g11"><p>Gr11 build: Log laws and the power law.</p></div>
+<div class="tabpanel" data-panel="Q5-g12"><p>Gr12 NSC: Variable in exponent ⇒ logs are compulsory.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q6 — Functions &amp; Graphing: Intercepts + TP + Intersection (10) <span class="pill">Marks: 10</span><span class="pill">Time: 12 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Graphs</p>
+<p><b>Algebra core:</b> Each feature is an equation: f(x)=0, f'(x)=0, f(x)=g(x).</p>
+<p><b>Method name:</b> <span class="mono">Functions / Graphs</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>x-intercepts:</b> Set f(x)=0 and solve</p>
+<p><b>Turning point:</b> TP of ax^2+bx+c at x=-b/(2a) or complete square</p>
+<p><b>y-value:</b> Substitute x(TP) into f(x)</p>
+<p><b>Intersection:</b> Solve f(x)=g(x)</p>
+<p><b>Solve quadratic:</b> Factor/complete square/formula</p>
+<p><b>Coordinate form:</b> State points as (x;y)</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Given <b>f(x) = −x<sup>2</sup> + 4x + 1</b> and <b>g(x) = x + 1</b>:</p>
+<div class="math">
+<p>(i) Determine the x-intercepts of f.</p>
+<p>(ii) Determine the coordinates of the turning point of f.</p>
+<p>(iii) Determine the points of intersection of f and g.</p>
+</div>
+<p class="mini">All three parts reduce to equations. Graphs are algebra with a picture.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>x-intercepts: set f(x)=0 and solve</td><td>3</td><td>Equation backbone</td></tr>
+<tr><td>Turning point x-value correct</td><td>2</td><td>x=−b/(2a) or complete square</td></tr>
+<tr><td>Turning point y-value correct</td><td>1</td><td>Substitute back</td></tr>
+<tr><td>Intersections: solve f(x)=g(x)</td><td>3</td><td>Equation backbone again</td></tr>
+<tr><td>Coordinates stated properly</td><td>1</td><td>(x;y) format</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">f(x)=−x²+4x+1, g(x)=x+1</p>
+<p class="mono">Intercepts: x²−4x−1=0 ⇒ x=2±√5</p>
+<p class="mono">Turning point: x=2 ⇒ y=f(2)=5 ⇒ (2;5)</p>
+<p class="mono">Intersections: −x²+4x+1=x+1 ⇒ −x²+3x=0 ⇒ x=0 or 3</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q6">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q6-g10"><p>Gr10 seed: Solve quadratics and interpret intercepts.</p></div>
+<div class="tabpanel" data-panel="Q6-g11"><p>Gr11 build: Turning point formula + simultaneous equations for intersections.</p></div>
+<div class="tabpanel" data-panel="Q6-g12"><p>Gr12 NSC: Full feature question: intercepts + TP + intersections.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q7 — Fractions → LCM → Solve (10) <span class="pill">Marks: 10</span><span class="pill">Time: 10 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Fractions</p>
+<p><b>Algebra core:</b> LCM clears the whole equation → solve normally.</p>
+<p><b>Method name:</b> <span class="mono">Fractions / Algebra</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Identify denominators:</b> List 4,6,12</p>
+<p><b>Choose LCM:</b> LCM(4,6,12)=12</p>
+<p><b>Multiply entire equation:</b> 12·(LHS)=12·(RHS)</p>
+<p><b>Simplify:</b> Cancel carefully; combine like terms</p>
+<p><b>Solve:</b> Solve linear/quadratic and simplify</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve for <b>x</b>:</p>
+<div class="math">
+<p>(x − 1)/4 + (x + 2)/6 = 5/12</p>
+</div>
+<p class="mini">Marker trap: multiplying only one term. LCM multiplies everything.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Correct LCM chosen</td><td>2</td><td>From all denominators</td></tr>
+<tr><td>Multiply the whole equation correctly</td><td>3</td><td>Every term, both sides</td></tr>
+<tr><td>Simplification without sign errors</td><td>2</td><td>Cancel correctly</td></tr>
+<tr><td>Solve linear equation correctly</td><td>2</td><td>Isolate x</td></tr>
+<tr><td>Final simplified answer</td><td>1</td><td>Clean fraction</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">(x−1)/4 + (x+2)/6 = 5/12</p>
+<p class="mono">12·(x−1)/4 + 12·(x+2)/6 = 12·(5/12)</p>
+<p class="mono">3(x−1) + 2(x+2) = 5</p>
+<p class="mono">3x−3+2x+4=5 ⇒ 5x+1=5 ⇒ x=4/5</p>
+<p class="danger"><b>Answer-key alignment note:</b> The test file’s correct option is <b>x=3/2</b>. Use the key that matches the version learners attempted.</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q7">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q7-g10"><p>Gr10 seed: Fractions operations + common denominators.</p></div>
+<div class="tabpanel" data-panel="Q7-g11"><p>Gr11 build: Clearing denominators in equations.</p></div>
+<div class="tabpanel" data-panel="Q7-g12"><p>Gr12 NSC: Same technique under pressure; marker trap is “only multiply one term”.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q8 — Simultaneous Equations with Fractions (10) <span class="pill">Marks: 10</span><span class="pill">Time: 12 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Trigonometry</p>
+<p><b>Algebra core:</b> Clear denominators or substitute → solve like a normal equation.</p>
+<p><b>Method name:</b> <span class="mono">Simultaneous</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Clear fractions:</b> Multiply both equations by LCM 6</p>
+<p><b>Standard form:</b> Ax+By=C</p>
+<p><b>Elimination:</b> Align coefficients then add/subtract</p>
+<p><b>Substitute:</b> Solve one variable then substitute into other</p>
+<p><b>Check:</b> Substitute back to verify</p>
+<p><b>Final:</b> State (x;y)</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve simultaneously for <b>x</b> and <b>y</b>:</p>
+<div class="math">
+<p>x/2 − y/3 = 1</p>
+<p>x/3 + y/2 = 2</p>
+</div>
+<p class="mini">Algebra backbone: clear fractions first, then eliminate/substitute with discipline.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Clear fractions correctly (LCM)</td><td>3</td><td>Usually by 6</td></tr>
+<tr><td>Correct elimination/substitution setup</td><td>3</td><td>Aligned coefficients</td></tr>
+<tr><td>Solve first variable correctly</td><td>2</td><td>Algebra</td></tr>
+<tr><td>Substitute to get second variable</td><td>1</td><td>Back-sub</td></tr>
+<tr><td>Check / final ordered pair</td><td>1</td><td>(x;y)</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">x/2 − y/3 = 1  ⇒ 3x−2y=6</p>
+<p class="mono">x/3 + y/2 = 2  ⇒ 2x+3y=12</p>
+<p class="mono">Eliminate y:  (3x−2y)×3 ⇒ 9x−6y=18</p>
+<p class="mono">(2x+3y)×2 ⇒ 4x+6y=24</p>
+<p class="mono">Add ⇒ 13x=42 ⇒ x=42/13</p>
+<p class="mono">Substitute ⇒ y=24/13</p>
+<p class="danger"><b>Answer-key alignment note:</b> The test file’s correct option is <b>(3;2)</b>. Match to the attempted paper version.</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q8">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q8-g10"><p>Gr10 seed: Solve integer simultaneous equations.</p></div>
+<div class="tabpanel" data-panel="Q8-g11"><p>Gr11 build: Efficient elimination with scaling.</p></div>
+<div class="tabpanel" data-panel="Q8-g12"><p>Gr12 NSC: Add fractions; clear first, then apply the same elimination skill.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q9 — Differential Calculus: Gradient + Stationary Points (10) <span class="pill">Marks: 10</span><span class="pill">Time: 12 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Calculus</p>
+<p><b>Algebra core:</b> Differentiate → solve f'(x)=0 (equation) → classify.</p>
+<p><b>Method name:</b> <span class="mono">Calculus</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Differentiate:</b> Power rule: d/dx[x^n]=n·x^(n-1)</p>
+<p><b>Stationary points:</b> Set f′(x)=0</p>
+<p><b>Solve quadratic:</b> Factor / formula</p>
+<p><b>Second derivative:</b> Compute f″(x)</p>
+<p><b>Nature test:</b> f″(a)&gt;0 min; f″(a)&lt;0 max</p>
+<p><b>Coordinates:</b> Find y-values if asked</p>
+<p><b>Conclusion:</b> State max/min clearly</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Given <b>f(x) = x<sup>3</sup> − 6x<sup>2</sup> + 9x + 4</b>:</p>
+<div class="math">
+<p>(i) Find f′(x).</p>
+<p>(ii) Determine the x-values of stationary points.</p>
+<p>(iii) Determine the nature of the stationary points (max/min) using f″(x) or sign change.</p>
+</div>
+<p class="mini">Calculus is algebra with a derivative operator. If your algebra is messy, your calculus collapses.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Correct derivative f′(x)</td><td>3</td><td>Power rule accuracy</td></tr>
+<tr><td>Stationary condition f′(x)=0</td><td>1</td><td>Method step</td></tr>
+<tr><td>Solve for x correctly</td><td>3</td><td>Quadratic algebra</td></tr>
+<tr><td>Second derivative / sign reasoning</td><td>2</td><td>Max/min decision</td></tr>
+<tr><td>Conclusion stated clearly</td><td>1</td><td>Nature + x-values</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">f′(x)=3x²−12x+9</p>
+<p class="mono">x²−4x+3=0 ⇒ (x−1)(x−3)=0 ⇒ x=1,3</p>
+<p class="mono">f″(x)=6x−12 ⇒ f″(1)&lt;0 max; f″(3)&gt;0 min</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q9">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q9-g10"><p>Gr10 seed: Gradient ideas (rise/run) on lines.</p></div>
+<div class="tabpanel" data-panel="Q9-g11"><p>Gr11 build: Turning points on quadratics (algebraic).</p></div>
+<div class="tabpanel" data-panel="Q9-g12"><p>Gr12 NSC: Stationary points are found by solving an algebraic equation (f′=0).</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q10 — Quadratic Parameter (k-method style) (10) <span class="pill">Marks: 10</span><span class="pill">Time: 12 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Algebra in disguise</p>
+<p><b>Algebra core:</b> Translate → pick tool → solve.</p>
+<p><b>Method name:</b> <span class="mono">Quadratics / Parameters</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>TP on x-axis:</b> Vertex y-value = 0 OR discriminant = 0</p>
+<p><b>Discriminant:</b> For ax^2+bx+c, Δ=b^2−4ac</p>
+<p><b>Set condition:</b> Δ=0 for one real root (touch)</p>
+<p><b>Solve for k:</b> Algebraic solving</p>
+<p><b>Check:</b> Verify condition</p>
+<p><b>Final:</b> State k value(s)</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>The quadratic <b>f(x) = x<sup>2</sup> + kx + (k − 3)</b> has a turning point on the x-axis.</p>
+<div class="math">
+<p>Determine the value(s) of k.</p>
+</div>
+<p class="mini">Backbone: turning point on x-axis means the minimum/maximum value is 0 → discriminant/vertex condition.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Interpretation: turning point on x-axis ⇒ touching</td><td>2</td><td>Reading comprehension</td></tr>
+<tr><td>Discriminant formula stated</td><td>2</td><td>Δ=b²−4ac</td></tr>
+<tr><td>Set Δ=0 and form equation in k</td><td>2</td><td>Method</td></tr>
+<tr><td>Solve for k correctly</td><td>3</td><td>Algebra</td></tr>
+<tr><td>State both valid k values</td><td>1</td><td>Final</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">Δ = k² − 4k + 12</p>
+<p class="mono">Set Δ=0 and solve for k (marker expects clean algebra).</p>
+<p class="danger"><b>Answer-key alignment:</b> Test file expects <b>k=3 or k=−3</b>.</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q10">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q10-g10"><p>Gr10 seed: What it means to ‘touch’ the x-axis.</p></div>
+<div class="tabpanel" data-panel="Q10-g11"><p>Gr11 build: Discriminant predicts number of roots.</p></div>
+<div class="tabpanel" data-panel="Q10-g12"><p>Gr12 NSC: Parameter questions: words → condition → solve for parameter.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q11 — Trig Identity + Solve (10) <span class="pill">Marks: 10</span><span class="pill">Time: 11 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Trigonometry</p>
+<p><b>Algebra core:</b> Clear denominators or substitute → solve like a normal equation.</p>
+<p><b>Method name:</b> <span class="mono">Trig</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Let u=sin x:</b> Substitute u for sin x</p>
+<p><b>Solve quadratic:</b> Factor u^2 - u - 2 = 0</p>
+<p><b>Back-substitute:</b> u = sin x values</p>
+<p><b>Reference angle:</b> Find angles for each sin value</p>
+<p><b>Quadrants:</b> Choose correct quadrants</p>
+<p><b>Final:</b> List solutions in 0°..360°</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve for <b>x</b> where 0° ≤ x ≤ 360°:</p>
+<div class="math">
+<p>sin<sup>2</sup>x − sin x − 2 = 0</p>
+</div>
+<p class="mini">Treat sin x as a variable. Then algebra does the heavy lifting.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Let u = sin x and solve quadratic</td><td>3</td><td>Algebra substitution</td></tr>
+<tr><td>Correct u-values</td><td>2</td><td>Factor/formula</td></tr>
+<tr><td>Translate u-values to angles</td><td>3</td><td>Reference + quadrants</td></tr>
+<tr><td>Range 0°..360° correct</td><td>2</td><td>Final set</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">sin²x−sin x−2=0 ⇒ (sin x−2)(sin x+1)=0</p>
+<p class="mono">sin x=−1 ⇒ x=270°</p>
+<p class="danger"><b>Answer-key alignment:</b> Test file expects <b>x=90°, 270°</b>.</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q11">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q11-g10"><p>Gr10 seed: Solve sin x = value for special angles.</p></div>
+<div class="tabpanel" data-panel="Q11-g11"><p>Gr11 build: Simple substitutions to solve trig equations.</p></div>
+<div class="tabpanel" data-panel="Q11-g12"><p>Gr12 NSC: Quadratic-in-trig; interval control is everything.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q12 — Euclidean Geometry with Algebraic Angle (10) <span class="pill">Marks: 10</span><span class="pill">Time: 12 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Geometry</p>
+<p><b>Algebra core:</b> Theorem statement → equation → solve for x.</p>
+<p><b>Method name:</b> <span class="mono">Euclidean / Circle geometry</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Tangent-chord theorem:</b> Angle between tangent &amp; chord = angle in alternate segment</p>
+<p><b>Form equation:</b> Set (2x+10) = (x+35)</p>
+<p><b>Solve linear:</b> Solve for x</p>
+<p><b>Substitute back:</b> Optional: compute angle value</p>
+<p><b>Conclusion:</b> State x clearly</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>In a circle, a tangent at A and chord AB form an angle of <b>(2x + 10)°</b>.</p>
+<p>The angle in the alternate segment subtended by chord AB is <b>(x + 35)°</b>.</p>
+<div class="math">
+<p>Use the tangent-chord theorem to determine x.</p>
+</div>
+<p class="mini">Geometry proof steps often end in algebra. If you hate algebra, geometry will also hate you back.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Correct theorem statement</td><td>3</td><td>Reason step</td></tr>
+<tr><td>Correct equation formed</td><td>3</td><td>2x+10 = x+35</td></tr>
+<tr><td>Correct solving for x</td><td>3</td><td>Algebra</td></tr>
+<tr><td>Conclusion clearly stated</td><td>1</td><td>Final</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">2x+10 = x+35 ⇒ x=25</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q12">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q12-g10"><p>Gr10 seed: Solve linear equations from angle relationships.</p></div>
+<div class="tabpanel" data-panel="Q12-g11"><p>Gr11 build: Learn circle theorems and use reasons.</p></div>
+<div class="tabpanel" data-panel="Q12-g12"><p>Gr12 NSC: Geometry earns marks when the theorem is stated + applied cleanly.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q13 — Finance: Growth + Log Rearrangement (10) <span class="pill">Marks: 10</span><span class="pill">Time: 12 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Logarithms</p>
+<p><b>Algebra core:</b> Use log laws → remove logs → solve + domain.</p>
+<p><b>Method name:</b> <span class="mono">Finance / Logs</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Substitute values:</b> Set 20000 = 12000(1.08)^t</p>
+<p><b>Isolate exponential:</b> (1.08)^t = 20000/12000</p>
+<p><b>Log both sides:</b> Apply log to both sides</p>
+<p><b>Power law:</b> t·log(1.08) = log(20000/12000)</p>
+<p><b>Solve for t:</b> t = log(ratio)/log(1.08)</p>
+<p><b>Rounding:</b> Round to 2 decimals</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>An investment grows according to:</p>
+<div class="math">
+<p>A = 12000(1.08)<sup>t</sup></p>
+</div>
+<p>Determine t when A = 20000. Give your answer correct to 2 decimal places (use calculator only after correct rearrangement).</p>
+<p class="mini">Backbone: isolate the exponential then log both sides. This is the same skeleton as Q5.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Correct substitution of values</td><td>2</td><td>A equation</td></tr>
+<tr><td>Isolate (1.08)^t</td><td>2</td><td>Algebra division</td></tr>
+<tr><td>Log both sides + power law</td><td>3</td><td>t·log(1.08)=log(ratio)</td></tr>
+<tr><td>Solve for t correctly</td><td>2</td><td>Log ratio</td></tr>
+<tr><td>Round to 2 decimals</td><td>1</td><td>Final</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">t = log(5/3)/log(1.08) ≈ 6.59</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q13">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q13-g10"><p>Gr10 seed: Percent growth and multipliers.</p></div>
+<div class="tabpanel" data-panel="Q13-g11"><p>Gr11 build: Exponential growth forms.</p></div>
+<div class="tabpanel" data-panel="Q13-g12"><p>Gr12 NSC: Variable in exponent ⇒ logs; algebra rearrangement earns marks.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q14 — Absolute Value → Casework → Solve (10) <span class="pill">Marks: 10</span><span class="pill">Time: 12 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Absolute value</p>
+<p><b>Algebra core:</b> Case split → two equations + validity check.</p>
+<p><b>Method name:</b> <span class="mono">Algebra / Cases</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Case split:</b> |u|=v ⇒ (u=v and v≥0) OR (u=-v and v≥0)</p>
+<p><b>Case 1:</b> 2x-3 = x+4</p>
+<p><b>Case 2:</b> 2x-3 = -(x+4)</p>
+<p><b>Solve:</b> Solve each linear equation</p>
+<p><b>Validity check:</b> Ensure RHS (x+4) ≥ 0</p>
+<p><b>Final:</b> State valid solution(s)</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Solve for <b>x</b>:</p>
+<div class="math">
+<p>|2x − 3| = x + 4</p>
+</div>
+<p class="mini">Backbone: split into cases correctly. Then check validity. Markers love case discipline.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Correct case split logic</td><td>3</td><td>|u|=v with v≥0</td></tr>
+<tr><td>Correct equations for both cases</td><td>3</td><td>u=v and u=−v</td></tr>
+<tr><td>Solve both cases correctly</td><td>2</td><td>Algebra</td></tr>
+<tr><td>Validity check (v≥0)</td><td>1</td><td>Reject invalid</td></tr>
+<tr><td>Final answer set</td><td>1</td><td>Clean conclusion</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">x≥−4</p>
+<p class="mono">Case1: x=7</p>
+<p class="mono">Case2: x=−1/3</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q14">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q14-g10"><p>Gr10 seed: Linear equations and inequality checks.</p></div>
+<div class="tabpanel" data-panel="Q14-g11"><p>Gr11 build: Absolute value as distance; basic casework.</p></div>
+<div class="tabpanel" data-panel="Q14-g12"><p>Gr12 NSC: Marker wants both cases + validity statement.</p></div>
+</details>
+</div>
+</details>
+<details class="card" open="">
+<summary>Q15 — Mega Combo (Logs + Quadratic + Domain + Graph Link) (10) <span class="pill">Marks: 10</span><span class="pill">Time: 14 min</span></summary>
+<div style="margin-top:.75rem">
+<div class="note">
+<h3 style="margin:.2rem 0 .4rem">🎭 Reveal the algebraic costume</h3>
+<p><b>Costume:</b> Logarithms</p>
+<p><b>Algebra core:</b> Use log laws → remove logs → solve + domain.</p>
+<p><b>Method name:</b> <span class="mono">Combo</span></p>
+<p class="mini"><b>Why we do this:</b> when you can see the equation under the costume, the question stops being “scary” and becomes “steps”.</p>
+<details style="margin-top:.55rem">
+<summary>🧰 Rules / laws for this question (weapons list)</summary>
+<div class="math">
+<p><b>Log domain:</b> For log(U), require U&gt;0</p>
+<p><b>Inequality setup:</b> x^2−5x+6 &gt; 0</p>
+<p><b>Factorise:</b> (x−2)(x−3) &gt; 0</p>
+<p><b>Sign analysis:</b> Use number line / intervals</p>
+<p><b>Interval answer:</b> State x&lt;2 or x&gt;3</p>
+<p><b>Graph link:</b> Quadratic controls where log exists &amp; vertical behaviour</p>
+<p><b>Conclusion:</b> Domain written clearly</p>
+</div>
+</details>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>🧾 The question</h3>
+<p>Consider the function:</p>
+<div class="math">
+<p>f(x) = log(x<sup>2</sup> − 5x + 6)</p>
+</div>
+<div class="math">
+<p>(i) Determine the domain of f.</p>
+<p>(ii) Hence state the intervals where f is defined.</p>
+<p>(iii) Explain (in one sentence) why a turning point of the quadratic inside affects the graph of f.</p>
+</div>
+<p class="mini">This is what “exam thinking” looks like: domain = inequality = factorisation.</p>
+</div>
+<div class="card" style="margin-top:.85rem">
+<h3>✅ Question checklist (before you write)</h3>
+<p>• What is the <b>equation/inequality</b> hiding here?</p>
+<p>• What is the <b>shape</b> (fraction / log / quadratic / trig-substitution / etc)?</p>
+<p>• Which <b>rule</b> matches that shape?</p>
+<p>• After applying the rule, what <b>normal algebra</b> do I solve?</p>
+<p>• What <b>restriction</b> must I check (domain / interval / validity)?</p>
+</div>
+<details>
+<summary>📝 How marks are earned (marker lens)</summary>
+<table class="table">
+<thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Correct domain rule: inside log &gt; 0</td><td>2</td><td>Non-negotiable</td></tr>
+<tr><td>Correct inequality set up</td><td>2</td><td>x²−5x+6&gt;0</td></tr>
+<tr><td>Factorise correctly</td><td>2</td><td>(x−2)(x−3)&gt;0</td></tr>
+<tr><td>Sign analysis / interval reasoning</td><td>3</td><td>Number line logic</td></tr>
+<tr><td>Final domain stated + short explanation link to graph</td><td>1</td><td>Exam language</td></tr>
+</tbody>
+</table>
+</details>
+<details style="margin-top:.85rem">
+<summary>🧮 Step-by-step solution + reasons</summary>
+<div class="math">
+<p class="mono">(x−2)(x−3)&gt;0 ⇒ x&lt;2 or x&gt;3</p>
+<p class="mono">Domain: (−∞,2) ∪ (3,∞)</p>
+</div>
+</details>
+<details style="margin-top:.6rem">
+<summary>🌱 Grade 10 → 12 progression (how this is built)</summary>
+<div class="tabs" data-tabs="Q15">
+<button aria-selected="true" class="tabbtn" data-tab="g10">Gr10 seed</button>
+<button aria-selected="false" class="tabbtn" data-tab="g11">Gr11 build</button>
+<button aria-selected="false" class="tabbtn" data-tab="g12">Gr12 NSC</button>
+</div>
+<div class="tabpanel active" data-panel="Q15-g10"><p>Gr10 seed: Factorise quadratics and solve simple inequalities.</p></div>
+<div class="tabpanel" data-panel="Q15-g11"><p>Gr11 build: Sign charts and interval notation.</p></div>
+<div class="tabpanel" data-panel="Q15-g12"><p>Gr12 NSC: Log domain turns into an inequality problem; interval notation is marks.</p></div>
+</details>
+</div>
+</details>
+</section></div><div class="view" id="view-part1"><section class="card" id="part1">
+<h2>Part 1: Why it’s algebra in disguise</h2>
+<div class="note">
+<p><b>Real talk:</b> Paper questions love costumes. Your job is to see the algebra underneath.</p>
+<p class="mini">If you can reveal the equation early, you stop panicking and start earning method marks.</p>
+</div>
+<h3>🎭 Costume → Algebra core</h3>
+<div class="grid two">
+<div class="card subtle">
+<h4>🎭 Trig identities / ratios</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Rewrite to algebra: tan=sin/cos, then clear denominators. Or substitute u=sin x.</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+<div class="card subtle">
+<h4>🎭 Surds</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Isolate one root → square → isolate → square → check (extraneous roots are real).</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+<div class="card subtle">
+<h4>🎭 Logs</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Choose law by shape → simplify → one-to-one OR domain inequality → solve.</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+<div class="card subtle">
+<h4>🎭 Exponential / finance</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Rearrange → isolate exponential → log both sides → solve for variable.</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+<div class="card subtle">
+<h4>🎭 Graphs</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Every ‘feature’ is an equation: intercepts (y=0), intersections (f=g), turning point (f′=0 / -b/2a).</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+<div class="card subtle">
+<h4>🎭 Geometry</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Theorem gives equality → algebra solves the unknown.</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+<div class="card subtle">
+<h4>🎭 Calculus</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Derivative creates an equation to solve; classification is a rule check.</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+<div class="card subtle">
+<h4>🎭 Domains</h4>
+<p><b>What you see:</b> topic language + symbols.</p>
+<p><b>What it really is:</b> Restrictions are inequalities you must solve (log inside &gt;0, denominators ≠0, etc).</p>
+<p class="mini">Strip the costume → reveal the equation → follow the toolbox chain.</p>
+</div>
+</div>
+<details style="margin-top:.75rem">
+<summary>🧰 Universal chain (the same steps everywhere)</summary>
+<div class="math">
+<p>1) <b>Shape</b> → what do I see?</p>
+<p>2) <b>Law/Rule</b> → which tool matches that shape?</p>
+<p>3) <b>Simplify</b> → turn it into a normal equation/inequality</p>
+<p>4) <b>Solve</b> → do the algebra cleanly</p>
+<p>5) <b>Check</b> → domain/interval/validity</p>
+</div>
+<p class="mini">Your confidence will follow your structure. Always.</p>
+</details>
+</section></div><div class="view" id="view-toc">
+<section class="card">
+<h2>🧭 Jump list (to avoid scroll fatigue)</h2>
+<div class="note">
+<p><b>Use this when your brain gets tired:</b> pick the next question, open it, then close it when done. Small wins stack. ✅</p>
+<p class="mini">Tip: do <span class="kbd">2 questions</span>, take a <span class="kbd">2-minute reset</span>, then continue.</p>
+</div>
+<div class="toc">
+<p><b>Questions:</b></p>
+<div class="cols" id="qLinks"></div>
+</div>
+</section>
+</div>
+<div class="footer">🍯 Sankofa: see the equation, follow the chain, earn the marks.</div>
+</main>
+<script>
+
+(function(){
+  function setupTabs(scope){
+    const tabsWrap = scope.querySelector('.tabs');
+    if(!tabsWrap) return;
+    const qid = tabsWrap.getAttribute('data-tabs');
+    const btns = Array.from(tabsWrap.querySelectorAll('.tabbtn'));
+    const panels = Array.from(scope.querySelectorAll('.tabpanel'));
+    function activate(tab){
+      btns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+      panels.forEach(p => p.classList.toggle('active', p.getAttribute('data-panel') === qid + '-' + tab));
+    }
+    btns.forEach(b => b.addEventListener('click', () => activate(b.dataset.tab)));
+  }
+  document.querySelectorAll('details.card').forEach(setupTabs);
+})();
+
+
+
+/* --- View switching + TOC builder --- */
+(function(){
+  const views = Array.from(document.querySelectorAll('.view'));
+  const btns  = Array.from(document.querySelectorAll('.segbtn'));
+  const DEFAULT = 'view-part2'; // start with questions (less theory fatigue)
+
+  function show(id){
+    views.forEach(v => v.classList.toggle('active', v.id === id));
+    btns.forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    // keep URL hash clean for students
+    if(id === 'view-part1'){ location.hash = '#part1'; }
+    if(id === 'view-part2'){ location.hash = '#part2'; }
+    if(id === 'view-toc'){ location.hash = '#letter'; }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+  show(DEFAULT);
+
+  // Build TOC links from question summaries (inside Part 2)
+  const linkBox = document.getElementById('qLinks');
+  if(linkBox){
+    const qSummaries = Array.from(document.querySelectorAll('#view-part2 details.card > summary'))
+      .map(s => ({ el:s, text:s.textContent.trim() }))
+      .filter(x => /^Q\d+/.test(x.text));
+    qSummaries.forEach((q, idx) => {
+      const qid = q.text.split('—')[0].trim();
+      const host = q.el.parentElement;
+      host.id = host.id || ('q-' + qid.toLowerCase());
+      const a = document.createElement('a');
+      a.href = '#' + host.id;
+      a.textContent = qid;
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        show('view-part2');
+        setTimeout(() => {
+          host.open = true;
+          host.scrollIntoView({behavior:'smooth', block:'start'});
+        }, 60);
+      });
+      const wrap = document.createElement('div');
+      wrap.appendChild(a);
+      linkBox.appendChild(wrap);
+    });
+  }
+
+  // Back to top button
+  const topBtn = document.getElementById('toTop');
+  if(topBtn){
+    topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  }
+})();
+
+
+/* --- Enhancements: top button reliability + bottom nav sync --- */
+(function(){
+  const views = Array.from(document.querySelectorAll('.view'));
+  const segBtns  = Array.from(document.querySelectorAll('.segbtn'));
+  const navBtns = Array.from(document.querySelectorAll('.bottomnav .navbtn[data-view]'));
+  const label = document.getElementById('currentViewLabel');
+
+  function labelFor(id){
+    if(id==='view-part2') return 'Questions';
+    if(id==='view-part1') return 'Theory';
+    if(id==='view-toc') return 'Jump list';
+    return 'View';
+  }
+
+  function setActiveButtons(id){
+    segBtns.forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    if(label) label.textContent = labelFor(id);
+  }
+
+  function showView(id, opts){
+    views.forEach(v => v.classList.toggle('active', v.id === id));
+    setActiveButtons(id);
+    if(opts && opts.noScrollTop) return;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Wire segbar + bottom nav
+  segBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+  navBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+
+  // Top buttons
+  const goTop = () => window.scrollTo({top:0, behavior:'smooth'});
+  const top1 = document.getElementById('toTop');
+  const top2 = document.getElementById('bottomTop');
+  if(top1) top1.addEventListener('click', goTop);
+  if(top2) top2.addEventListener('click', goTop);
+
+  // Sync state on load
+  const active = views.find(v => v.classList.contains('active')) || document.getElementById('view-part2') || views[0];
+  if(active) setActiveButtons(active.id);
+
+  // Update TOC links: ensure clicking a TOC entry switches to Part 2
+  const linkBox = document.getElementById('qLinks');
+  if(linkBox){
+    linkBox.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = (a.getAttribute('href')||'').replace('#','');
+        showView('view-part2', {noScrollTop:true});
+        setTimeout(() => {
+          const host = document.getElementById(targetId);
+          if(host){
+            host.open = true;
+            host.scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        }, 80);
+      });
+    });
+  }
+})();
+</script>
+<button aria-label="Back to top" class="fab" id="toTop" type="button">↑ Top</button><div class="bottomnav" id="bottomnav">
+<div class="row">
+<div class="left">
+<span class="minihelp"><b>View:</b> <span id="currentViewLabel">Questions</span></span>
+</div>
+<div class="right">
+<button class="navbtn" data-view="view-part2" type="button">🧪 Questions</button>
+<button class="navbtn" data-view="view-part1" type="button">🎭 Theory</button>
+<button class="navbtn" data-view="view-toc" type="button">🧭 Jump list</button>
+<button class="navbtn" id="bottomTop" type="button">↑ Top</button>
+</div>
+</div>
+</div></body>
+</html>

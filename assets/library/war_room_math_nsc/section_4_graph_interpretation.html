@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 4 Mastery | Sankofa Digital</title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --panel: #fdfefe; 
+            --border: #ecf0f1; 
+            --success: #27ae60;
+            --info: #2980b9;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; color: var(--main); margin: 0; padding: 10px; line-height: 1.6; }
+        .wrapper { max-width: 900px; margin: 20px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { border-left: 8px solid var(--accent); padding-left: 15px; text-transform: uppercase; letter-spacing: 2px; font-size: 1.4em; }
+        h2 { background: var(--main); color: white; padding: 8px 15px; border-radius: 4px; margin-top: 30px; font-size: 1.1em; }
+        
+        /* Toolbox Styling */
+        .toolbox-summary { background: #f0f4f8; border: 1px solid var(--info); border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .tool-item { margin-bottom: 10px; font-size: 0.9em; }
+        .tool-item strong { color: var(--info); }
+
+        .solution-card { border: 1px solid var(--border); border-radius: 6px; margin: 15px 0; }
+        .sol-header { background: #f8f9fa; padding: 10px 15px; font-weight: bold; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .sol-body { padding: 15px; display: none; }
+        
+        .step-list { margin: 0; padding-left: 20px; font-size: 0.95em; }
+        .step-list li { margin-bottom: 10px; }
+        .math-block { display: block; font-family: 'Courier New', monospace; background: #eee; padding: 5px 10px; border-radius: 4px; margin: 5px 0; font-weight: bold; color: #b71c1c; }
+        .toggle-btn { background: var(--success); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Section 4: The Graph Interpreter</h1>
+
+    <div class="toolbox-summary">
+        <h3>Section 4 Mastery Toolbox</h3>
+        <div class="tool-item"><strong>The Parabola:</strong> y = a(x-p)<sup>2</sup> + q. (p ; q) is the Turning Point.</div>
+        <div class="tool-item"><strong>The Hyperbola:</strong> y = a/(x+p) + q. Asymptotes are x = -p and y = q.</div>
+        <div class="tool-item"><strong>The Exponential:</strong> y = ab<sup>x+p</sup> + q. Horizontal Asymptote at y = q.</div>
+        <div class="tool-item"><strong>Transformations:</strong> f(x)+q is UP/DOWN. f(x+p) is LEFT/RIGHT.</div>
+    </div>
+
+    
+
+    <h2>Part 1: Interpretation Mechanics</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. Effect of 'q' on any function type</span><button class="toggle-btn" onclick="toggle(this)">Show Solution</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Identify that 'q' is added outside the main function expression.</li>
+                <li>Adding 'q' increases every y-value by that amount.</li>
+                <li><strong>Ans:</strong> It is a <strong>Vertical Shift</strong>. Positive q moves it up; negative q moves it down.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. x-intercepts of f(x) = 2(x-3)<sup>2</sup> - 8</span><button class="toggle-btn" onclick="toggle(this)">Show Solution</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Set y = 0.</li>
+                <li>0 = 2(x - 3)<sup>2</sup> - 8 &rarr; 8 = 2(x - 3)<sup>2</sup>.</li>
+                <li>Divide by 2: 4 = (x - 3)<sup>2</sup>.</li>
+                <li>Take square root of both sides: &plusmn;2 = x - 3.</li>
+                <li>Path 1: x - 3 = 2 &rarr; x = 5. Path 2: x - 3 = -2 &rarr; x = 1.</li>
+                <li><strong>Ans:</strong> x = 5 and x = 1.</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>Part 2: The Challenges</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. f(x) = 2/x shift 2 left and 3 up</span><button class="toggle-btn" onclick="toggle(this)">Show Solution</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>2 units Left means adding 2 to the x-value (inside): (x + 2).</li>
+                <li>3 units Up means adding 3 to the whole function (outside): + 3.</li>
+                <li><strong>Ans:</strong> f(x) = 2 / (x + 2) + 3</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. g(x) = 3<sup>x</sup>, find Inverse</span><button class="toggle-btn" onclick="toggle(this)">Show Solution</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>To find an inverse, swap x and y: x = 3<sup>y</sup>.</li>
+                <li>Use Section 2 Tool B (Definition Swap) to isolate y: log<sub>3</sub>x = y.</li>
+                <li><strong>Ans:</strong> g<sup>-1</sup>(x) = log<sub>3</sub>x</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>3. Range of f(x) = -(x+2)<sup>2</sup> + 4</span><button class="toggle-btn" onclick="toggle(this)">Show Solution</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Identify the Turning Point (p ; q). Here it is (-2 ; 4).</li>
+                <li>Identify shape: 'a' is negative (-1), so it's a Sad Face (maximum).</li>
+                <li>The highest point is y = 4. The graph exists everywhere below this.</li>
+                <li><strong>Ans:</strong> y &le; 4</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>4. Intersection of y = 4/(x-1) + 2 and vertical asymptote</span><button class="toggle-btn" onclick="toggle(this)">Show Solution</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Identify vertical asymptote: Set denominator to zero &rarr; x = 1.</li>
+                <li>Understand the definition: An asymptote is a line the graph <strong>never</strong> touches.</li>
+                <li><strong>Ans:</strong> They never intersect. It is a trick question.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>5. Axis of symmetry for f(x) = x<sup>2</sup> - 6x + 5</span><button class="toggle-btn" onclick="toggle(this)">Show Solution</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Use formula x = -b / 2a.</li>
+                <li>x = -(-6) / 2(1) &rarr; x = 6 / 2 = 3.</li>
+                <li><strong>Ans:</strong> x = 3</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggle(btn) {
+        const body = btn.parentElement.nextElementSibling;
+        if (body.style.display === "block") {
+            body.style.display = "none";
+            btn.innerText = "Show Solution";
+        } else {
+            body.style.display = "block";
+            btn.innerText = "Hide Solution";
+        }
+    }
+</script>
+
+</body>
+</html>

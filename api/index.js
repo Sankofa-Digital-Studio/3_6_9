@@ -12,6 +12,7 @@ const routes = {
   "feedback-save": () => require("../server/feedback-save"),
   "feedback-sources": () => require("../server/feedback-sources"),
   "learning-content": () => require("../server/learning-content"),
+  "library-publish": () => require("../server/library-publish"),
   "lecturer-auth": () => require("../server/lecturer-auth"),
   "lecturer-verify": () => require("../server/lecturer-verify"),
   "mastery-blueprint": () => require("../server/mastery-blueprint"),
@@ -19,11 +20,14 @@ const routes = {
   "portal-student": () => require("../server/portal-student"),
   "progress-list": () => require("../server/progress-list"),
   "progress-save": () => require("../server/progress-save"),
+  "question-bank-publish": () => require("../server/question-bank-publish"),
+  "question-pack-save": () => require("../server/question-pack-save"),
   "resources-list": () => require("../server/resources-list"),
   roadmap: () => require("../server/roadmap"),
   "step-assessment-submit": () => require("../server/step-assessment-submit"),
   "step-attempts-list": () => require("../server/step-attempts-list"),
   "student-auth": () => require("../server/student-auth"),
+  "student-create": () => require("../server/student-create"),
   "student-signup": () => require("../server/student-signup"),
   "students-list": () => require("../server/students-list"),
   "students-me": () => require("../server/students-me"),
@@ -52,4 +56,6 @@ module.exports = async function handler(req, res) {
   const routeHandler = resolver();
   return routeHandler(req, res);
 };
+
+
 

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Exam Preparation – Matric & N5</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #1f2933;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: #e5e7eb;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    nav button.active {
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+    }
+    section {
+      display: none;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section.active {
+      display: block;
+    }
+    h2 {
+      border-bottom: 2px solid #3b82f6;
+      padding-bottom: 0.3rem;
+      margin-top: 2rem;
+    }
+    h3 {
+      margin-top: 1.5rem;
+      color: #1f2933;
+    }
+    .card {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .tip {
+      background: #ecfeff;
+      border-left: 4px solid #06b6d4;
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+    }
+    .warning {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Excel Examination Preparation</h1>
+  <p>Matric (NSC) & N5 – Faster Thinking, Fewer Mistakes, Higher Marks</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('matric')">Matric</button>
+  <button onclick="showTab('n5')">N5</button>
+</nav>
+
+<section id="matric" class="active">
+  <h2>Matric Excel Exam Preparation</h2>
+
+  <div class="card">
+    <h3>How to Work Faster (Exam Survival Skills)</h3>
+    <ul>
+      <li><strong>Keyboard > Mouse:</strong> The mouse is slow and inaccurate under pressure.</li>
+      <li><code>Ctrl + Enter</code>: Enter the same formula into multiple selected cells instantly.</li>
+      <li><code>Ctrl + C</code> → <code>Ctrl + V</code>: Copy formulas faster than dragging.</li>
+      <li><code>Ctrl + Z</code>: Undo immediately – never panic.</li>
+    </ul>
+    <div class="tip">Speed comes from confidence. Confidence comes from knowing <em>where</em> things live.</div>
+  </div>
+
+  <div class="card">
+    <h3>Core Concepts You Must Understand</h3>
+    <ul>
+      <li><strong>Cell:</strong> A container (e.g. A1). It holds something.</li>
+      <li><strong>Value:</strong> The content inside the cell (number, text, formula result).</li>
+      <li><strong>Absolute Cell Reference:</strong> <code>$A$1</code> – does NOT change when copied.</li>
+      <li><strong>Relative Cell Reference:</strong> <code>A1</code> – changes when copied.</li>
+    </ul>
+    <div class="warning">Common trap: Learners copy formulas without locking cells using <code>$</code>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Reading the Question Like an Examiner</h3>
+    <ul>
+      <li><strong>Create / Insert</strong> → Something new → <strong>Insert tab</strong></li>
+      <li><strong>Format</strong> → Appearance → <strong>Home tab</strong></li>
+      <li><strong>Calculate</strong> → Formula → <strong>Formulas tab</strong></li>
+      <li><strong>Sort / Filter</strong> → Data handling → <strong>Data tab</strong></li>
+    </ul>
+  </div>
+
+  <h2>Matric Formulas</h2>
+
+  <div class="card">
+    <h3>SUM</h3>
+    <p><strong>Category:</strong> Math</p>
+    <p><strong>Definition:</strong> Adds numbers in a range.</p>
+    <p><strong>Example:</strong> <code>=SUM(A1:A10)</code></p>
+    <p><strong>Common Errors:</strong> Including text cells, wrong range.</p>
+    <p><strong>Debug:</strong> Click the formula bar → highlight range.</p>
+    <p><strong>Exam Practice:</strong> Calculate total sales for January using column B.</p>
+  </div>
+
+  <div class="card">
+    <h3>IF</h3>
+    <p><strong>Category:</strong> Logical</p>
+    <p><strong>Definition:</strong> Tests a condition and returns different values.</p>
+    <p><strong>Example:</strong> <code>=IF(A1>=50,"Pass","Fail")</code></p>
+    <p><strong>Common Errors:</strong> Missing quotation marks, wrong logical test.</p>
+    <p><strong>Debug:</strong> Read it like a sentence.</p>
+    <p><strong>Hard Practice:</strong> Assign distinction, pass, or fail based on mark ranges.</p>
+  </div>
+</section>
+
+<section id="n5">
+  <h2>N5 Excel Exam Preparation</h2>
+
+  <div class="card">
+    <h3>Professional Speed Techniques</h3>
+    <ul>
+      <li><code>F4</code>: Toggle absolute/relative references.</li>
+      <li><code>Ctrl + Shift + Arrow</code>: Select large data blocks instantly.</li>
+      <li>Format Painter: Copy formatting only, not values.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Menu Tabs (What Examiners Expect)</h3>
+    <ul>
+      <li><strong>Home:</strong> Formatting, alignment, styles, conditional formatting.</li>
+      <li><strong>Insert:</strong> Tables, charts, headers, objects.</li>
+      <li><strong>Formulas:</strong> Function library, error checking.</li>
+      <li><strong>Data:</strong> Validation, sorting, filtering.</li>
+    </ul>
+  </div>
+
+  <h2>N5 Formulas</h2>
+
+  <div class="card">
+    <h3>VLOOKUP</h3>
+    <p><strong>Category:</strong> Lookup</p>
+    <p><strong>Definition:</strong> Finds a value in a table and returns matching data.</p>
+    <p><strong>Example:</strong> <code>=VLOOKUP(A2,$E$2:$G$10,3,FALSE)</code></p>
+    <p><strong>Common Errors:</strong> Forgetting FALSE, not locking table range.</p>
+    <p><strong>Debug:</strong> Check lookup value exists in first column.</p>
+    <p><strong>Hard Practice:</strong> Calculate employee salary based on grade table.</p>
+  </div>
+
+  <div class="card">
+    <h3>COUNTIF</h3>
+    <p><strong>Category:</strong> Statistical</p>
+    <p><strong>Definition:</strong> Counts cells meeting a condition.</p>
+    <p><strong>Example:</strong> <code>=COUNTIF(A1:A20,"Yes")</code></p>
+    <p><strong>Common Errors:</strong> Missing quotes, wrong criteria.</p>
+    <p><strong>Hard Practice:</strong> Count all sales above R5000.</p>
+  </div>
+</section>
+
+<script>
+  function showTab(tabId) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

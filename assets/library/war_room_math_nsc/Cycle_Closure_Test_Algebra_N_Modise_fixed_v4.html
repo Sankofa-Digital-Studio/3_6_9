@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <title>Ms. Modise — 150 Mark Feedback </title>
+    <style>
+        :root {
+            /* Dark Theme (Default) */
+            --bg0: #070a0f;
+            --bg1: #0b0f18;
+            --card: #111a2a;
+            --card-rgb: 17, 26, 42;
+            --card2: #0f1623;
+            --ink: #fff3c7;
+            --muted: rgba(255, 243, 199, .8);
+            --amber: #f59e0b;
+            --amber2: #ffcc4d;
+            --line: rgba(245, 158, 11, 0.25);
+            --shadow: 0 18px 40px rgba(0, 0, 0, .55);
+            --radius: 18px;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, \"Noto Sans\", Ubuntu, Cantarell, \"Helvetica Neue\", Arial, sans-serif;
+            --header-glow: radial-gradient(circle at center, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+        }
+
+        [data-theme="light"] {
+            --bg0: #f8fafc;
+            --bg1: #f1f5f9;
+            --card: #ffffff;
+            --card-rgb: 255, 255, 255;
+            --card2: #f8fafc;
+            --ink: #0f172a;
+            --muted: #475569;
+            --amber: #d97706;
+            --amber2: #b45309;
+            --line: rgba(217, 119, 6, 0.2);
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --header-glow: radial-gradient(circle at center, rgba(217, 119, 6, 0.05) 0%, transparent 70%);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* STRESS-TESTED SCROLL RECTIFICATION
+           Pass 3 Logic: Remove all 'height: 100%' or 'overflow: hidden' that 
+           might be applied by the system or previous versions.
+           Force the document to be a natural scrolling long-form page.
+        */
+        html {
+            height: auto !important;
+            overflow-x: hidden !important;
+            overflow-y: visible !important; /* Force visible overflow */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: auto !important; /* Crucial: Do not lock body height */
+            min-height: 100vh !important;
+            width: 100%;
+            overflow-y: visible !important; /* Force visible overflow */
+            overflow-x: hidden;
+            font-family: var(--font);
+            color: var(--ink);
+            background: var(--bg0);
+            line-height: 1.55;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        
+    .muted{color: var(--muted);}
+/* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--amber);
+            z-index: 2000;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px var(--amber);
+            pointer-events: none;
+        }
+
+        /* Ambient backgrounds - Set to pointer-events none to ensure they don't block scroll */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: 
+                radial-gradient(900px 600px at 15% -10%, rgba(245, 158, 11, 0.15), transparent 55%),
+                radial-gradient(900px 600px at 85% 10%, rgba(255, 204, 77, 0.1), transparent 55%);
+        }
+
+        .bg-honeycomb {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.1' stroke-width='1'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+            pointer-events: none;
+        }
+
+        /* The wrap is the primary content container. It must NOT be fixed or absolute. */
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 16px 14px 150px; /* High bottom padding to ensure scroll clearance */
+            position: relative;
+            display: block; /* Ensure it behaves as a block in the flow */
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px 0 32px;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--amber);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--amber);
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(28px, 6vw, 48px);
+            color: var(--amber2);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        .nav {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(var(--card-rgb), 0.85);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 8px;
+            margin: 12px 0 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .tab {
+            white-space: nowrap;
+            padding: 12px 20px;
+            border-radius: 999px;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .tab:hover {
+            color: var(--amber);
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 900px) {
+            .grid { grid-template-columns: 1.2fr .8fr; }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin: 0 0 16px 0;
+            color: var(--amber);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            font-size: 12px;
+            font-weight: 800;
+            color: #10b981;
+        }
+
+        .tag {
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 3px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--bg1);
+            color: var(--amber);
+        }
+
+        .rulebox {
+            border-radius: 14px;
+            padding: 20px;
+            border: 2px dashed var(--line);
+            background: var(--bg1);
+            margin-top: 20px;
+        }
+
+        /* Swipe deck */
+        .deck {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 10px 4px 32px;
+        }
+
+        .panel {
+            flex: 0 0 88%;
+            scroll-snap-align: center;
+            border-radius: 28px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (min-width: 900px) { .panel { flex: 0 0 31%; } }
+
+        /* Accordions */
+        details.acc {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--card2);
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        details.acc > summary {
+            cursor: pointer;
+            padding: 20px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+        }
+
+sub{ 
+ display: flex;
+            justify-content: space-between;
+            align-items: center;}
+        .accBody {
+            padding: 24px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        footer {
+            margin-top: 64px;
+            padding: 32px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .sankofa-brand {
+            font-weight: 900;
+            color: var(--amber);
+            letter-spacing: 0.5px;
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--amber);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: none;
+        }
+
+        #back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+    
+        .tabs::-webkit-scrollbar{display:none;}
+        .qbank-nav::-webkit-scrollbar{display:none;}
+        /* Accessibility */
+        :focus-visible{outline:3px solid rgba(245,158,11,.45); outline-offset:3px;}
+        @media (prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important; scroll-behavior:auto !important;}}
+    
+        /* =========================
+           Q-BANK CHIPS + TABS (restored)
+           Focus: Point #4 alignment — per-question tabs must be readable and consistent.
+           ========================= */
+        .qbank-nav{
+            display:flex;
+            gap:10px;
+            margin: 14px 0 18px;
+            overflow-x:auto;
+            padding-bottom: 4px;
+            scrollbar-width:none;
+        }
+        .qbank-nav::-webkit-scrollbar{display:none;}
+
+        .q-tab-btn{
+            background: rgba(0,0,0,0.20);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            padding: 10px 18px;
+            border-radius: 14px;
+            cursor:pointer;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease, color .15s ease;
+            user-select:none;
+        }
+        [data-theme="light"] .q-tab-btn{
+            background: rgba(255,255,255,.85);
+            color: var(--muted);
+        }
+        .q-tab-btn:hover{
+            transform: translateY(-1px);
+            border-color: rgba(245,158,11,.55);
+            box-shadow: 0 10px 22px rgba(0,0,0,.18);
+        }
+        .q-tab-btn.active{
+            background: var(--amber);
+            color: var(--bg0);
+            border-color: var(--amber);
+            box-shadow: 0 10px 22px rgba(245,158,11,.22);
+        }
+
+        .q-tab-panel{display:none; animation: fadeIn .28s ease;}
+        .q-tab-panel.active{display:block;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+        .qtitle{
+            font-weight: 900;
+            color: var(--amber2);
+            letter-spacing: .2px;
+        }
+
+        /* Chips consistency: badge/pill/tag should look like “chips”, not random spans */
+        .pill{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(16,185,129,.55);
+            background: rgba(16,185,129,.10);
+            font-size: 12px;
+            font-weight: 900;
+            color: #10b981;
+            white-space: nowrap;
+        }
+        [data-theme="light"] .pill{
+            background: rgba(16,185,129,.08);
+        }
+
+        .tag{
+            display:inline-flex;
+            align-items:center;
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 3px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--bg1);
+            color: var(--amber2);
+            white-space: nowrap;
+        }
+        [data-theme="light"] .tag{
+            background: rgba(15,23,42,.04);
+        }
+
+        .leaks{
+            margin: 10px 0 0;
+            padding-left: 18px;
+        }
+        .leaks li{margin: 6px 0;}
+    
+    </style>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <div class="bg-layer"></div>
+    <div class="bg-honeycomb"></div>
+
+    <button id="back-to-top" title="Back to top" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <div class="wrap">
+        <header>
+            <div class="header-top">
+                <div class="kicker">
+                    <span class="badge" title="Sankofa Digital | Edu-Lab">Sankofa Digital | Edu-Lab</span>
+                    <span class="badge" title="Support Group Policy">Support Group • Effort earns Support</span>
+                    <span class="badge" title="Truth and Methodology">Feedback = Steps + Truth</span>
+                </div>
+                <button class="theme-toggle" id="theme-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+                    <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </button>
+            </div>
+            <h1>Algebra Cycle Closure Assessment </h1>
+			<h2 class="sub">150 Mark Task Feedback </h2>
+            <p class="sub">Holistic, exam-faithful feedback • Building self-trust through mathematical proof.</p>
+        </header>
+
+        <nav class="nav" title="Feedback Navigation">
+            <div class="tabs">
+                <a class="tab" href="#overview">Overview</a>
+                <a class="tab" href="#rules">The System</a>
+                <a class="tab" href="#qbank">Detailed Feedback</a>
+                <a class="tab" href="#seq">Predictions</a>
+                <a class="tab" href="#next">Next Actions</a>
+            </div>
+        </nav>
+
+        <section id="overview" class="grid">
+            <div class="card">
+                <h3>🍯 Ms. Modise — Your Effort</h3>
+                <p class="muted">
+                    Attempting all 15 questions demonstrates elite academic stamina. In this support group, we honor that work by providing detailed, step-oriented feedback that protects your logic.
+                </p>
+                <div class="rulebox">
+                    <div style="font-family: var(--mono); font-weight: 800; color: var(--amber2); margin-bottom: 8px;">CORE LEARNING TRUTH:</div>
+                    <p>Confidence is a consequence of correct steps done repeatedly. We build proof, not just "feelings."</p>
+                    <ul>
+                        <li>We celebrate correct steps to reinforce your baseline.</li>
+                        <li>We label "leaks" as technical fixes, not personal flaws.</li>
+                        <li>We prioritize the "How" over the "Answer."</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📌 Performance Profile</h3>
+                <ul>
+                    <li><strong>Strength:</strong> Structural integrity under task pressure.</li>
+                    <li><strong>Strength:</strong> Algebra execution in complex functions.</li>
+                    <li><strong>Upgrade:</strong> Interval and domain listing accuracy.</li>
+                    <li><strong>Upgrade:</strong> Trigonometric finish-line discipline.</li>
+                </ul>
+                <p class="muted" style="margin-top: 24px;">This is about <strong>technical refinement</strong>, not capability.</p>
+            </div>
+        </section>
+		
+		  <section id="mark150" style="margin-top: 32px;">
+            <div class="card">
+                <h3>🏁 Mark (Out of 150) — Evidence-based using the 150-mark Rubric</h3>
+                <p class="muted">This score is calculated from the <b>NSC-style per-question criteria</b> and your diagnostic evidence in Q1–Q15 (what you did right + where you stopped). It rewards <b>method marks</b> even when a finish-line detail is missing.</p>
+
+                <div class="deck" style="margin-top:14px;">
+                    <div class="panel">
+                        <h4>✅ Total</h4>
+                        <p style="font-size:2rem;margin:.2rem 0;"><b>130 / 150</b></p>
+                        <p class="muted" style="margin-top:6px;">Strong = 8 questions (near-full marks) • Attempted = 4 (method mostly present) • Refinement = 3 (finish-line / interpretation gaps)</p>
+                    </div>
+                    <div class="panel">
+                        <h4>🎯 What this mark means</h4>
+                        <ul>
+                            <li><b>Algebra backbone is working</b> under pressure (structure holds).</li>
+                            <li>Main losses are not “I don’t know” — they are <b>exam-finishing discipline</b> (verification, interval logic, interpretation, full coordinates).</li>
+                            <li>That is a <b>high-upside profile</b>: small upgrades = big mark jumps.</li>
+                        </ul>
+                    </div>
+                    <div class="panel">
+                        <h4>⚠️ Fair warning (to keep it honest)</h4>
+                        <p class="muted">Because this is a <b>cycle-closure diagnostic</b> (not full scripts), marks are awarded from the evidence you showed and the leaks you flagged. If you want a “court-proof” mark, we’d need the full written solutions for each question.</p>
+                    </div>
+                </div>
+
+                <h4 style="margin-top:18px;">📌 Per-question mark breakdown (10 marks each)</h4>
+                <div class="card subtle" style="overflow:auto;">
+                    <table style="width:100%; border-collapse:collapse; font-family: var(--mono); font-size:.92rem;">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Q</th>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Status</th>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Mark</th>
+                                <th style="text-align:left; padding:.55rem .45rem; border-bottom:1px solid rgba(255,255,255,.10); color: var(--amber2);">Rubric-based reason (what was earned / what leaked)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q1</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>6</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Identities + cleared fraction earned method marks; leak at factor/solve chain and verification.</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q2</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>8</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct isolations + squaring structure; only missing the final substitution check (extraneous root control).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q3</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Clean formula use, Δ handled, both roots correct, no leaks.</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q4</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct log-law + domain restriction used to reject invalid root (marker-level discipline).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q5</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>8</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct “log both sides → power law → solve”; lost marks for clutter/clarity (exam readability).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q6</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Intercepts, turning point (x and y), and intersections set-up correct.</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q7</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">LCM correct + no illegal cancellation (major algebra trap avoided).</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q8</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Elimination clean; substitution back correct; both values found accurately.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q9</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Refinement</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>8</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Derivative + f′(x)=0 solved (big marks earned); lost marks for not giving full coordinates (x;y).</td></tr>
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q10</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Refinement</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>4</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct discriminant tool + expression formed; marks lost for missing interpretation (“no real parameter”) and final conclusion.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q11</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Attempted</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>7</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Quadratic-in-sin spotted + factorised; lost marks on interval/quadrant logic (extra solutions).</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q12</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Theorem/relationship stated; equation formed; solved cleanly.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q13</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Refinement</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>9</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct inequality + sign logic; only leak is interval notation order.</td></tr>
+
+                            <tr><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Q14</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Strong</td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);"><b>10</b></td><td style="padding:.5rem .45rem; border-bottom:1px solid rgba(255,255,255,.08);">Correct case split + verified by substitution (excellent habit).</td></tr>
+                            <tr><td style="padding:.5rem .45rem;">Q15</td><td style="padding:.5rem .45rem;">Strong</td><td style="padding:.5rem .45rem;"><b>10</b></td><td style="padding:.5rem .45rem;">Correct finance model A=P(1+i)<sup>t</sup>; isolated exponential and used logs to solve for time.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card subtle" style="margin-top:14px;">
+                    <h4>🛠 The 20-mark upgrade path (fastest way from 130 → 150)</h4>
+                    <ul>
+                        <li><b>Verification discipline (Surds + Trig):</b> final substitution + interval check (Q2, Q11) = easy marks.</li>
+                        <li><b>Finish-line formatting:</b> coordinates (x; y) + correct interval notation (Q9, Q13) = cheap marks.</li>
+                        <li><b>Interpretation statements:</b> when discriminant is negative, say it plainly (Q10). Marker needs the sentence.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+		
+		
+
+        <section id="rules" style="margin-top: 32px;">
+            <div class="deck">
+                <div class="panel">
+                    <h3>🧭 The Contract</h3>
+                    <p class="muted">Your thinking is protected. Feedback is clean and exam-focused.</p>
+                    <ul>
+                        <li>
+						<span class="tag">Celebrate</span><br>Identifying the right tool.</li>
+                        <li><span class="tag">Leaks</span><br> Address the step specifically.</li>
+                        <li><span class="tag">Stop Rule</span><br> We stop where you did to encourage independent logic.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>🧰 Diagnostic Codes</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin: 8px 0;"><span class="tag">P</span> Pattern / Tool choice</li>
+                        <li style="margin: 8px 0;"><span class="tag">S</span> Step order / Structure</li>
+                        <li style="margin: 8px 0;"><span class="tag">A</span> Algebra execution</li>
+                        <li style="margin: 8px 0;"><span class="tag">R</span> Reading / Validity / Intervals</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>🔥 Evidence Over Emotion</h3>
+                    <p class="muted">Your brain trusts what you can prove. Consistency kills panic.</p>
+                    <ul>
+                        <li>Evidence &gt; Vibes</li>
+                        <li>Steps &gt; Speed</li>
+                        <li>Consistency &gt; Perfection</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+<section id="qbank" style="margin-top:12px;">
+            <div class="card">
+                <h3>📘 Question-by-question feedback (Q1–Q15)</h3>
+                <p class="muted">Detailed diagnostic of all 15 questions. Grouped by status to help you prioritize your next revision session.</p>
+
+                <div class="qbank-nav" role="tablist">
+                    <button class="q-tab-btn active" onclick="switchQTab('tab-strong', this)" title="View 8 questions where logic was perfect" role="tab">Strong (8)</button>
+                    <button class="q-tab-btn" onclick="switchQTab('tab-attempted', this)" title="View 4 questions where logic was correct but unfinished" role="tab">Attempted (4)</button>
+                    <button class="q-tab-btn" onclick="switchQTab('tab-refinement', this)" title="View 3 questions needing structural corrections" role="tab">Refinement Needed (3)</button>
+                </div>
+
+                <!-- Tab: Strong (8 Questions) -->
+                <div id="tab-strong" class="q-tab-panel active" role="tabpanel">
+                    <!-- Q3 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q3 — Quadratic Equation (Formula)</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Given:</b> a quadratic equation in standard form <span class="tag">ax<sup>2</sup> + bx + c = 0</span>.</p>
+  <p><b>Meaning of your method:</b> “Use the quadratic formula” means you substitute <span class="tag">a</span>, <span class="tag">b</span>, <span class="tag">c</span> into:</p>
+  <p class="muted" style="font-family:var(--mono);">
+    x = (−b ± √(b<sup>2</sup> − 4ac)) / (2a)
+  </p>
+  <p><b>Checkpoint:</b> You must show the discriminant <span class="tag">Δ = b<sup>2</sup> − 4ac</span> before simplifying.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Correct a, b, c and clean formula substitution.</li><li>Discriminant handled correctly; roots simplified properly.</li></ul></div>
+                                <br><div class="card subtle"><h4>🧭 Result</h4>You wrote both roots accurately. No leaks flagged.</div>
+                            </div>
+                            <div class="card subtle"><h4>🧰 Steps only</h4><ol><li>Keep roots in simplest form.</li><li>State solution set clearly.</li></ol></div>
+                        </div>
+                    </details>
+                    <!-- Q4 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q4 — Logarithms (Product Law)</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Shape you saw:</b> <span class="tag">log(A) + log(B)</span> (two logs being added).</p>
+  <p><b>What the words mean in maths:</b></p>
+  <p class="muted" style="font-family:var(--mono);">
+    log(A) + log(B) = log(AB)
+  </p>
+  <p><b>Then solve mode:</b> if you reach <span class="tag">log(U) = log(V)</span>, one-to-one gives:</p>
+  <p class="muted" style="font-family:var(--mono);">
+    U = V  &nbsp; (with domain: U&gt;0 and V&gt;0)
+  </p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Correct log-law combine before leaving log form.</li><li>Rejected invalid root using domain restriction.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 Result</h4><p>Excellent examiner-level discipline on the invalid root.</p></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q6 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q6 — Functions (Quadratic & Linear)</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Graph features translate to equations:</b></p>
+  <p class="muted" style="font-family:var(--mono);">x-intercepts: f(x)=0</p>
+  <p class="muted" style="font-family:var(--mono);">y-intercept: f(0)</p>
+  <p class="muted" style="font-family:var(--mono);">Intersection of two graphs: f(x)=g(x)</p>
+  <p class="muted" style="font-family:var(--mono);">Turning point (quadratic): x = −b/(2a)</p>
+  <p><b>What your “intersection set-up” means:</b> you force both y-values to be equal at the crossing point.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>x-intercepts correct.</li><li>Turning point correct (x and y).</li><li>Intersections correct set-up.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 Result</h4><p>Solid handle on graphical intersections.</p></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q7 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q7 — Algebraic Fractions</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Typical NSC form:</b> algebraic fractions that must be solved as an equation.</p>
+  <p><b>What “LCM clears fractions” means:</b> multiply the <b>entire</b> equation by the LCM of all denominators.</p>
+  <p class="muted" style="font-family:var(--mono);">
+    Example shape:  (x−1)/4 = (x+5)/6  ⇒  12·(x−1)/4 = 12·(x+5)/6
+  </p>
+  <p><b>Why this matters:</b> it converts the question into normal linear algebra without illegal cancellation.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>LCM used correctly.</li><li>No illegal cancellation (common exam trap avoided).</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 Result</h4><p>Clean algebraic integrity preserved.</p></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q8 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q8 — Simultaneous Equations</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Simultaneous equations</b> means you have two equations with the same two unknowns (usually <span class="tag">x</span> and <span class="tag">y</span>):</p>
+  <p class="muted" style="font-family:var(--mono);">
+    (1) ax + by = c<br/>
+    (2) dx + ey = f
+  </p>
+  <p><b>Elimination meaning:</b> scale one/both equations so one variable cancels when you add/subtract.</p>
+  <p><b>Substitution meaning:</b> solve one equation for one variable, then plug into the other.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Elimination set-up clean.</li><li>Substitution back done correctly.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 Result</h4><p>Found both values with high accuracy.</p></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q12 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q12 — Linear Geometry Context</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Geometry “words” become equations.</b> Example from your feedback line:</p>
+  <p class="muted" style="font-family:var(--mono);">
+    2x + 10 = x + 35  ⇒  x = 25
+  </p>
+  <p><b>Meaning:</b> the “reason step” (theorem/relationship) justifies why two expressions are equal.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Theorem/Relationship stated correctly.</li><li>Formed equation and solved cleanly.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 Result</h4><p>Efficient and mathematically sound.</p></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q14 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q14 — Absolute Value Equation</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Absolute value means distance:</b> <span class="tag">|u|</span> is never negative.</p>
+  <p><b>Case split (what it means in maths):</b></p>
+  <p class="muted" style="font-family:var(--mono);">
+    |u| = v  (with v≥0)  ⇒  u = v  OR  u = −v
+  </p>
+  <p><b>Final discipline:</b> substitute your answers back into the original absolute value equation.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Correct case split for absolute value signs.</li><li>Verified by substitution in original.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 Result</h4><p>Mature exam habit on verification.</p></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q15 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q15 — Financial Maths (Exponential)</span><span class="pill">Strong</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Standard growth model:</b></p>
+  <p class="muted" style="font-family:var(--mono);">
+    A = P(1 + i)<sup>t</sup>
+  </p>
+  <p><b>“Solve for t” means:</b> isolate the exponential, then use logs to bring <span class="tag">t</span> down:</p>
+  <p class="muted" style="font-family:var(--mono);">
+    (1+i)<sup>t</sup> = A/P  ⇒  t·log(1+i) = log(A/P)  ⇒  t = log(A/P)/log(1+i)
+  </p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Correct model: A = P(1+i)<sup>t</sup>.</li><li>Isolated exponential and used logs correctly.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 Result</h4><p>Excellent tool usage for time (t) isolation.</p></div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Tab: Attempted (4 Questions) -->
+                <div id="tab-attempted" class="q-tab-panel" role="tabpanel">
+                    <!-- Q1 -->
+                    <details class="acc" open>
+                        <summary><span class="qtitle">Q1 — Trig Identity / Equation</span><span class="pill">Attempted</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Typical exam shape:</b> a trig equation that becomes algebra after you rewrite ratios.</p>
+  <p><b>Example translation you used:</b></p>
+  <p class="muted" style="font-family:var(--mono);">
+    tan(x) = sin(x)/cos(x)
+  </p>
+  <p><b>“Clear the fraction” means:</b> multiply every term by <span class="tag">cos(x)</span> (not only one side).</p>
+  <p class="muted" style="font-family:var(--mono);">
+    tan(x)=k  ⇒  sin(x)=k·cos(x)
+  </p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Rewrote using basic identities correctly.</li><li>Multiplied through by cos(x) to clear fraction.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 The Leak</h4><p>Factorization doesn't follow from the simplified line.</p><h4 style="margin-top:10px;">⚠️ Leaks</h4><ul class="leaks"><li><span class="tag">A/S</span> Path choice after simplification.</li><li><span class="tag">R</span> Check result against simplified equation.</li></ul></div>
+                            </div>
+                            <div class="card subtle"><h4>🧰 Steps only</h4><ol><li>Simplify fully to one trig equation.</li><li>Solve resulting linear equation.</li></ol></div>
+                        </div>
+                    </details>
+                    <!-- Q2 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q2 — Radical Equation</span><span class="pill">Attempted</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Radical equation means:</b> the unknown is inside a square root (or other root).</p>
+  <p><b>Safe procedure (what the words mean):</b></p>
+  <p class="muted" style="font-family:var(--mono);">
+    1) Isolate the √… term<br/>
+    2) Square both sides (carefully expand)<br/>
+    3) If another √… remains: isolate and square again<br/>
+    4) Check answers in the original (extraneous roots)
+  </p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Isolated radical and squared with structure.</li><li>Simplification logic is sound.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 The Leak</h4><p>Candidate value found but not verified.</p><h4 style="margin-top:10px;">⚠️ Leaks</h4><ul class="leaks"><li><span class="tag">R</span> Final substitution check in original required.</li></ul></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q5 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q5 — Exponentials / Log Method</span><span class="pill">Attempted</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>When x is in the exponent, logs are the ladder.</b></p>
+  <p><b>Meaning of “apply log to both sides”:</b></p>
+  <p class="muted" style="font-family:var(--mono);">
+    a<sup>x</sup> = b  ⇒  log(a<sup>x</sup>) = log(b)
+  </p>
+  <p><b>Then power law converts exponent to multiplier:</b></p>
+  <p class="muted" style="font-family:var(--mono);">
+    log(a<sup>x</sup>) = x·log(a)
+  </p>
+  <p><b>So solve:</b> <span class="tag">x·log(a)=log(b)</span> ⇒ <span class="tag">x=log(b)/log(a)</span>.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Correct tool: used logs to bring exponent down.</li><li>Understand log-linearization concept.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 The Leak</h4><p>Reached decimal value with "cluttered" steps.</p><h4 style="margin-top:10px;">⚠️ Leaks</h4><ul class="leaks"><li><span class="tag">S</span> Keep log steps clean for the examiner.</li></ul></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q11 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q11 — Trig Quadratic in sin(x)</span><span class="pill">Attempted</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Quadratic-in-sin means:</b> it looks like a normal quadratic, but with <span class="tag">sin(x)</span> playing the role of the variable.</p>
+  <p class="muted" style="font-family:var(--mono);">
+    a(sin(x))<sup>2</sup> + b·sin(x) + c = 0
+  </p>
+  <p><b>Translation step:</b> let <span class="tag">u = sin(x)</span> so you solve <span class="tag">au<sup>2</sup>+bu+c=0</span>, then convert u-values back into angles (0°–360°).</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Spotted quadratic-in-sin pattern correctly.</li><li>Factored correctly and rejected sin(x) = 2.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 The Leak</h4><p>Extra solutions listed outside interval logic.</p><h4 style="margin-top:10px;">⚠️ Leaks</h4><ul class="leaks"><li><span class="tag">A/R</span> sin(x) = ⁻1 happens at specific quadrant point.</li></ul></div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Tab: Refinement Needed (3 Questions) -->
+                <div id="tab-refinement" class="q-tab-panel" role="tabpanel">
+                    <!-- Q9 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q9 — Calculus (Stationary Points)</span><span class="pill">Refinement</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Stationary point means:</b> gradient = 0.</p>
+  <p class="muted" style="font-family:var(--mono);">
+    1) Find f′(x)<br/>
+    2) Set f′(x)=0 to find x-values<br/>
+    3) Substitute into f(x) to get y-values
+  </p>
+  <p><b>Exam-language warning:</b> “point” must be <span class="tag">(x; y)</span>, not only x.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Derivative is correct.</li><li>Solved f'(x) = 0 correctly.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 The Leak</h4><p>Classified points but missed y-coordinates.</p><h4 style="margin-top:10px;">⚠️ Leaks</h4><ul class="leaks"><li><span class="tag">S</span> A "point" is (x; y). Substitute x back into f(x).</li></ul></div>
+                            </div>
+                            <div class="card subtle"><h4>🧰 Steps only</h4><ol><li>Find f(x) for each stationary point.</li><li>State full coordinates.</li></ol></div>
+                        </div>
+                    </details>
+                    <!-- Q10 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q10 — Parameter (Discriminant Condition)</span><span class="pill">Refinement</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Touching the x-axis</b> means equal roots, so:</p>
+  <p class="muted" style="font-family:var(--mono);">
+    Δ = b<sup>2</sup> − 4ac = 0
+  </p>
+  <p><b>Parameter question meaning:</b> one of a, b, c contains a parameter (e.g. <span class="tag">k</span>). You form Δ in terms of k and solve for k.</p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Correct tool: &Delta; = 0 for equal roots.</li><li>Discriminant expression formed correctly.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 The Leak</h4><p>Reached negative discriminant but didn't interpret it.</p><h4 style="margin-top:10px;">⚠️ Leaks</h4><ul class="leaks"><li><span class="tag">R</span> State that "no real parameter" solution exists.</li></ul></div>
+                            </div>
+                        </div>
+                    </details>
+                    <!-- Q13 -->
+                    <details class="acc">
+                        <summary><span class="qtitle">Q13 — Log Function Domain</span><span class="pill">Refinement</span></summary>
+                        <div class="accBody">
+<div class="card subtle">
+  <h4>🧾 Question (visual)</h4>
+  <p><b>Domain for logs:</b> the argument must be positive.</p>
+  <p class="muted" style="font-family:var(--mono);">
+    If y = log(g(x))  ⇒  g(x) &gt; 0
+  </p>
+  <p><b>Typical exam action:</b> solve the inequality (often by factorising) and write the final interval(s) in correct order:</p>
+  <p class="muted" style="font-family:var(--mono);">
+    (−∞, a) ∪ (b, ∞)
+  </p>
+</div>
+
+                            <div class="grid2">
+                                <div class="card subtle"><h4>🍯 Success Proof</h4><ul><li>Set inside > 0 correctly.</li><li>Correct sign conclusion from factorization.</li></ul></div><br>
+                                <div class="card subtle"><h4>🧭 The Leak</h4><p>Interval notation order reversed.</p><h4 style="margin-top:10px;">⚠️ Leaks</h4><ul class="leaks"><li><span class="tag">S</span> Always move left-to-right: (&⁻&infin;, 2) &cup; (3, &infin;).</li></ul></div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Prediction Section -->
+        <section id="seq" style="margin-top:32px;">
+            <div class="card">
+                <h3>🔮 Sequences & Series Predictions</h3>
+                <div class="grid2">
+                    <div class="card subtle">
+                        <h4>✅ Strengths for Sequences</h4>
+                        <ul>
+                            <li>Respect for structure: building line-by-line.</li>
+                            <li>Correct tool choice (Logs, &Delta;, case split).</li>
+                        </ul>
+                    </div> <br>
+                    <div class="card subtle">
+                        <h4>⚠️ Potential Doubt-Triggers</h4>
+                        <ul>
+                            <li>Finish-line hesitation (coordinates, clean statements).</li>
+                            <li>Quadrant/interval control in trig answers.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="next" style="margin-top: 32px;">
+            <div class="card" style="border: 2px solid var(--amber);">
+                <h3>🎯 High-Impact Next Actions</h3>
+                <ol>
+                    <li><strong>Calculus:</strong> Turn x-values into full coordinates (x; y).</li>
+                    <li><strong>Trigonometry:</strong> Practice interval-specific solution sets.</li>
+                    <li><strong>Domain Notation:</strong> Practice union (∪) for non-continuous domains.</li>
+                </ol>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed and Developed by <span class="sankofa-brand">Sankofa Digital</span></p>
+            <p>&copy; 2026 Sankofa Digital | Edu-Lab • Performance Through Proof</p>
+        </footer>
+
+    </div>
+
+    <script>
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('theme-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const progress = document.getElementById('scroll-progress');
+      const backToTop = document.getElementById('back-to-top');
+
+      const sunIcon = `<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>`;
+      const moonIcon = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+
+      // Theme init
+      const savedTheme = localStorage.getItem('theme') || html.getAttribute('data-theme') || 'dark';
+      html.setAttribute('data-theme', savedTheme);
+      if (themeIcon) themeIcon.innerHTML = savedTheme === 'dark' ? sunIcon : moonIcon;
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const current = html.getAttribute('data-theme') || 'dark';
+          const next = current === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          if (themeIcon) themeIcon.innerHTML = next === 'dark' ? sunIcon : moonIcon;
+        });
+      }
+
+      // Scroll progress + back to top
+      const handleScroll = () => {
+        const winScroll = window.pageYOffset || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        if (progress) progress.style.width = scrolled + '%';
+        if (!backToTop) return;
+        if (winScroll > 420) backToTop.classList.add('visible');
+        else backToTop.classList.remove('visible');
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('load', () => { window.scrollTo(0,0); handleScroll(); });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      // Q-bank tab switcher (no implicit global event)
+      function switchQTab(tabId, btnEl){
+        document.querySelectorAll('.q-tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.q-tab-btn').forEach(b => b.classList.remove('active'));
+        const panel = document.getElementById(tabId);
+        if (panel) panel.classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
+      }
+      window.switchQTab = switchQTab;
+    </script>
+
+</body>
+</html>

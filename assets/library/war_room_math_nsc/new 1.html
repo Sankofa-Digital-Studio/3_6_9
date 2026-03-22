@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N6 Entrepreneurship & Business Management Portal | Sankofa Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 1);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tab-active {
+            border-bottom: 4px solid #2563eb;
+            color: #2563eb;
+        }
+
+        .step-bubble {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+        }
+
+        @media (max-width: 640px) {
+            .nav-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header Section -->
+        <header class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">
+                    N6 <span class="gradient-text">Entrepreneurship</span>
+                </h1>
+                <p class="text-slate-500 font-medium mt-1">Nated Student & Lecturer Resource Hub</p>
+            </div>
+            <div class="flex bg-slate-200 p-1 rounded-xl">
+                <button onclick="switchTab('lecturer')" id="btn-lecturer" class="px-6 py-2 rounded-lg font-semibold transition-all duration-300 bg-white shadow-sm text-blue-600">
+                    <i class="fas fa-user-tie mr-2"></i>Lecturer View
+                </button>
+                <button onclick="switchTab('student')" id="btn-student" class="px-6 py-2 rounded-lg font-semibold transition-all duration-300 text-slate-600">
+                    <i class="fas fa-user-graduate mr-2"></i>Student View
+                </button>
+            </div>
+        </header>
+
+        <!-- LECTURER VIEW CONTENT -->
+        <main id="lecturer-content" class="space-y-8">
+            <!-- HOD Strategic Overview -->
+            <section class="glass-card p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-3 bg-blue-100 rounded-lg text-blue-600">
+                        <i class="fas fa-chess-knight fa-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">HOD Strategic Guidance</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h3 class="font-semibold text-blue-800 uppercase tracking-wider text-sm">Handling Common Challenges</h3>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4">
+                                <span class="text-blue-600 mt-1"><i class="fas fa-exclamation-circle"></i></span>
+                                <div>
+                                    <strong>Content Overload:</strong> Break chapters into "Atomic Lessons." Don't move to Chapter 2 until they can apply one tool from Chapter 1.
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-red-500 mt-1"><i class="fas fa-chart-line"></i></span>
+                                <div>
+                                    <strong>Exam Panic:</strong> Use "Flash Exams"—one past paper question every session. Mastery comes through repetition.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                        <h3 class="font-bold text-blue-900 mb-2">Pro Tip: The "Bridge" Method</h3>
+                        <p class="text-blue-800 text-sm leading-relaxed">
+                            Always link theory to a local business (e.g., Shoprite vs. Spaza). If they can't see the concept on their own street, they won't remember it in the exam hall.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Outcome 1: Detailed Plan -->
+            <section class="glass-card p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-blue-600 pl-4">Learning Outcome 1: Introduction to Strategic Management</h2>
+                
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/3 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h4 class="font-bold text-slate-700 mb-3"><i class="fas fa-list-check mr-2"></i>DHET Objectives</h4>
+                            <ul class="text-sm space-y-2 text-slate-600">
+                                <li>• Define Strategic Management</li>
+                                <li>• Contrast Strategy vs. Tactics</li>
+                                <li>• Explain the 3 Levels of Management</li>
+                                <li>• Identify Stakeholder roles</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-2/3">
+                            <h4 class="font-bold text-slate-800 mb-4">Step-by-Step Delivery Approach</h4>
+                            <div class="space-y-4">
+                                <div class="flex gap-4 items-start">
+                                    <div class="step-bubble shrink-0">1</div>
+                                    <div>
+                                        <p class="font-bold">The Hook (Strategy vs. Luck)</p>
+                                        <p class="text-sm text-slate-600">Ask: "Does Siya Kolisi win by accident or by plan?" Discuss how Springboks use data and tactics. This makes "Strategic Management" relatable instantly.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 items-start">
+                                    <div class="step-bubble shrink-0">2</div>
+                                    <div>
+                                        <p class="font-bold">Theory Translation</p>
+                                        <p class="text-sm text-slate-600">Use the textbook definitions but immediately map them to a small business. Strategy = The Roadmap. Management = Driving the car.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 items-start">
+                                    <div class="step-bubble shrink-0">3</div>
+                                    <div>
+                                        <p class="font-bold">Collaborative Activity</p>
+                                        <p class="text-sm text-slate-600">Groups of 4: "Create a 3-step strategy to make your local car wash the #1 in the township."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- STUDENT VIEW CONTENT -->
+        <main id="student-content" class="hidden space-y-8">
+            <!-- Welcome Hero -->
+            <section class="glass-card p-8 bg-gradient-to-br from-blue-600 to-indigo-700 text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-4">Welcome to Your N6 Journey!</h2>
+                    <p class="text-blue-100 text-lg max-w-2xl leading-relaxed">
+                        "Look at the person to your left and your right. In a few months, those aren't just your classmates—they are your professional network. You aren't just students anymore; you are junior executives in training."
+                    </p>
+                    <div class="mt-8 flex gap-4">
+                        <button class="bg-white text-blue-600 px-6 py-2 rounded-lg font-bold hover:bg-blue-50 transition-colors">Start LO 1</button>
+                        <button class="border border-white/30 text-white px-6 py-2 rounded-lg font-bold hover:bg-white/10 transition-colors">Download Syllabus</button>
+                    </div>
+                </div>
+                <!-- Abstract visual element -->
+                <div class="absolute -right-10 -bottom-10 opacity-10">
+                    <i class="fas fa-lightbulb text-[200px]"></i>
+                </div>
+            </section>
+
+            <!-- Learning Outcomes Roadmap -->
+            <section class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 border-t-4 border-blue-500">
+                    <span class="text-xs font-bold text-blue-500 uppercase tracking-widest">Phase 1</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-2 mb-3">Strategic Mindset</h3>
+                    <p class="text-slate-600 text-sm">Learning Outcomes 1 & 2: Thinking like a CEO and analyzing the world around your business.</p>
+                </div>
+                <div class="glass-card p-6 border-t-4 border-emerald-500">
+                    <span class="text-xs font-bold text-emerald-500 uppercase tracking-widest">Phase 2</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-2 mb-3">The Blueprint</h3>
+                    <p class="text-slate-600 text-sm">Learning Outcome 3: Operations and Marketing. Building the actual 'engine' of your business.</p>
+                </div>
+                <div class="glass-card p-6 border-t-4 border-amber-500">
+                    <span class="text-xs font-bold text-amber-500 uppercase tracking-widest">Phase 3</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-2 mb-3">Financial Power</h3>
+                    <p class="text-slate-600 text-sm">Learning Outcome 4: Cash flow and sustainability. Ensuring the business makes money and stays open.</p>
+                </div>
+            </section>
+
+            <!-- Making Ideas Real: Example Card -->
+            <section class="glass-card p-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                    <i class="fas fa-brain text-purple-500"></i> Making Ideas Stick
+                </h2>
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">Today's Spotlight: "Competitive Advantage"</h4>
+                    <p class="text-slate-700 mb-4 italic">Theory: "Factors that allow a company to produce goods or services better or more cheaply than its rivals."</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <h5 class="font-bold text-blue-600 mb-1">Scenario A: The Fast Spaza</h5>
+                            <p class="text-sm text-slate-600">You shop at Shop A because the queue is 2 minutes. Shop B is cheaper but takes 20 minutes. Shop A has a <strong>Service Advantage</strong>.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <h5 class="font-bold text-emerald-600 mb-1">Scenario B: The Unique Flavors</h5>
+                            <p class="text-sm text-slate-600">A local bakery uses a family secret recipe for scones. No one else has it. That is a <strong>Product Differentiation Advantage</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-8 border-t border-slate-200 text-center pb-10">
+            <p class="text-slate-400 text-sm">&copy; 2024 Sankofa Digital | Designed for Nated Business Schools</p>
+            <div class="flex justify-center gap-4 mt-4 text-slate-300">
+                <i class="fab fa-linkedin hover:text-blue-600 transition-colors cursor-pointer"></i>
+                <i class="fab fa-twitter hover:text-blue-400 transition-colors cursor-pointer"></i>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(role) {
+            const lecturerContent = document.getElementById('lecturer-content');
+            const studentContent = document.getElementById('student-content');
+            const btnLecturer = document.getElementById('btn-lecturer');
+            const btnStudent = document.getElementById('btn-student');
+
+            if (role === 'lecturer') {
+                lecturerContent.classList.remove('hidden');
+                studentContent.classList.add('hidden');
+                btnLecturer.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
+                btnLecturer.classList.remove('text-slate-600');
+                btnStudent.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
+                btnStudent.classList.add('text-slate-600');
+            } else {
+                lecturerContent.classList.add('hidden');
+                studentContent.classList.remove('hidden');
+                btnStudent.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
+                btnStudent.classList.remove('text-slate-600');
+                btnLecturer.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
+                btnLecturer.classList.add('text-slate-600');
+            }
+        }
+    </script>
+</body>
+</html>

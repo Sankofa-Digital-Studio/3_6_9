@@ -696,10 +696,244 @@
       border-color: rgba(245, 158, 11, 0.34);
       background: linear-gradient(150deg, rgba(25, 20, 11, 0.66) 0%, rgba(15, 16, 22, 0.88) 100%);
     }
+    .lesson-intake-shell {
+      margin-top: 12px;
+      border-color: rgba(245, 158, 11, 0.28);
+      background: linear-gradient(150deg, rgba(19, 21, 30, 0.88) 0%, rgba(11, 12, 16, 0.94) 100%);
+      display: grid;
+      gap: 12px;
+    }
+
+    .lesson-intake-head,
+    .lesson-intake-dropzone,
+    .lesson-intake-actions,
+    .lesson-preview-metrics,
+    .lesson-intake-stats {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-intake-dropzone {
+      border: 1px dashed rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(10, 11, 15, 0.72);
+      align-items: center;
+    }
+
+    .lesson-intake-actions .btn {
+      min-width: 160px;
+    }
+
+    .lesson-intake-layout {
+      align-items: start;
+    }
+
+    .lesson-intake-list,
+    .lesson-intake-preview {
+      display: grid;
+      gap: 10px;
+    }
+
+    .lesson-intake-item {
+      width: 100%;
+      border: 1px solid rgba(245, 158, 11, 0.16);
+      border-radius: 12px;
+      background: rgba(9, 10, 14, 0.76);
+      color: inherit;
+      display: grid;
+      gap: 4px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .lesson-intake-item:hover,
+    .lesson-intake-item:focus-visible,
+    .lesson-intake-item.active {
+      border-color: rgba(245, 158, 11, 0.34);
+      background: linear-gradient(140deg, rgba(30, 24, 13, 0.96) 0%, rgba(16, 17, 24, 0.96) 100%);
+      outline: none;
+    }
+
+    .lesson-intake-item-title {
+      color: #f6dfac;
+      font-weight: 700;
+    }
+
+    .lesson-intake-item-meta {
+      color: #cdbf9d;
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+
+    .lesson-preview-card {
+      border-color: rgba(245, 158, 11, 0.22);
+      background: rgba(8, 9, 14, 0.72);
+    }
+
+    .lesson-preview-sections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lesson-intake-json {
+      max-height: 320px;
+      overflow: auto;
+      border-radius: 10px;
+      padding: 10px;
+      background: rgba(5, 8, 18, 0.86);
+      border: 1px solid rgba(245, 158, 11, 0.16);
+      color: #d6dde9;
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .question-bank-shell {
+      margin-top: 12px;
+      border-color: rgba(245, 158, 11, 0.28);
+      background: linear-gradient(150deg, rgba(17, 19, 28, 0.9) 0%, rgba(10, 11, 16, 0.96) 100%);
+      display: grid;
+      gap: 12px;
+    }
+
+    .question-bank-controls,
+    .question-bank-actions {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      align-items: end;
+    }
+
+    .question-bank-layout {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.6fr);
+      align-items: start;
+    }
+
+    .question-bank-list,
+    .question-bank-editor {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .question-bank-list select {
+      min-height: 180px;
+    }
+
+    .question-bank-list-rows {
+      display: grid;
+      gap: 8px;
+      max-height: 320px;
+      overflow: auto;
+    }
+
+    .question-bank-item {
+      width: 100%;
+      border: 1px solid rgba(245, 158, 11, 0.16);
+      border-radius: 12px;
+      background: rgba(9, 10, 14, 0.76);
+      color: inherit;
+      display: grid;
+      gap: 4px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .question-bank-item:hover,
+    .question-bank-item:focus-visible,
+    .question-bank-item.active {
+      border-color: rgba(245, 158, 11, 0.34);
+      background: linear-gradient(140deg, rgba(30, 24, 13, 0.96) 0%, rgba(16, 17, 24, 0.96) 100%);
+      outline: none;
+    }
+
+    .question-bank-editor textarea {
+      min-height: 78px;
+    }
+
+    .question-bank-summary {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .question-bank-summary.expert-inline {
+      margin-bottom: 6px;
+    }
+
+    .question-bank-expert-grid,
+    .question-bank-diff-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .question-bank-expert-card,
+    .question-bank-diff-column,
+    .question-pack-shell {
+      border: 1px solid rgba(245, 158, 11, 0.16);
+      border-radius: 12px;
+      background: rgba(9, 10, 14, 0.66);
+      padding: 12px;
+    }
+
+    .question-bank-expert-card ul,
+    .question-pack-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .question-bank-diff-row {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .question-bank-diff-row pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      color: rgba(226, 232, 240, 0.92);
+    }
+
+    .question-pack-item {
+      border: 1px solid rgba(245, 158, 11, 0.14);
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    @media (max-width: 980px) {
+      .question-bank-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .question-bank-expert-grid,
+      .question-bank-diff-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .student-provision-shell {
+      margin-top: 12px;
+      background: linear-gradient(150deg, rgba(18, 20, 28, 0.86) 0%, rgba(12, 13, 18, 0.92) 100%);
+      border-color: rgba(245, 158, 11, 0.3);
+      padding: 14px;
+    }
 
     #lecturerDesk {
-      margin-top: 12px;
-      background: linear-gradient(150deg, rgba(19, 21, 30, 0.86) 0%, rgba(12, 13, 18, 0.9) 100%);
+      margin-top: 12px;      background: linear-gradient(150deg, rgba(19, 21, 30, 0.86) 0%, rgba(12, 13, 18, 0.9) 100%);
       border-color: rgba(245, 158, 11, 0.3);
       padding: 14px;
     }
@@ -761,79 +995,197 @@
       border-color: rgba(245, 158, 11, 0.3);
     }
 
-    .overview-landing {
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(25, 18, 8, 0.62) 0%, rgba(15, 16, 21, 0.9) 100%);
-      padding: 12px;
+    .overview-command-center {
+      display: grid;
+      gap: 12px;
     }
 
-    .overview-landing-head {
+    .overview-command-hero {
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(25, 18, 8, 0.62) 0%, rgba(15, 16, 21, 0.92) 100%);
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .overview-command-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
-    .overview-landing-head h3 {
+    .overview-command-head h2 {
       color: #ffd78a;
-      font-size: 0.98rem;
     }
 
-    .overview-landing-sub {
-      color: #d9c9a7;
-      font-size: 0.82rem;
-    }
-
-    .overview-landing-grid {
+    .overview-command-rail {
       display: grid;
-      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: 12px;
+      background: rgba(8, 9, 14, 0.78);
+      position: sticky;
+      top: 12px;
+      z-index: 4;
+      backdrop-filter: blur(4px);
+    }
+
+    .overview-command-sub {
+      color: #d9c9a7;
+      max-width: 62ch;
+      line-height: 1.4;
+    }
+
+    .overview-data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 8px;
-      margin-bottom: 10px;
     }
 
-    .overview-landing-card {
-      border: 1px solid rgba(245, 158, 11, 0.2);
-      border-radius: 10px;
-      background: rgba(12, 12, 16, 0.75);
-      padding: 10px;
+    .overview-data-card {
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      border-radius: 12px;
+      background: rgba(11, 12, 17, 0.82);
+      padding: 12px;
+      min-height: 104px;
     }
 
-    .overview-landing-card .label {
-      font-size: 0.74rem;
+    .overview-data-label {
+      font-size: 0.72rem;
       color: #cdbf9d;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
-    .overview-landing-card .value {
-      font-size: 1.04rem;
+    .overview-data-value-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .overview-data-value {
+      font-size: 1.08rem;
       color: #f6e6c2;
       font-weight: 700;
       line-height: 1.15;
     }
 
-    .overview-quick-actions {
+    .overview-meta-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .overview-guided-cta {
+    .overview-meta-item {
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 999px;
+      background: rgba(14, 15, 20, 0.82);
+      color: #d8c59e;
+      font-size: 0.76rem;
+      padding: 5px 10px;
+    }
+
+    .overview-accordion-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .overview-accordion-item {
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      border-radius: 12px;
+      background: rgba(10, 11, 16, 0.78);
+      overflow: hidden;
+    }
+
+    .overview-accordion-trigger {
+      width: 100%;
+      border: 0;
+      background: linear-gradient(140deg, rgba(22, 23, 31, 0.98) 0%, rgba(13, 14, 19, 0.98) 100%);
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .overview-accordion-trigger:hover,
+    .overview-accordion-trigger:focus-visible {
+      background: linear-gradient(140deg, rgba(30, 24, 13, 0.98) 0%, rgba(16, 17, 24, 0.98) 100%);
+      outline: none;
+    }
+
+    .overview-accordion-copy {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .overview-accordion-title {
+      color: #f6dfac;
+      font-weight: 700;
+    }
+
+    .overview-accordion-summary {
+      color: #cdbf9d;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+    }
+
+    .overview-accordion-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .overview-accordion-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4cb78;
+      transition: transform 0.18s ease;
+    }
+
+    .overview-accordion-trigger[aria-expanded="true"] .overview-accordion-chevron {
+      transform: rotate(45deg);
+    }
+
+    .overview-accordion-panel {
+      padding: 0 0 10px;
+    }
+
+    .overview-accordion-card {
+      margin: 0 10px 0;
+      border-color: rgba(245, 158, 11, 0.16);
+      background: rgba(8, 9, 14, 0.72);
+      display: grid;
+      gap: 10px;
+    }
+
+    .overview-primary-action {
       display: grid;
       gap: 6px;
-      margin-bottom: 10px;
-      position: sticky;
-      top: 12px;
-      z-index: 5;
-      border: 1px solid rgba(245, 158, 11, 0.24);
-      border-radius: 10px;
-      background: rgba(10, 11, 16, 0.86);
-      padding: 10px;
-      backdrop-filter: blur(3px);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(245, 158, 11, 0.24);
+    }
+
+    .overview-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .guided-cta-btn {
@@ -873,6 +1225,256 @@
       font-weight: 600;
     }
 
+    .diagnose-panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .diagnose-head {
+      border-color: rgba(245, 158, 11, 0.26);
+      background: linear-gradient(150deg, rgba(21, 17, 9, 0.76) 0%, rgba(12, 13, 18, 0.92) 100%);
+    }
+
+    .diagnose-summary-grid {
+      margin-top: 10px;
+    }
+
+    .diagnose-paper-stack,
+    .diagnose-topic-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .diagnose-paper-item,
+    .diagnose-topic-item {
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      border-radius: 12px;
+      background: rgba(10, 11, 16, 0.78);
+      overflow: hidden;
+    }
+
+    .diagnose-paper-trigger,
+    .diagnose-topic-trigger {
+      width: 100%;
+      border: 0;
+      background: linear-gradient(140deg, rgba(22, 23, 31, 0.98) 0%, rgba(13, 14, 19, 0.98) 100%);
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .diagnose-paper-trigger:hover,
+    .diagnose-paper-trigger:focus-visible,
+    .diagnose-topic-trigger:hover,
+    .diagnose-topic-trigger:focus-visible {
+      background: linear-gradient(140deg, rgba(30, 24, 13, 0.98) 0%, rgba(16, 17, 24, 0.98) 100%);
+      outline: none;
+    }
+
+    .diagnose-trigger-copy {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .diagnose-trigger-title {
+      color: #f6dfac;
+      font-weight: 700;
+    }
+
+    .diagnose-trigger-summary {
+      color: #cdbf9d;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+    }
+
+    .diagnose-trigger-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .diagnose-trigger-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4cb78;
+      transition: transform 0.18s ease;
+    }
+
+    .diagnose-paper-trigger[aria-expanded="true"] .diagnose-trigger-chevron,
+    .diagnose-topic-trigger[aria-expanded="true"] .diagnose-trigger-chevron {
+      transform: rotate(45deg);
+    }
+
+    .diagnose-paper-panel,
+    .diagnose-topic-panel {
+      padding: 0 0 10px;
+    }
+
+    .diagnose-paper-body {
+      margin: 0 10px 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .diagnose-paper-meta,
+    .diagnose-topic-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .diagnose-topic-card {
+      margin: 0 10px 0;
+      border-color: rgba(245, 158, 11, 0.16);
+      background: rgba(8, 9, 14, 0.72);
+      display: grid;
+      gap: 10px;
+    }
+
+    .diagnose-topic-form {
+      margin-top: 2px;
+    }
+    .step-lab-builder {
+      display: grid;
+      gap: 12px;
+    }
+
+    .steplab-shell-card {
+      border-color: rgba(245, 158, 11, 0.26);
+      background: linear-gradient(150deg, rgba(18, 18, 24, 0.88) 0%, rgba(11, 12, 17, 0.94) 100%);
+    }
+
+    .steplab-accordion-item {
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      border-radius: 12px;
+      background: rgba(10, 11, 16, 0.78);
+      overflow: hidden;
+    }
+
+    .steplab-accordion-trigger {
+      width: 100%;
+      border: 0;
+      background: linear-gradient(140deg, rgba(22, 23, 31, 0.98) 0%, rgba(13, 14, 19, 0.98) 100%);
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .steplab-accordion-trigger:hover,
+    .steplab-accordion-trigger:focus-visible {
+      background: linear-gradient(140deg, rgba(30, 24, 13, 0.98) 0%, rgba(16, 17, 24, 0.98) 100%);
+      outline: none;
+    }
+
+    .steplab-accordion-copy {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .steplab-accordion-title {
+      color: #f6dfac;
+      font-weight: 700;
+    }
+
+    .steplab-accordion-summary {
+      color: #cdbf9d;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+    }
+
+    .steplab-accordion-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4cb78;
+      transition: transform 0.18s ease;
+    }
+
+    .steplab-accordion-trigger[aria-expanded="true"] .steplab-accordion-chevron {
+      transform: rotate(45deg);
+    }
+
+    .steplab-accordion-panel {
+      padding: 0 0 10px;
+    }
+
+    .steplab-accordion-card {
+      margin: 0 10px 0;
+      border-color: rgba(245, 158, 11, 0.16);
+      background: rgba(8, 9, 14, 0.72);
+      display: grid;
+      gap: 10px;
+    }
+
+    .steplab-timer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-print-pack {
+      display: none;
+    }
+
+    .step-print-pack-sheet {
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      border-radius: 14px;
+      background: rgba(9, 10, 14, 0.88);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-print-pack-head h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: #f2d18c;
+    }
+
+    .step-print-pack-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #d6c8a6;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    .step-print-pack-section {
+      border-top: 1px solid rgba(245, 158, 11, 0.14);
+      padding-top: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .step-print-pack-section h2 {
+      font-size: 0.94rem;
+      color: #f6dfac;
+    }
     .roadmap-shell {
       gap: 12px;
     }
@@ -921,6 +1523,17 @@
       justify-content: flex-end;
     }
 
+    .roadmap-focus-card,
+    .support-focus-card {
+      border-color: rgba(245, 158, 11, 0.3);
+      background: linear-gradient(145deg, rgba(24, 17, 8, 0.72) 0%, rgba(11, 12, 17, 0.92) 100%);
+    }
+
+    .support-stack {
+      display: grid;
+      gap: 12px;
+    }
+
     .diagnose-summary {
       margin-top: 2px;
     }
@@ -931,9 +1544,31 @@
         padding: 10px 0 32px;
       }
 
+      body {
+        line-height: 1.32;
+      }
+
       .hero,
       .panel {
         padding: 10px;
+      }
+
+      #portalShell {
+        padding: 10px;
+      }
+
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+      }
+
+      textarea {
+        min-height: 72px;
+      }
+
+      .section-head {
+        align-items: flex-start;
       }
 
       .hero-actions {
@@ -979,6 +1614,14 @@
         grid-template-columns: 1fr;
       }
 
+      .workflow-step {
+        padding: 10px;
+      }
+
+      .workflow-step .label {
+        font-size: 0.74rem;
+      }
+
       .active-context-actions {
         width: 100%;
         justify-content: stretch;
@@ -989,6 +1632,258 @@
       #studentSelectorWrap,
       #studentSelectorWrap .btn {
         width: 100%;
+      }
+
+      .lesson-preview-sections {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-intake-actions .btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .overview-command-hero,
+      .diagnose-head,
+      .steplab-shell-card,
+      .question-bank-shell,
+      .student-provision-shell {
+        padding: 12px;
+        border-radius: 12px;
+      }
+
+      .overview-data-grid,
+      .diagnose-summary-grid,
+      .question-bank-controls,
+      .question-bank-layout,
+      .question-bank-expert-grid,
+      .question-bank-diff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .question-bank-summary {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+
+      .question-bank-summary .pill {
+        white-space: nowrap;
+      }
+
+      .question-bank-list select {
+        min-height: 128px;
+      }
+
+      .question-bank-list-rows {
+        max-height: 220px;
+      }
+
+      .overview-command-sub,
+      .overview-accordion-summary,
+      .diagnose-trigger-summary,
+      .steplab-accordion-summary {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .overview-command-rail,
+      .question-pack-shell,
+      .question-bank-expert-card,
+      .question-bank-diff-column,
+      .steplab-accordion-card,
+      .diagnose-topic-card {
+        padding: 10px;
+      }
+
+      .steplab-timer-card,
+      .overview-command-head {
+        align-items: stretch;
+      }
+
+      .steplab-timer-card > * {
+        width: 100%;
+      }
+
+      .steplab-progress,
+      .question-bank-actions {
+        width: 100%;
+      }
+
+      .question-bank-actions .btn,
+      .diagnose-head .btn,
+      .steplab-actions .btn {
+        width: 100%;
+      }
+
+      .tabs {
+        padding-bottom: 6px;
+      }
+
+      .tabs .btn {
+        min-width: 118px;
+      }
+
+      pre {
+        font-size: 0.68rem;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt;
+        line-height: 1.35;
+      }
+
+      .app,
+      #portalShell {
+        width: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .hero,
+      .panel,
+      .card,
+      .overview-command-hero,
+      .overview-accordion-item,
+      .overview-accordion-card,
+      .diagnose-head,
+      .diagnose-paper-item,
+      .diagnose-topic-item,
+      .diagnose-topic-card,
+      .steplab-shell-card,
+      .steplab-accordion-item,
+      .steplab-accordion-card,
+      .question-bank-shell,
+      .question-bank-list,
+      .question-bank-editor,
+      .question-bank-expert-card,
+      .question-bank-diff-column,
+      .question-pack-shell,
+      .roadmap-stat {
+        background: transparent !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        color: #000 !important;
+      }
+
+      .status,
+      .hero-actions,
+      #sessionActions,
+      .tabs,
+      .workflow-rail,
+      .whatsapp-fab,
+      .question-bank-actions,
+      .lesson-intake-actions,
+      .active-context-actions,
+      .steplab-actions,
+      #refreshBtn,
+      #logoutBtn,
+      #healthBtn,
+      #nextTaskChip,
+      #expertModeToggle,
+      #studentSelectorWrap .btn,
+      .icon-btn,
+      .password-reveal-btn {
+        display: none !important;
+      }
+
+      [data-tab-section].hidden {
+        display: none !important;
+      }
+
+      [data-tab-section]:not(.hidden) .overview-accordion-panel,
+      [data-tab-section]:not(.hidden) .diagnose-paper-panel,
+      [data-tab-section]:not(.hidden) .diagnose-topic-panel,
+      [data-tab-section]:not(.hidden) .steplab-accordion-panel {
+        display: block !important;
+        padding: 0 !important;
+      }
+
+      input,
+      select,
+      textarea,
+      pre {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: #000 !important;
+      }
+
+      input,
+      select,
+      textarea {
+        padding: 0 !important;
+        min-height: 0 !important;
+      }
+
+      textarea {
+        resize: none !important;
+      }
+
+      .question-bank-list-rows,
+      .question-bank-summary,
+      .question-bank-expert-grid,
+      .question-bank-diff-grid,
+      .roadmap-summary,
+      .overview-data-grid,
+      .diagnose-summary-grid,
+      .grid.two,
+      .grid.three {
+        grid-template-columns: 1fr !important;
+      }
+
+      .overview-accordion-trigger,
+      .diagnose-paper-trigger,
+      .diagnose-topic-trigger,
+      .steplab-accordion-trigger {
+        background: transparent !important;
+        color: #000 !important;
+        border-bottom: 1px solid #ddd !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      .overview-accordion-chevron,
+      .diagnose-trigger-chevron,
+      .steplab-accordion-chevron {
+        display: none !important;
+      }
+
+      [data-tab-section="steplab"]:not(.hidden) #stepLabBuilder > :not(.step-print-pack) {
+        display: none !important;
+      }
+
+      [data-tab-section="steplab"]:not(.hidden) .step-print-pack {
+        display: block !important;
+      }
+
+      .step-print-pack-sheet,
+      .step-print-pack-section {
+        border: 0 !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .step-print-pack-head h1,
+      .step-print-pack-section h2 {
+        color: #000 !important;
+      }
+
+      .helper-copy,
+      .meta,
+      .pill {
+        color: #333 !important;
       }
     }
 
@@ -1045,7 +1940,7 @@
       .workflow-rail {
         grid-template-columns: repeat(5, minmax(140px, 1fr));
       }
-      .overview-landing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .overview-data-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .roadmap-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
@@ -1221,7 +2116,7 @@
           <p>Sankofa is a second chance: return to what was missed, recover your method, and rise stronger with disciplined maths practice.</p>
         </div>
         <div class="row hero-actions">
-          <button class="btn hidden" id="healthBtn" type="button">Diagnostics</button>
+          <button class="btn hidden" id="healthBtn" type="button" data-accordion-trigger="dev-diagnostics" aria-expanded="false">Diagnostics</button>
           <div class="row hidden" id="sessionActions">
             <button class="btn" id="refreshBtn" type="button">Refresh</button>
             <button class="btn" id="logoutBtn" type="button">Logout</button>
@@ -1248,6 +2143,7 @@
             <button class="btn" id="modeLecturerBtn" type="button">Lecturer</button>
           </div>
           <p class="auth-mode-hint" id="authModeHint">Student mode: sign in with student code and password.</p>
+          <div id="startupWarnings" class="hidden"></div>
 
           <form id="studentLoginForm" class="grid auth-form" autocomplete="on">
             <h2>Student Login</h2>
@@ -1366,92 +2262,189 @@
       <div class="workflow-rail" id="workflowRail" aria-live="polite"></div>
 
       <section data-tab-section="overview" class="grid" style="margin-top:10px;">
-        <div id="overviewLanding" class="overview-landing hidden"></div>
-        <div class="grid three" id="overviewMetrics"></div>
-        <div class="card">
-          <div class="section-head">
-            <h2 id="overviewTierTitle">Tier and Pass Rule</h2>
-            <span class="pill" id="tierBadge">--</span>
-          </div>
-          <p id="tierIntent">--</p>
-          <p class="helper-copy" id="tierHelperCopy">Tier tells you how much support is needed right now. Baseline attempt sets the first tier.</p>
-          <p class="meta" id="passRuleText">--</p>
-        </div>
-        <div id="overviewWarnings"></div>
+        <div id="overviewCommandCenter"></div>
       </section>
 
       <section data-tab-section="diagnose" class="hidden grid" style="margin-top:10px;">
-        <div class="section-head">
-          <h2>Comfort Mapping (Flexible, Not Forced)</h2>
-          <button class="btn primary" id="saveComfortBtn" type="button">Save Comfort Map</button>
-        </div>
-        <div class="empty helper-copy" id="diagnoseHelperCopy">Diagnose is a confidence map, not an exam. Mark what feels stable and what needs support so coaching can target the right gaps.</div>
-        <div id="diagnoseSummary" class="roadmap-summary diagnose-summary"></div>
-        <div id="comfortGrid" class="grid two"></div>
+        <div id="diagnoseCommandCenter"></div>
       </section>
 
       <section data-tab-section="steplab" class="hidden grid steplab-shell" style="margin-top:10px;">
-        <div class="card steplab-card">
-          <div class="section-head">
-            <h2>Paper Step Lab (Write on Paper, Submit Steps Here)</h2>
-            <div class="row steplab-actions">
-              <button class="btn small" id="startTimerBtn" type="button">Start Timer</button>
-              <button class="btn small" id="resetStepSlotsBtn" type="button">Reset Slots</button>
-              <button class="btn small" id="submitStepBtn" type="button" disabled>Submit Step Order</button>
+        <div id="stepLabBuilder" class="step-lab-builder">
+          <div class="card steplab-shell-card">
+            <div class="section-head">
+              <div>
+                <h2>Step Lab Full Pack Builder</h2>
+                <p class="steplab-helper">Build one guided pack, run one whole-session timer, then review the outcome.</p>
+              </div>
+              <div class="steplab-progress">
+                <span class="pill warn" id="stepCompletionLabel">0/0 slots filled</span>
+                <span class="pill ok" id="stepDuplicateLabel">No duplicate steps</span>
+              </div>
             </div>
-          </div>
-          <p class="steplab-helper">Write your full method on paper first, then map your reasoning order here for coaching feedback.</p>
-          <p class="baseline-helper" id="baselineHelperCopy">Baseline attempt means the first scored Step Lab submission. It sets your starting tier and immediate next action.</p>
-
-          <div class="steplab-progress">
-            <span class="pill warn" id="stepCompletionLabel">0/0 slots filled</span>
-            <span class="pill ok" id="stepDuplicateLabel">No duplicate steps</span>
+            <p class="baseline-helper" id="baselineHelperCopy">Baseline attempt means the first scored Step Lab submission. It sets your starting tier and immediate next action.</p>
           </div>
 
-          <div class="grid two">
-            <div>
-              <label for="paperSelect">Paper</label>
-              <select id="paperSelect"></select>
-            </div>
-            <div>
-              <label for="topicSelect">Topic</label>
-              <select id="topicSelect"></select>
-            </div>
-            <div>
-              <label for="questionSelect">Question</label>
-              <select id="questionSelect"></select>
-            </div>
-            <div>
-              <label for="attemptMode">Mode</label>
-              <select id="attemptMode">
-                <option value="practice">Practice</option>
-                <option value="timed">Timed</option>
-              </select>
-            </div>
-            <div>
-              <label for="testLevel">NSC Test Level</label>
-              <select id="testLevel">
-                <option value="level4">Level 4</option>
-                <option value="level5">Level 5</option>
-              </select>
-            </div>
-            <div>
-              <label>Timer</label>
-              <div class="pill" id="timerDisplay">00:00</div>
-            </div>
-          </div>
+          <section id="stepLabPrintPack" class="step-print-pack" aria-label="Step Lab print pack"></section>
 
-          <div class="card" style="margin-top:8px;">
-            <h3>Question Prompt</h3>
-            <p id="questionPrompt">Select a topic and question.</p>
-          </div>
+          <section class="steplab-accordion-item">
+            <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-setup" aria-expanded="true">
+              <span class="steplab-accordion-copy">
+                <span class="steplab-accordion-title">Task Setup</span>
+                <span class="steplab-accordion-summary" id="stepLabSetupSummary">Select paper, topic, and pack type</span>
+              </span>
+              <span class="steplab-accordion-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="steplab-accordion-panel hidden" data-accordion-panel="steplab-setup">
+              <div class="card steplab-accordion-card">
+                <div class="grid two">
+                  <div>
+                    <label for="paperSelect">Paper</label>
+                    <select id="paperSelect"></select>
+                  </div>
+                  <div>
+                    <label for="topicSelect">Topic</label>
+                    <select id="topicSelect"></select>
+                  </div>
+                  <div>
+                    <label for="taskTypeSelect">Pack Type</label>
+                    <select id="taskTypeSelect">
+                      <option value="baseline_pack">Baseline Pack</option>
+                      <option value="guided_recovery">Guided Recovery Pack</option>
+                      <option value="drill_pack">Drill Pack</option>
+                      <option value="cycle_closure">Cycle Closure</option>
+                      <option value="paper_segment">Paper Segment</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="attemptMode">Mode</label>
+                    <select id="attemptMode">
+                      <option value="practice">Practice</option>
+                      <option value="timed">Timed</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="testLevel">NSC Test Level</label>
+                    <select id="testLevel">
+                      <option value="level4">Level 4</option>
+                      <option value="level5">Level 5</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
 
-          <div class="grid" id="stepSlots" style="margin-top:8px;"></div>
-        </div>
+          <section class="steplab-accordion-item">
+            <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-pack" aria-expanded="false">
+              <span class="steplab-accordion-copy">
+                <span class="steplab-accordion-title">Question Pack</span>
+                <span class="steplab-accordion-summary" id="stepLabPackSummary">Choose the anchor question from the library</span>
+              </span>
+              <span class="steplab-accordion-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="steplab-accordion-panel hidden" data-accordion-panel="steplab-pack">
+              <div class="card steplab-accordion-card">
+                <label for="questionSelect">Library Question</label>
+                <select id="questionSelect"></select>
+                <p class="helper-copy" id="questionPackSummary">Library-first selection. Choose the anchor question for this pack.</p>
+              </div>
+            </div>
+          </section>
 
-        <div class="card">
-          <h2>Immediate Feedback Coach</h2>
-          <div id="stepFeedbackBox" class="empty">Submit a step-order attempt to get feedback.</div>
+          <section class="steplab-accordion-item">
+            <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-brief" aria-expanded="false">
+              <span class="steplab-accordion-copy">
+                <span class="steplab-accordion-title">Pack Brief</span>
+                <span class="steplab-accordion-summary" id="stepLabBriefSummary">Question brief will appear after a question is selected</span>
+              </span>
+              <span class="steplab-accordion-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="steplab-accordion-panel hidden" data-accordion-panel="steplab-brief">
+              <div class="card steplab-accordion-card">
+                <div class="card">
+                  <h3>Question Paper</h3>
+                  <p id="questionPrompt">Select a topic and question.</p>
+                </div>
+                <div class="grid three">
+                  <div class="card">
+                    <h3>Decoder / Interpreter</h3>
+                    <p id="decoderBrief">Select a question to load the reading strategy.</p>
+                  </div>
+                  <div class="card">
+                    <h3>Common Traps</h3>
+                    <p id="trapBrief">Select a question to load the common examiner traps.</p>
+                  </div>
+                  <div class="card">
+                    <h3>Mark Allocation and Steps</h3>
+                    <p id="markBrief">Select a question to load the expected step language.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="steplab-accordion-item">
+            <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-timer" aria-expanded="false">
+              <span class="steplab-accordion-copy">
+                <span class="steplab-accordion-title">Session Timer</span>
+                <span class="steplab-accordion-summary" id="stepLabTimerSummary">Whole-pack timer</span>
+              </span>
+              <span class="steplab-accordion-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="steplab-accordion-panel hidden" data-accordion-panel="steplab-timer">
+              <div class="card steplab-accordion-card">
+                <div class="steplab-timer-card">
+                  <div>
+                    <label>Pack Timer</label>
+                    <div class="pill" id="timerDisplay">00:00</div>
+                  </div>
+                  <div class="row steplab-actions">
+                    <button class="btn small" id="startTimerBtn" type="button">Start Timer</button>
+                  </div>
+                </div>
+                <p class="helper-copy">Use one timer for the whole pack or topic run, not one timer per individual question.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="steplab-accordion-item">
+            <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-mapping" aria-expanded="false">
+              <span class="steplab-accordion-copy">
+                <span class="steplab-accordion-title">Step Mapping</span>
+                <span class="steplab-accordion-summary" id="stepLabMappingSummary">Build the step order before submitting</span>
+              </span>
+              <span class="steplab-accordion-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="steplab-accordion-panel hidden" data-accordion-panel="steplab-mapping">
+              <div class="card steplab-accordion-card">
+                <div class="row steplab-actions" style="justify-content:space-between;">
+                  <p class="helper-copy">Write the method on paper first, then map the mark-bearing order here.</p>
+                  <div class="row steplab-actions">
+                    <button class="btn small" id="resetStepSlotsBtn" type="button">Reset Slots</button>
+                    <button class="btn small" id="submitStepBtn" type="button" disabled>Submit Pack</button>
+                  </div>
+                </div>
+                <div class="grid" id="stepSlots"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="steplab-accordion-item">
+            <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-review" aria-expanded="false">
+              <span class="steplab-accordion-copy">
+                <span class="steplab-accordion-title">Review Outcome</span>
+                <span class="steplab-accordion-summary" id="stepLabReviewSummary">Awaiting submission</span>
+              </span>
+              <span class="steplab-accordion-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="steplab-accordion-panel hidden" data-accordion-panel="steplab-review">
+              <div class="card steplab-accordion-card">
+                <h2>Immediate Feedback Coach</h2>
+                <div id="stepFeedbackBox" class="empty">Submit a step-order attempt to get feedback.</div>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -1471,7 +2464,7 @@
             <div id="feedbackPanel"></div>
           </div>
           <div>
-            <h2>Resources and Script Upload</h2>
+            <h2>Resources and Lesson Intake</h2>
             <div class="card support-filter">
               <label for="resourceSearch">Search resources</label>
               <input id="resourceSearch" type="text" placeholder="k-method, trig, geometry..." />
@@ -1485,8 +2478,13 @@
               </select>
             </div>
             <div id="resourceList" class="grid" style="margin-top:8px;"></div>
+            <div id="libraryIntakePanel" style="margin-top:12px;"></div>
           </div>
         </div>
+
+        <div id="questionBankPanel"></div>
+
+        <div id="studentProvisionPanel" class="hidden"></div>
 
         <div id="lecturerDesk" class="card hidden">
           <div class="lecturer-desk-head">
@@ -1534,7 +2532,7 @@
       </section>
     </section>
 
-    <section class="panel hidden" id="healthPanel">
+    <section class="panel hidden" id="healthPanel" data-accordion-panel="dev-diagnostics">
       <h2>Diagnostics</h2>
       <pre id="healthOutput">{}</pre>
     </section>
@@ -1545,3 +2543,14 @@
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+

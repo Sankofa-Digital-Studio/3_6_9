@@ -1,4 +1,5 @@
 const { json, readBody, getEnv, verifyJwt, supabaseFetch, readProjectJson } = require("./_utils");
+const { locateQuestion } = require("./question-bank");
 
 function toNumber(val, fallback = 0) {
   const n = Number(val);
@@ -13,15 +14,6 @@ function toMode(val) {
 function toLevel(val) {
   const l = String(val || "level4").toLowerCase();
   return l === "level5" ? "level5" : "level4";
-}
-
-function locateQuestion(blueprint, topicId, questionId) {
-  const topics = Array.isArray(blueprint?.topics) ? blueprint.topics : [];
-  const topic = topics.find((t) => String(t.topic_id) === String(topicId));
-  if (!topic) return { topic: null, question: null };
-  const questions = Array.isArray(topic.questions) ? topic.questions : [];
-  const question = questions.find((q) => String(q.id) === String(questionId));
-  return { topic, question: question || null };
 }
 
 function scoreAttempt(correctOrder, selectedSteps) {
@@ -124,6 +116,15 @@ module.exports = async function handler(req, res) {
   const repeat_required = !passed;
   const encouragement = topic?.cbt?.encouragement || "Calm method beats panic speed.";
   const doubtTrigger = topic?.cbt?.doubt_trigger || "Doubt grows when step order becomes rushed.";
+  const toolbox = topic?.toolbox?.length ? topic.toolbox : (question?.source_evidence?.toolbox || []);
+  const miniDrills = topic?.mini_drills?.length ? topic.mini_drills : (question?.source_evidence?.miniDrills || question?.recovery_drills || []);
+  const leakageImpact = topic?.leakage_links?.length ? topic.leakage_links : (question?.common_traps || question?.source_evidence?.patternKeys || []);
+  const cbtThought = question?.cbt_frame?.panicThought || "If I rush, I will lose this question.";
+  const cbtEvidence = question?.why_this_path || doubtTrigger;
+  const cbtReframe = question?.cbt_frame?.coachResponse || encouragement;
+  const cbtAction = passed
+    ? "Move to timed level 5 for this topic."
+    : (question?.cbt_frame?.firstAction || "Repeat this section until your score is 80% or above.");
 
   const feedback = {
     pass_threshold: passThreshold,
@@ -135,16 +136,17 @@ module.exports = async function handler(req, res) {
     where_doubt_crept_in: scoring.misplaced.map((m) => `Expected "${m.expected}" but selected "${m.got}"`),
     missing_steps: scoring.missing,
     corrective_order: question.correct_order || [],
-    toolbox: topic.toolbox || [],
-    mini_drills: topic.mini_drills || [],
-    leakage_impact: topic.leakage_links || [],
+    toolbox,
+    mini_drills: miniDrills,
+    leakage_impact: leakageImpact,
+    decoder: question?.decoder || "",
+    learning_intent: question?.learning_intent || "",
+    expected_outcome: question?.expected_outcome || null,
     cbt_frame: {
-      thought: "If I rush, I will lose this question.",
-      evidence: doubtTrigger,
-      reframe: encouragement,
-      next_action: passed
-        ? "Move to timed level 5 for this topic."
-        : "Repeat this section until your score is 80% or above."
+      thought: cbtThought,
+      evidence: cbtEvidence,
+      reframe: cbtReframe,
+      next_action: cbtAction,
     },
     timing: {
       mode,

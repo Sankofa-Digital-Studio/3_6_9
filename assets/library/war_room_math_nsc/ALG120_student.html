@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>NSC P1 Algebra120 • Student Capture</title>
+<style>
+:root{--bg:#0b0f14;--card:#111826;--text:#e5e7eb;--muted:#9aa4b2;--line:#223045;--accent:#f59e0b;}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#ffffff;--text:#0f172a;--muted:#556274;--line:#dbe3ef;--accent:#b45309;}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);
+background:linear-gradient(180deg,var(--bg),rgba(0,0,0,0));backdrop-filter:saturate(120%) blur(6px);padding:14px;}
+h1{margin:0;font-size:18px;line-height:1.25}
+.sub{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.35}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 8px 26px rgba(0,0,0,.16);}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+label{font-size:13px;color:var(--muted)}
+input[type="text"],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);}
+textarea{min-height:110px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.steps{margin:0;padding-left:18px;line-height:1.65}
+.kicker{border-left:4px solid var(--accent);background:rgba(245,158,11,.08);padding:10px;border-radius:12px;}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px;background:rgba(255,255,255,.02);}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:12px;color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.chk input{margin-top:4px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>NSC P1 Algebra120 • Student Capture</h1>
+  <div class="sub">Paper first → photo → capture steps here → export JSON for WhatsApp.</div>
+  <div class="row" style="margin-top:10px">
+    <span class="pill">No answers</span>
+    <span class="pill">Checklist marks</span>
+    <span class="pill">Export JSON</span>
+  </div>
+</header>
+
+<main>
+<section class="card">
+  <h2>Student details</h2>
+  <div class="grid">
+    <div><label>Full name</label><input id="studentName" type="text" placeholder="e.g., Thulo Dlamini"/></div>
+    <div><label>WhatsApp number (optional)</label><input id="studentPhone" type="text" placeholder="+27 ..."/></div>
+  </div>
+
+  <div class="kicker" style="margin-top:12px">
+    <b>Rules:</b>
+    <ol class="steps">
+      <li>Answer on paper first and take a photo.</li>
+      <li>Then capture key lines + tick checklist steps you actually showed.</li>
+      <li>No answers are revealed here.</li>
+      <li>Export JSON and send JSON + paper photos to Otto on WhatsApp.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Anchors (past papers) — paper only</h2>
+  <div class="small">Open PDF → do the question → capture a short step summary + final answers below. Do NOT copy the question text here.</div>
+  <div id="anchors"></div>
+</section>
+
+<section class="card">
+  <h2>Curated questions (74 marks) — capture checklist + your working</h2>
+  <div id="curated"></div>
+</section>
+
+<section class="card">
+  <h2>Export / Import JSON</h2>
+  <div class="row">
+    <button class="btn" id="exportBtn">Export JSON</button>
+    <button class="btn" id="copyBtn">Copy JSON</button>
+  </div>
+  <label>JSON output</label>
+  <textarea id="jsonOut" placeholder="Your exported JSON will appear here..."></textarea>
+  <hr/>
+  <label>Import JSON (reload)</label>
+  <textarea id="jsonIn" placeholder="Paste JSON here, then click Load JSON..."></textarea>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="loadBtn">Load JSON</button>
+  </div>
+</section>
+
+<footer>Algebra120 Student Capture • Offline-ready</footer>
+
+<script>
+const DATA = {
+  meta:{ title:"NSC P1 Algebra Mega Section — 120 Marks" },
+  anchors:[
+    {
+      id:"ANCHOR-A1", marks:22,
+      label:"Anchor A1: Nov 2019 P1 — Question 1 (Total 22).",
+      paper:"https://www.education.gov.za/LinkClick.aspx?fileticket=s6HzylxEHVo%3D&mid=8994&portalid=0&tabid=2556",
+      memo:"https://www.education.gov.za/LinkClick.aspx?fileticket=DtEIXt8fp_E%3D&mid=8994&portalid=0&tabid=2556",
+      breakdown:[["1.1.1",3],["1.1.2",3],["1.1.3",3],["1.1.4",4],["1.2",5],["1.3",4]]
+    },
+    {
+      id:"ANCHOR-A2", marks:24,
+      label:"Anchor A2: Nov 2021 P1 — Question 1 (Total 24).",
+      paper:"https://www.education.gov.za/LinkClick.aspx?fileticket=sGgq9FNv0lQ%3D&mid=10135&portalid=0&tabid=2922",
+      memo:"https://insideeducation.co.za/wp-content/uploads/2023/10/Mathematics-P1-Nov-2021-MG-Afr-Eng.pdf",
+      breakdown:[["1.1.1",3],["1.1.2",3],["1.1.3",4],["1.1.4",4],["1.2",6],["1.3",4]]
+    }
+  ],
+  curated:[
+    {id:"ALG-C01",pattern:"ALG-QUAD-FACT",marks:6,prompt:"Solve: (x − 7)(x + 2) = 0. State both solutions.",
+      items:[["SETUP",1,"Equation in solvable form (=0)."],["METHOD",1,"Set each factor equal to 0."],["SOLVE",1,"Root 1 obtained."],["SOLVE",1,"Root 2 obtained."],["FORMAT",1,"Both roots stated clearly."],["CHECK",1,"Quick substitution/verification."]],
+      finalLabel:"Final roots"},
+    {id:"ALG-C02",pattern:"ALG-QUAD-FACT",marks:7,prompt:"Solve: x² − 9x + 20 = 0. (No calculator.)",
+      items:[["SETUP",1,"Standard form identified."],["METHOD",2,"Correct factorisation shown."],["METHOD",1,"Split factors =0."],["SOLVE",1,"Root 1 obtained."],["SOLVE",1,"Root 2 obtained."],["FORMAT",1,"Both roots stated clearly."]],
+      finalLabel:"Final roots"},
+    {id:"ALG-C03",pattern:"ALG-QUAD-FORM",marks:7,prompt:"Solve: 3x² − 5x − 2 = 0 correct to TWO decimal places.",
+      items:[["SETUP",1,"Identify a,b,c."],["METHOD",2,"Δ computed."],["METHOD",2,"Substitute into formula."],["SOLVE",1,"Both roots computed."],["FORMAT",1,"Rounded to 2 dp."]],
+      finalLabel:"Final roots (2 dp)"},
+    {id:"ALG-C04",pattern:"ALG-INEQ-SIGN",marks:7,prompt:"Solve: (x − 1)(x − 6) > 0. Interval notation.",
+      items:[["SETUP",2,"Critical values found."],["METHOD",2,"Sign chart shown."],["SOLVE",2,"Correct interval(s)."],["FORMAT",1,"Correct endpoints + notation."]],
+      finalLabel:"Final interval(s)"},
+    {id:"ALG-C05",pattern:"ALG-INEQ-SIGN",marks:8,prompt:"Solve: x² − 4x − 5 ≤ 0. Interval notation.",
+      items:[["SETUP",2,"Roots found."],["METHOD",2,"Sign chart/parabola reasoning."],["SOLVE",2,"Correct interval."],["FORMAT",1,"Endpoint inclusion correct."],["CHECK",1,"Test value/reasoning check."]],
+      finalLabel:"Final interval"},
+    {id:"ALG-C06",pattern:"ALG-SURD-SQR",marks:8,prompt:"Solve: √(x+9) = x − 3. Restriction + reject extraneous.",
+      items:[["SETUP",2,"Restrictions stated."],["METHOD",1,"Isolate surd."],["METHOD",2,"Square correctly."],["SOLVE",1,"Solve resulting equation."],["CHECK",2,"Substitute back + reject extraneous."]],
+      finalLabel:"Final valid x"},
+    {id:"ALG-C07",pattern:"ALG-SURD-SQR",marks:8,prompt:"Solve: √(2x−1) + 1 = x. Reject extraneous.",
+      items:[["SETUP",2,"Restrictions stated."],["METHOD",1,"Isolate surd."],["METHOD",2,"Square correctly."],["SOLVE",1,"Solve resulting equation."],["CHECK",2,"Substitute back + reject extraneous."]],
+      finalLabel:"Final valid x"},
+    {id:"ALG-C08",pattern:"ALG-SIMUL-ELIM",marks:9,prompt:"Solve simultaneously: x + y = 10 and xy = 21. Ordered pairs.",
+      items:[["SETUP",2,"Express one variable."],["METHOD",2,"Substitute correctly."],["METHOD",2,"Obtain quadratic."],["SOLVE",1,"Solve for x."],["FORMAT",2,"Find y and write ordered pairs."]],
+      finalLabel:"Final ordered pairs"},
+    {id:"ALG-C09",pattern:"ALG-SIMUL-ELIM",marks:9,prompt:"Solve simultaneously: 2x + y = 7 and x − y = 1.",
+      items:[["SETUP",2,"Choose method and show setup."],["METHOD",2,"Eliminate/substitute correctly."],["SOLVE",2,"Solve for x."],["SOLVE",2,"Solve for y."],["CHECK",1,"Verify in original."]],
+      finalLabel:"Final (x,y)"},
+    {id:"ALG-C10",pattern:"ALG-INDICES",marks:7,prompt:"Solve: 2^(x+1) = 16.",
+      items:[["SETUP",2,"Rewrite 16 as power of 2."],["METHOD",2,"Equate exponents."],["SOLVE",2,"Solve for x."],["CHECK",1,"Substitution check."]],
+      finalLabel:"Final x"},
+    {id:"ALG-C11",pattern:"ALG-INDICES",marks:8,prompt:"Solve: 3^(2x−1) = 27^(x−2).",
+      items:[["SETUP",2,"Rewrite 27 as 3^3."],["METHOD",2,"Simplify exponents."],["METHOD",2,"Equate exponents."],["SOLVE",1,"Solve for x."],["CHECK",1,"Substitution check."]],
+      finalLabel:"Final x"},
+    {id:"ALG-C12",pattern:"ALG-INEQ-SIGN",marks:7,prompt:"Solve: 1/(x−4) ≥ 0. Interval notation.",
+      items:[["SETUP",2,"x=4 excluded."],["METHOD",2,"Sign chart shown."],["SOLVE",2,"Correct interval(s)."],["FORMAT",1,"Correct notation."]],
+      finalLabel:"Final interval(s)"},
+    {id:"ALG-C13",pattern:"ALG-QUAD-FORM",marks:7,prompt:"Solve: 4x² + x − 3 = 0 correct to TWO decimal places.",
+      items:[["SETUP",1,"Identify a,b,c."],["METHOD",2,"Δ computed."],["METHOD",2,"Substitute into formula."],["SOLVE",1,"Both roots computed."],["FORMAT",1,"Rounded to 2 dp."]],
+      finalLabel:"Final roots (2 dp)"}
+  ]
+};
+
+function el(tag, attrs={}, children=[]){
+  const e=document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="class") e.className=v;
+    else if(k==="html") e.innerHTML=v;
+    else e.setAttribute(k,v);
+  });
+  children.forEach(c=>e.appendChild(c));
+  return e;
+}
+function esc(s){ return (s+"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+
+function renderAnchors(){
+  const wrap=document.getElementById("anchors");
+  DATA.anchors.forEach(a=>{
+    const c=el("div",{class:"qcard"});
+    c.appendChild(el("div",{class:"qhead"},[
+      el("div",{html:`<b>${esc(a.id)}</b> • ${esc(a.label)}<div class="small">${a.marks} marks</div>`}),
+      el("div",{class:"row"},[
+        el("a",{class:"btn",href:a.paper,target:"_blank",rel:"noopener",html:"Open Paper"}),
+        el("a",{class:"btn",href:a.memo,target:"_blank",rel:"noopener",html:"Open Memo"})
+      ])
+    ]));
+    const d=el("details",{open:""});
+    d.appendChild(el("summary",{html:"Mark breakdown"}));
+    const ul=el("ul",{class:"steps"});
+    a.breakdown.forEach(p=>ul.appendChild(el("li",{html:`<b>${esc(p[0])}</b> — ${p[1]}`})));
+    d.appendChild(ul);
+    c.appendChild(d);
+    c.appendChild(el("div",{style:"margin-top:10px"},[
+      el("label",{html:"Step summary (one step per line)"}),
+      el("textarea",{"data-anch":a.id})
+    ]));
+    c.appendChild(el("div",{style:"margin-top:10px"},[
+      el("label",{html:"Final answers (as written)"}),
+      el("input",{type:"text","data-anchf":a.id})
+    ]));
+    wrap.appendChild(c);
+  });
+}
+
+function renderCurated(){
+  const wrap=document.getElementById("curated");
+  DATA.curated.forEach(q=>{
+    const c=el("div",{class:"qcard"});
+    c.appendChild(el("div",{class:"qhead"},[
+      el("div",{html:`<b>${esc(q.id)}</b> • <span class="small">${esc(q.pattern)}</span><div class="small">${q.marks} marks</div>`}),
+      el("span",{class:"pill",html:q.marks})
+    ]));
+    c.appendChild(el("div",{style:"margin-top:8px",html:`<b>Prompt:</b> ${esc(q.prompt)}`}));
+    c.appendChild(el("div",{style:"margin-top:10px"},[
+      el("label",{html:"Your working (one step per line)"}),
+      el("textarea",{"data-work":q.id})
+    ]));
+    c.appendChild(el("div",{style:"margin-top:10px",html:`<b>Checklist:</b> tick steps you truly showed <span class="small">(not an answer key)</span>`}));
+    q.items.forEach((it,idx)=>{
+      const row=el("div",{class:"chk"});
+      const cb=el("input",{type:"checkbox","data-chk":q.id,"data-idx":idx});
+      row.appendChild(cb);
+      row.appendChild(el("div",{html:`<div><b>${esc(it[0])}</b> • ${it[1]} mark(s)</div><div class="small">${esc(it[2])}</div>`}));
+      c.appendChild(row);
+    });
+    c.appendChild(el("div",{style:"margin-top:10px"},[
+      el("label",{html:esc(q.finalLabel)}),
+      el("input",{type:"text","data-fin":q.id})
+    ]));
+    wrap.appendChild(c);
+  });
+}
+
+function collect(){
+  const out={
+    meta:{title:DATA.meta.title,exportedAt:new Date().toISOString()},
+    student:{name:document.getElementById("studentName").value.trim(),phone:document.getElementById("studentPhone").value.trim()},
+    anchors:[], curated:[]
+  };
+  DATA.anchors.forEach(a=>{
+    out.anchors.push({
+      id:a.id, marks:a.marks,
+      steps:(document.querySelector(`textarea[data-anch="${a.id}"]`)?.value||""),
+      final:(document.querySelector(`input[data-anchf="${a.id}"]`)?.value||"")
+    });
+  });
+  DATA.curated.forEach(q=>{
+    const checks=[];
+    q.items.forEach((it,idx)=>{
+      const cb=document.querySelector(`input[data-chk="${q.id}"][data-idx="${idx}"]`);
+      checks.push({code:it[0],w:it[1],text:it[2],checked:!!cb?.checked});
+    });
+    out.curated.push({
+      id:q.id, pattern:q.pattern, marks:q.marks,
+      working:(document.querySelector(`textarea[data-work="${q.id}"]`)?.value||""),
+      checks,
+      final:(document.querySelector(`input[data-fin="${q.id}"]`)?.value||"")
+    });
+  });
+  return out;
+}
+
+function loadFrom(data){
+  if(data?.student?.name) document.getElementById("studentName").value=data.student.name;
+  if(data?.student?.phone) document.getElementById("studentPhone").value=data.student.phone;
+  (data?.anchors||[]).forEach(a=>{
+    const ta=document.querySelector(`textarea[data-anch="${a.id}"]`);
+    const it=document.querySelector(`input[data-anchf="${a.id}"]`);
+    if(ta) ta.value=a.steps||"";
+    if(it) it.value=a.final||"";
+  });
+  (data?.curated||[]).forEach(q=>{
+    const ta=document.querySelector(`textarea[data-work="${q.id}"]`);
+    if(ta) ta.value=q.working||"";
+    (q.checks||[]).forEach((c,idx)=>{
+      const cb=document.querySelector(`input[data-chk="${q.id}"][data-idx="${idx}"]`);
+      if(cb) cb.checked=!!c.checked;
+    });
+    const it=document.querySelector(`input[data-fin="${q.id}"]`);
+    if(it) it.value=q.final||"";
+  });
+}
+
+renderAnchors(); renderCurated();
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  const data=collect();
+  const txt=JSON.stringify(data,null,2);
+  document.getElementById("jsonOut").value=txt;
+  const blob=new Blob([txt],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  const safe=(data.student.name||"student").replaceAll(" ","_");
+  a.download=`ALG120_${safe}.json`;
+  a.click();
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  const txt=JSON.stringify(collect(),null,2);
+  document.getElementById("jsonOut").value=txt;
+  try{ await navigator.clipboard.writeText(txt); alert("Copied JSON."); }
+  catch(e){ alert("Copy failed. Use Export."); }
+});
+document.getElementById("loadBtn").addEventListener("click",()=>{
+  try{ loadFrom(JSON.parse(document.getElementById("jsonIn").value.trim())); alert("Loaded JSON."); }
+  catch(e){ alert("Invalid JSON."); }
+});
+</script>
+</body>
+</html>

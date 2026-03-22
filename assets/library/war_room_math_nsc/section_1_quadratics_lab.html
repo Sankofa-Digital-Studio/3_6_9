@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title title="Sankofa Digital Mastery System">Section 1: The Quadratic Architect | Sankofa Digital</title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --panel: #fdfefe; 
+            --border: #ecf0f1; 
+            --success: #27ae60;
+            --danger: #c0392b;
+            --info: #2980b9;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; color: var(--main); margin: 0; padding: 10px; }
+        .wrapper { max-width: 1100px; margin: 20px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { border-left: 8px solid var(--accent); padding-left: 15px; text-transform: uppercase; letter-spacing: 2px; }
+        h2 { background: var(--main); color: white; padding: 12px 20px; border-radius: 4px; margin-top: 40px; display: flex; align-items: center; }
+        .section-num { background: var(--accent); color: white; padding: 2px 10px; border-radius: 4px; margin-right: 15px; font-size: 0.8em; }
+        
+        .toolbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin: 20px 0; }
+        .tool-card { border: 2px solid var(--main); border-radius: 8px; overflow: hidden; background: white; display: flex; flex-direction: column; }
+        .tool-header { background: var(--main); color: white; padding: 10px; font-weight: bold; text-align: center; text-transform: uppercase; font-size: 0.9em; }
+        .tool-body { padding: 15px; flex-grow: 1; }
+        .formula-display { font-size: 1.3em; color: var(--accent); text-align: center; font-weight: bold; margin: 10px 0; font-family: 'Courier New', monospace; background: #fff4ed; padding: 10px; border-radius: 4px; }
+        
+        .usage-tag { font-size: 0.8em; color: var(--info); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 5px; }
+        .tool-body p { margin: 8px 0; font-size: 0.9em; line-height: 1.5; }
+        .translation { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; color: #444; font-style: italic; }
+        .narrative-box { background: #ebf5fb; border-left: 5px solid var(--info); padding: 20px; margin: 20px 0; border-radius: 4px; }
+        .theory-deep-dive { background: #fffefe; border: 1px solid var(--border); padding: 20px; margin: 20px 0; border-radius: 8px; border-left: 5px solid var(--accent); }
+        .theory-deep-dive h4 { margin: 0 0 10px 0; color: var(--accent); font-size: 1em; text-transform: uppercase; }
+
+        .question { background: var(--panel); border: 1px solid var(--border); padding: 15px; margin: 10px 0; border-radius: 5px; position: relative; }
+        .q-text { font-weight: bold; display: block; margin-bottom: 10px; padding-right: 80px; }
+        .mark-badge { position: absolute; top: 15px; right: 15px; background: #eee; color: #555; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
+        .btn-group { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+        .action-btn { background: none; border: 1px solid var(--main); color: var(--main); padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 0.8em; transition: 0.2s; }
+        .action-btn:hover { background: var(--main); color: white; }
+        .sol-btn { border-color: var(--success); color: var(--success); }
+        .sol-btn:hover { background: var(--success); }
+        
+        .toggle-box { display: none; margin-top: 15px; padding: 15px; border-radius: 4px; font-size: 0.9em; border-left: 4px solid; }
+        .sol-box { background: #e8f6ef; border-color: var(--success); color: #1b5e20; font-weight: bold; }
+        .step-box { background: #f0f4f8; border-color: var(--info); color: #2c3e50; }
+        
+        .hint-btn { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 5px 10px; cursor: pointer; border-radius: 3px; font-size: 0.8em; margin-top: 10px; }
+        .hint-text { display: none; color: #7f8c8d; font-style: italic; margin-top: 10px; border-top: 1px solid #eee; padding-top: 5px; }
+        .trap-item { color: var(--danger); font-weight: bold; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Sankofa Digital: Mastery Module</h1>
+
+    <section id="sec1">
+        <h2><span class="section-num">01</span> Section 1: The Quadratic Architect</h2>
+        
+        <div class="narrative-box">
+            <strong>The Narrative: The Foundation of Order</strong><br>
+            Quadratics are the curves of the world—the path of a ball, the shape of a bridge, or the trajectory of profit. To solve a quadratic is to find the "Ground Zero" (x-intercepts) where a complex movement meets the horizon.
+        </div>
+
+        <div class="toolbox-grid">
+            <div class="tool-card">
+                <div class="tool-header">Tool A: The Discriminant (&Delta;)</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> It is the part of the quadratic formula hiding under the square root.</p>
+                    <p>2. <strong>Why:</strong> It acts as a "DNA test" for the roots before you ever solve them. It tells you what *kind* of roots exist.</p>
+                    <div class="formula-display">b<sup>2</sup> - 4ac</div>
+                    <div class="translation">
+                        <p>1. <strong>&Delta; > 0:</strong> Two real, distinct roots exist.</p>
+                        <p>2. <strong>&Delta; = 0:</strong> One real root exists (repeated).</p>
+                        <p>3. <strong>&Delta; < 0:</strong> No real roots exist (imaginary).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-header">Tool B: The K-Method (Masking)</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> Temporarily hiding a complex, repeating expression behind a single variable 'k'.</p>
+                    <p>2. <strong>Why:</strong> To reveal a simple quadratic structure hidden beneath algebraic noise.</p>
+                    <div class="formula-display">Let k = (Expression)</div>
+                    <div class="translation">
+                        <p>1. Step: Identify the repeating pattern.</p>
+                        <p>2. Step: Solve the simple "k" equation.</p>
+                        <p>3. Step: Unmask (replace k with original) and solve again.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-header">Tool C: Standard Form Order</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> Rearranging everything to one side so the equation equals zero.</p>
+                    <p>2. <strong>Why:</strong> The Zero Product Property only works if the result is zero. Factors must multiply to zero for us to find individual values.</p>
+                    <div class="formula-display">ax<sup>2</sup> + bx + c = 0</div>
+                    <div class="translation">
+                        <p>1. Always expand and simplify before attempting to factor.</p>
+                        <p>2. Ensure 'a' is positive to make factoring intuitive.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory-deep-dive">
+            <h4>Deep Theory: The Trap of the Square Root</h4>
+            <p><strong>1. The Dual Nature:</strong> When you take the square root of both sides, you MUST account for both the positive and negative possibilities. (e.g., x<sup>2</sup> = 9 &rarr; x = &plusmn;3).</p>
+            <p><strong>2. The Unmasking Failure:</strong> The most common error is solving for 'k' and thinking the job is done. 'k' is a ghost; you must always return to 'x'.</p>
+            <p><strong>3. The Zero Sin:</strong> Never divide by a variable (like x) to simplify. You will physically delete a valid solution from existence.</p>
+        </div>
+
+        
+
+        <h3 class="mechanics-header">Toolbox Mechanics (Fundamental Practice)</h3>
+        
+        <div class="question">
+            <span class="mark-badge">4 Marks</span>
+            <span class="q-text">1. [Tool B] Solve for x: (x + 2)<sup>2</sup> - 5(x + 2) + 6 = 0</span>
+            <div class="btn-group">
+                <button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button>
+                <button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button>
+            </div>
+            <div class="toggle-box step-box">
+                <p>1. Identify the pattern (x + 2). Let k = (x + 2).</p>
+                <p>2. Rewrite: k<sup>2</sup> - 5k + 6 = 0.</p>
+                <p>3. Factor: (k - 3)(k - 2) = 0. So k = 3 or k = 2.</p>
+                <p>4. Unmask: x + 2 = 3 (x = 1) or x + 2 = 2 (x = 0).</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: x = 1 or x = 0</div>
+        </div>
+
+        <h3>The Deep End (10 Hard Questions)</h3>
+        <div class="question"><span class="mark-badge">6 Marks</span> 1. (x<sup>2</sup> - 2x)<sup>2</sup> - 2(x<sup>2</sup> - 2x) = 3 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = x<sup>2</sup> - 2x. Solve for k, then solve for x.</div></div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 2. x<sup>2</sup> - 3x - 10 = 4 / (x<sup>2</sup> - 3x) <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = x<sup>2</sup> - 3x. Multiply through by k.</div></div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 3. (2x<sup>2</sup> + x)<sup>2</sup> - 14(2x<sup>2</sup> + x) = -48</div>
+        <div class="question"><span class="mark-badge">5 Marks</span> 4. x - 5&radic;x + 6 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = &radic;x. Note: k cannot be negative.</div></div>
+        <div class="question"><span class="mark-badge">5 Marks</span> 5. 3(x + 1)<sup>2</sup> - 5(x + 1) = 2</div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 6. (x<sup>2</sup> - 5x)<sup>2</sup> + 10(x<sup>2</sup> - 5x) + 24 = 0</div>
+        <div class="question"><span class="mark-badge">7 Marks</span> 7. 2(x<sup>2</sup> + 1/x<sup>2</sup>) - 9(x + 1/x) + 14 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Let k = (x + 1/x). Remember (x + 1/x)<sup>2</sup> = x<sup>2</sup> + 2 + 1/x<sup>2</sup>.</div></div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 8. (x<sup>2</sup> + 2x - 5)(x<sup>2</sup> + 2x - 2) = 40</div>
+        <div class="question"><span class="mark-badge">7 Marks</span> 9. 1 / (x<sup>2</sup> - 3x + 3) + 1 / (x<sup>2</sup> - 3x + 5) = 1/2</div>
+        <div class="question"><span class="mark-badge">4 Marks</span> 10. x<sup>4</sup> - 13x<sup>2</sup> + 36 = 0</div>
+    </section>
+</div>
+
+<script>
+    function t(btn) {
+        var txt = btn.nextElementSibling;
+        txt.style.display = (txt.style.display === 'block') ? 'none' : 'block';
+    }
+    function toggleElem(btn, type) {
+        const parent = btn.closest('.question');
+        const solBox = parent.querySelector('.sol-box');
+        const stepBox = parent.querySelector('.step-box');
+        if(type === 'sol') {
+            solBox.style.display = solBox.style.display === 'block' ? 'none' : 'block';
+            if (stepBox) stepBox.style.display = 'none';
+        } else {
+            stepBox.style.display = stepBox.style.display === 'block' ? 'none' : 'block';
+            if (solBox) solBox.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log Laws Rescue + Solutions </title>
+<style>
+  :root{
+    --bg:#0b0a07;
+    --panel: rgba(255,255,255,.05);
+    --line: rgba(212,160,23,.35);
+    --amber:#d4a017;
+    --ink:#f6f2e8;
+    --muted:#d7d2c6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(1100px 800px at 12% 0%, rgba(212,160,23,.18), transparent 55%),
+      radial-gradient(900px 700px at 90% 5%, rgba(212,160,23,.10), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header{max-width: 980px; margin:0 auto; padding: 1.1rem 1rem .75rem;}
+  h1{margin:.2rem 0 .4rem; font-size: 1.25rem;}
+  .sub{margin:0; color:var(--muted); font-size:.95rem}
+  main{max-width:980px; margin:0 auto; padding:.25rem 1rem 2rem; display:grid; gap:.75rem}
+  .badge{
+    display:inline-flex; gap:.5rem; align-items:center;
+    padding:.25rem .6rem;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background: rgba(212,160,23,.08);
+    color:#ffe9b8;
+    font-size:.85rem;
+    margin: .25rem .35rem .25rem 0;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1rem;
+  }
+  h2{margin:.1rem 0 .6rem; font-size:1.05rem; color:#ffe3a0}
+  .note{
+    border-left:4px solid rgba(212,160,23,.75);
+    background: rgba(212,160,23,.07);
+    padding:.6rem .75rem;
+    border-radius:10px;
+    color:#ffeec9;
+  }
+  .board{
+    background:#0f0f0f;
+    border:1px solid rgba(212,160,23,.35);
+    border-radius:12px;
+    padding:.75rem .85rem;
+    font-family: var(--mono);
+    color:#eaeaea;
+    white-space: pre-wrap;
+    overflow:auto;
+  }
+  .law{
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 14px;
+    padding: .85rem;
+    background: rgba(0,0,0,.18);
+    margin: .6rem 0;
+  }
+  .pill{
+    display:inline-block;
+    padding:.18rem .55rem;
+    border-radius:999px;
+    border:1px solid rgba(212,160,23,.45);
+    background: rgba(212,160,23,.10);
+    color:#ffe7b7;
+    font-size:.85rem;
+    margin: .2rem .35rem .2rem 0;
+  }
+  .trap{
+    border-left:4px solid rgba(178,106,0,.75);
+    background: rgba(178,106,0,.12);
+    padding:.6rem .75rem;
+    border-radius:10px;
+    margin-top:.5rem;
+    color:#ffe6c2;
+  }
+  details{
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(0,0,0,.18);
+    border-radius:12px;
+    padding:.65rem .8rem;
+    margin:.6rem 0;
+  }
+  summary{cursor:pointer; font-weight:800; color:#ffe3a0}
+  .steps p{margin:.35rem 0}
+  .mini{font-size:.92rem; color:var(--muted);}
+  .ok{
+    border-left:4px solid rgba(46,125,50,.8);
+    background: rgba(46,125,50,.12);
+    padding:.55rem .75rem;
+    border-radius:10px;
+    color:#dff7e0;
+    margin-top:.6rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">🧯 Log Laws Rescue</span>
+  <span class="badge">🧰 Section 2 log_lab file</span>
+  <span class="badge">✅ Yes I can and I will</span>
+  <h1>Section 2: Log Laws (Plain) + Worked Solutions</h1>
+  <p class="sub">Goal: remove panic. Logs are rules about exponents — not magic.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Quick reset (what to say)</h2>
+    <div class="note">
+      <p><b>“Logs are exponent questions.”</b></p>
+      <p>If you can answer <b>2<sup>?</sup> = 8</b>, you already understand <b>log<sub>2</sub>(8)</b>.</p>
+    </div>
+    <div class="trap">
+      <p><b>Non‑negotiable:</b> You may only combine logs if the <b>base is the same</b>.</p>
+      <p class="mini">Example: log<sub>2</sub>(3) + log<sub>5</sub>(3) cannot combine (different bases).</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4+ Laws (plain + numeric drills)</h2>
+
+    <div class="law">
+      <p><span class="pill">Law 1</span> <b>Definition / Swap</b> (log ↔ exponent)</p>
+      <div class="board">log<sub>b</sub>(A) = C   ⇔   b<sup>C</sup> = A</div>
+      <p><b>Numbers:</b> log<sub>2</sub>(8) = 3  ⇔  2<sup>3</sup> = 8</p>
+      <p class="mini">Drill: log<sub>10</sub>(1000) = ?</p>
+    </div>
+
+    <div class="law">
+      <p><span class="pill">Law 2</span> <b>Product Law</b> (plus outside = multiply inside)</p>
+      <div class="board">log<sub>b</sub>(M) + log<sub>b</sub>(N) = log<sub>b</sub>(MN)</div>
+      <p><b>Numbers:</b> log(2) + log(5) = log(10) = 1</p>
+      <p class="mini">Drill: log(4) + log(25) = log(100) = ?</p>
+    </div>
+
+    <div class="law">
+      <p><span class="pill">Law 3</span> <b>Quotient Law</b> (minus outside = divide inside)</p>
+      <div class="board">log<sub>b</sub>(M) − log<sub>b</sub>(N) = log<sub>b</sub>(M/N)</div>
+      <p><b>Numbers:</b> log(200) − log(2) = log(100) = 2</p>
+      <p class="mini">Drill: log(50) − log(2) = log(25) = ?</p>
+    </div>
+
+    <div class="law">
+      <p><span class="pill">Law 4</span> <b>Power Law</b> (exponent inside drops outside)</p>
+      <div class="board">log<sub>b</sub>(M<sup>p</sup>) = p · log<sub>b</sub>(M)</div>
+      <p><b>Numbers:</b> log(10<sup>3</sup>) = 3·log(10) = 3</p>
+      <p class="mini">Drill: log(100) = log(10<sup>2</sup>) = ?</p>
+    </div>
+
+    <div class="law">
+      <p><span class="pill">Extra</span> <b>Change of base</b> (when base is “ugly”)</p>
+      <div class="board">log<sub>b</sub>(A) = log(A) / log(b)</div>
+      <p><b>Numbers:</b> log<sub>3</sub>(7) = log(7) / log(3)</p>
+      <p class="mini">Use this with calculators that only have log and ln.</p>
+    </div>
+
+    <div class="board">Mantra:
+BASES MUST MATCH
+
+Plus logs  → multiply insides
+Minus logs → divide insides
+Power      → comes down
+Swap       → log ↔ exponent
+
+Restriction rule:
+log( something ) only exists if “something” > 0</div>
+  </section>
+
+  <section class="card">
+    <h2>Worked solutions: Challenge Q4 and Q8</h2>
+
+    <details open>
+      <summary>Q4: log<sub>2</sub>(x) + 4·log<sub>x</sub>(2) = 5</summary>
+      <div class="steps">
+        <p><b>Step 1:</b> Use inverse idea: log<sub>x</sub>(2) = 1 / log<sub>2</sub>(x)</p>
+        <p>Let a = log<sub>2</sub>(x) ⇒ log<sub>x</sub>(2) = 1/a.</p>
+        <p><b>Step 2:</b> a + 4(1/a) = 5</p>
+        <p><b>Step 3:</b> Multiply by a: a<sup>2</sup> + 4 = 5a</p>
+        <p>a<sup>2</sup> − 5a + 4 = 0</p>
+        <p><b>Step 4:</b> (a − 1)(a − 4) = 0 ⇒ a = 1 or a = 4</p>
+        <p><b>Step 5:</b> log<sub>2</sub>(x)=1 ⇒ x=2</p>
+        <p>log<sub>2</sub>(x)=4 ⇒ x=16</p>
+        <div class="ok">
+          <p><b>Answer:</b> x = 2 or x = 16</p>
+          <p class="mini">Domain: x &gt; 0 and x ≠ 1. Both valid.</p>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q8: log<sub>2</sub>(9<sup>x−1</sup> + 7) = 2 + log<sub>2</sub>(3<sup>x−1</sup> + 1)</summary>
+      <div class="steps">
+        <p><b>Step 1:</b> Let t = 3<sup>x−1</sup> (so t &gt; 0)</p>
+        <p>Then 9<sup>x−1</sup> = (3<sup>2</sup>)<sup>x−1</sup> = 3<sup>2(x−1)</sup> = (3<sup>x−1</sup>)<sup>2</sup> = t<sup>2</sup>.</p>
+        <p>So: log<sub>2</sub>(t<sup>2</sup> + 7) = 2 + log<sub>2</sub>(t + 1)</p>
+        <p><b>Step 2:</b> 2 = log<sub>2</sub>(4)</p>
+        <p>RHS: log<sub>2</sub>(4) + log<sub>2</sub>(t+1) = log<sub>2</sub>(4(t+1))</p>
+        <p><b>Step 3:</b> Equal logs ⇒ equal arguments:</p>
+        <p>t<sup>2</sup> + 7 = 4(t+1)</p>
+        <p>t<sup>2</sup> − 4t + 3 = 0</p>
+        <p><b>Step 4:</b> (t − 1)(t − 3) = 0 ⇒ t = 1 or t = 3</p>
+        <p><b>Step 5:</b> 3<sup>x−1</sup> = 1 ⇒ x = 1</p>
+        <p>3<sup>x−1</sup> = 3 ⇒ x = 2</p>
+        <div class="ok">
+          <p><b>Answer:</b> x = 1 or x = 2</p>
+          <p class="mini">t &gt; 0 guarantees both log arguments are positive, so domain is safe.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

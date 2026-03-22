@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Feedback Pack • Siya (Sequences) /  (Algebra) • NSC Lens</title>
+  <style>
+    :root{
+      --bg:#070a0f;
+      --card:#121a27;
+      --ink:#eaf2ff;
+      --muted:#a8b3c7;
+      --line:rgba(255,255,255,.10);
+      --amber:#f6a04d;
+      --amber2:#ffd27a;
+      --ok:#46d39a;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --r:18px;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 15% -10%, rgba(246,160,77,.18), transparent 60%),
+        radial-gradient(900px 650px at 85% 10%, rgba(255,210,122,.10), transparent 60%),
+        radial-gradient(1000px 700px at 40% 120%, rgba(70,211,154,.08), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,10,15,.92), rgba(7,10,15,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:14px 16px 86px}
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--muted);
+      font-size:13px;
+      box-shadow:0 10px 28px rgba(0,0,0,.25);
+      white-space:nowrap;
+    }
+    .dot{width:10px;height:10px;border-radius:99px;background:var(--amber);box-shadow:0 0 0 6px rgba(246,160,77,.12)}
+    h1{margin:10px 0 4px;font-size: clamp(18px, 3.2vw, 28px)}
+    .sub{margin:0;color:var(--muted);font-size:14px;max-width:95ch}
+    .grid{
+      display:grid;gap:12px;margin-top:12px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 980px){
+      .grid{grid-template-columns: 1.15fr .85fr;}
+    }
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(18,26,39,.88), rgba(13,18,26,.78));
+      border-radius:var(--r);
+      padding:14px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(900px 260px at 20% 0%, rgba(246,160,77,.10), transparent 55%);
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+    .k{
+      display:inline-flex;align-items:center;gap:8px;
+      font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+      font-size:11px;color:var(--amber2);
+      border:1px solid rgba(246,160,77,.25);
+      background:rgba(246,160,77,.10);
+      padding:6px 10px;border-radius:999px;
+    }
+    .callout{
+      border-left:4px solid var(--amber);
+      padding:10px 12px;border-radius:14px;
+      background:rgba(246,160,77,.08);
+      color:var(--muted);
+      margin-top:10px;
+    }
+    .callout.ok{border-left-color:var(--ok);background:rgba(70,211,154,.08);color:rgba(234,242,255,.92)}
+    .callout.warn{border-left-color:var(--warn);background:rgba(255,204,102,.09)}
+    .callout.bad{border-left-color:var(--bad);background:rgba(255,107,107,.08)}
+    .mono{
+      font-family:var(--mono);
+      font-size:13px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      overflow:auto;
+      white-space:pre-wrap;
+      color:#ffe7b1;
+    }
+    details{
+      border:1px solid var(--line);
+      background:rgba(7,10,15,.25);
+      border-radius:16px;
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    summary{cursor:pointer;font-weight:900;color:var(--amber2)}
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--ink);
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      font-weight:900;
+    }
+    .pill.good{border-color:rgba(70,211,154,.35);background:rgba(70,211,154,.10)}
+    .pill.bad{border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.10)}
+    .pill.warn{border-color:rgba(255,204,102,.35);background:rgba(255,204,102,.10)}
+    .qcard{margin-top:10px;padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
+    .qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+    .qtitle{font-weight:950}
+    .marks{font-family:var(--mono);font-size:12px;color:var(--muted)}
+    .btn{
+      appearance:none;border:1px solid var(--line);
+      background:rgba(13,18,26,.55);color:var(--ink);
+      padding:10px 12px;border-radius:14px;font-weight:900;
+      cursor:pointer;
+    }
+    .btn:active{transform:translateY(1px)}
+    .help{display:none;margin-top:10px}
+    .help.show{display:block}
+    .bn{
+      position:fixed; left:0; right:0; bottom:0;
+      background: linear-gradient(180deg, rgba(7,10,15,.40), rgba(7,10,15,.92));
+      border-top:1px solid var(--line);
+      backdrop-filter: blur(10px);
+      z-index:50;
+    }
+    .bn .wrap{padding:10px 12px}
+    .bnrow{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+    .bnrow a{
+      flex:1 1 120px;
+      text-align:center;
+      text-decoration:none;
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--ink);
+      font-size:12px;
+      font-weight:900;
+    }
+    @media print{
+      header,.bn{display:none !important}
+      body{background:#fff;color:#000}
+      .card{box-shadow:none}
+      .mono{color:#111;background:#fff}
+      details{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span><span><b>Feedback + Next Steps</b> • NSC lens • kind but strict</span></div>
+    <h1>Siya (Sequences/Series) /  (Algebra) — what’s strong, what’s risky, what to fix</h1>
+    <p class="sub">
+      Goal is not “to be clever”. Goal is to be <b>consistent under exam pressure</b>. That means: write the <b>right first line</b>,
+      keep the <b>standard forms</b>, and never skip <b>restrictions/checks</b> when required. 🙌
+    </p>
+    <div class="pillrow">
+      <span class="pill good">Praise + reinforce what’s correct</span>
+      <span class="pill warn">Identify traps that steal marks</span>
+      <span class="pill bad">Fix the exact step where it breaks</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card" id="siya">
+      <span class="k">Track 1</span>
+      <h2>Siya — Sequences & Series feedback (your work is mostly solid)</h2>
+
+      <div class="callout ok">
+        <b>Big win:</b> You consistently identify arithmetic vs geometric correctly, and you use the right formulas.
+        That’s already “pass-rate fuel”. 🔥
+      </div>
+
+      <details open>
+        <summary>Marker’s lens (how DBE usually awards marks)</summary>
+        <ul>
+          <li><b>1 mark</b> for identifying the type correctly (arith/geom) OR stating the correct formula.</li>
+          <li><b>1–2 marks</b> for substituting <code>a</code>, <code>d</code>, <code>r</code>, <code>n</code> correctly.</li>
+          <li><b>1–2 marks</b> for correct simplification and final answer.</li>
+          <li><b>Common reality:</b> you can lose 2–4 marks from a single “small” slip (like using <code>r<sup>n</sup></code> instead of <code>r<sup>(n-1)</sup></code>).</li>
+        </ul>
+      </details>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qtitle">Q1–Q3 (Arithmetic/Geometric basics)</div>
+          <div class="marks">Likely 2–4 marks each</div>
+        </div>
+        <div class="callout ok">
+          ✅ Correct. Your work shows: you tested the difference/ratio, chose the correct formula, and substituted correctly.
+        </div>
+        <details>
+          <summary>Keep doing this (the “exam-safe order”)</summary>
+          <ol>
+            <li><b>Test</b> d or r (write it).</li>
+            <li><b>State</b> the formula you’re using.</li>
+            <li><b>Substitute</b> a, d/r, n carefully.</li>
+            <li><b>Compute</b> neatly → final answer.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qtitle">Q4 (Geometric term) — where the danger creeps in</div>
+          <div class="marks">Typically 3–4 marks</div>
+        </div>
+
+        <div class="callout bad">
+          ⚠️ This one is <b>wrong</b>, but it’s a very fixable “pattern mistake”: using the exponent wrong.
+        </div>
+
+        <details open>
+          <summary>Exactly what went wrong (step-by-step)</summary>
+          <ol>
+            <li>You used something like <code>T<sub>n</sub> = a·r<sup>n</sup></code> and then plugged <code>n=16</code>.</li>
+            <li><b>But geometric term is:</b> <code>T<sub>n</sub> = a·r<sup>(n-1)</sup></code>.</li>
+            <li>Why? Because the first term is when <code>n=1</code>:
+              <ul>
+                <li>If <code>n=1</code>, we want <code>T<sub>n</sub>1=a</code>.</li>
+                <li><code>a·r<sup></sup>(1-1)=a·r<sup>0</sup>=a</code> ✅</li>
+              </ul>
+            </li>
+            <li><b>Exam trap:</b> This is the #1 reason learners lose full marks on geometric terms.</li>
+            <li><b>Fix rule:</b> every time you write <code>T<sub>n</sub></code>, whisper: “<b>n minus one</b>”.</li>
+          </ol>
+        </details>
+
+        <div class="callout warn">
+          <b>How marks would likely fall:</b><br/>
+          +1 for stating correct formula (if you wrote it correctly)<br/>
+          +1 for correct substitution (n-1 exponent)<br/>
+          +1 for correct final value<br/>
+          If exponent is wrong: you usually lose the last 2 marks.
+        </div>
+
+        <details>
+          <summary>Quick self-check so you never get caught again</summary>
+          <div class="mono">Geometric term self-check:
+If r>1, terms should grow.
+If r<1 (positive), terms should shrink.
+If your answer does not match the “story”, stop and check the exponent.</div>
+        </details>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qtitle">Q14 (Solve for n in geometric) — one power mistake</div>
+          <div class="marks">Typically 3 marks</div>
+        </div>
+
+        <div class="callout bad">
+          ⚠️ Your structure was good, but you missed the power: <b>2^7 = 128</b> (not 2^6).
+        </div>
+
+        <details open>
+          <summary>Correct repair (no shame, just precision)</summary>
+          <div class="mono">Given: 3·2^(n-1) = 384
+Divide by 3: 2^(n-1) = 128
+Now match powers:
+128 = 2^7
+So: n - 1 = 7  →  n = 8</div>
+          <div class="callout warn">
+            <b>Exam trap:</b> learners often “guess” the power. Better strategy:
+            write the mini-table: 2^5=32, 2^6=64, 2^7=128. (Takes 5 seconds.)
+          </div>
+        </details>
+
+        <div class="callout ok">
+          ✅ You did the “divide first” step correctly. That’s the hard part. Keep that.
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qtitle">Q15 (Arithmetic: T40 and S40) — calculation slip only</div>
+          <div class="marks">Typically 4–6 marks</div>
+        </div>
+
+        <div class="callout ok">
+          ✅ Your <b>T40</b> is correct: <code>T40 = a + 39d = -5 + 234 = 229</code>.
+        </div>
+
+        <div class="callout bad">
+          ⚠️ The sum <b>S40</b> is wrong only because of multiplication: <code>20×224</code>.
+        </div>
+
+        <details open>
+          <summary>Repair it step-by-step (and show where marks are)</summary>
+          <ol>
+            <li>Use the sum formula: <code>S_n = n/2 (a + l)</code> where <code>l</code> is the last term.</li>
+            <li>Here: <code>n=40</code>, <code>a=-5</code>, <code>l=229</code>.</li>
+            <li><code>S40 = 40/2(-5 + 229) = 20(224)</code>.</li>
+            <li><b>Now multiply:</b> <code>20×224 = 4480</code>.</li>
+          </ol>
+          <div class="callout warn">
+            <b>Marks:</b> you would still score method marks because your formula + substitution were correct.
+            You lose only the final accuracy mark (usually 1 mark).
+          </div>
+        </details>
+
+        <details>
+          <summary>Anti-slip trick (exam mode)</summary>
+          <div class="mono">When you see “×20”, do ×2 then add a zero.
+224×2=448 → add zero → 4480</div>
+        </details>
+      </div>
+
+      <details>
+        <summary>What to look at next in this section (Siya)</summary>
+        <ul>
+          <li><b>Reverse questions:</b> given T_n, find a, d or r.</li>
+          <li><b>Mixed patterns:</b> arithmetic + geometric combined (DBE loves this).</li>
+          <li><b>Sigma notation:</b> convert Σ to a known sequence then use sum formula.</li>
+          <li><b>Justification marks:</b> “show it is convergent” and “state why r is in (-1,1)”.</li>
+        </ul>
+      </details>
+    </section>
+
+    <aside class="card" id="boity">
+      <span class="k">Track 2</span>
+      <h2>Track 2 — Algebra feedback (this is strong work with two key “exam traps”)</h2>
+
+      <div class="callout ok">
+        <b>Real talk:</b> Your setup is smart. You used substitution for exponentials, and you used a sign-diagram for inequalities.
+        That’s exactly how high scorers move. 💪
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qtitle">Q1: Exponential equation (substitution method)</div>
+          <div class="marks">Often 4–6 marks</div>
+        </div>
+        <div class="callout warn">
+          ⚠️ The method is right. The risk is tiny notation/logic: you wrote <code>k ≠ 3</code> where it should be <code>k = 3</code>.
+        </div>
+
+        <details open>
+          <summary>What you did right (these are method marks)</summary>
+          <ul>
+            <li>Letting <code>k = 2<sup>x</sup></code> turns <code>2<sup>(2x)</sup></code> into <code>k^2</code>. ✅</li>
+            <li>That gives a clean quadratic in k. ✅</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Where marks get stolen + how to protect them</summary>
+          <div class="mono">When you solve the quadratic in k:
+You must write “k = ... or k = ...” (equals signs).
+Not “k ≠ ...” unless the question asks for exclusions.</div>
+          <div class="callout warn">
+            <b>Exam marker:</b> if your k-values are correct but you write the wrong sign, you can lose the “final statement” mark.
+            (It looks small, but it happens.)
+          </div>
+        </details>
+
+        <details>
+          <summary>Non-negotiable finishing move</summary>
+          <div class="mono">After you find k-values, ALWAYS return to x:
+
+k = 2^x
+So:
+2^x = (value 1)  and  2^x = (value 2)</div>
+        </details>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qtitle">Q2: Quadratic inequality</div>
+          <div class="marks">Often 4 marks</div>
+        </div>
+        <div class="callout ok">
+          ✅ Correct. You found critical values and used a sign diagram → <code>x&lt;-1 or x&gt;3</code>.
+        </div>
+        <details>
+          <summary>Common trap (you avoided it)</summary>
+          <div class="mono">Trap: treating “>0” like “=0”.
+Correct: solve =0 to find turning points, then use sign regions.</div>
+        </details>
+      </div>
+
+      <div class="qcard">
+        <div class="qhead">
+          <div class="qtitle">Q3: Rational & surd equation — the “extraneous solution” trap</div>
+          <div class="marks">Often 5–7 marks</div>
+        </div>
+
+        <div class="callout ok">
+          ✅ Your algebra expansion is clean. You got the quadratic form correctly.
+        </div>
+
+        <div class="callout bad">
+          ⚠️ The final line needs one extra exam step: <b>check solutions in the ORIGINAL equation</b>.
+          Squaring can create fake answers.
+        </div>
+
+        <details open>
+          <summary>Exactly why the second value is invalid (step-by-step)</summary>
+          <ol>
+            <li>Original is of the form: <code>√(6x+12) = (5x/2 - 4)</code> (or equivalent).</li>
+            <li>When you square both sides, you can introduce extra solutions because:
+              <ul>
+                <li><code>(-3.6)^2</code> equals <code>(+3.6)^2</code>, but -3.6 is NOT equal to +3.6.</li>
+              </ul>
+            </li>
+            <li>Your quadratic gives two candidates: <code>x=4</code> and <code>x=4/25</code>.</li>
+            <li>Check:
+              <ul>
+                <li>At <code>x=4</code>, RHS is positive and matches the square root → ✅ valid.</li>
+                <li>At <code>x=4/25</code>, RHS becomes negative while the square root is always ≥ 0 → ❌ reject.</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="callout warn">
+            <b>How marks usually work:</b> You still get most method marks for the algebra.
+            But if you don’t check, you can lose the final accuracy mark (and sometimes a “validity” mark).
+          </div>
+        </details>
+
+        <details>
+          <summary>Hard rule to write every time (protects marks)</summary>
+          <div class="mono">If you square:
+Write “Check in original” before final answer.
+If there is a √ or a denominator, checking is not optional.</div>
+        </details>
+      </div>
+
+      <details>
+        <summary>CBT-style micro-coaching (so pressure doesn’t break you)</summary>
+        <div class="callout ok">
+          <b>Thought:</b> “I always mess up at the end.”<br/>
+          <b>Counter:</b> “I don’t mess up. I just need a finishing checklist: equals signs + restrictions + check.”<br/>
+          <b>Action:</b> Before you submit, run the 10-second checklist below.
+        </div>
+        <div class="mono">10-second checklist:
+1) Did I write '=' not '≠' by accident?
+2) Did I state restrictions (denominator ≠0, root domain)?
+3) If I squared/cross-multiplied: did I CHECK solutions?</div>
+      </details>
+    </aside>
+  </div>
+
+  <section class="card" id="practice">
+    <span class="k">Practice pack</span>
+    <h2>Algebra practice (NSC style): 1 medium + 8 hard/elite</h2>
+    <p class="sub">
+      For the 8 hard/elite questions you get <b>30% help</b>: a hint + a “first safe step”.
+      No full answers (because we’re training independence, not copying).
+    </p>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">Medium (M1): Exponential substitution</div>
+        <div class="marks">Level 3–4</div>
+      </div>
+      <div class="mono">Solve for x:
+4^(x) - 5·2^(x) + 4 = 0</div>
+      <button class="btn" data-toggle="h-m1">Show 30% help</button>
+      <div class="help" id="h-m1">
+        <div class="callout ok"><b>Hint:</b> rewrite everything in base 2.</div>
+        <div class="mono">Safe first step:
+4^x = (2^2)^x = 2^(2x)
+Let k = 2^x
+Then 2^(2x) becomes k^2.</div>
+      </div>
+    </div>
+
+    <!-- 8 Hard/Elite -->
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">H1 (Hard): Exponential with two bases</div>
+        <div class="marks">Level 4</div>
+      </div>
+      <div class="mono">Solve for x:
+2^(x+1) + 2^(x-2) = 40</div>
+      <button class="btn" data-toggle="h-h1">Show 30% help</button>
+      <div class="help" id="h-h1">
+        <div class="callout warn"><b>Hint:</b> factor out the smallest power of 2.</div>
+        <div class="mono">Safe first step:
+Factor out 2^(x-2):
+2^(x-2)(2^3 + 1) = 40
+Then solve for 2^(x-2).</div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">H2 (Hard): Quadratic inequality — sign reasoning</div>
+        <div class="marks">Level 4</div>
+      </div>
+      <div class="mono">Solve:
+(x-4)(x+1) ≥ 0</div>
+      <button class="btn" data-toggle="h-h2">Show 30% help</button>
+      <div class="help" id="h-h2">
+        <div class="callout ok"><b>Hint:</b> critical values are where each factor = 0.</div>
+        <div class="mono">Safe first step:
+Critical values: x=4 and x=-1.
+Draw a number line and test signs in each interval.</div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">H3 (Hard): Rational equation — restrictions first</div>
+        <div class="marks">Level 4</div>
+      </div>
+      <div class="mono">Solve:
+(x+2)/(x-3) = 2</div>
+      <button class="btn" data-toggle="h-h3">Show 30% help</button>
+      <div class="help" id="h-h3">
+        <div class="callout warn"><b>Restriction:</b> x ≠ 3.</div>
+        <div class="mono">Safe first step:
+Multiply both sides by (x-3):
+x+2 = 2(x-3)</div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">E1 (Elite): Rational equality — symmetrical fractions</div>
+        <div class="marks">Level 5</div>
+      </div>
+      <div class="mono">Solve (state restrictions):
+(x+2)/(x-3) = (x-3)/(x+2)</div>
+      <button class="btn" data-toggle="h-e1">Show 30% help</button>
+      <div class="help" id="h-e1">
+        <div class="callout warn"><b>Restriction:</b> x ≠ 3 and x ≠ -2.</div>
+        <div class="mono">Safe first step:
+Cross-multiply:
+(x+2)^2 = (x-3)^2
+Then bring to one side or take square roots carefully.</div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">E2 (Elite): Surd equation — check for extraneous</div>
+        <div class="marks">Level 5</div>
+      </div>
+      <div class="mono">Solve:
+√(2x+7) = x - 1</div>
+      <button class="btn" data-toggle="h-e2">Show 30% help</button>
+      <div class="help" id="h-e2">
+        <div class="callout warn"><b>Domain:</b> x-1 ≥ 0 and 2x+7 ≥ 0.</div>
+        <div class="mono">Safe first step:
+Square both sides:
+2x+7 = (x-1)^2
+Then CHECK solutions in the original.</div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">E3 (Elite): Absolute value inequality</div>
+        <div class="marks">Level 5</div>
+      </div>
+      <div class="mono">Solve:
+|2x - 5| &lt; 7</div>
+      <button class="btn" data-toggle="h-e3">Show 30% help</button>
+      <div class="help" id="h-e3">
+        <div class="callout ok"><b>Rule:</b> |A| &lt; k  →  -k &lt; A &lt; k</div>
+        <div class="mono">Safe first step:
+-7 &lt; 2x-5 &lt; 7
+Then solve the double inequality.</div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">E4 (Elite): Simultaneous equations (exponential + algebra)</div>
+        <div class="marks">Level 5</div>
+      </div>
+      <div class="mono">Solve for x and y:
+3^(x+y) = 27
+and
+x^2 + y^2 = 17</div>
+      <button class="btn" data-toggle="h-e4">Show 30% help</button>
+      <div class="help" id="h-e4">
+        <div class="callout warn"><b>Hint:</b> 27 is a power of 3.</div>
+        <div class="mono">Safe first step:
+3^(x+y)=27 = 3^3 → x+y=3
+Then use x^2+y^2=17 with (x+y)^2 = x^2+2xy+y^2.</div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">E5 (Elite): “Method is open” — choose your weapon</div>
+        <div class="marks">Level 5</div>
+      </div>
+      <div class="mono">Solve for x:
+x(x-6) = 7</div>
+      <button class="btn" data-toggle="h-e5">Show 30% help</button>
+      <div class="help" id="h-e5">
+        <div class="callout ok"><b>Hint:</b> expand then make standard form.</div>
+        <div class="mono">Safe first step:
+x^2 - 6x - 7 = 0
+Then factor or use quadratic formula.</div>
+      </div>
+    </div>
+
+    <div class="callout ok">
+      <b>Kind but real:</b> If you can do E1–E5 reliably, Paper 1 stops feeling like a monster.
+      It becomes a set of patterns you can hunt. 🏹
+    </div>
+  </section>
+
+  <section class="card" id="next">
+    <span class="k">Next steps</span>
+    <h2>6 “exam readiness” targets to do next</h2>
+    <div class="callout warn">
+      You asked for real exam questions from 2014–2025. I can only cite the ones I can <b>visually read from the papers you uploaded</b> in this session.
+      Right now I can clearly reference <b>DBE May/June 2023 Paper 1</b> (Question 1 & 2 shown below).
+      If you upload the 2014–2020 papers (or clean text versions), I’ll add those too without guessing.
+    </div>
+
+    <details open>
+      <summary>Real DBE Paper reference I can verify now (May/June 2023 P1)</summary>
+      <div class="mono">DBE May/June 2023 • Mathematics P1
+QUESTION 1:
+1.1 Solve for x:
+1.1.1 x^2 - 7x + 12 = 0
+1.1.2 x(3x+5) = 1  (correct to TWO decimals)
+1.1.3 x^2 &lt; -2x + 15
+1.1.4 √(2(1-x)) = x - 1
+1.2 Solve simultaneously:
+3^(x+y) = 27  and  x^2 + y^2 = 17
+QUESTION 2:
+2.1 Geometric series 1/5 + 1/15 + 1/45 + ... (convergent? sum to infinity)
+2.2 Mixed arithmetic + geometric pattern P_n = x; 1/3; 2; 1/9; 3x; 1/27; ...</div>
+    </details>
+
+    <div class="qcard">
+      <div class="qhead">
+        <div class="qtitle">Suggested 6 questions to do next (based on that paper)</div>
+        <div class="marks">Exam-readiness ladder</div>
+      </div>
+      <ol>
+        <li><b>Q1.1.1</b> Factorise quadratic (confidence builder).</li>
+        <li><b>Q1.1.2</b> Solve non-factorisable quadratic (round to 2 decimals).</li>
+        <li><b>Q1.1.4</b> Surd equation (domain + squaring + check).</li>
+        <li><b>Q1.2</b> Simultaneous (exponential + algebra system).</li>
+        <li><b>Q2.1</b> Sum to infinity + justification (r between -1 and 1).</li>
+        <li><b>Q2.2</b> Mixed pattern (this forces structure, not guessing).</li>
+      </ol>
+    </div>
+
+    <details>
+      <summary>IEB vs DBE (explicit, short)</summary>
+      <ul>
+        <li><b>DBE NSC:</b> very method-mark friendly. If your skeleton steps are right, you “collect marks” even if you slip once.</li>
+        <li><b>IEB:</b> often expects more reasoning/justification, and questions may be less routine.</li>
+        <li><b>How we use this:</b> DBE is the main road; a few IEB-style prompts are “gym reps” for the top learners.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<div class="bn">
+  <div class="wrap">
+    <div class="bnrow">
+      <a href="#siya">Track 1</a>
+      <a href="#siya0">Track 2</a>
+      <a href="#practice">Practice</a>
+      <a href="#next">Next</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-toggle]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-toggle');
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.classList.toggle('show');
+      btn.textContent = el.classList.contains('show') ? 'Hide help' : 'Show 30% help';
+    });
+  });
+</script>
+</body>
+</html>

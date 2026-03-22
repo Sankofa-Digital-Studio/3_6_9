@@ -31,6 +31,12 @@ Do not run E2E and visual diff in parallel for the same target. The visual scrip
 - learner context can be loaded
 - desktop and mobile auth views remain visually stable
 
+## Current auth assumptions
+- `live` reflects the invite-only student model
+- student self-signup is expected to be disabled on `live`
+- `prod` keeps the stubbed signup path for static auth-surface coverage
+- the live suite must still verify student login remains visible when signup is disabled
+
 ## Latest known status
 - live auth E2E: pass
 - live auth visual: pass

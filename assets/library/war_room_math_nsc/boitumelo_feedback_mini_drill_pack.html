@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Boitumelo Feedback + Mini-Drill Pack (NSC Build-up)</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --card:#121a24;
+    --card2:#0f1620;
+    --text:#e8eef7;
+    --muted:#a9b4c4;
+    --accent:#ffb02e;
+    --good:#4ee1a0;
+    --warn:#ffd166;
+    --bad:#ff5c7a;
+    --line:rgba(255,255,255,.10);
+    --shadow: 0 12px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 15% 5%, rgba(255,176,46,.10), transparent 60%),
+                radial-gradient(900px 450px at 90% 15%, rgba(78,225,160,.10), transparent 55%),
+                var(--bg);
+    color:var(--text);
+    line-height:1.45;
+  }
+  header{
+    padding:18px 16px 10px;
+    position:sticky; top:0; z-index:10;
+    backdrop-filter: blur(10px);
+    background: rgba(11,15,20,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px 40px;}
+  h1{font-size:1.1rem;margin:0 0 6px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:.92rem}
+  nav{
+    display:flex; gap:10px; flex-wrap:wrap;
+    padding:10px 0 0;
+  }
+  nav a{
+    text-decoration:none; color:var(--text);
+    border:1px solid var(--line);
+    background: rgba(255,255,255,.04);
+    padding:8px 10px; border-radius:999px;
+    font-size:.9rem;
+  }
+  nav a:hover{border-color: rgba(255,176,46,.5)}
+  section{padding:18px 0 0}
+  .grid{display:grid; gap:12px}
+  @media(min-width:860px){ .grid.two{grid-template-columns:1fr 1fr} }
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    box-shadow: var(--shadow);
+  }
+  .card h2{margin:0 0 8px;font-size:1.02rem}
+  .tag{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:999px;
+    font-size:.78rem;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,.03);
+    color:var(--muted);
+    margin:0 6px 6px 0;
+  }
+  .good{color:var(--good)}
+  .warn{color:var(--warn)}
+  .bad{color:var(--bad)}
+  .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  .math{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  .math sup{font-size:.75em}
+  .math sub{font-size:.75em}
+  .hr{height:1px;background:var(--line);margin:12px 0}
+  details{
+    border:1px dashed rgba(255,255,255,.18);
+    border-radius:14px;
+    padding:10px 12px;
+    background: rgba(0,0,0,.12);
+  }
+  details summary{cursor:pointer; color: var(--accent); font-weight:700}
+  ol{margin:8px 0 0 18px}
+  li{margin:6px 0}
+  .note{
+    border-left:4px solid var(--accent);
+    padding:10px 12px;
+    background: rgba(255,176,46,.08);
+    border-radius:12px;
+    color:var(--text);
+  }
+  .tiny{font-size:.9rem;color:var(--muted)}
+  .q{
+    padding:10px 12px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,.03);
+    margin:10px 0;
+  }
+  .lvl{font-weight:800}
+  .pill{
+    display:inline-block; padding:4px 8px; border-radius:999px;
+    font-size:.78rem; border:1px solid var(--line);
+    background: rgba(255,255,255,.03); color:var(--muted);
+  }
+  .footer{
+    margin-top:20px;
+    color:var(--muted);
+    font-size:.9rem;
+    padding-top:12px;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Boitumelo feedback + mini-drill pack (NSC build-up) 🧠🔥</h1>
+    <div class="sub">Goal: fix the 1–2 “small leaks” that cost marks, then drill with progression (easy ➜ medium ➜ exam-combo).</div>
+    <nav>
+      <a href="#big-idea">Big idea</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#drill">Mini-drill pack</a>
+      <a href="#combo">Combo questions</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="big-idea">
+  <div class="grid two">
+    <div class="card">
+      <h2>Answer to her question: “If there’s an equal sign, do we cross-multiply? What happens to denominators?”</h2>
+      <div class="note">
+        <b>Yes — when you have fractions on both sides, you can clear denominators by multiplying BOTH sides by the LCD.</b><br/>
+        But: <b>denominators don’t “disappear for free”</b> — they disappear because you multiplied by them, and you must keep the <b>restrictions</b> (values that make denominators zero are not allowed).
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="tag">Rule 1</div>
+      <div class="math">
+        If <b>A/B = C/D</b>, then multiply both sides by <b>BD</b>:<br/>
+        <span class="mono">BD · (A/B) = BD · (C/D)</span> ⇒ <span class="mono">AD = BC</span><br/>
+        <span class="tiny">(Valid only if B ≠ 0 and D ≠ 0.)</span>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="tag">Rule 2</div>
+      <div class="math">
+        If <b>(Numerator)/(Denominator) = 0</b>, then:<br/>
+        <b>Numerator = 0</b> and <b>Denominator ≠ 0</b>.<br/>
+        Example: <span class="mono">(x+1)/(x-2) = 0</span> ⇒ <span class="mono">x+1=0</span> and <span class="mono">x≠2</span>.
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="tag">Rule 3</div>
+      <div class="math">
+        When you <b>square</b> both sides (or remove a square root), you may create <b>extra (invalid) solutions</b>.<br/>
+        Always <b>check</b> solutions in the original equation and also check the <b>domain</b> (e.g. inside √ must be ≥ 0).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick “Denominator mindset” (Sesotho / street version) 😄</h2>
+      <p class="tiny">
+        Ha re na le <b>=</b>, ha re “cross multiply” <b>re multiply ka LCD</b> ho tlosa di-denominator.
+        Denominator ha e nyamele ka boloi — <b>o e fedisa ka ho e multiply-a</b> ka lehlakore ka bobedi.
+      </p>
+      <div class="q">
+        <div class="lvl">Mini example (no drama):</div>
+        <div class="math mono">
+          (x+2)/(x-1) = 3/5
+        </div>
+        <details>
+          <summary>Show steps</summary>
+          <ol>
+            <li>Restriction: <span class="mono">x ≠ 1</span></li>
+            <li>Multiply both sides by <span class="mono">5(x-1)</span> (LCD):</li>
+            <li><span class="mono">5(x+2) = 3(x-1)</span></li>
+            <li>Expand + solve normally.</li>
+            <li>Final check: make sure <span class="mono">x ≠ 1</span>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="note">
+        <b>Key truth:</b> After cross-multiplying, you are solving a NEW simpler equation, but you still owe the marker the <b>restrictions check</b>.
+        That’s where a lot of marks die. 🪦
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="card">
+    <h2>Feedback on the work (from the photos)</h2>
+
+    <div class="q">
+      <div class="pill">Question 1A</div>
+      <div class="math mono">2<sup>2x</sup> − 5(2<sup>x</sup>) + 6 = 0</div>
+      <p><span class="good">✅ Method is correct:</span> substitution <span class="mono">let 2<sup>x</sup> = k</span>.</p>
+      <p><span class="bad">🚨 Small but important fix:</span> when you solved <span class="mono">k<sup>2</sup> − 5k + 6 = 0</span>, the roots are <b>k = 2</b> or <b>k = 3</b> (not “k ≠ 3”).</p>
+      <details>
+        <summary>Correct finish (steps + answers)</summary>
+        <ol>
+          <li><span class="mono">k<sup>2</sup> − 5k + 6 = 0</span> ⇒ <span class="mono">(k−2)(k−3)=0</span></li>
+          <li><span class="mono">k = 2</span> or <span class="mono">k = 3</span></li>
+          <li>Back-substitute: <span class="mono">2<sup>x</sup> = 2</span> ⇒ <span class="mono">x = 1</span></li>
+          <li>Back-substitute: <span class="mono">2<sup>x</sup> = 3</span> ⇒ <span class="mono">x = log<sub>2</sub>(3)</span> (leave like that in NSC)</li>
+        </ol>
+      </details>
+      <div class="note tiny"><b>Exam habit:</b> If the base is 2 and RHS isn’t a power of 2, you’re allowed to leave the answer as <span class="mono">log<sub>2</sub>(3)</span>.</div>
+    </div>
+
+    <div class="q">
+      <div class="pill">Question 1B</div>
+      <div class="math mono">3<sup>2x</sup> − 10(3<sup>x</sup>) + 9 = 0</div>
+      <p><span class="good">✅ Fully correct.</span> You found <span class="mono">k=9</span> or <span class="mono">k=1</span> then <span class="mono">x=2</span> or <span class="mono">x=0</span>.</p>
+      <div class="note tiny">This is exactly the NSC pattern: “turn exponential into quadratic” by substitution.</div>
+    </div>
+
+    <div class="q">
+      <div class="pill">Question 2</div>
+      <div class="math mono">x<sup>2</sup> − 2x − 3 &gt; 0</div>
+      <p><span class="good">✅ Correct logic:</span> you found turning points/roots <span class="mono">x=-1</span> and <span class="mono">x=3</span>, then used the sketch idea.</p>
+      <p><span class="good">✅ Correct final interval:</span> <span class="mono">x &lt; -1</span> or <span class="mono">x &gt; 3</span>.</p>
+    </div>
+
+    <div class="q">
+      <div class="pill">Inequality on the other page</div>
+      <div class="math mono">(x−3)(x+3) ≤ 0</div>
+      <p><span class="good">✅ Correct:</span> critical values <span class="mono">-3</span> and <span class="mono">3</span>; solution <span class="mono">-3 ≤ x ≤ 3</span>.</p>
+    </div>
+
+    <div class="q">
+      <div class="pill">Question 3.1</div>
+      <div class="math mono">(x+1)/(x−2) = 0</div>
+      <p><span class="good">✅ Correct move:</span> set numerator to zero: <span class="mono">x+1=0</span> ⇒ <span class="mono">x=-1</span></p>
+      <p><span class="warn">⚠ Add the restriction:</span> <span class="mono">x ≠ 2</span> (because denominator can’t be 0).</p>
+    </div>
+
+    <div class="q">
+      <div class="pill">Root / square equation</div>
+      <div class="math mono">(√(6x+12))<sup>2</sup> = ( (5x/2) − 4 )<sup>2</sup></div>
+      <p><span class="good">✅ Algebra is clean:</span> you reached <span class="mono">(25/4)x<sup>2</sup> − 26x + 4 = 0</span> correctly.</p>
+      <p><span class="bad">🚨 Final line fix:</span> you wrote <span class="mono">x = 4 or x ≠ 4/25</span> — that second one should be <b>a solution</b>, not “not equal”.</p>
+      <details>
+        <summary>Correct finish (steps + answers)</summary>
+        <ol>
+          <li>Domain: <span class="mono">6x+12 ≥ 0</span> ⇒ <span class="mono">x ≥ -2</span></li>
+          <li>Solve <span class="mono">(25/4)x<sup>2</sup> − 26x + 4 = 0</span></li>
+          <li>Solutions: <span class="mono">x = 4</span> and <span class="mono">x = 4/25</span></li>
+          <li>Check both in original: both satisfy the domain and the equation.</li>
+        </ol>
+      </details>
+    </div>
+
+  </div>
+</section>
+
+<section id="drill">
+  <div class="card">
+    <h2>Structured mini-drill pack (progressive like a real NSC build-up)</h2>
+    <p class="tiny">Different questions (same skills). Each question has “steps lifeline” first, then answers hidden.</p>
+
+    <div class="hr"></div>
+
+    <div class="tag">Level 1 — Foundation (warm-up)</div>
+
+    <div class="q">
+      <div class="lvl">1)</div>
+      <div class="math mono">(x+5)/(x-1) = 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Write restriction from denominator.</li>
+          <li>Because fraction = 0 ⇒ set numerator = 0.</li>
+          <li>Check restriction.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x = -5, with x ≠ 1</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">2)</div>
+      <div class="math mono">(x-4)(x+7) ≤ 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Find critical values (where each factor is 0).</li>
+          <li>Use sign chart / quick sketch.</li>
+          <li>Pick interval for ≤ 0.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">-7 ≤ x ≤ 4</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">3)</div>
+      <div class="math mono">x<sup>2</sup> + 5x − 14 &gt; 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Factor or use quadratic formula to get roots.</li>
+          <li>Parabola opens up (a&gt;0).</li>
+          <li>For &gt;0 choose outside the roots.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x &lt; -7 or x &gt; 2</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">4)</div>
+      <div class="math mono">4<sup>2x</sup> − 5·4<sup>x</sup> + 4 = 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Let <span class="mono">4<sup>x</sup>=k</span>.</li>
+          <li>Solve the quadratic in <span class="mono">k</span>.</li>
+          <li>Back-substitute to solve for <span class="mono">x</span>.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">k=1 or 4 ⇒ x=0 or x=1</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">5)</div>
+      <div class="math mono">√(3x + 6) = (x/2) + 1</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Domain: inside √ must be ≥ 0.</li>
+          <li>Square both sides carefully.</li>
+          <li>Solve the resulting quadratic/linear equation.</li>
+          <li>Check solutions in the original (avoid extra solutions).</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x = 2</div>
+        <div class="tiny">(The other algebraic root fails the original check.)</div>
+      </details>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="tag">Level 2 — Medium (more NSC-ish)</div>
+
+    <div class="q">
+      <div class="lvl">6)</div>
+      <div class="math mono">(2x−1)/(x+3) = (x+5)/2</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Restriction: <span class="mono">x ≠ -3</span></li>
+          <li>Cross multiply using LCD (multiply both sides by <span class="mono">2(x+3)</span>).</li>
+          <li>Solve the quadratic/linear you get.</li>
+          <li>Check restriction.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x = -1 or x = 3</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">7)</div>
+      <div class="math mono">9<sup>x</sup> − 10·3<sup>x</sup> + 9 = 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Rewrite <span class="mono">9<sup>x</sup> = (3<sup>2</sup>)<sup>x</sup> = 3<sup>2x</sup></span>.</li>
+          <li>Let <span class="mono">3<sup>x</sup>=k</span>.</li>
+          <li>Solve quadratic and back-substitute.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x = 0 or x = 2</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">8)</div>
+      <div class="math mono">(x+2)/(x-4) &gt; 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Critical values: numerator 0 and denominator 0.</li>
+          <li>Make a sign table on intervals.</li>
+          <li>Select intervals where expression is positive.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x &lt; -2 or x &gt; 4</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">9)</div>
+      <div class="math mono">x<sup>2</sup> − 8x + 12 ≤ 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Factor or use quadratic formula.</li>
+          <li>Since parabola opens up, ≤ 0 is between the roots (inclusive).</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">2 ≤ x ≤ 6</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">10)</div>
+      <div class="math mono">√(2x+1) = 3 − x</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Domain: <span class="mono">2x+1 ≥ 0</span> and also <span class="mono">3−x ≥ 0</span> (since √ is non-negative).</li>
+          <li>Square both sides and solve.</li>
+          <li>Check candidates in original.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x = 2</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="combo">
+  <div class="card">
+    <h2>5 Combo questions (exam-style “mixed skills”)</h2>
+    <p class="tiny">These are not random — each one forces two skills to cooperate. This is where NSC marks hide.</p>
+
+    <div class="q">
+      <div class="lvl">C1) Exponential ➜ inequality</div>
+      <div class="math mono">2<sup>2x</sup> − 7·2<sup>x</sup> + 10 ≥ 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Let <span class="mono">2<sup>x</sup>=k</span>.</li>
+          <li>Solve <span class="mono">k<sup>2</sup> − 7k + 10 ≥ 0</span>.</li>
+          <li>Convert k-interval back to x using monotonicity of <span class="mono">2<sup>x</sup></span>.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x ≤ 1 or x ≥ log<sub>2</sub>(5)</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">C2) Rational equation ➜ restriction check</div>
+      <div class="math mono">(x+1)/(x-3) = (2x-5)/(x+2)</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Restrictions: <span class="mono">x ≠ 3</span> and <span class="mono">x ≠ -2</span>.</li>
+          <li>Cross multiply: <span class="mono">(x+1)(x+2) = (2x-5)(x-3)</span>.</li>
+          <li>Solve the quadratic, then apply restrictions.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x = 0 or x = 7</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">C3) Inequality with a fraction (sign chart)</div>
+      <div class="math mono">(x-4)/(x+1) ≤ 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Critical values: <span class="mono">x=4</span> and <span class="mono">x=-1</span> (note: -1 is excluded).</li>
+          <li>Use sign table on intervals.</li>
+          <li>Include equality at numerator zero only.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">-1 &lt; x ≤ 4</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">C4) Root equation ➜ quadratic ➜ check</div>
+      <div class="math mono">√(x+9) = (x/3) + 1</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Domain: <span class="mono">x+9 ≥ 0</span>.</li>
+          <li>Square both sides.</li>
+          <li>Solve the resulting quadratic.</li>
+          <li>Check both candidates in the original equation.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x = 0</div>
+      </details>
+    </div>
+
+    <div class="q">
+      <div class="lvl">C5) “Factor then decide interval” (product inequality)</div>
+      <div class="math mono">(x-2)(x+6)(x-5) &lt; 0</div>
+      <details>
+        <summary>Steps lifeline</summary>
+        <ol>
+          <li>Critical values: <span class="mono">-6, 2, 5</span>.</li>
+          <li>Sign chart with 4 intervals.</li>
+          <li>Select intervals where product is negative.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Answer</summary>
+        <div class="math mono">x &lt; -6 or 2 &lt; x &lt; 5</div>
+      </details>
+    </div>
+
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="card">
+    <h2>NSC “marker lens” checklist (do this every time)</h2>
+    <ol>
+      <li><b>Restriction first</b> (any denominator ≠ 0, any √ inside ≥ 0, any log argument &gt; 0).</li>
+      <li><b>Choose the right weapon</b>:
+        <ul>
+          <li>Exponential with 2x? ⇒ substitute <span class="mono">a<sup>x</sup>=k</span>.</li>
+          <li>Fraction = 0? ⇒ numerator = 0 (and denom ≠ 0).</li>
+          <li>Two fractions equal? ⇒ multiply by LCD to clear denominators.</li>
+          <li>Inequality? ⇒ critical values + sign chart / sketch.</li>
+        </ul>
+      </li>
+      <li><b>After squaring</b>: always check for extra solutions.</li>
+      <li><b>Final answer format</b>: intervals for inequalities, include/ exclude endpoints properly.</li>
+    </ol>
+
+    <div class="footer">
+      Built for fast practice + clean exam habits. No fancy math libraries — just the truth and the steps. ✊
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

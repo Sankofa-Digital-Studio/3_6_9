@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "generatedAt": "2026-03-12T22:54:52.778Z",
+  "paperId": "paper1",
+  "title": "Paper 1 Question Bank",
+  "topicCount": 8,
+  "totalQuestions": 1200,
+  "topics": [
+    {
+      "topicId": "algebra",
+      "title": "Algebraic Equations and Structure",
+      "count": 150,
+      "file": "data/question_bank/algebra.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_error_map",
+        "src_algebra_masterclass",
+        "src_kmethod_masterclass",
+        "src_quadratics_exam",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "functions",
+      "title": "Functions and Transformations",
+      "count": 150,
+      "file": "data/question_bank/functions.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_error_map",
+        "src_functions_support",
+        "src_functions_support_v2",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "logarithms",
+      "title": "Logarithms",
+      "count": 150,
+      "file": "data/question_bank/logarithms.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_error_map",
+        "src_logs_support",
+        "src_logs_rescue",
+        "src_logs_answers",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "exponentials",
+      "title": "Exponentials",
+      "count": 150,
+      "file": "data/question_bank/exponentials.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_error_map",
+        "src_logs_rescue",
+        "src_logs_answers",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "finance",
+      "title": "Finance, Growth, and Depreciation",
+      "count": 150,
+      "file": "data/question_bank/finance.json",
+      "sourceRefIds": [
+        "src_tasks_bank",
+        "src_lesson_bank",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "probability",
+      "title": "Probability",
+      "count": 150,
+      "file": "data/question_bank/probability.json",
+      "sourceRefIds": [
+        "src_tasks_bank",
+        "src_lesson_bank",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "number_patterns",
+      "title": "Number Patterns",
+      "count": 150,
+      "file": "data/question_bank/number_patterns.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_lesson_bank",
+        "src_number_patterns_task",
+        "src_number_patterns_lesson",
+        "src_sequences_lesson_arc",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "series",
+      "title": "Sequences and Series",
+      "count": 150,
+      "file": "data/question_bank/series.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_lesson_bank",
+        "src_number_patterns_task",
+        "src_number_patterns_lesson",
+        "src_sequences_lesson_arc",
+        "src_mayjune_2024_p1"
+      ]
+    }
+  ]
+}

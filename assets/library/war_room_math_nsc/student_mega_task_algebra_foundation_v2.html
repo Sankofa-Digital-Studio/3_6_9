@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Algebra Mega Task (Student) — Foundation Reset → NSC Readiness</title>
+  <style>
+    :root{
+      --bg:#070a0f;
+      --panel:#0d121a;
+      --card:#121a27;
+      --card2:#0f1724;
+      --ink:#eaf2ff;
+      --muted:#a8b3c7;
+      --muted2:#8d9ab3;
+      --line:rgba(255,255,255,.10);
+      --amber:#f6a04d;
+      --amber2:#ffd27a;
+      --ok:#46d39a;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --r:18px;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 15% -10%, rgba(246,160,77,.18), transparent 60%),
+        radial-gradient(900px 650px at 85% 10%, rgba(255,210,122,.10), transparent 60%),
+        radial-gradient(1000px 700px at 40% 120%, rgba(70,211,154,.08), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,10,15,.92), rgba(7,10,15,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:14px 16px 80px}
+    .toprow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--muted);
+      font-size:13px;
+      box-shadow:0 10px 28px rgba(0,0,0,.25);
+      white-space:nowrap;
+    }
+    .dot{width:10px;height:10px;border-radius:99px;background:var(--amber);box-shadow:0 0 0 6px rgba(246,160,77,.12)}
+    h1{margin:10px 0 4px;font-size: clamp(18px, 3vw, 26px);letter-spacing:.2px}
+    .sub{margin:0;color:var(--muted);font-size:14px;max-width:85ch}
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(18,26,39,.88), rgba(13,18,26,.78));
+      border-radius:var(--r);
+      padding:14px;
+      box-shadow:var(--shadow);
+      margin-top:12px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(900px 260px at 20% 0%, rgba(246,160,77,.10), transparent 55%);
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+    .grid{display:grid;gap:12px}
+    @media(min-width:900px){ .grid.cols2{grid-template-columns:1fr 1fr} }
+    .k{
+      display:inline-flex;align-items:center;gap:8px;
+      font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+      font-size:11px;color:var(--amber2);
+      border:1px solid rgba(246,160,77,.25);
+      background:rgba(246,160,77,.10);
+      padding:6px 10px;border-radius:999px;
+    }
+    .callout{
+      border-left:4px solid var(--amber);
+      padding:10px 12px;border-radius:14px;
+      background:rgba(246,160,77,.08);
+      color:var(--muted);
+      margin-top:10px;
+    }
+    .callout.ok{border-left-color:var(--ok);background:rgba(70,211,154,.08);color:rgba(234,242,255,.92)}
+    .callout.warn{border-left-color:var(--warn);background:rgba(255,204,102,.09)}
+    .callout.bad{border-left-color:var(--bad);background:rgba(255,107,107,.08)}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .pill{
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(7,10,15,.35);
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .mono{
+      font-family:var(--mono);
+      font-size:13px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      overflow:auto;
+      white-space:pre-wrap;
+      color:#ffe7b1;
+    }
+    .tabs{
+      display:flex;gap:8px;flex-wrap:wrap;margin-top:12px
+    }
+    .tab{
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--ink);
+      border-radius:999px;
+      padding:10px 12px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:12px;
+      user-select:none;
+    }
+    .tab[aria-selected="true"]{
+      border-color:rgba(246,160,77,.35);
+      background:rgba(246,160,77,.12);
+      color:var(--amber2);
+    }
+    .panel{display:none;margin-top:12px}
+    .panel.active{display:block}
+    details{
+      border:1px solid var(--line);
+      background:rgba(7,10,15,.25);
+      border-radius:16px;
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    summary{cursor:pointer;font-weight:900;color:var(--amber2)}
+    ul,ol{margin:8px 0 0;padding-left:18px}
+    li{margin:7px 0}
+    .twoCol{
+      display:grid;gap:12px;margin-top:10px
+    }
+    @media(min-width:900px){ .twoCol{grid-template-columns:1fr 1fr} }
+    .bn{
+      position:fixed; left:0; right:0; bottom:0;
+      background: linear-gradient(180deg, rgba(7,10,15,.40), rgba(7,10,15,.92));
+      border-top:1px solid var(--line);
+      backdrop-filter: blur(10px);
+      z-index:50;
+    }
+    .bn .wrap{padding:10px 12px}
+    .bnrow{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+    .bnrow a{
+      flex:1 1 120px;
+      text-align:center;
+      text-decoration:none;
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--ink);
+      font-size:12px;
+      font-weight:900;
+    }
+    .small{color:var(--muted2);font-size:12px}
+    .chk{
+      display:grid;gap:8px;margin-top:10px
+    }
+    .chk label{
+      display:flex;gap:10px;align-items:flex-start;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.35);
+      border-radius:14px;
+      padding:10px 12px;
+      color:var(--muted);
+      cursor:pointer;
+    }
+    .chk input{margin-top:2px}
+    .timer{
+      display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--ink);
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:900;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn.primary{border-color:rgba(246,160,77,.35);background:rgba(246,160,77,.12);color:var(--amber2)}
+    .timebox{font-family:var(--mono);color:#ffe7b1;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.25);padding:8px 10px;border-radius:14px}
+    .notice{margin-top:10px}
+    .noScrollHint{
+      border:1px dashed rgba(255,255,255,.15);
+      border-radius:16px;
+      padding:10px 12px;
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      margin-top:10px;
+    }
+    @media print{
+      header,.bn{display:none !important}
+      body{background:#fff;color:#000}
+      .card{box-shadow:none}
+      .mono{color:#111;background:#fff}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="toprow">
+      <div class="badge"><span class="dot"></span><span><b>Student Pack</b> • Algebra Foundation Reset • 20 learners • slower pace • more practice</span></div>
+      <div class="small">Use “Tabs” to avoid long scrolling.</div>
+    </div>
+    <h1>Algebra Mega Task — Grade 10 → 12 Progression → NSC Exam Style</h1>
+    <p class="sub">
+      This pack is designed to be slower, clearer, and more practice-heavy.
+      The goal is not to be “fast”. The goal is to be <b>correct under pressure</b>.
+      Today we pause sequences/series and rebuild the algebra engine that powers Paper 1.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="letter">
+    <span class="k">Letter from your teacher</span>
+    <h2>Why this pack exists</h2>
+    <p class="mini">
+      Team, you told me the pace was too fast and there wasn’t enough time to practice in class. You were right.
+      This pack is built with a <b>marker’s lens</b> and a <b>progression path</b> so you can see what skills build toward the exam.
+      We’re going back to the foundation (algebra) so that the exam questions stop feeling like a different language.
+    </p>
+    <div class="callout ok">
+      <b>Class rule from now:</b> We don’t skip steps. We don’t hide. We don’t rush.
+      If you can do the first line correctly, you can do the question.
+    </div>
+    <div class="pillrow">
+      <span class="pill">Slow pace ✅</span>
+      <span class="pill">More exercises ✅</span>
+      <span class="pill">Marker’s lens ✅</span>
+      <span class="pill">Progression map ✅</span>
+    </div>
+  </section>
+
+  <section class="card" id="tabs">
+    <span class="k">Two Tabs</span>
+    <h2>Choose your view</h2>
+    <div class="tabs" role="tablist" aria-label="tabs">
+      <div class="tab" role="tab" tabindex="0" aria-selected="true" data-tab="theory">Theory (why + progression)</div>
+      <div class="tab" role="tab" tabindex="0" aria-selected="false" data-tab="tasks">Tasks (practice + timing)</div>
+    </div>
+
+    <!-- THEORY -->
+    <div class="panel active" id="panel-theory" role="tabpanel" aria-label="theory tab">
+      <div class="noScrollHint">
+        <b>How to use this tab:</b> Read the “progression map” once. Then use it as a reference while doing tasks.
+      </div>
+
+      <details open>
+        <summary>Progression map (Grade 10 → Grade 11 → Grade 12 → NSC)</summary>
+        <div class="twoCol">
+          <div>
+            <h3>Grade 10: The skeleton</h3>
+            <ul class="mini">
+              <li>Make standard form (<b>= 0</b>)</li>
+              <li>Factorise (common factor / trinomial)</li>
+              <li>Zero-product rule</li>
+              <li>Basic restrictions: denominators cannot be zero</li>
+            </ul>
+            <div class="callout">
+              <b>Translation:</b> Grade 10 teaches your hands to manipulate algebra without panic.
+            </div>
+          </div>
+          <div>
+            <h3>Grade 11: The disguises</h3>
+            <ul class="mini">
+              <li>Inequalities become <b>interval answers</b></li>
+              <li>Quadratics appear inside other topics</li>
+              <li>Simultaneous equations introduce substitution → quadratic</li>
+            </ul>
+            <div class="callout warn">
+              <b>Marker’s lens:</b> Many learners lose marks by answering an inequality like an equation (points instead of intervals).
+            </div>
+          </div>
+          <div>
+            <h3>Grade 12: The exam behavior</h3>
+            <ul class="mini">
+              <li>Surd equations (square both sides) → must <b>check</b></li>
+              <li>Exponential equations often become quadratic in a substitution</li>
+              <li>Same algebra, higher stakes</li>
+            </ul>
+            <div class="callout bad">
+              <b>Marker’s lens:</b> When you do a risky move (like squaring), the memo expects you to reject invalid solutions.
+            </div>
+          </div>
+          <div>
+            <h3>NSC Paper 1 reality</h3>
+            <ul class="mini">
+              <li>Early questions reward correct order, not “cleverness”</li>
+              <li>Standard form is king</li>
+              <li>Restrictions/checks = free marks</li>
+            </ul>
+            <div class="callout ok">
+              <b>Promise:</b> If you follow the order, you will collect marks even when you feel unsure.
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Marker’s lens (how marks are really given)</summary>
+        <ul class="mini">
+          <li><b>Method marks</b>: you get marks for the correct step even if arithmetic later fails.</li>
+          <li><b>Standard form</b>: memos often award a mark just for bringing to the correct form.</li>
+          <li><b>Substitution correctness</b>: if you use the quadratic formula, the memo rewards correct a, b, c substitution.</li>
+          <li><b>Checks/restrictions</b>: for surds, logs, denominators, the memo rewards rejecting invalid answers.</li>
+        </ul>
+        <div class="callout warn">
+          This is why we are slowing down: speed is useless if the marker can’t see your thinking.
+        </div>
+      </details
+      <details>
+        <summary>Differentiation (Core track vs Stretch track) + small IEB challenge</summary>
+        <div class="callout ok">
+          <b>Core track (everyone):</b> You master the order and collect method marks.<br/>
+          <b>Stretch track (fast finishers):</b> You do the same skills, but with higher-level questions and mixed topics.
+        </div>
+        <div class="callout warn">
+          <b>IEB vs DBE (quick, explicit):</b><br/>
+          DBE NSC questions often reward clear method and standard forms (especially in early Paper 1).<br/>
+          IEB questions <i>often</i> push for more reasoning, less routine structure, and “explain/justify” thinking.<br/>
+          <b>Important:</b> We use a few IEB-style items only as “challenge reps”. The method discipline stays the same.
+        </div>
+        <ul class="mini">
+          <li>If you are struggling: stay on <b>Core</b> until you can start every question correctly.</li>
+          <li>If you finish early: go to <b>Stretch</b> and try the “IEB challenge” boxes.</li>
+        </ul>
+      </details>
+>
+
+      <details>
+        <summary>Learning outcomes (what you should be able to do by Monday)</summary>
+        <ul class="mini">
+          <li>Identify equation type and choose a valid method (factorise / formula / substitution / sign chart / check).</li>
+          <li>Write the first legal line (standard form OR restriction line).</li>
+          <li>Execute “last mile”: return trip after substitutions, and reject invalid solutions after risky steps.</li>
+          <li>Explain your method in words, not just symbols.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Self-evaluation checklist (tick after practice)</summary>
+        <div class="chk" id="selfCheck">
+          <label><input type="checkbox" /> I can rewrite to standard form before solving.</label>
+          <label><input type="checkbox" /> I know when factorising is faster vs when the quadratic formula is safer.</label>
+          <label><input type="checkbox" /> For inequalities, I can find critical values and write interval answers.</label>
+          <label><input type="checkbox" /> For surds, I write restrictions first and check answers at the end.</label>
+          <label><input type="checkbox" /> I can do a substitution method and then do the “return trip”.</label>
+        </div>
+        <div class="notice small">Tip: Your goal is “more ticks” each day, not perfection.</div>
+      </details>
+    </div>
+
+    <!-- TASKS -->
+    <div class="panel" id="panel-tasks" role="tabpanel" aria-label="tasks tab">
+      <div class="noScrollHint">
+        <b>How to use this tab:</b> Do the “Board Set” first. Then do the “Group Task”. Then do the “Monday Homework”.
+        Most tasks have <b>method prompts</b> (no answers). A few have partial worked steps to model the standard.
+      </div>
+
+      <details open>
+        <summary>Time scope (so you don’t rush)</summary>
+        <ul class="mini">
+          <li><b>In class</b>: 2–3 examples with teacher on board (slow, clear)</li>
+          <li><b>In groups</b>: 20 minutes (strong learners guide method, not answers)</li>
+          <li><b>Homework for Monday</b>: exam-aligned practice set (mix of methods)</li>
+        </ul>
+      </details>
+
+      <details open>
+        <summary>Board Set (2–3 examples): the class must understand these</summary>
+
+        <div class="stepbox">
+          <div class="k">Example A — method is open</div>
+          <div class="mono">Solve for x:  x² - 5x + 6 = 0</div>
+          <ul class="mini">
+            <li><b>Why this example:</b> shows “standard quadratic” that can be solved by factorising or formula.</li>
+            <li><b>Marker’s lens:</b> both methods earn full marks if steps are clear.</li>
+          </ul>
+
+          <details>
+            <summary>High-level steps (no answer)</summary>
+            <ol class="mini">
+              <li>Confirm standard form: ax² + bx + c = 0</li>
+              <li>Try factorising: find two numbers that multiply to c and add to b</li>
+              <li>If factorising is not quick, switch to quadratic formula</li>
+              <li>Solve for x values and write them clearly</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary>More detailed steps (still no final answers)</summary>
+            <ol class="mini">
+              <li>Identify a, b, c.</li>
+              <li>Factorise OR substitute into x = ( -b ± √(b² - 4ac) ) / (2a).</li>
+              <li>Simplify carefully: avoid sign errors.</li>
+              <li>Write two solutions (if they exist).</li>
+            </ol>
+            <div class="callout warn">
+              <b>Common trap:</b> forgetting the ± and giving only one solution.
+            </div>
+          </details>
+        </div>
+
+        <div class="stepbox">
+          <div class="k">Example B — inequality (different mission)</div>
+          <div class="mono">Solve for x:  x² - 2x - 3 > 0</div>
+          <ul class="mini">
+            <li><b>Why:</b> inequality answers are intervals, not single points.</li>
+            <li><b>Marker’s lens:</b> memo expects critical values + interval conclusion.</li>
+          </ul>
+
+          <details>
+            <summary>High-level steps (no answer)</summary>
+            <ol class="mini">
+              <li>Factorise the quadratic.</li>
+              <li>Find the critical values (where it equals zero).</li>
+              <li>Draw a sign chart OR test intervals.</li>
+              <li>Write interval(s) where expression is positive.</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary>More detailed steps (still no final answers)</summary>
+            <ol class="mini">
+              <li>Write it in factored form (x - a)(x - b) > 0.</li>
+              <li>Critical values are x = a and x = b.</li>
+              <li>Test one point in each region: (-∞, a), (a, b), (b, ∞).</li>
+              <li>Choose regions that give “> 0”.</li>
+            </ol>
+            <div class="callout bad">
+              <b>Trap:</b> writing only the roots. That answers “=0”, not “>0”.
+            </div>
+          </details>
+        </div>
+
+        <div class="stepbox">
+          <div class="k">Example C — NSC-style surd (risk → check)</div>
+          <div class="mono">Solve for x:  √(2x + 1) = x - 1</div>
+          <ul class="mini">
+            <li><b>Why:</b> this is a real NSC-style structure: squaring can create fake solutions.</li>
+            <li><b>Marker’s lens:</b> you must show valid/invalid answer selection.</li>
+          </ul>
+
+          <details>
+            <summary>High-level steps (no final answer)</summary>
+            <ol class="mini">
+              <li>Write restrictions first: radicand ≥ 0 and right side ≥ 0.</li>
+              <li>Square both sides carefully.</li>
+              <li>Rearrange to standard form.</li>
+              <li>Solve the quadratic.</li>
+              <li>Check solutions in the original equation and reject invalid ones.</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary>Partial worked steps (only a few questions get this — model standard)</summary>
+            <div class="mono">Restrictions:
+2x + 1 ≥ 0
+x - 1 ≥ 0
+
+Square both sides:
+(√(2x + 1))² = (x - 1)²
+2x + 1 = (x - 1)²
+
+Then rearrange to standard form and continue…</div>
+            <div class="callout warn">
+              <b>Trap:</b> solving the quadratic correctly but forgetting to check and reject invalid solutions.
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Group Task (20 minutes): “Method is Open” — pick the safest weapon</summary>
+        <p class="mini">
+          Your group must agree on the method, show the first legal line, and then solve. Strong learners: explain the <b>why</b>.
+          Weak learners: your job is to ask “what is the type?” and “what is the first legal line?”.
+        </p>
+
+        <div class="twoCol">
+          <div class="stepbox">
+            <div class="k">Set 1 — factorise OR formula (open method)</div>
+            <div class="mono">G1. Solve:  2x² - 7x + 3 = 0
+G2. Solve:  3x² + 10x - 8 = 0</div>
+            <div class="callout">
+              <b>Marker’s lens:</b> show standard form, then either factorise or formula with correct a,b,c.
+            </div>
+          </div>
+
+          <div class="stepbox">
+            <div class="k">Set 2 — substitution (disguised quadratic)</div>
+            <div class="mono">G3. Solve:  2^(2x) - 5(2^x) + 6 = 0
+Hint: Let k = 2^x, then do the return trip.</div>
+            <div class="callout warn">
+              <b>Trap:</b> stopping at k. The exam asks for x.
+            </div>
+          </div>
+
+          <div class="stepbox">
+            <div class="k">Set 3 — rational equation (restriction first)</div>
+            <div class="mono">G4. Solve:  (x + 1)/(x - 2) = 3
+Start with restriction: x ≠ 2</div>
+            <div class="callout bad">
+              <b>Trap:</b> multiplying and then forgetting x ≠ 2. Markers expect restriction awareness.
+            </div>
+          </div>
+
+          <div class="stepbox">
+            <div class="k">Set 4 — inequality (interval answer)</div>
+            <div class="mono">G5. Solve:  x² - 3x > 4
+G6. Solve:  (x - 3)(x + 1) ≤ 0</div>
+            <div class="callout warn">
+              <b>Marker’s lens:</b> critical values + correct intervals with ≤ / ≥ included or excluded properly.
+            </div>
+          </div>
+        </div>
+      </details
+      <details>
+        <summary>Stretch Track (fast finishers): higher-level + a few IEB-style items</summary>
+        <p class="mini">
+          These are for learners who finish the core tasks early. Do not rush. Explain your method in words.
+          A few questions are labelled <b>IEB-style</b>: they require more justification or a non-routine step.
+        </p>
+        <div class="twoCol">
+          <div class="stepbox">
+            <div class="k">ST1–ST4 (NSC Level 4/5 style)</div>
+            <div class="mono">ST1. Solve:  x(x-6)=7
+ST2. Solve:  (x-1)(x+2) = 3x
+ST3. Solve:  √(x+9) = 6 - √(x)
+ST4. Solve:  (x+2)/(x-3) = (x-3)/(x+2)   (write restrictions first)</div>
+            <div class="callout warn"><b>Reminder:</b> ST3 and ST4 require restrictions/checking.</div>
+          </div>
+          <div class="stepbox">
+            <div class="k">IEB-style (explicit)</div>
+            <div class="mono">IEB1. Without solving fully, explain why √(2x+1)=x-1 cannot have solutions with x&lt;1.
+IEB2. Show that if (x-3)(x+1)&gt;0 then x&lt;-1 or x&gt;3 (justify using sign reasoning).</div>
+            <div class="callout">
+              <b>Difference:</b> Here the marker wants your reasoning written, not only the final answer.
+            </div>
+          </div>
+        </div>
+      </details>
+>
+
+      <details>
+        <summary>Monday Homework (exam-aligned, not “busy work”)</summary>
+        <p class="mini">
+          These are chosen because they match the algebra that keeps showing up inside Paper 1.
+          Don’t rush. Show working. Your goal is method marks.
+        </p>
+
+        <div class="twoCol">
+          <div class="stepbox">
+            <div class="k">H1–H6 (Foundation)</div>
+            <div class="mono">H1. x² - 9 = 0
+H2. 4x² - 4x - 3 = 0
+H3. (x - 5)(x + 2) > 0   (interval answer)
+H4. √(x + 4) = x - 2     (check answers)
+H5. (2x - 1)/(x + 3) = 2  (restriction first)
+H6. 3^(2x) - 10(3^x) + 9 = 0  (substitution + return trip)</div>
+          </div>
+
+          <div class="stepbox">
+            <div class="k">H7–H10 (Stretch — still algebra)</div>
+            <div class="mono">H7. x² - 6x + 5 ≤ 0  (interval)
+H8. √(3x - 2) = 4 - x     (restriction + check)
+H9. Solve simultaneously:
+    y = x + 1 and y = x² - 3x
+H10. (x + 2)/(x - 1) + 1 = 0  (restriction first)</div>
+            <div class="callout ok">
+              <b>Why this stretch matters:</b> these are the “algebra inside functions” patterns you meet later in Paper 1.
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="card" id="save">
+    <span class="k">Save your progress</span>
+    <h2>Quick timer (optional)</h2>
+    <p class="mini">Use this to practice pacing without rushing the method.</p>
+    <div class="timer">
+      <div class="timebox" id="tbox">20:00</div>
+      <button class="btn primary" id="start20">Start 20 min</button>
+      <button class="btn" id="stop">Stop</button>
+      <button class="btn" id="reset">Reset</button>
+    </div>
+    <div class="notice small">Tip: Your goal is “method accuracy”, not “speed bragging”.</div>
+  </section>
+
+</main>
+
+<div class="bn" aria-label="bottom navigation">
+  <div class="wrap">
+    <div class="bnrow">
+      <a href="#letter">Letter</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#save">Timer</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  const pTheory = document.getElementById('panel-theory');
+  const pTasks  = document.getElementById('panel-tasks');
+
+  function setTab(name){
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    pTheory.classList.toggle('active', name === 'theory');
+    pTasks.classList.toggle('active',  name === 'tasks');
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => setTab(t.dataset.tab));
+    t.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setTab(t.dataset.tab); }
+    });
+  });
+
+  // Simple timer (20 min)
+  let timer = null;
+  let remaining = 20 * 60;
+  const tbox = document.getElementById('tbox');
+  const start20 = document.getElementById('start20');
+  const stopBtn = document.getElementById('stop');
+  const resetBtn = document.getElementById('reset');
+
+  function render(){
+    const m = Math.floor(remaining / 60);
+    const s = remaining % 60;
+    tbox.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function tick(){
+    if(remaining <= 0){ stop(); remaining = 0; render(); try{ navigator.vibrate?.([250,120,250]); }catch(e){}; return; }
+    remaining -= 1; render();
+  }
+  start20.addEventListener('click', () => {
+    stop();
+    remaining = 20*60;
+    render();
+    timer = setInterval(tick, 1000);
+  });
+  stopBtn.addEventListener('click', stop);
+  resetBtn.addEventListener('click', () => { stop(); remaining = 20*60; render(); });
+
+  render();
+</script>
+
+</body>
+</html>

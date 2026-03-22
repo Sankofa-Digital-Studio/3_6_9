@@ -1,31 +1,100 @@
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function buildDecoderBrief(topic, question) {
+  if (!topic || !question) return 'Select a question to load the reading strategy.';
+  return question.decoder || `Read the command first, identify the target answer, then choose the ${topic.title} method before calculating.`;
+}
+
+function buildTrapBrief(topic, question) {
+  if (!topic || !question) return 'Select a question to load the common examiner traps.';
+  const traps = Array.isArray(question.common_traps) ? question.common_traps : Array.isArray(question.commonTraps) ? question.commonTraps : [];
+  if (!traps.length) return `Common traps in ${topic.title || 'this topic'} are skipping a method step, losing sign control, and jumping to the answer without checking.`;
+  return `Common traps: ${traps.slice(0, 3).join(', ')}.`;
+}
+
+function buildMarkBrief(question) {
+  if (!question) return 'Select a question to load the expected step language.';
+  const order = Array.isArray(question.correct_order) ? question.correct_order : [];
+  if (!order.length) return 'Expected step language will appear here once the question structure is loaded.';
+  return `Expect ${order.length} mark-bearing step${order.length === 1 ? '' : 's'}: ${order.join(', ')}.`;
+}
+
+function renderPrintPack($, state, topic, question) {
+  const pack = $('stepLabPrintPack');
+  if (!pack) return;
+  if (!topic || !question) {
+    pack.innerHTML = '';
+    return;
+  }
+  const steps = Array.isArray(question.correct_order) ? question.correct_order : [];
+  const traps = Array.isArray(question.common_traps) ? question.common_traps : Array.isArray(question.commonTraps) ? question.commonTraps : [];
+  pack.innerHTML = `
+    <article class="step-print-pack-sheet">
+      <header class="step-print-pack-head">
+        <p class="eyebrow">Step Lab Print Pack</p>
+        <h1>${question.prompt || 'Question prompt unavailable.'}</h1>
+        <div class="step-print-pack-meta">
+          <span><strong>Paper:</strong> ${topic.paper_id || topic.paperId || state.stepConfig.paperId || '--'}</span>
+          <span><strong>Topic:</strong> ${topic.title || topic.label || state.stepConfig.topicId || '--'}</span>
+          <span><strong>Pack:</strong> ${(state.stepConfig.taskType || 'baseline_pack').replaceAll('_', ' ')}</span>
+          <span><strong>Level:</strong> ${state.stepConfig.testLevel || '--'}</span>
+        </div>
+      </header>
+      <section class="step-print-pack-section">
+        <h2>Question Paper</h2>
+        <p>${question.prompt || 'Question prompt unavailable.'}</p>
+      </section>
+      <section class="step-print-pack-section">
+        <h2>Decoder / Interpreter</h2>
+        <p>${buildDecoderBrief(topic, question)}</p>
+      </section>
+      <section class="step-print-pack-section">
+        <h2>Common Traps</h2>
+        <ul>${(traps.length ? traps : ['Do not skip the method step just because the answer looks obvious.', 'Keep sign control and check the final statement against the question.']).map((item) => `<li>${item}</li>`).join('')}</ul>
+      </section>
+      <section class="step-print-pack-section">
+        <h2>Mark-Bearing Steps</h2>
+        <ol>${(steps.length ? steps : ['Expected steps will appear here once the question structure is loaded.']).map((item) => `<li>${item}</li>`).join('')}</ol>
+      </section>
+      <section class="step-print-pack-section">
+        <h2>Print Note</h2>
+        <p>Work the solution on paper. This print pack is only the brief, not the answer space.</p>
+      </section>
+    </article>
+  `;
+}
+
 export function ensureStepDefaults(ctx) {
   const {
     state,
-    getBlueprintPapers,
-    getBlueprintTopics,
-    getTopicById,
-    getQuestionByIds,
+    getStepLabPapers,
+    getStepLabTopics,
+    getStepLabTopicById,
+    getStepLabQuestionByIds,
   } = ctx;
 
-  const papers = getBlueprintPapers();
-  const topics = getBlueprintTopics();
+  const papers = getStepLabPapers();
   if (!state.stepConfig.paperId && papers[0]) state.stepConfig.paperId = papers[0].id;
+  if (!state.stepConfig.taskType) state.stepConfig.taskType = 'baseline_pack';
 
-  const paperTopics = topics.filter((t) => t.paper_id === state.stepConfig.paperId);
-  if (!paperTopics.some((t) => t.topic_id === state.stepConfig.topicId)) {
-    state.stepConfig.topicId = paperTopics[0]?.topic_id || "";
+  const paperTopics = getStepLabTopics(state.stepConfig.paperId);
+  if (!paperTopics.some((topic) => topic.id === state.stepConfig.topicId)) {
+    state.stepConfig.topicId = paperTopics[0]?.id || '';
   }
 
-  const currentTopic = getTopicById(state.stepConfig.topicId);
-  const topicQuestions = Array.isArray(currentTopic?.questions) ? currentTopic.questions : [];
-  if (!topicQuestions.some((q) => q.id === state.stepConfig.questionId)) {
-    state.stepConfig.questionId = topicQuestions[0]?.id || "";
+  const topic = getStepLabTopicById(state.stepConfig.topicId);
+  const topicQuestions = topic ? ctx.getStepLabQuestionsByTopic(state.stepConfig.topicId) : [];
+  if (!topicQuestions.some((question) => question.id === state.stepConfig.questionId)) {
+    state.stepConfig.questionId = topicQuestions[0]?.id || '';
   }
 
-  const question = getQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
+  const question = getStepLabQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
   const slotCount = Array.isArray(question?.correct_order) ? question.correct_order.length : 0;
   if (slotCount !== state.stepConfig.selections.length) {
-    state.stepConfig.selections = Array.from({ length: slotCount }, (_, i) => state.stepConfig.selections[i] || "");
+    state.stepConfig.selections = Array.from({ length: slotCount }, (_, index) => state.stepConfig.selections[index] || '');
   }
 }
 
@@ -33,202 +102,208 @@ export function renderStepLabSelectors(ctx) {
   const {
     $,
     state,
-    getBlueprintPapers,
-    getBlueprintTopics,
-    getTopicById,
+    getStepLabPapers,
+    getStepLabTopics,
+    getStepLabQuestionsByTopic,
     escapeHtml,
     ensureStepDefaults,
   } = ctx;
 
   ensureStepDefaults();
-  const papers = getBlueprintPapers();
-  const topics = getBlueprintTopics();
-  const paperSelect = $("paperSelect");
-  const topicSelect = $("topicSelect");
-  const questionSelect = $("questionSelect");
+  const papers = getStepLabPapers();
+  const paperSelect = $('paperSelect');
+  const topicSelect = $('topicSelect');
+  const questionSelect = $('questionSelect');
   if (!paperSelect || !topicSelect || !questionSelect) return;
 
   paperSelect.innerHTML = papers
-    .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)}</option>`)
-    .join("");
-  paperSelect.value = state.stepConfig.paperId || papers[0]?.id || "";
+    .map((paper) => `<option value="${escapeHtml(paper.id)}">${escapeHtml(paper.title)}</option>`)
+    .join('');
+  paperSelect.value = state.stepConfig.paperId || papers[0]?.id || '';
 
-  const paperTopics = topics.filter((t) => t.paper_id === state.stepConfig.paperId);
+  const paperTopics = getStepLabTopics(state.stepConfig.paperId);
   topicSelect.innerHTML = paperTopics
-    .map((t) => `<option value="${escapeHtml(t.topic_id)}">${escapeHtml(t.title)}</option>`)
-    .join("");
-  topicSelect.value = state.stepConfig.topicId || paperTopics[0]?.topic_id || "";
+    .map((topic) => `<option value="${escapeHtml(topic.id)}">${escapeHtml(topic.label || topic.title)}</option>`)
+    .join('');
+  topicSelect.value = state.stepConfig.topicId || paperTopics[0]?.id || '';
 
-  const topic = getTopicById(state.stepConfig.topicId);
-  const questions = topic?.questions || [];
+  const questions = getStepLabQuestionsByTopic(state.stepConfig.topicId);
   questionSelect.innerHTML = questions
-    .map((q) => `<option value="${escapeHtml(q.id)}">${escapeHtml(q.prompt)}</option>`)
-    .join("");
-  questionSelect.value = state.stepConfig.questionId || questions[0]?.id || "";
+    .map((question) => `<option value="${escapeHtml(question.id)}">${escapeHtml(question.prompt)}</option>`)
+    .join('');
+  questionSelect.value = state.stepConfig.questionId || questions[0]?.id || '';
 
-  $("attemptMode").value = state.stepConfig.mode;
-  $("testLevel").value = state.stepConfig.testLevel;
+  $('attemptMode').value = state.stepConfig.mode;
+  $('testLevel').value = state.stepConfig.testLevel;
+  if ($('taskTypeSelect')) $('taskTypeSelect').value = state.stepConfig.taskType || 'baseline_pack';
 }
 
 export function getStepLabSelectionSummary(ctx) {
   const { state } = ctx;
   const selections = Array.isArray(state.stepConfig.selections) ? state.stepConfig.selections : [];
-  const normalized = selections.map((s) => String(s || "").trim()).filter(Boolean);
+  const normalized = selections.map((step) => String(step || '').trim()).filter(Boolean);
   const counts = new Map();
-  for (const step of normalized) {
-    counts.set(step, (counts.get(step) || 0) + 1);
-  }
-  const duplicates = Array.from(counts.entries())
-    .filter(([, count]) => count > 1)
-    .map(([step]) => step);
-
+  for (const step of normalized) counts.set(step, (counts.get(step) || 0) + 1);
   return {
     total: selections.length,
     filled: normalized.length,
-    duplicates,
+    duplicates: Array.from(counts.entries()).filter(([, count]) => count > 1).map(([step]) => step),
   };
 }
 
 export function updateStepLabActionState(ctx) {
-  const { $, getStepLabSelectionSummary } = ctx;
-  const completion = $("stepCompletionLabel");
-  const duplicate = $("stepDuplicateLabel");
-  const submitBtn = $("submitStepBtn");
+  const { $, getStepLabSelectionSummary, renderStepLabShell } = ctx;
+  const completion = $('stepCompletionLabel');
+  const duplicate = $('stepDuplicateLabel');
+  const submitBtn = $('submitStepBtn');
   const summary = getStepLabSelectionSummary();
   const done = summary.total > 0 && summary.filled === summary.total;
   const hasDupes = summary.duplicates.length > 0;
 
   if (completion) {
     completion.textContent = `${summary.filled}/${summary.total} slots filled`;
-    completion.className = done ? "pill ok" : "pill warn";
+    completion.className = done ? 'pill ok' : 'pill warn';
   }
   if (duplicate) {
-    duplicate.textContent = hasDupes
-      ? `Duplicate: ${summary.duplicates[0]}${summary.duplicates.length > 1 ? " +" : ""}`
-      : "No duplicate steps";
-    duplicate.className = hasDupes ? "pill err" : "pill ok";
+    duplicate.textContent = hasDupes ? `Duplicate: ${summary.duplicates[0]}${summary.duplicates.length > 1 ? ' +' : ''}` : 'No duplicate steps';
+    duplicate.className = hasDupes ? 'pill err' : 'pill ok';
   }
-  if (submitBtn) {
-    submitBtn.disabled = !(done && !hasDupes);
-  }
+  if (submitBtn) submitBtn.disabled = !(done && !hasDupes);
+  renderStepLabShell?.();
 }
 
 export function resetStepSelections(ctx, { silent = false } = {}) {
-  const { state, renderStepLabQuestion, setStatus } = ctx;
-  state.stepConfig.selections = state.stepConfig.selections.map(() => "");
+  const { state, renderStepLabQuestion, setStatus, renderStepLabShell } = ctx;
+  state.stepConfig.selections = state.stepConfig.selections.map(() => '');
   renderStepLabQuestion();
-  if (!silent) {
-    setStatus("Step slots reset. Rebuild the method order and submit again.", "info");
-  }
+  renderStepLabShell?.();
+  if (!silent) setStatus('Step slots reset. Rebuild the method order and submit again.', 'info');
 }
 
 export function renderStepLabQuestion(ctx) {
   const {
     $,
     state,
-    getTopicById,
-    getQuestionByIds,
+    getStepLabTopicById,
+    getStepLabQuestionByIds,
     escapeHtml,
     ensureStepDefaults,
     updateStepLabActionState,
+    renderStepLabShell,
   } = ctx;
 
   ensureStepDefaults();
-  const topic = getTopicById(state.stepConfig.topicId);
-  const question = getQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
-  const prompt = $("questionPrompt");
-  const slots = $("stepSlots");
+  const topic = getStepLabTopicById(state.stepConfig.topicId);
+  const question = getStepLabQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
+  const prompt = $('questionPrompt');
+  const slots = $('stepSlots');
   if (!prompt || !slots) return;
 
   if (!question || !topic) {
-    prompt.textContent = "Select topic/question.";
-    slots.innerHTML = `<div class="empty">No question loaded.</div>`;
+    prompt.textContent = 'Select topic/question.';
+    slots.innerHTML = '<div class="empty">No question loaded.</div>';
+    setText('questionPackSummary', 'Library-first selection. Choose the anchor question for this pack.');
+    setText('decoderBrief', buildDecoderBrief(null, null));
+    setText('trapBrief', buildTrapBrief(null, null));
+    setText('markBrief', buildMarkBrief(null));
+    renderPrintPack($, state, null, null);
     state.stepConfig.selections = [];
     updateStepLabActionState();
+    renderStepLabShell?.();
     return;
   }
 
-  prompt.textContent = question.prompt || "Question prompt unavailable.";
+  prompt.textContent = question.prompt || 'Question prompt unavailable.';
+  setText('questionPackSummary', `${topic.label || topic.title}: ${question.prompt || question.id || 'Question'}`);
+  setText('decoderBrief', buildDecoderBrief(topic, question));
+  setText('trapBrief', buildTrapBrief(topic, question));
+  setText('markBrief', buildMarkBrief(question));
+  renderPrintPack($, state, topic, question);
+
   const pool = Array.isArray(question.step_pool) ? question.step_pool : [];
   const slotCount = Array.isArray(question.correct_order) ? question.correct_order.length : 0;
   const rows = [];
-  for (let i = 0; i < slotCount; i += 1) {
-    const selected = state.stepConfig.selections[i] || "";
-    const options = [`<option value="">Select step...</option>`]
-      .concat(
-        pool.map(
-          (step) => `<option value="${escapeHtml(step)}"${selected === step ? " selected" : ""}>${escapeHtml(step)}</option>`
-        )
-      )
-      .join("");
+  for (let index = 0; index < slotCount; index += 1) {
+    const selected = state.stepConfig.selections[index] || '';
+    const options = ['<option value="">Select step...</option>']
+      .concat(pool.map((step) => `<option value="${escapeHtml(step)}"${selected === step ? ' selected' : ''}>${escapeHtml(step)}</option>`))
+      .join('');
     rows.push(`
       <div class="step-slot">
-        <div class="slot-title">Step Slot ${i + 1}</div>
-        <select data-step-slot="${i}">${options}</select>
+        <div class="slot-title">Step Slot ${index + 1}</div>
+        <select data-step-slot="${index}">${options}</select>
       </div>
     `);
   }
 
-  slots.innerHTML = rows.join("");
+  slots.innerHTML = rows.join('');
   updateStepLabActionState();
+  renderStepLabShell?.();
 }
 
 export function selectedStepsFromUi() {
   const out = [];
-  for (const select of document.querySelectorAll("[data-step-slot]")) {
-    const idx = Number(select.getAttribute("data-step-slot"));
-    out[idx] = select.value || "";
+  for (const select of document.querySelectorAll('[data-step-slot]')) {
+    const index = Number(select.getAttribute('data-step-slot'));
+    out[index] = select.value || '';
   }
   return out;
 }
 
 export function bindStepLabEvents(ctx) {
-  const {
-    $,
-    state,
-    ensureStepDefaults,
-    renderStepLabSelectors,
-    renderStepLabQuestion,
-    updateStepLabActionState,
-  } = ctx;
+  const { $, state, ensureStepDefaults, renderStepLabSelectors, renderStepLabQuestion, updateStepLabActionState, renderStepLabShell } = ctx;
 
-  $("paperSelect")?.addEventListener("change", (e) => {
-    state.stepConfig.paperId = e.target.value || "";
-    state.stepConfig.topicId = "";
-    state.stepConfig.questionId = "";
+  $('paperSelect')?.addEventListener('change', (event) => {
+    state.stepConfig.paperId = event.target.value || '';
+    state.stepConfig.topicId = '';
+    state.stepConfig.questionId = '';
     ensureStepDefaults();
     renderStepLabSelectors();
     renderStepLabQuestion();
+    renderStepLabShell?.();
+    ctx.onPaperChange?.(state.stepConfig.paperId);
   });
 
-  $("topicSelect")?.addEventListener("change", (e) => {
-    state.stepConfig.topicId = e.target.value || "";
-    state.stepConfig.questionId = "";
+  $('topicSelect')?.addEventListener('change', (event) => {
+    state.stepConfig.topicId = event.target.value || '';
+    state.stepConfig.questionId = '';
     ensureStepDefaults();
     renderStepLabSelectors();
     renderStepLabQuestion();
+    renderStepLabShell?.();
+    ctx.onTopicChange?.(state.stepConfig.topicId);
   });
 
-  $("questionSelect")?.addEventListener("change", (e) => {
-    state.stepConfig.questionId = e.target.value || "";
+  $('questionSelect')?.addEventListener('change', (event) => {
+    state.stepConfig.questionId = event.target.value || '';
     ensureStepDefaults();
     renderStepLabQuestion();
+    renderStepLabShell?.();
   });
 
-  $("attemptMode")?.addEventListener("change", (e) => {
-    state.stepConfig.mode = e.target.value || "practice";
+  $('taskTypeSelect')?.addEventListener('change', (event) => {
+    state.stepConfig.taskType = event.target.value || 'baseline_pack';
+    renderStepLabShell?.();
   });
 
-  $("testLevel")?.addEventListener("change", (e) => {
-    state.stepConfig.testLevel = e.target.value || "level4";
+  $('attemptMode')?.addEventListener('change', (event) => {
+    state.stepConfig.mode = event.target.value || 'practice';
+    renderStepLabShell?.();
   });
 
-  $("stepSlots")?.addEventListener("change", (e) => {
-    const target = e.target.closest("[data-step-slot]");
+  $('testLevel')?.addEventListener('change', (event) => {
+    state.stepConfig.testLevel = event.target.value || 'level4';
+    renderStepLabShell?.();
+  });
+
+  $('stepSlots')?.addEventListener('change', (event) => {
+    const target = event.target.closest('[data-step-slot]');
     if (!target) return;
-    const idx = Number(target.getAttribute("data-step-slot"));
-    state.stepConfig.selections[idx] = target.value || "";
+    const index = Number(target.getAttribute('data-step-slot'));
+    state.stepConfig.selections[index] = target.value || '';
     updateStepLabActionState();
   });
 }
+
+
 

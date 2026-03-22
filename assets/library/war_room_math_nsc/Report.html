@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Sankofa Digital Library — Paper 1 Audit vs NSC Grade 12 Maths Syllabus (CRITIC_LOOP)</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111826;
+      --card2:#0f1622;
+      --ink:#e8eef7;
+      --muted:#a9b4c2;
+      --line:rgba(255,255,255,.12);
+      --good:#31d0aa;
+      --warn:#f6c177;
+      --bad:#ff6b6b;
+      --info:#7aa2ff;
+      --amber:#f59e0b;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f4f6fb;
+        --card:#ffffff;
+        --card2:#ffffff;
+        --ink:#0b1220;
+        --muted:#4b5563;
+        --line:rgba(15,23,42,.12);
+        --shadow:0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:linear-gradient(180deg, rgba(122,162,255,.10), transparent 40%), var(--bg);
+      color:var(--ink);
+    }
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background:color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:1080px; margin:0 auto; padding:14px 14px 18px;}
+    .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;}
+    h1{font-size:18px; margin:0; letter-spacing:.2px}
+    .sub{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.45}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .chip{
+      font-size:12px; color:var(--muted);
+      border:1px solid var(--line);
+      background:color-mix(in srgb, var(--card) 86%, transparent);
+      padding:6px 10px; border-radius:999px;
+    }
+    .chip b{color:var(--ink); font-weight:650}
+    main{max-width:1080px; margin:0 auto; padding:14px 14px 80px;}
+    .grid{display:grid; gap:12px}
+    @media (min-width: 920px){
+      .grid.two{grid-template-columns: 1.1fr .9fr;}
+      .grid.three{grid-template-columns: repeat(3, 1fr);}
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, rgba(122,162,255,.10)) , var(--card));
+    }
+    .card .bd{padding:14px}
+    .kpi{display:flex; gap:12px; flex-wrap:wrap}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:color-mix(in srgb, var(--card2) 88%, transparent);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .dot{width:8px; height:8px; border-radius:999px; background:var(--muted)}
+    .dot.good{background:var(--good)}
+    .dot.warn{background:var(--warn)}
+    .dot.bad{background:var(--bad)}
+    .dot.info{background:var(--info)}
+    .mono{font-family:var(--mono)}
+    .muted{color:var(--muted)}
+    .small{font-size:12px; line-height:1.45}
+    .big{font-size:14px; line-height:1.55}
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap}
+    button{
+      border:1px solid var(--line);
+      background:color-mix(in srgb, var(--card2) 90%, transparent);
+      color:var(--ink);
+      padding:10px 12px;
+      border-radius:14px;
+      font-size:13px;
+      cursor:pointer;
+    }
+    button[aria-selected="true"]{
+      border-color: color-mix(in srgb, var(--info) 65%, var(--line));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--info) 22%, transparent);
+    }
+    .tabs{display:flex; gap:10px; flex-wrap:wrap; padding:12px 14px 0;}
+    .panel{display:none; padding:12px 14px 14px}
+    .panel.active{display:block}
+    .tablewrap{overflow:auto; border-radius:14px; border:1px solid var(--line)}
+    table{width:100%; border-collapse:collapse; min-width:780px; background:var(--card2)}
+    th,td{padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; font-size:13px}
+    th{position:sticky; top:0; background:color-mix(in srgb, var(--card2) 92%, rgba(0,0,0,.05)); z-index:5}
+    tr:last-child td{border-bottom:none}
+    .tag{display:inline-flex; gap:6px; align-items:center; padding:4px 8px; border-radius:999px; border:1px solid var(--line); font-size:12px; color:var(--muted)}
+    .tag.good{color:color-mix(in srgb, var(--good) 85%, var(--ink)); border-color:color-mix(in srgb, var(--good) 40%, var(--line))}
+    .tag.warn{color:color-mix(in srgb, var(--warn) 90%, var(--ink)); border-color:color-mix(in srgb, var(--warn) 45%, var(--line))}
+    .tag.bad{color:color-mix(in srgb, var(--bad) 90%, var(--ink)); border-color:color-mix(in srgb, var(--bad) 45%, var(--line))}
+    .callout{
+      border-left:4px solid var(--amber);
+      background:color-mix(in srgb, var(--amber) 10%, var(--card));
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid color-mix(in srgb, var(--amber) 28%, var(--line));
+    }
+    details{border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:color-mix(in srgb, var(--card2) 92%, transparent)}
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700}
+    .footer{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h1>Management & Lecturer Report — Paper 1 Audit vs NSC Grade 12 Mathematics Syllabus</h1>
+        <p class="sub">
+          I am Mr Otto. This report runs a <b>CRITIC_LOOP</b> with <b>3-pass analysis</b> and an <b>evaluation at each pass</b>.
+          Scope: <b>Paper 1 only</b>. I acknowledge that files are still missing and this evaluation is based only on what is currently uploaded.
+        </p>
+        <div class="chips">
+          <span class="chip"><b>Goal</b>: prove or reject “algebra is the spine” hypothesis</span>
+          <span class="chip"><b>Deliverables</b>: syllabus baseline • audit • student performance read • action plan • clean production folder</span>
+          <span class="chip"><b>Constraint</b>: do not discard uncertain duplicates without approval</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- BASELINE -->
+  <section class="card">
+    <div class="hd">
+      <div class="kpi">
+        <span class="pill"><span class="dot info"></span><b>Baseline</b>: CAPS / DBE Paper 1 structure</span>
+        <span class="pill"><span class="dot info"></span><b>Paper 1</b>: 150 marks • 3 hours</span>
+        <span class="pill"><span class="dot info"></span><b>Paper 1 topics</b>: Algebra • Patterns • Functions • Finance • Calculus • Probability</span>
+      </div>
+    </div>
+    <div class="bd big">
+      <p class="muted small" style="margin-top:0">
+        Evidence used for the baseline comes from the DBE CAPS Mathematics Grades 10–12 and DBE/SecondChance topic breakdown.
+      </p>
+
+      <div class="grid two">
+        <div class="callout">
+          <b>CAPS Paper 1: Topic weighting (approx.)</b>
+          <div class="small" style="margin-top:8px">
+            <div>• Algebra & equations: <b>~25</b></div>
+            <div>• Patterns & sequences: <b>~25</b></div>
+            <div>• Functions & graphs: <b>~35</b></div>
+            <div>• Finance, growth & decay: <b>~15</b></div>
+            <div>• Differential calculus: <b>~35</b></div>
+            <div>• Counting & probability: <b>~15</b></div>
+          </div>
+          <div class="footer">
+            Source: CAPS Mathematics Grades 10–12 topic/marks allocation. :contentReference[oaicite:0]{index=0}
+          </div>
+        </div>
+
+        <div class="callout" style="border-left-color: var(--info); background: color-mix(in srgb, var(--info) 10%, var(--card)); border-color: color-mix(in srgb, var(--info) 28%, var(--line));">
+          <b>Paper 1: Official topic list (DBE “Second Chance”)</b>
+          <div class="small" style="margin-top:8px">
+            <div>• Patterns and sequences</div>
+            <div>• Finance, growth and decay</div>
+            <div>• Functions and graphs</div>
+            <div>• Algebra, equations and inequalities</div>
+            <div>• Differential Calculus</div>
+            <div>• Probability</div>
+          </div>
+          <div class="footer">
+            Source: DBE Second Chance learning resources page (Paper 1). :contentReference[oaicite:1]{index=1}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRITIC LOOP: 3 PASS -->
+  <section class="card" style="margin-top:12px">
+    <div class="hd">
+      <h2 style="margin:0; font-size:15px">CRITIC_LOOP — 3-PASS ANALYSIS (each pass includes an evaluation)</h2>
+      <p class="muted small" style="margin:6px 0 0">
+        This is not a vibe-check. Each pass ends with a decision-style evaluation: <span class="mono">Keep / Fix / Add / Risk</span>.
+      </p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Critic Loop Tabs">
+      <button id="t1" aria-selected="true" aria-controls="p1" role="tab">PASS 1 — Inventory vs Syllabus</button>
+      <button id="t2" aria-selected="false" aria-controls="p2" role="tab">PASS 2 — Method vs Conventional</button>
+      <button id="t3" aria-selected="false" aria-controls="p3" role="tab">PASS 3 — Student Performance & Risks</button>
+    </div>
+
+    <div id="p1" class="panel active" role="tabpanel" aria-labelledby="t1">
+      <h3 style="margin:0 0 8px; font-size:14px">PASS 1: What exists, mapped to Paper 1 skills</h3>
+      <p class="muted small" style="margin-top:0">
+        This mapping is based on reading uploaded packs that explicitly contain Paper 1 content and/or extracted DBE Paper 1 questions.
+      </p>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Paper 1 Topic</th>
+              <th>Target Skills (marker-visible)</th>
+              <th>Evidence in Uploaded Material</th>
+              <th>Status</th>
+              <th>Priority Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Algebra, equations & inequalities</b><br><span class="muted small">~25 marks</span></td>
+              <td class="small">
+                Clearing fractions (LCM), solve linear/quadratic, factorisation, completing square, inequalities, domain restrictions,
+                “show that”, manipulation for functions/logs/finance.
+              </td>
+              <td class="small">
+                Paper 1 extracted question packs explicitly include inequalities/quadratics and algebraic solving. :contentReference[oaicite:2]{index=2}<br>
+                Cycle Closure Algebra test/booklets are algebra-first and include “algebra costume reveal” language. :contentReference[oaicite:3]{index=3}
+              </td>
+              <td><span class="tag good"><span class="dot good"></span>Strong coverage</span></td>
+              <td class:contentReference[oaicite:4]{index=4}e “Algebra Spine Protocol” page used across all packs (same steps, same checklist).</td>
+            </tr>
+
+            <t:contentReference[oaicite:5]{index=5}b>Functions & graphs</b><br><span class="muted small">~35 marks</span></td>
+              <td class="small">
+                Inverse, restrictions, asymptotes, intercepts, solving using graphs, intersections, tangents/normals, transformations.
+              </td>
+              <td class="small">
+                Lecturer pack contains functions question structures including inverse & asymptotes (NSC style). :contentReference[oaicite:6]{index=6}<br>
+                DBE extracted pages show function turning points/tangents/inflection style items. :contentReference[oaicite:7]{index=7}
+              </td>
+              <td><span class="tag warn"><span class="dot warn"></span>Moderate</span></td>
+              <td class="small">Add a “Functions :contentReference[oaicite:8]{index=8}domain, asymptotes, intercepts, turning points, tangent method marks.</td>
+            </tr>
+
+         :contentReference[oaicite:9]{index=9}td><b>Patterns & sequences</b><br><span class="muted small">~25 marks</span></td>
+              <td class="small">
+                Arithmetic & geometric sequences/series, nth term, sum formulas, sigma notation, pattern recognition, prove patterns.
+              </td>
+              <td class="small">
+                Existing extracted question packs include sequences & series sections. :contentReference[oaicite:10]{index=10}<br>
+                Dedicated feedback exists for sequences/series (Rea). :contentReference[oaicite:11]{index=11}
+              </td>
+              <td><span class="tag warn"><span class="dot warn"></span>Moderate</span></td>
+              <td class="small">Lock a single “Sequences Toolkit” (difference :contentReference[oaicite:12]{index=12}term derivation, sum method).</td>
+            </tr>
+
+            <tr>
+    :contentReference[oaicite:13]{index=13}ce, growth & decay</b><br><span class="muted small">~15 marks</span></td>
+              <td class="small">
+                Compound/decay, solve for time using logs, interpret contexts, rounding, units, time conversions.
+              </td>
+              <td class="small">
+                Cycle Closure explicitly includes finance with log rearrangement steps and rounding cues. :contentReference[oaicite:14]{index=14}
+              </td>
+              <td><span class="tag warn"><span class="dot warn"></span>Moderate</span></td>
+              <td class="small">Add “Finance Language Layer”: what the question is REALLY asking (time / rate / principal) + units.</td>
+            </tr>
+
+            <tr>
+  :contentReference[oaicite:15]{index=15}ferential calculus</b><br><span class="muted small">~35 marks</span></td>
+              <td class="small">
+                Derivative rules, stationary points, nature test (2nd derivative or sign), tangent/normal, optimisation,
+                sketching derivative from function and vice versa.
+              </td>
+              <td class="small">
+                Answer booklet explicitly covers derivative → stationary points → classification. :contentReference[oaicite:16]{index=16}<br>
+                DBE extracted pages include tangent and concavity prompts. :contentReference[oaicite:17]{index=17}
+              </td>
+              <td><span class="tag good"><span class="dot good"></span>Strong coverage</span></td>
+              <td class="small">Ensure optimisation problems are r:contentReference[oaicite:18]{index=18}ted drill lane (often a mark-farm).</td>
+            </tr>
+
+            <tr>
+   :contentReference[oaicite:19]{index=19}ability & counting</b><br><span class="muted small">~15 marks</span></td>
+              <td class="small">
+                Independence, conditional probability, tree diagrams, permutations/combinations, counting principle, probability of arrangements.
+              </td>
+              <td class="small">
+                DBE extracted pages include probability + arrangements questions. :contentReference[oaicite:20]{index=20}<br>
+                Learner textbook reference includes counting principle & probability worked solutions. :contentReference[oaicite:21]{index=21}
+              </td>
+              <td><span class="tag warn"><span class="dot warn"></span>Moderate</span></td>
+              <td class="small">Add “Tree Di:contentReference[oaicite:22]{index=22}rrangement Rules” micro-cards (repeats, identical items).</td>
+            </tr>
+          </tbody>
+        :contentReference[oaicite:23]{index=23}      <details style="margin-top:12px">
+        <summary>PASS 1 — Evaluation (Keep / Fix / Add / Risk)</summary>
+        <div class="small" style="margin-top:10px">
+          <div><b>KEEP:</b> Algebra-first framing + “costume reveal” works as a cross-topic decoding tool (present in cycle closure packs). :contentReference[oaicite:24]{index=24}</div>
+          <div><b>FIX:</b> Standardise mark-lens checklists per topic (functions, sequences, probability) so method marks are visible.</div>
+          <div><b>ADD:</b> Explicit “Paper 1 Coverage Tracker” (topic → subskill → drill file → due date).</div>
+          <div><b>RISK:</b>:contentReference[oaicite:25]{index=25}n by sub-skill (e.g., transformations for functions, optimisation variety, tree-diagram multi-step problems).</div>
+        </div>
+      </details>
+    </div>
+
+    <div id="p2" class="panel" role="tabpanel" aria-labelledby="t2">
+      <h3 style="margin:0 0 8px; font-size:14px">PASS 2: Compare the Sankofa method vs conventional SA high-school teaching</h3>
+
+      <div class="grid two">
+        <div class="card">
+          <div class="hd"><b>Conventional classroom pattern (typical)</b></div>
+          <div class="bd small">
+            <ul style="margin:0 0 0 18px; padding:0">
+              <li>Topic silos (algebra → then functions → then calculus), with “revision” later.</li>
+              <li>Heavy teacher demonstration; learners mimic steps without always naming the rule.</li>
+              <li>Assessment often tests answers more than <b>method visibility</b>.</li>
+              <li>Weak transfer: learners can do a worksheet but freeze when algebra wears a new “mask” in an NSC context.</li>
+            </ul>
+            <p class="muted" style="margin:10px 0 0">
+              Note: this is a general system observation, not an accusation at any specific school/teacher.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b>Sankofa method pattern (what your files are doing)</b></div>
+          <div class="bd small">
+            <ul style="margin:0 0 0 18px; padding:0">
+              <li><b>Algebra as the decoding engine</b>: “costume reveal” forces transfer across topics.</li>
+              <li><b>Mark-lens thinking</b>: one-line-per-move so method marks are banked (explicit in lecturer pack). :contentReference[oaicite:26]{index=26}</li>
+              <li><b>Exam-native exposure</b>: DBE question extraction trains pattern recognition on real paper shapes. :contentReference[oaicite:27]{index=27}</li>
+              <li><b>CBT tone + habit layer</b>: reduces avoidance → increases reps → increases skill density.</li>
+            </ul>
+:contentReference[oaicite:28]{index=28}   </div>
+      </div>
+
+      <details style="margin-top:12px">
+        <summary>PASS 2 — Evaluation (Keep / Fix / Add / Risk):contentReference[oaicite:29]{index=29}v class="small" style="margin-top:10px">
+          <div><b>KEEP:</b> “Algebra is the spine” is pedagogically defensible because Paper 1 topics repeatedly require rearrangement and equation-solving (functions, finance, calculus, probability counting setups). :contentReference[oaicite:30]{index=30}</div>
+          <div><b>FIX:</b> Avoid drifting into “algebra-only” and neglecting topic-specific representations (e.g., graph transformations, tree diagrams).</div>
+          <div><b>ADD:</b> A “representation lane” per topic: graphs for functions/calculus, trees for probability, tables/pattern spotting for sequences.</div>
+          <div><b>RISK:</b> If students don’t get structured repetition, insight won’t convert to exam performance (NSC rewards fluency under time).</div>
+        </div>
+      </details>
+    </div>
+
+    <div id="p3" class="panel" role="tabpanel" aria-labelledby="t3">
+      <h3 style="margin:0 0 8px; font-size:14px">PASS 3: Student performance & skills analysis (based on uploaded feedback/test artifacts)</h3>
+
+      <div class="callout">
+        <b>Data limitation acknowledged</b>
+        <div class="small" style="margin-top:6px">
+          I do <b>not</b> yet have a complete, consistent dataset of marks per learner across multiple tasks inside the uploaded files.
+          I can still extract patterns from the existing feedback/test structures and visible mark lenses, but the class-level performance conclusions remain provisional.
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:12px">
+        <div class="card">
+          <div class="hd"><b>Observed wins (what the system is already banking)</b></div>
+          <div class="bd small">
+            <ul style="margin:0 0 0 18px; padding:0">
+              <li><b>Method marks engineering</b>: explicit marker breakdowns (e.g., clear fractions, elimination, check). :contentReference[oaicite:31]{index=31}</li>
+              <li><b>Cross-topic transfer</b>: finance solved via logs; calculus framed as equation-solving with f′(x)=0. </li>
+              <li><b>Exam-shape familiarity</b>: extracted DBE question blocks reduce novelty shock. :contentReference[oaicite:33]{index=33}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card":contentReference[oaicite:34]{index=34}="hd"><b>Observed losses (likely leak points)</b></div>
+          <div class="bd small">
+            <ul style="margin:0 0 0 18px; padding:0">
+              <li><b>Representation gaps</b>: learners may manipulate symbols but struggle with graphs/trees/sequence structur:contentReference[oaicite:35]{index=35}drilled.</li>
+              <li><b>Restriction discipline</b>: domain/asymptote constraints in functions/logs can silently remove marks (NSC “silent killer”).</li>
+              <li><b>Finish-line failures</b>: checks, rounding, final statement, and interpretation can leak “easy” marks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <details style="margin-top:12px">
+        <summary>PASS 3 — Evaluation (Keep / Fix / Add / Risk)</summary>
+        <div class="small" style="margin-top:10px">
+          <div><b>KEEP:</b> The system is correctly built for NSC marking realities: visible method, checklists, exam-shape exposure. </div>
+          <div><b>FIX:</b> Turn “feedback packs” into measurable progress (scores per sub-skill, trend lines, next drill assignment).</div>
+          <div><b>ADD:</b> A uniform “Skill Heatmap” per student (paper1 sub-skills) + weekly mini-test schedule.</div>
+          <div><b>RISK:</b> Without consistent submission data, management proof remains “plausible” rather than “demonstrated”.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- DRAFT | REVIEW | PUBLISH: Architecture Map -->
+  <section class="card" style="margin-top:12px">
+    <div class="hd">
+      <h2 style="margin:0; font-size:15px">DRAFT | REVIEW | PUBLISH — Project Architecture Map (Paper 1 only)</h2>
+      <p class="muted small" style="margin:6px 0 0">
+        No duplicates shown. Where multiple versions exist, I propose merge rules without discarding anything unless approved.
+      </p>
+    </div>
+
+    <div class="bd">
+      <div class="grid two">
+        <div>
+          <h3 style="margin:0 0 8px; font-size:14px">DRAFT: current functional modules (no duplicates)</h3>
+          <div class="small">
+            <details open>
+              <summary>Module A — Paper 1 “Exam Shape” Source Bank</summary>
+              <div style="margin-top:10px">
+                <div class="mono">DBE_P1_2017-2025_questions_only_Q1-4_by_topic.html</div>
+                <div class="mono">DBE_P1_2017-2025_questions_only_EXTENDED_pages5-9.html</div>
+                <div class="mono">DBE_P1_2017-2025_student_questions_only_VERIFIED_p1-4.html</div>
+                <div class="mono">DBE_P1_2017-2025_lecturer_pack_Q1-4_steps_traps_marklens.html</div>
+                <div class="muted" style="margin-top:6px">Purpose: real NSC patterns → reduce novelty → build recognition. </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Module B — Cycle Closure (diagnostic + practice + answer lens)</summary>
+              <div style="margin-top:10px">
+                <div class="mono">Cycle_Closure_Test_Algebra_Student_Booklet_v4_plus_ui_fix.html</div>
+                <div class="mono">Cycle_Closure_Test_Algebra_Answer_Booklet.html</div>
+                <div class="muted" style="margin-top:6px">Purpose: checkpoint mastery; shows method marks + structured fixes. </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Module C — Skill Micro-Support (decision maps)</summary>
+              <div style="margin-top:10px">
+                <div class="mono">fractions_decision_map_micro_support_v3.html</div>
+                <div class="mono">student_support_paper_1_pattern_recognition.html</div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Module D — Student Feedback Packs (per learner)</summary>
+              <div style="margin-top:10px">
+                <div class="muted">Multiple files exist here. In production, they sit under one folder per learner, versioned.</div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:14px">REVIEW: dedupe + merge policy (no loss)</h3>
+          <div class="small">
+            <div class="callout">
+              <b>Merge rule (safe):</b><br>
+              Keep the newest “v” file as the base (e.g., v4_plus_ui_fix), then append any extra sections from older versions under
+              <span class="mono">“Archive Appendices”</span> inside the same file.
+              Nothing gets deleted unless approved.
+            </div>
+
+            <details style="margin-top:12px">
+              <summary>Known version families to merge (examples)</summary>
+              <div style="margin-top:10px">
+                <div><b>Cycle Closure Student Booklet:</b> v2 → v3 → v4 → v4_plus_ui_fix (use v4_plus_ui_fix as base)</div>
+                <div><b>Tuesday lecturer scripts:</b> “working_version” and “(1)” (merge into one: base + appendix)</div>
+                <div><b>Tuesday new direction:</b> base and “(1)” (merge)</div>
+                <div><b>Lecturer notes algebra script:</b> base and v2 (merge)</div>
+              </div>
+            </details>
+
+            <details style="margin-top:10px">
+              <summary>PUBLISH: What “done” means for management</summary>
+              <div style="margin-top:10px">
+                <div>1) A single “Paper 1 Production Pack” that covers all topics + drill lanes.</div>
+                <div>2) A standard skill heatmap template + weekly measurement.</div>
+                <div>3) Evidence: pre vs post marks (even if small) + reduced topic avoidance.</div>
+              </div>
+            </details>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION PLAN -->
+  <section class="card" style="margin-top:12px">
+    <div class="hd">
+      <h2 style="margin:0; font-size:15px">Action Plan — Cover Missing Skills (Paper 1 ONLY)</h2>
+      <p class="muted small" style="margin:6px 0 0">
+        This plan prioritises sub-skills that typically leak marks under NSC marking, and fills representation gaps.
+      </p>
+    </div>
+    <div class="bd">
+      <div class="grid three">
+        <div class="card">
+          <div class="hd"><b>Week 1–2: Algebra Spine Lock</b></div>
+          <div class="bd small">
+            <div><b>Deliver:</b> one-page “Algebra Spine Protocol” used everywhere.</div>
+            <div><b>Drills:</b> clear fractions → solve → check → write final statement (every time).</div>
+            <div><b>Measure:</b> % of solutions with visible steps + final check.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Week 3: Functions Mark-Lens</b></div>
+          <div class="bd small">
+            <div><b>Deliver:</b> domain/restriction discipline + asymptotes + inverse.</div>
+            <div><b>Representation:</b> graph reading → algebra extraction.</div>
+            <div><b>Measure:</b> asymptotes correctly identified & stated.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Week 4: Calculus Variety</b></div>
+          <div class="bd small">
+            <div><b>Deliver:</b> stationary points + tangents + optimisation lane.</div>
+            <div><b>Representation:</b> interpret derivative graphs, concavity.</div>
+            <div><b>Measure:</b> classification accuracy (max/min) + interpretation marks.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b>Week 5: Sequences/Series</b></div>
+          <div class="bd small">
+            <div><b>Deliver:</b> difference/ratio test + nth term + sum.</div>
+            <div><b>Representation:</b> pattern spotting from table/diagram.</div>
+            <div><b>Measure:</b> correct model choice (A vs G) without hints.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b>Week 6: Probability</b></div>
+          <div class="bd small">
+            <div><b>Deliver:</b> tree diagrams + independence + arrangements.</div>
+            <div><b>Representation:</b> “event language” → symbolic probability.</div>
+            <div><b>Measure:</b> correct sample space + correct branching probabilities.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b>Week 7: Finance & Logs</b></div>
+          <div class="bd small">
+            <div><b>Deliver:</b> solve for time with logs + units + rounding.</div>
+            <div><b>Representation:</b> interpret story, pick formula, isolate variable.</div>
+            <div><b>Measure:</b> fewer rounding/unit losses.</div>
+          </div>
+        </div>
+      </div>
+
+      <details style="margin-top:12px">
+        <summary>Proof/Rejection path for the “Algebra is the spine” hypothesis</summary>
+        <div class="small" style="margin-top:10px">
+          <div><b>To PROVE (practically):</b> show that after the Algebra Spine Lock, students improve not only in algebra questions, but also in <b>functions/finance/calculus</b> problems that require rearrangement and equation solving. </div>
+          <div style="margin-top:8px"><b>To REJECT (honestly):</b> if students improve in pure algebra but remain stuck on topic representations (graphs/trees/pattern inference), then algebra is necessary but not sufficient.</div>
+          <div style="margin-top:8px"><b>Expected truth (most likely):</b> algebra is the spine, but each topic still needs a representation lane to convert spine power into marks.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CLEAN PRODUCTION FOLDER -->
+  <section class="card" style="margin-top:12px">
+    <div class="hd">
+      <h2 style="margin:0; font-size:15px">Clean Production Folder (Paper 1 ONLY)</h2>
+      <p class="muted small" style="margin:6px 0 0">
+        This is the “ship it” structure. Duplicates removed by design. Older versions go into Archive (not deleted).
+      </p>
+    </div>
+    <div class="bd small">
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Folder</th>
+              <th>Purpose</th>
+              <th>Production File(s)</th>
+              <th>Archive Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">/01_baseline_syllabus/</td>
+              <td>Baseline references used for planning</td>
+              <td class="mono">CAPS_Paper1_Baseline_Tab.html (new)</td>
+              <td>Keep citations to DBE sources</td>
+            </tr>
+            <tr>
+              <td class="mono">/02_exam_shape_bank/</td>
+              <td>DBE question extraction for pattern recognition</td>
+              <td class="mono">DBE_P1_2017-2025_questions_only_Q1-4_by_topic.html<br>DBE_P1_2017-2025_questions_only_EXTENDED_pages5-9.html</td>
+              <td>Verified vs OCR packs stay here</td>
+            </tr>
+            <tr>
+              <td class="mono">/03_cycle_closure/</td>
+              <td>Diagnostic tests + structured correction</td>
+              <td class="mono">Cycle_Closure_Test_Algebra_Student_Booklet_v4_plus_ui_fix.html<br>Cycle_Closure_Test_Algebra_Answer_Booklet.html</td>
+              <td>Older v2/v3/v4 in /99_archive/</td>
+            </tr>
+            <tr>
+              <td class="mono">/04_micro_support/</td>
+              <td>Decision maps, quick fixes</td>
+              <td class="mono">fractions_decision_map_micro_support_v3.html<br>student_support_paper_1_pattern_recognition.html</td>
+              <td>Older micro versions in /99_archive/</td>
+            </tr>
+            <tr>
+              <td class="mono">/05_students/</td>
+              <td>Per learner: feedback + drills + progress</td>
+              <td class="mono">One folder per learner (e.g., /Boitumelo/, /Mamello/, /Neo/ ...)</td>
+              <td>Version inside learner folder (date prefix)</td>
+            </tr>
+            <tr>
+              <td class="mono">/06_teacher_ops/</td>
+              <td>Lecturer scripts, mark-lens, delivery notes</td>
+              <td class="mono">DBE_P1_2017-2025_lecturer_pack_Q1-4_steps_traps_marklens.html</td>
+              <td>Draft lecturer files → archive</td>
+            </tr>
+            <tr>
+              <td class="mono">/99_archive/</td>
+              <td>No deletion. Only storage.</td>
+              <td class="mono">All superseded versions</td>
+              <td>Never discard without approval</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer">
+        Baseline sources for Paper 1 topics/weighting: CAPS Mathematics Grades 10–12 and DBE Second Chance listing. :contentReference[oaicite:40]{index=40}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 QUESTIONS -->
+  <section class="card" style="margin-top:12px">
+    <div class="hd">
+      <h2 style="margin:0; font-size:15px">3 Clarifying Questions (only where needed)</h2>
+    </div>
+    <div class="bd big">
+      <ol style="margin:0 0 0 18px; padding:0">
+        <li>
+          <b>Merge authority:</b> When merging version families (e.g., Cycle Closure v2→v4_plus_ui_fix), must I treat the newest file as the “truth” and append older content as an “Appendix”,
+          or do you want a <b>side-by-side merge tab</b> inside the production file?
+        </li>
+        <li style="margin-top:10px">
+          <b>Performance proof:</b> For management proof, what is the baseline you want me to use:
+          <b>NSC_Maths_Tier_and_Cycle_Tracking.xlsx</b> as the official class dataset, or do you have a separate marks register you will provide?
+        </li>
+        <li style="margin-top:10px">
+          <b>Timeline constraint:</b> What is the target exam window for Paper 1 readiness (month + year), so the action plan can be time-boxed realistically?
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function(){
+    const tabs = [
+      {btn:'t1', panel:'p1'},
+      {btn:'t2', panel:'p2'},
+      {btn:'t3', panel:'p3'}
+    ];
+    function select(idx){
+      tabs.forEach((t,i)=>{
+        const b = document.getElementById(t.btn);
+        const p = document.getElementById(t.panel);
+        const on = i===idx;
+        b.setAttribute('aria-selected', on ? 'true':'false');
+        p.classList.toggle('active', on);
+      });
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+    tabs.forEach((t,i)=>{
+      document.getElementById(t.btn).addEventListener('click', ()=>select(i));
+    });
+  })();
+</script>
+</body>
+</html>

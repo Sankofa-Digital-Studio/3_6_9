@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <title>Sankofa Digital | Functions Master Class (B-Edition)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            /* Dark Theme (Default) */
+            --bg0: #070a0f; --bg1: #0b0f18; --card: #111a2a;
+            --ink: #fff3c7; --muted: rgba(255, 243, 199, .6);
+            --amber: #f59e0b; --amber-glow: rgba(245, 158, 11, 0.3);
+            --line: rgba(245, 158, 11, 0.15);
+            --radius: 16px;
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+
+        [data-theme="light"] {
+            --bg0: #f8fafc; --bg1: #f1f5f9; --card: #ffffff;
+            --ink: #0f172a; --muted: #64748b; --amber: #d97706;
+            --amber-glow: rgba(217, 119, 6, 0.1); --line: #e2e8f0;
+        }
+
+        body { background-color: var(--bg0); color: var(--ink); font-family: var(--font); line-height: 1.6; transition: background 0.3s ease; }
+        
+        .glass-header { background: var(--bg1); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; }
+        
+        .tab-chip {
+            padding: 8px 16px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; transition: all 0.2s; border: 1px solid var(--line); color: var(--muted);
+        }
+        .tab-chip.active { background: var(--amber); color: #000; border-color: var(--amber); }
+
+        .cbt-panel { display: none; animation: fadeIn 0.4s ease-out; }
+        .cbt-panel.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .cbt-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+        .law-badge { background: var(--amber-glow); border: 1px solid var(--amber); color: var(--amber); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; }
+
+        .math-box { background: rgba(0,0,0,0.2); border-left: 3px solid var(--amber); padding: 1rem; font-family: var(--mono); border-radius: 8px; font-size: 0.9rem; overflow-x: auto; margin: 10px 0; }
+        
+        .trap { border-left: 4px solid #ef4444; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 0 8px 8px 0; font-size: 0.85rem; }
+        .mark { color: #10b981; font-weight: bold; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; }
+
+        #theme-toggle { cursor: pointer; padding: 8px; border-radius: 8px; background: var(--amber-glow); }
+    </style>
+</head>
+<body>
+
+<header class="glass-header">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div>
+            <h1 class="font-black text-amber-500 text-lg">SANKOFA DIGITAL</h1>
+            <p class="text-[10px] uppercase font-bold text-muted">Functions Master Class • Busisiwe Protocol</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div id="theme-toggle" onclick="toggleTheme()">🌓</div>
+            <span class="text-[10px] font-bold text-emerald-500">NSC RESCUE</span>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-6">
+    
+    <!-- SPIRITUAL ANCHOR -->
+    <section class="text-center mb-8">
+        <p class="text-xs italic text-muted mb-2">"Trust in the LORD with all thine heart... and he shall direct thy paths." — Proverbs 3:5-6 (KJV)</p>
+        <p class="text-sm">We steward this time with integrity. May <strong>God</strong> grant clarity, <strong>Jesus</strong> provide strength, and the <strong>Holy Spirit</strong> illuminate your path through the graphs.</p>
+    </section>
+
+    <!-- TAB NAVIGATION CHIPS -->
+    <div class="flex gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar">
+        <div class="tab-chip active" onclick="showTab(0, this)">1. SPECIES DNA</div>
+        <div class="tab-chip" onclick="showTab(1, this)">2. RECOVERY</div>
+        <div class="tab-chip" onclick="showTab(2, this)">3. SYMMETRY</div>
+        <div class="tab-chip" onclick="showTab(3, this)">4. INVERSES</div>
+        <div class="tab-chip" onclick="showTab(4, this)">5. EXAM DEDUCTION</div>
+    </div>
+
+    <!-- TAB 1: SPECIES DNA -->
+    <div class="cbt-panel active space-y-6">
+        <div class="cbt-card p-5">
+            <div class="flex justify-between items-start mb-3">
+                <h3 class="font-black text-lg">The Parabola OS</h3>
+                <span class="law-badge">Law of the Vertex</span>
+            </div>
+            <div class="math-box">f(x) = a(x + p)<sup>2</sup> + q</div>
+            <p class="text-xs text-muted mb-4"><strong>Reference:</strong> NSC Nov 2024 Q4. The turning point is (-p; q).</p>
+            <div class="trap">
+                <strong>The Sign Trap:</strong> Inside the bracket, p is a liar. If the equation is (x - 3)<sup>2</sup>, the center has moved to +3 on the x-axis.
+            </div>
+        </div>
+
+        <div class="cbt-card p-5">
+            <div class="flex justify-between items-start mb-3">
+                <h3 class="font-black text-lg">The Hyperbola OS</h3>
+                <span class="law-badge">The No-Go Zones</span>
+            </div>
+            <div class="math-box">h(x) = a / (x + p) + q</div>
+            <p class="text-xs text-muted mb-4"><strong>Reference:</strong> Nov 2022 Q4.1. Asymptotes intersect at x = -p and y = q.</p>
+            <ul class="text-sm space-y-2">
+                <li class="mark">✓ 1 Mark: Writing down p (Horizontal asymptote)</li>
+                <li class="mark">✓ 1 Mark: Writing down q (Vertical asymptote)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TAB 2: RECOVERY (INTERCEPTS) -->
+    <div class="cbt-panel space-y-6">
+        <div class="cbt-card p-5 border-l-4 border-l-emerald-500">
+            <h3 class="font-black text-emerald-500 text-lg mb-2">MARKS RECOVERY PROTOCOL</h3>
+            <p class="text-sm mb-4"><strong>Reference:</strong> May/June 2025 Q4.2. "Calculate the coordinates of D (y-intercept)."</p>
+            
+            <div class="space-y-4">
+                <div class="bg-bg1 p-4 rounded-lg border border-line">
+                    <span class="text-[10px] font-black text-amber-500">STEP 1: Y-INTERCEPT (x = 0)</span>
+                    <p class="text-xs">Substitute zero into every x. The result is the coordinate (0; y).</p>
+                </div>
+                <div class="bg-bg1 p-4 rounded-lg border border-line">
+                    <span class="text-[10px] font-black text-amber-500">STEP 2: X-INTERCEPT (y = 0)</span>
+                    <p class="text-xs">Set the whole function to zero. This triggers the <strong>LCM Broom</strong> (for Hyperbolas) or <strong>Factorization</strong> (for Parabolas).</p>
+                </div>
+            </div>
+
+            <div class="math-box mt-4">
+                <strong>Example Breakdown (May/June 2025):</strong><br>
+                f(x) = 8/x + 4<br>
+                Set f(x) = 0 &rarr; 0 = 8/x + 4<br>
+                Multiply by x &rarr; 0 = 8 + 4x<br>
+                -4x = 8 &rarr; x = -2. Coordinate: (-2; 0)
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: SYMMETRY -->
+    <div class="cbt-panel space-y-6">
+        <div class="cbt-card p-5">
+            <h3 class="font-black text-lg mb-3">Axis of Symmetry Protocol</h3>
+            <p class="text-sm mb-4"><strong>Reference:</strong> Nov 2022 Q4.1.4. "Axis of symmetry y = x + t. Determine t."</p>
+            
+            <div class="math-box">
+                <strong>The Solution Breakdown:</strong><br>
+                1. Identify the asymptote intersection (M). M is (1; 2).<br>
+                2. Use the law: Symmetry lines pass through M.<br>
+                3. Substitute x = 1 and y = 2 into y = x + t.<br>
+                4. 2 = 1 + t &rarr; t = 1.
+            </div>
+            
+            <div class="trap">
+                <strong>Common Trap:</strong> Don't guess the gradient. If the question says "negative gradient," use y = -x + c. If it says "positive," use y = x + c.
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: INVERSES -->
+    <div class="cbt-panel space-y-6">
+        <div class="cbt-card p-5">
+            <h3 class="font-black text-lg mb-3">Inverse Doctrine (f<sup>-1</sup>)</h3>
+            <p class="text-sm mb-4"><strong>Reference:</strong> Nov 2024 Q4. Parabola inverse and domain restriction.</p>
+            
+            <ol class="text-sm space-y-3 list-decimal list-inside">
+                <li><strong>The Swap:</strong> Change y to x and x to y. <span class="mark">✓ Critical Step</span></li>
+                <li><strong>Subject:</strong> Solve for y.</li>
+                <li><strong>Restrict:</strong> If f is a parabola, f<sup>-1</sup> is only a function if we cut f in half (x &ge; 0).</li>
+            </ol>
+
+            <div class="math-box">
+                <strong>Example: f(x) = 2x<sup>2</sup></strong><br>
+                Swap &rarr; x = 2y<sup>2</sup><br>
+                Divide &rarr; x/2 = y<sup>2</sup><br>
+                Solve &rarr; y = &plusmn;&radic;(x/2)
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 5: NSC DEDUCTIONS -->
+    <div class="cbt-panel space-y-6">
+        <div class="cbt-card p-5 border-l-4 border-l-red-500">
+            <h3 class="font-black text-red-500 text-lg mb-2">THE COUP DE GR&Acirc;CE</h3>
+            <p class="text-sm mb-4"><strong>Reference:</strong> Nov 2022 Q4.1.5. "Values of x for which -2 &le; a/(x-1) + 2 < 0"</p>
+            
+            <div class="math-box">
+                <strong>Step-by-Step Logic:</strong><br>
+                1. This is a VISUAL question. Do not use algebra.<br>
+                2. " < 0 " means "Where is the graph BELOW the x-axis?"<br>
+                3. Look at your x-intercept and your asymptote.<br>
+                4. The graph is below 0 between x = -2 (intercept) and x = 1 (asymptote).
+            </div>
+
+            <div class="trap">
+                <strong>Risk & Critique:</strong> Students fail this because they try to solve the inequality algebraically. In a Functions paper, inequality questions are 30% calculation and 70% looking at the picture. If your picture is wrong, your deduction is wrong.
+            </div>
+        </div>
+    </div>
+
+    <!-- THEORETICAL SURGERY (BUSISIWE SPECIFIC) -->
+    <section class="mt-12 space-y-4">
+        <h2 class="text-xl font-black border-b border-line pb-2">THEORETICAL SURGERY (B-SPECIAL)</h2>
+        <div class="grid gap-4">
+            <div class="cbt-card p-4 bg-amber-500/5">
+                <h4 class="font-bold text-amber-500 text-sm uppercase">The LCM Broom in Functions</h4>
+                <p class="text-xs">Busisiwe, when finding intercepts for a hyperbola like y = 3/(x-2) + 5, the fraction is your enemy. Use the <strong>Law of Equality</strong>: multiply EVERYTHING by (x-2). It clears the floor so you can see the linear equation.</p>
+            </div>
+            <div class="cbt-card p-4 bg-emerald-500/5">
+                <h4 class="font-bold text-emerald-500 text-sm uppercase">Sign Discipline (The AC Protocol)</h4>
+                <p class="text-xs">When finding x-intercepts for parabolas, trust the signs of the last term. If c is negative, your brackets MUST have (+)(-). Don't guess—the DNA of the equation tells you the answer.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center mt-12 pb-24 text-[10px] text-muted uppercase tracking-widest border-t border-line pt-6">
+        <p class="mb-2">"Reveal the algebra. Get the marks."</p>
+        <p>&copy; 2026 SANKOFA DIGITAL | FINAL EXAM RESCUE SERIES</p>
+    </footer>
+
+</main>
+
+<script>
+    function showTab(index, btn) {
+        // Hide all panels
+        const panels = document.querySelectorAll('.cbt-panel');
+        panels.forEach(p => p.classList.remove('active'));
+        
+        // Show selected panel
+        panels[index].classList.add('active');
+        
+        // Update chip style
+        const chips = document.querySelectorAll('.tab-chip');
+        chips.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Scroll to top of chips
+        window.scrollTo({ top: 100, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+        const doc = document.documentElement;
+        const cur = doc.getAttribute('data-theme');
+        doc.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    }
+
+    console.log("Sankofa MasterClass Initialized for Busisiwe.");
+</script>
+
+</body>
+</html>

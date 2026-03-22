@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark Criteria — Elite Drill (150 Marks)</title>
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --panel: rgba(255,255,255,.06);
+      --line: rgba(212,160,23,.35);
+      --amber:#d4a017;
+      --ink:#f6f2e8;
+      --muted:#d7d2c6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --ok:#2e7d32;
+      --warn:#b26a00;
+      --danger:#a33;
+      --soft:#ffffff10;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 800px at 12% 0%, rgba(212,160,23,.18), transparent 55%),
+        radial-gradient(900px 700px at 90% 5%, rgba(212,160,23,.10), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x:hidden;
+    }
+    header{
+      position: sticky; top:0; z-index:50;
+      background: linear-gradient(180deg, rgba(11,10,7,.95), rgba(11,10,7,.68));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:.9rem 1rem}
+    h1{margin:.05rem 0 .2rem;font-size:1.15rem;color:#ffe3a0}
+    .sub{margin:0;color:var(--muted);font-size:.93rem}
+    nav{margin-top:.65rem;display:flex;gap:.5rem;flex-wrap:wrap}
+    nav a{
+      text-decoration:none;color:#ffe9b8;
+      border:1px solid rgba(212,160,23,.25);
+      background:rgba(0,0,0,.18);
+      padding:.35rem .55rem;border-radius:10px;font-size:.9rem
+    }
+    main{max-width:1100px;margin:0 auto;padding:.9rem 1rem 2.3rem;display:grid;gap:.9rem}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:1rem;
+    }
+    h2{margin:.1rem 0 .6rem;font-size:1.08rem;color:#ffe3a0}
+    h3{margin:1rem 0 .35rem;font-size:1rem;color:#ffe3a0}
+    p{margin:.45rem 0}
+    .mini{color:var(--muted);font-size:.92rem}
+    .note{
+      border-left:4px solid rgba(212,160,23,.75);
+      background:rgba(212,160,23,.07);
+      padding:.65rem .8rem;border-radius:10px;color:#ffeec9
+    }
+    .ok{
+      border-left:4px solid rgba(46,125,50,.8);
+      background:rgba(46,125,50,.12);
+      padding:.65rem .8rem;border-radius:10px;color:#dff7e0
+    }
+    .warn{
+      border-left:4px solid rgba(178,106,0,.75);
+      background:rgba(178,106,0,.12);
+      padding:.65rem .8rem;border-radius:10px;color:#ffe6c2
+    }
+    .danger{
+      border-left:4px solid rgba(170,51,51,.8);
+      background:rgba(170,51,51,.12);
+      padding:.65rem .8rem;border-radius:10px;color:#ffd6d6
+    }
+    .math{
+      background:#0f0f0f;
+      border:1px solid rgba(212,160,23,.35);
+      border-radius:12px;
+      padding:.75rem .85rem;
+      font-family:var(--mono);
+      color:#eaeaea;
+      overflow:auto;
+    }
+    .math p{margin:.35rem 0}
+    .kbd{
+      font-family:var(--mono);
+      background:var(--soft);
+      border:1px solid rgba(255,255,255,.14);
+      padding:.1rem .35rem;border-radius:8px;
+      color:#fff3d3;white-space:nowrap;
+    }
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius:12px;
+      padding:.65rem .8rem;
+      margin:.55rem 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      color:#ffe3a0;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:.6rem;
+      font-family:var(--mono);
+      font-size:.92rem;
+    }
+    .table th,.table td{
+      border-bottom:1px solid rgba(255,255,255,.10);
+      padding:.55rem .45rem;
+      vertical-align:top;
+    }
+    .table th{color:#ffe3a0;text-align:left}
+    .pill{
+      display:inline-block;
+      padding:.18rem .55rem;
+      border-radius:999px;
+      border:1px solid rgba(212,160,23,.45);
+      background:rgba(212,160,23,.10);
+      color:#ffe7b7;
+      font-size:.85rem;
+      margin:.2rem .35rem .2rem 0;
+      white-space:nowrap;
+    }
+    .footer{text-align:center;color:var(--muted);font-size:.9rem;padding:.5rem 0 1rem}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>Mark Criteria (Rubric) — Elite Drill (150 Marks)</h1>
+    <p class="sub">This document tells learners exactly how marks are earned — and how “guessing” is detected.</p>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#stepchain">Step-chain scoring</a>
+      <a href="#unlock">Unlock rules</a>
+      <a href="#perq">Per-question criteria</a>
+      <a href="#marker">Marker lens</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="overview" class="card">
+    <h2>1) Overview: what this rubric is doing</h2>
+    <div class="note">
+      <p><b>Big idea:</b> In the NSC, the marker rewards <span class="kbd">correct structure + correct transformations</span> long before the final answer.</p>
+      <p class="mini">This drill copies that discipline: you must log the rule-chain (method), not just chase the final number.</p>
+    </div>
+
+    <div class="ok">
+      <p><b>Why algebra is the backbone:</b></p>
+      <p>Logs, exponentials, trig identities, functions, graph features, Euclidean geometry, finance, and calculus all end in <span class="kbd">equations</span>.</p>
+      <p class="mini">If you can’t manipulate expressions cleanly, every topic becomes “hard” — not because the topic is hard, but because the algebra is weak.</p>
+    </div>
+  </section>
+
+  <section id="stepchain" class="card">
+    <h2>2) Step-chain scoring (how the “steps %” is calculated)</h2>
+
+    <div class="math">
+      <p><b>Completion %</b> = (Saved steps ÷ Required steps) × 100</p>
+      <p><b>Cap:</b> if you save more than required steps, Completion % is capped at 100%</p>
+      <p><b>Required steps</b> are fixed per question (visible in the question data / expectations).</p>
+    </div>
+
+    <details open>
+      <summary>What counts as a valid “step” in this drill?</summary>
+      <p>Each saved step must reflect a <b>real marker-worthy transformation</b>, not fluff.</p>
+      <p class="mini">Examples of valid steps:</p>
+      <div class="math">
+        <p>• Identify shape → choose correct law (e.g. product law, power law)</p>
+        <p>• Clear denominators / multiply whole equation by LCM</p>
+        <p>• Convert to standard form Ax + By = C</p>
+        <p>• Set f(x)=0 (intercepts) / set f′(x)=0 (stationary points)</p>
+        <p>• Apply discriminant condition Δ = 0 (touching / turning point on axis)</p>
+        <p>• Domain/validity check (logs/surds/absolute value/trig restrictions)</p>
+      </div>
+      <p class="mini">Examples of invalid steps (won’t help you):</p>
+      <div class="math">
+        <p>• “I think…” / “maybe…”</p>
+        <p>• Repeating the question</p>
+        <p>• Steps that don’t change the maths (no transformation)</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="unlock" class="card">
+    <h2>3) Unlock rules: timers, step submissions, reveal, and “guess” detection</h2>
+
+    <details open>
+      <summary>3.1 Timer rule (important)</summary>
+      <p><b>The timer only locks step submissions.</b></p>
+      <p class="mini">You can still submit an answer even after time ends — because in a real exam you might still shade the MC answer, but you won’t get to “rewrite your working”.</p>
+      <div class="warn">
+        <p><b>Meaning:</b> once time ends, your method is frozen. That’s exam reality. 💀</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>3.2 Reveal rule (how you earn the reveal answer)</summary>
+      <p>To unlock the reveal for a question you must meet both conditions:</p>
+      <div class="math">
+        <p>Condition A: Answer submitted (one of the 5 choices)</p>
+        <p>Condition B: Step-chain completion ≥ 80%</p>
+      </div>
+      <p class="mini">This forces the habit: <span class="kbd">structure first → answer second</span>.</p>
+    </details>
+
+    <details>
+      <summary>3.3 “Well done marker” rule</summary>
+      <p>If the learner submits the correct answer AND their step-chain completion is ≥ 80%, the system displays a <b>Well done ✅ Marker-approved</b> message.</p>
+      <p class="mini">Because that combination reflects real exam readiness: correct result + defensible method.</p>
+    </details>
+
+    <details>
+      <summary>3.4 Proof Mode + guess detection (the “no vibes” rule)</summary>
+      <p><b>Proof Mode triggers when:</b> the learner’s answer is correct BUT step completion is below 80%.</p>
+      <p class="mini">In Proof Mode, step submissions are allowed (even if the timer ended) so the learner can prove they didn’t guess.</p>
+
+      <div class="math">
+        <p>If answer correct AND steps &lt; 80% → Proof Mode ON</p>
+        <p>In Proof Mode: learner must reach 100% steps to prove method</p>
+        <p>If answer correct BUT steps still &lt; 100% → GUESS FLAG</p>
+      </div>
+
+      <div class="danger">
+        <p><b>Interpretation:</b> “You got it right, but you can’t prove the method.” That’s a guess in finals. No mercy.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="perq" class="card">
+    <h2>4) Per-question mark criteria (NSC-style thinking)</h2>
+    <p class="mini">Each question is 10 marks. The drill uses multiple-choice answers, but the criteria below reflects how a marker would normally award method marks.</p>
+
+    <details open>
+      <summary>Q1 — Complex Algebra + Trig Ratios (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Recognise tan x = sin x / cos x</td><td>2</td><td>Correct trig “tool” selection</td></tr>
+          <tr><td>Clear denominators correctly (multiply whole equation)</td><td>2</td><td>No partial clearing</td></tr>
+          <tr><td>Algebra simplification to solvable form</td><td>2</td><td>Collect terms cleanly</td></tr>
+          <tr><td>Factorisation / zero-product (if applicable)</td><td>2</td><td>Correct factor and split</td></tr>
+          <tr><td>Validity: reject cos x = 0 / range 0°..360°</td><td>2</td><td>Final answer set correct</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q2 — Surds + Equation (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Isolate one surd before squaring</td><td>2</td><td>Avoid squaring mess</td></tr>
+          <tr><td>Square correctly (expand carefully)</td><td>2</td><td>Sign discipline</td></tr>
+          <tr><td>Isolate second surd and square again</td><td>2</td><td>Clean second squaring</td></tr>
+          <tr><td>Solve resulting equation (usually linear/quadratic)</td><td>2</td><td>Algebra backbone</td></tr>
+          <tr><td>Check solution (extraneous root detection)</td><td>2</td><td>Non-negotiable in surds</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q3 — Complex Trinomial Factorisation (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>a·c method correctly set up</td><td>2</td><td>Product = a·c</td></tr>
+          <tr><td>Split middle term correctly</td><td>2</td><td>Pair sums to b</td></tr>
+          <tr><td>Factor by grouping</td><td>2</td><td>Common factor extraction</td></tr>
+          <tr><td>Final factorised form correct</td><td>2</td><td>Fully factorised</td></tr>
+          <tr><td>Check by expansion</td><td>2</td><td>Confirms no sign error</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q4 — Logs → Quadratic → Domain (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct law identification: log(A)+log(B)=log(AB)</td><td>2</td><td>Shape → law</td></tr>
+          <tr><td>One-to-one: log(U)=log(V) ⇒ U=V</td><td>2</td><td>Mode switch: simplify → solve</td></tr>
+          <tr><td>Expand & solve the quadratic correctly</td><td>3</td><td>Any correct method</td></tr>
+          <tr><td>Domain check (arguments &gt; 0)</td><td>2</td><td>Reject invalid x</td></tr>
+          <tr><td>Final answer stated clearly</td><td>1</td><td>Correct set only</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q5 — Exponential → Log both sides (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Isolate the exponential term</td><td>2</td><td>Keep base^(...) alone</td></tr>
+          <tr><td>Apply log to both sides</td><td>2</td><td>Legal operation</td></tr>
+          <tr><td>Use power law correctly</td><td>2</td><td>log(a^k)=k·log(a)</td></tr>
+          <tr><td>Solve for x (linear algebra)</td><td>3</td><td>Clean isolation</td></tr>
+          <tr><td>Final exact form / acceptable rounding</td><td>1</td><td>As required</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q6 — Functions & Graph Features (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>x-intercepts: set f(x)=0 and solve</td><td>3</td><td>Equation backbone</td></tr>
+          <tr><td>Turning point x-value correct</td><td>2</td><td>x=−b/(2a) or complete square</td></tr>
+          <tr><td>Turning point y-value correct</td><td>1</td><td>Substitute back</td></tr>
+          <tr><td>Intersections: solve f(x)=g(x)</td><td>3</td><td>Equation backbone again</td></tr>
+          <tr><td>Coordinates stated properly</td><td>1</td><td>(x;y) format</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q7 — Fractions in equations (LCM clearing) (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct LCM chosen</td><td>2</td><td>From all denominators</td></tr>
+          <tr><td>Multiply the whole equation correctly</td><td>3</td><td>Every term, both sides</td></tr>
+          <tr><td>Simplification without sign errors</td><td>2</td><td>Cancel correctly</td></tr>
+          <tr><td>Solve linear equation correctly</td><td>2</td><td>Isolate x</td></tr>
+          <tr><td>Final simplified answer</td><td>1</td><td>Clean fraction</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q8 — Simultaneous with fractions (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Clear fractions correctly (LCM)</td><td>3</td><td>Usually by 6</td></tr>
+          <tr><td>Correct elimination/substitution setup</td><td>3</td><td>Aligned coefficients</td></tr>
+          <tr><td>Solve first variable correctly</td><td>2</td><td>Algebra</td></tr>
+          <tr><td>Substitute to get second variable</td><td>1</td><td>Back-sub</td></tr>
+          <tr><td>Check / final ordered pair</td><td>1</td><td>(x;y)</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q9 — Calculus: f′(x), stationary points, nature (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct derivative f′(x)</td><td>3</td><td>Power rule accuracy</td></tr>
+          <tr><td>Stationary condition f′(x)=0</td><td>1</td><td>Method step</td></tr>
+          <tr><td>Solve for x correctly</td><td>3</td><td>Quadratic algebra</td></tr>
+          <tr><td>Second derivative / sign reasoning</td><td>2</td><td>Max/min decision</td></tr>
+          <tr><td>Conclusion stated clearly</td><td>1</td><td>Nature + x-values</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q10 — Quadratic parameter (Δ=0 condition) (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Interpretation: turning point on x-axis ⇒ touching</td><td>2</td><td>Reading comprehension</td></tr>
+          <tr><td>Discriminant formula stated</td><td>2</td><td>Δ=b²−4ac</td></tr>
+          <tr><td>Set Δ=0 and form equation in k</td><td>2</td><td>Method</td></tr>
+          <tr><td>Solve for k correctly</td><td>3</td><td>Algebra</td></tr>
+          <tr><td>State both valid k values</td><td>1</td><td>Final</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q11 — Trig quadratic in sin x (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Let u = sin x and solve quadratic</td><td>3</td><td>Algebra substitution</td></tr>
+          <tr><td>Correct u-values</td><td>2</td><td>Factor/formula</td></tr>
+          <tr><td>Translate u-values to angles</td><td>3</td><td>Reference + quadrants</td></tr>
+          <tr><td>Range 0°..360° correct</td><td>2</td><td>Final set</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q12 — Euclidean: tangent-chord theorem → algebra (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct theorem statement</td><td>3</td><td>Reason step</td></tr>
+          <tr><td>Correct equation formed</td><td>3</td><td>2x+10 = x+35</td></tr>
+          <tr><td>Correct solving for x</td><td>3</td><td>Algebra</td></tr>
+          <tr><td>Conclusion clearly stated</td><td>1</td><td>Final</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q13 — Finance: exponential rearrangement + logs (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct substitution of values</td><td>2</td><td>A equation</td></tr>
+          <tr><td>Isolate (1.08)^t</td><td>2</td><td>Algebra division</td></tr>
+          <tr><td>Log both sides + power law</td><td>3</td><td>t·log(1.08)=log(ratio)</td></tr>
+          <tr><td>Solve for t correctly</td><td>2</td><td>Log ratio</td></tr>
+          <tr><td>Round to 2 decimals</td><td>1</td><td>Final</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q14 — Absolute value cases + validity (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct case split logic</td><td>3</td><td>|u|=v with v≥0</td></tr>
+          <tr><td>Correct equations for both cases</td><td>3</td><td>u=v and u=−v</td></tr>
+          <tr><td>Solve both cases correctly</td><td>2</td><td>Algebra</td></tr>
+          <tr><td>Validity check (v≥0)</td><td>1</td><td>Reject invalid</td></tr>
+          <tr><td>Final answer set</td><td>1</td><td>Clean conclusion</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Q15 — Domain of log(quadratic) + inequality intervals (10)</summary>
+      <table class="table">
+        <thead><tr><th>What marker looks for</th><th>Marks</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Correct domain rule: inside log &gt; 0</td><td>2</td><td>Non-negotiable</td></tr>
+          <tr><td>Correct inequality set up</td><td>2</td><td>x²−5x+6&gt;0</td></tr>
+          <tr><td>Factorise correctly</td><td>2</td><td>(x−2)(x−3)&gt;0</td></tr>
+          <tr><td>Sign analysis / interval reasoning</td><td>3</td><td>Number line logic</td></tr>
+          <tr><td>Final domain stated + short explanation link to graph</td><td>1</td><td>Exam language</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section id="marker" class="card">
+    <h2>5) Marker lens: “what earns marks fast” (universal)</h2>
+
+    <div class="note">
+      <p><b>Markers reward:</b> correct method selection + correct transformations + correct final statement.</p>
+      <p class="mini">Even if the final answer is wrong, clean method can still earn marks. Messy method earns nothing.</p>
+    </div>
+
+    <details open>
+      <summary>Universal mark-earning moves (high-frequency)</summary>
+      <div class="math">
+        <p>• Identify shape (log/product/power, fraction/LCM, composition/inside-first, quadratic/structure)</p>
+        <p>• Switch modes at “=” (simplify first, then solve)</p>
+        <p>• Clear denominators across the entire equation</p>
+        <p>• Use a correct equation for each feature: intercepts → f(x)=0; intersections → f=g; stationary → f′=0</p>
+        <p>• Domain/validity checks: logs (&gt;0), surds (radicand ≥0), abs value (RHS ≥0), trig restrictions</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What gets you penalised (common marker pain points)</summary>
+      <div class="math">
+        <p>• Applying a law to the wrong shape (e.g. product law when it’s a power law)</p>
+        <p>• Clearing only one fraction term instead of the whole equation</p>
+        <p>• Swapping function order: doing the outside first</p>
+        <p>• Ignoring domain after solving (especially logs/surds/abs)</p>
+        <p>• “Shortcut” algebra with hidden sign errors</p>
+      </div>
+    </details>
+
+    <div class="ok">
+      <p><b>Final standard:</b> In this drill, you don’t only “get it right.” You learn to prove it.</p>
+      <p class="mini">That’s how you stop panicking in Paper 1 — and start collecting marks like a professional.</p>
+    </div>
+  </section>
+
+  <div class="footer">🍯 Sankofa — the standard stays the standard. Train to meet it.</div>
+</main>
+</body>
+</html>

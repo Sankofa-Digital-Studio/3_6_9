@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LECTURER ONLY — Lesson 1 Deep Dive (Progression → NSC Reveal)</title>
+  <style>
+    :root{
+      --bg:#070a0f;
+      --panel:#0d121a;
+      --card:#111927;
+      --card2:#0f1724;
+      --ink:#eaf2ff;
+      --muted:#a7b3c7;
+      --muted2:#8d9ab3;
+      --line:rgba(255,255,255,.10);
+      --accent:#f6a04d;    /* amber */
+      --accent2:#ffd27a;
+      --ok:#46d39a;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --r:18px;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 15% -10%, rgba(246,160,77,.18), transparent 60%),
+        radial-gradient(900px 650px at 85% 10%, rgba(255,210,122,.10), transparent 60%),
+        radial-gradient(1000px 700px at 40% 120%, rgba(70,211,154,.08), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,10,15,.92), rgba(7,10,15,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:14px 16px 34px}
+    .toprow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--muted);
+      font-size:13px;
+      box-shadow:0 10px 28px rgba(0,0,0,.25);
+      white-space:nowrap;
+    }
+    .dot{width:10px;height:10px;border-radius:99px;background:var(--accent);box-shadow:0 0 0 6px rgba(246,160,77,.12)}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav a{
+      text-decoration:none;
+      color:var(--ink);
+      font-size:12px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+    }
+    h1{margin:12px 0 4px;font-size: clamp(18px, 2.8vw, 26px);letter-spacing:.2px}
+    .sub{margin:0;color:var(--muted);max-width:85ch;font-size:14px}
+    .grid{display:grid;gap:12px}
+    @media(min-width:920px){ .grid.cols2{grid-template-columns:1fr 1fr} }
+
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17,25,39,.88), rgba(13,18,26,.78));
+      border-radius:var(--r);
+      padding:14px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(900px 260px at 20% 0%, rgba(246,160,77,.10), transparent 55%);
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+    h2{margin:0 0 8px;font-size:18px}
+    h3{margin:14px 0 8px;font-size:15px;color:var(--accent2)}
+    .mini{color:var(--muted);font-size:13.5px}
+    .hr{height:1px;background:var(--line);margin:12px 0;border:0}
+    .callout{
+      border-left:4px solid var(--accent);
+      padding:10px 12px;border-radius:14px;
+      background:rgba(246,160,77,.08);
+      color:var(--muted);
+      margin-top:10px;
+    }
+    .callout.ok{border-left-color:var(--ok);background:rgba(70,211,154,.08);color:rgba(234,242,255,.92)}
+    .callout.warn{border-left-color:var(--warn);background:rgba(255,204,102,.09)}
+    .callout.bad{border-left-color:var(--bad);background:rgba(255,107,107,.08)}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .pill{
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(7,10,15,.35);
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .pill.ok{border-color:rgba(70,211,154,.30);color:var(--ok)}
+    .pill.warn{border-color:rgba(255,204,102,.30);color:var(--warn)}
+    .pill.bad{border-color:rgba(255,107,107,.30);color:var(--bad)}
+    ul,ol{margin:8px 0 0;padding-left:18px}
+    li{margin:7px 0}
+    .mono{
+      font-family:var(--mono);
+      font-size:13px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      overflow:auto;
+      white-space:pre-wrap;
+      color:#ffe7b1;
+    }
+    .stepbox{
+      margin-top:10px;
+      border:1px dashed rgba(246,160,77,.25);
+      background:rgba(15,23,36,.35);
+      border-radius:16px;
+      padding:12px;
+    }
+    .k{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(246,160,77,.25);background:rgba(246,160,77,.10);color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      overflow:hidden;
+      border-radius:14px;
+    }
+    .table th,.table td{
+      border:1px solid var(--line);
+      padding:10px;
+      vertical-align:top;
+    }
+    .table th{color:var(--accent2);text-align:left;background:rgba(0,0,0,.18)}
+    .right{float:right;color:var(--muted2);font-size:12px}
+    .footer{color:var(--muted2);font-size:12px;text-align:center;margin-top:14px}
+    @media print{
+      header{display:none !important}
+      body{background:#fff;color:#000}
+      .card{box-shadow:none}
+      .mono{color:#111;background:#fff}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="toprow">
+      <div class="badge"><span class="dot"></span><span><b>LECTURER ONLY</b> • Lesson 1 Deep Dive • Progression → NSC Reveal</span></div>
+      <nav aria-label="page">
+        <a href="#purpose">Purpose</a>
+        <a href="#progression">Progression</a>
+        <a href="#plan">45-min Plan</a>
+        <a href="#teach">Board Script</a>
+        <a href="#reveal">NSC Reveal</a>
+        <a href="#traps">Traps</a>
+      </nav>
+    </div>
+    <h1>Lesson 1 (45 min): Type Recognition → “Last Mile” Discipline → NSC-Style Reveal</h1>
+    <p class="sub">
+      This lesson is engineered for a class with silent gaps: weak learners who won’t ask, disruptors who feel stupid and mask it,
+      and strong learners who must be used as reinforcers (explainers, not answer-machines).
+      We are not teaching “new methods”. We are teaching a <b>repeatable order</b> that works across schools.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PURPOSE -->
+  <section class="card" id="purpose">
+    <span class="k">Lesson 1 Goal</span><span class="right">Tutor mission: 30% → 75%</span>
+    <h2>What success looks like (measurable)</h2>
+    <div class="grid cols2">
+      <div>
+        <ul class="mini">
+          <li>Every learner can identify the <b>type</b>: quadratic / inequality / surd equation (requires squaring) — before solving.</li>
+          <li>Every learner can write the <b>first legal line</b> (standard form or restriction) within 30 seconds.</li>
+          <li>Every learner can execute the “last mile”: <b>selection / rejection</b> after risky moves (like squaring).</li>
+        </ul>
+        <div class="pillrow">
+          <span class="pill ok">Output > confidence</span>
+          <span class="pill warn">Ritual beats panic</span>
+          <span class="pill bad">No skipping “checks”</span>
+        </div>
+      </div>
+      <div class="callout ok">
+        <b>Core doctrine for the room:</b><br/>
+        We do not reward “fast answers”. We reward <b>correct order</b>.
+        The exam marks order. The memo marks order. Your class will too.
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>Why this lesson first?</b><br/>
+      In NSC Paper 1, the early questions often look “easy”, but they are designed to detect if learners can:
+      (1) form standard form, (2) handle inequalities with critical values, (3) square safely and reject invalid solutions.
+      If they fail here, they don’t just lose marks — they lose belief.
+    </div>
+  </section>
+
+  <hr class="hr"/>
+
+  <!-- PROGRESSION -->
+  <section class="card" id="progression">
+    <span class="k">Progression Ladder</span>
+    <h2>Progression (Grade 10 → Grade 11 → Grade 12) until the NSC reveal</h2>
+
+    <div class="mini">
+      This ladder is the psychological trick: learners see that NSC questions are not “new content”.
+      It’s the same skeleton wearing different clothes.
+    </div>
+
+    <div class="grid cols2" style="margin-top:12px;">
+      <div class="stepbox">
+        <div class="k">Level 0 — Grade 10 skeleton</div>
+        <h3>Quadratic in standard form: solve cleanly</h3>
+        <div class="mono">x² - 4x = 0</div>
+        <ol class="mini">
+          <li><b>Why this exists:</b> trains “bring to one side”, factorise, zero-product rule.</li>
+          <li><b>Teacher line:</b> “If you can’t create <b>=0</b>, you can’t factor. If you can’t factor, you can’t breathe.”</li>
+          <li><b>Non-negotiable habit:</b> learners must say: “Standard form first.”</li>
+        </ol>
+        <div class="callout">
+          <b>Trap:</b> dividing by <code>x</code> and losing a solution. Train: factor first, then zero-product.
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <div class="k">Level 1 — Grade 11 disguise</div>
+        <h3>Quadratic-looking inequality: the interval mission</h3>
+        <div class="mono">(x - 3)(x + 1) > 0</div>
+        <ol class="mini">
+          <li><b>Why this exists:</b> trains “not points, intervals”. Inequalities are about regions.</li>
+          <li><b>Teacher line:</b> “Equation gives you <i>where it’s zero</i>. Inequality asks <i>where it’s positive/negative</i>.”</li>
+          <li><b>Non-negotiable habit:</b> critical values → sign chart → interval answer.</li>
+        </ol>
+        <div class="callout warn">
+          <b>Trap:</b> learners give “x = -1 or x = 3” (roots) as final answer. That is an equation answer, not inequality.
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <div class="k">Level 2 — Grade 12 danger skill</div>
+        <h3>Surd equation (requires squaring): selection at the end</h3>
+        <div class="mono">√(2x + 1) = x - 1</div>
+        <ol class="mini">
+          <li><b>Why this exists:</b> squaring can create fake solutions. NSC loves this because it tests maturity.</li>
+          <li><b>Teacher line:</b> “Squaring is not illegal — it’s risky. Risk means: you must check.”</li>
+          <li><b>Non-negotiable habit:</b> restriction first (right side ≥ 0, radicand ≥ 0) then square, then check.</li>
+        </ol>
+        <div class="callout bad">
+          <b>Trap:</b> learners solve correctly but forget selection. They lose marks after doing the hard part.
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <div class="k">Level 3 — NSC reveal</div>
+        <h3>We now reveal the exam-style question (same skeleton)</h3>
+        <div class="mini">You will use an actual NSC Nov 2023 Paper 1 Q1 item for the reveal (below).</div>
+        <div class="pillrow">
+          <span class="pill ok">Same structure</span>
+          <span class="pill warn">Higher stakes</span>
+          <span class="pill bad">Must reject invalid</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout ok">
+      <b>Lecturer move:</b> Make them say it out loud:<br/>
+      “This is not new. This is Level 0 + Level 1 + Level 2 combined.”
+    </div>
+  </section>
+
+  <hr class="hr"/>
+
+  <!-- 45 MIN PLAN -->
+  <section class="card" id="plan">
+    <span class="k">Minute-by-minute plan</span>
+    <h2>Lesson 1 execution (45 minutes)</h2>
+
+    <table class="table">
+      <tr>
+        <th>Time</th>
+        <th>Your actions (what you do)</th>
+        <th>What you say (script language)</th>
+        <th>Why (pedagogical purpose)</th>
+      </tr>
+
+      <tr>
+        <td><b>0–6</b></td>
+        <td>
+          Silent diagnostic: learners write the first line only for 3 prompts on the board
+          (Level 0, Level 1, Level 2).
+        </td>
+        <td class="mini">
+          “No talking. First line only. If you’re stuck, circle it. That’s not shame — it’s data.”
+        </td>
+        <td class="mini">
+          You expose “can’t start” learners immediately. Shy learners cannot hide.
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>6–10</b></td>
+        <td>
+          Form groups of 4. Assign roles.
+        </td>
+        <td class="mini">
+          “Captain explains steps only (no answers). Scribe writes. Checker hunts illegal moves.
+          Runner asks me ONE question max.”
+        </td>
+        <td class="mini">
+          Strong learners get reinforcement; weak learners are forced into safe participation via roles.
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>10–18</b></td>
+        <td>
+          Teach the “Type-ID Ritual” + “First Legal Line”.
+          You model it on the board with 3 examples.
+        </td>
+        <td class="mini">
+          “Before we solve, we identify: equation / inequality / surd. Then we write the first legal line.”
+        </td>
+        <td class="mini">
+          This prevents freestyle. The brain calms when there is a predictable script.
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>18–30</b></td>
+        <td>
+          Group drill: each group does one item at each level (0/1/2).
+          You circulate only checking order, not answers.
+        </td>
+        <td class="mini">
+          “Show me your restriction line. Show me your standard form. Show me your critical values.”
+        </td>
+        <td class="mini">
+          You train the marks-producing steps. You also remove “quiet wrongness”.
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>30–40</b></td>
+        <td>
+          NSC Reveal: you project/write the real exam question.
+          Whole-class guided solution with heavy emphasis on “why” and “selection”.
+        </td>
+        <td class="mini">
+          “This is literally the same ladder. Watch how the exam tries to trick your confidence at the end.”
+        </td>
+        <td class="mini">
+          Motivation through relevance: “This is the real thing. We are not wasting time.”
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>40–45</b></td>
+        <td>
+          Exit ticket SOLO: 1 surd equation (squaring + selection).
+          Mark with a checklist.
+        </td>
+        <td class="mini">
+          “Marks today are for order: restriction → square → standard form → solve → check.”
+        </td>
+        <td class="mini">
+          Individual accountability. Stops spectating.
+        </td>
+      </tr>
+    </table>
+
+    <div class="callout warn">
+      <b>Non-negotiable classroom rule today:</b><br/>
+      Nobody earns “correct” without writing the restriction/check step when the move is risky.
+    </div>
+  </section>
+
+  <hr class="hr"/>
+
+  <!-- BOARD SCRIPT -->
+  <section class="card" id="teach">
+    <span class="k">Board Script</span>
+    <h2>What you write + what you explain (step-by-step)</h2>
+
+    <div class="grid cols2">
+      <div class="stepbox">
+        <h3>Part A: Type-ID Ritual (you teach this like a spell)</h3>
+        <div class="mono">TYPE-ID:
+1) Is there a √ ?  → Surd equation (risk: squaring)
+2) Is there > or < ? → Inequality (mission: intervals)
+3) Otherwise → Equation (mission: solutions)
+FIRST LEGAL LINE:
+- Standard form (often =0) OR Restrictions first</div>
+
+        <div class="callout ok">
+          <b>Why:</b> weak learners fail because they start manipulating before they know the mission.
+          This ritual creates a “start button”.
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <h3>Part B: “First Legal Line” examples (you model)</h3>
+        <div class="mono">Example 1 (Equation):
+x² - 4x = 0
+First legal line: x(x - 4) = 0
+
+Example 2 (Inequality):
+(x - 3)(x + 1) > 0
+First legal line: CVs: x = 3, x = -1
+
+Example 3 (Surd):
+√(2x + 1) = x - 1
+First legal line: 2x + 1 ≥ 0 AND x - 1 ≥ 0</div>
+
+        <div class="callout warn">
+          <b>Why:</b> If they don’t write restrictions first, they will accept fake answers later.
+        </div>
+      </div>
+    </div>
+
+    <div class="stepbox">
+      <h3>Part C: The “Squaring is risky” doctrine (say it exactly)</h3>
+      <div class="callout bad">
+        <b>Script:</b> “Squaring both sides can create a solution that never existed.  
+        That means squaring is not the finish. Squaring is the middle.  
+        The finish is: <u>check your answers in the original</u>.”
+      </div>
+      <div class="mini">
+        Train the class to treat “check” like the final line of the solution, not an optional extra.
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr"/>
+
+  <!-- NSC REVEAL -->
+  <section class="card" id="reveal">
+    <span class="k">NSC Reveal Question</span>
+    <h2>Reveal: Actual NSC-style question (Nov 2023 P1, Question 1.1.3)</h2>
+    <p class="mini">
+      Use this as the “this is real exam” moment. Don’t rush it. Your goal is to show:
+      restriction → squaring → standard form → solve → reject invalid.
+    </p>
+
+    <div class="mono">NSC Nov 2023 P1 Q1.1.3 (Surd equation):
+√(2x + 1) = x - 1</div>
+
+    <div class="callout ok">
+      <b>Teaching move:</b> Ask the class: “What type is it?”  
+      They must answer: <b>Surd equation</b> → we will square → therefore we must check.
+    </div>
+
+    <div class="stepbox">
+      <h3>Step-by-step solution explanation (with WHY)</h3>
+
+      <div class="mono">Step 0 — Restrictions first (WHY: avoid accepting impossible answers)
+2x + 1 ≥ 0      (radicand must be ≥ 0)
+x - 1 ≥ 0       (right side must be ≥ 0 because √(...) ≥ 0)
+So: x ≥ 1</div>
+
+      <div class="callout warn">
+        <b>Common trap:</b> learners skip this, then later accept x = 0 because the algebra “works”.
+        The exam then quietly punishes them.
+      </div>
+
+      <div class="mono">Step 1 — Square both sides (WHY: remove the square root)
+(√(2x + 1))² = (x - 1)²
+2x + 1 = x² - 2x + 1</div>
+
+      <div class="mono">Step 2 — Standard form (WHY: so we can factor / use formula)
+0 = x² - 4x
+x² - 4x = 0</div>
+
+      <div class="mono">Step 3 — Factorise (WHY: fastest here)
+x(x - 4) = 0
+x = 0  or  x = 4</div>
+
+      <div class="mono">Step 4 — Selection / Check (WHY: squaring can create fake solutions)
+Check against restriction x ≥ 1:
+- x = 0 is rejected
+- x = 4 is valid
+
+Final answer: x = 4</div>
+
+      <div class="callout ok">
+        <b>Make it explicit:</b> “We did not reject 0 because we feel like it.  
+        We rejected it because we wrote the restriction before we touched the equation.”
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Micro-assessment question (ask out loud):</b><br/>
+      “Where did the fake solution come from?”  
+      Expected learner answer: “From squaring both sides; squaring can create solutions.”
+    </div>
+  </section>
+
+  <hr class="hr"/>
+
+  <!-- TRAPS -->
+  <section class="card" id="traps">
+    <span class="k">Trap Catalogue</span>
+    <h2>Common traps you must hunt during the lesson</h2>
+
+    <div class="grid cols2">
+      <div class="stepbox">
+        <h3>Trap 1: “Solving before type-ID”</h3>
+        <ul class="mini">
+          <li>They start expanding randomly.</li>
+          <li>They do not know if the answer must be a point or an interval.</li>
+        </ul>
+        <div class="callout warn">
+          <b>Fix:</b> Stop them and demand “Type?” + “First legal line?” before any other step.
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <h3>Trap 2: Skipping restrictions (the silent mark killer)</h3>
+        <ul class="mini">
+          <li>Surds: right side must be ≥ 0, radicand ≥ 0.</li>
+          <li>Fractions: denominator ≠ 0.</li>
+          <li>Logs: inside > 0, base > 0, base ≠ 1.</li>
+        </ul>
+        <div class="callout bad">
+          <b>Fix:</b> Train “restriction line” as mandatory before solving whenever a risky structure appears.
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <h3>Trap 3: Standard form avoidance</h3>
+        <ul class="mini">
+          <li>They try to factor without <code>= 0</code>.</li>
+          <li>They can’t see a,b,c for formula.</li>
+        </ul>
+        <div class="callout warn">
+          <b>Fix:</b> Your feedback phrase: “Bring it home to zero. Then we can talk.”
+        </div>
+      </div>
+
+      <div class="stepbox">
+        <h3>Trap 4: Treating inequality like equation</h3>
+        <ul class="mini">
+          <li>They give roots instead of intervals.</li>
+          <li>They don’t use sign charts / interval testing.</li>
+        </ul>
+        <div class="callout">
+          <b>Fix:</b> Repeat: “Equation = points. Inequality = regions.”
+        </div>
+      </div>
+    </div>
+
+    <div class="callout ok">
+      <b>Teacher scanning checklist while you walk:</b>
+      “Do they have the restriction line?” • “Do they have standard form?” • “Did they select/reject at the end?”
+    </div>
+  </section>
+
+  <p class="footer">
+    Lecturer-only pack • Print-friendly • Goal: consistent order under pressure.
+  </p>
+
+</main>
+</body>
+</html>

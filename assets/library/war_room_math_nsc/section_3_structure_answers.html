@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3: Full Solutions | Sankofa Digital</title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --panel: #fdfefe; 
+            --border: #ecf0f1; 
+            --success: #27ae60;
+            --info: #2980b9;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; color: var(--main); margin: 0; padding: 10px; line-height: 1.6; }
+        .wrapper { max-width: 900px; margin: 20px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { border-left: 8px solid var(--success); padding-left: 15px; text-transform: uppercase; letter-spacing: 2px; font-size: 1.4em; }
+        h2 { background: var(--main); color: white; padding: 8px 15px; border-radius: 4px; margin-top: 30px; font-size: 1.1em; }
+        
+        .solution-card { border: 1px solid var(--border); border-radius: 6px; margin: 15px 0; }
+        .sol-header { background: #f8f9fa; padding: 10px 15px; font-weight: bold; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .sol-body { padding: 15px; display: none; }
+        
+        .step-list { margin: 0; padding-left: 20px; font-size: 0.95em; }
+        .step-list li { margin-bottom: 10px; }
+        .math-block { display: block; font-family: 'Courier New', monospace; background: #eee; padding: 5px 10px; border-radius: 4px; margin: 5px 0; font-weight: bold; color: #b71c1c; }
+        
+        .toggle-btn { background: var(--success); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Section 3 Solutions: The Full Blueprint</h1>
+
+    <h2>1. Completing the Square (Elite Level)</h2>
+    
+    <div class="solution-card">
+        <div class="sol-header"><span>1. 2x<sup>2</sup> - 12x + 5 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Factor out the 2 from the x-terms: 2(x<sup>2</sup> - 6x) + 5 = 0</li>
+                <li>Half of -6 is -3. Square of -3 is 9.</li>
+                <li>Add and subtract inside: 2(x<sup>2</sup> - 6x + 9 - 9) + 5 = 0</li>
+                <li>Move the -9 out (multiply by 2): 2(x - 3)<sup>2</sup> - 18 + 5 = 0</li>
+                <li><strong>Final Answer:</strong> 2(x - 3)<sup>2</sup> = 13 &rarr; (x - 3)<sup>2</sup> = 6,5</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. -x<sup>2</sup> + 4x + 10 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Multiply by -1: x<sup>2</sup> - 4x - 10 = 0</li>
+                <li>Half of -4 is -2. Square is 4.</li>
+                <li>(x<sup>2</sup> - 4x + 4) - 4 - 10 = 0</li>
+                <li><strong>Final Answer:</strong> (x - 2)<sup>2</sup> = 14</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>3. 3x<sup>2</sup> + 6x - 1 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>3(x<sup>2</sup> + 2x) - 1 = 0</li>
+                <li>Half of 2 is 1. Square is 1.</li>
+                <li>3(x<sup>2</sup> + 2x + 1 - 1) - 1 = 0 &rarr; 3(x + 1)<sup>2</sup> - 3 - 1 = 0</li>
+                <li><strong>Final Answer:</strong> 3(x + 1)<sup>2</sup> = 4</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>4. x<sup>2</sup> + 5x + 2 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Half of 5 is 2,5. Square is 6,25.</li>
+                <li>(x<sup>2</sup> + 5x + 6,25) - 6,25 + 2 = 0</li>
+                <li><strong>Final Answer:</strong> (x + 2,5)<sup>2</sup> = 4,25</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>5. 1/2x<sup>2</sup> - 4x + 6 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Multiply by 2 to clear fraction: x<sup>2</sup> - 8x + 12 = 0</li>
+                <li>Half of -8 is -4. Square is 16.</li>
+                <li>(x<sup>2</sup> - 8x + 16) - 16 + 12 = 0</li>
+                <li><strong>Final Answer:</strong> (x - 4)<sup>2</sup> = 4 &rarr; x = 6 or 2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>6. x<sup>2</sup> - ax + b = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Half of -a is -a/2. Square is a<sup>2</sup>/4.</li>
+                <li>(x<sup>2</sup> - ax + a<sup>2</sup>/4) - a<sup>2</sup>/4 + b = 0</li>
+                <li><strong>Final Answer:</strong> (x - a/2)<sup>2</sup> = (a<sup>2</sup> - 4b) / 4</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>7. 5x<sup>2</sup> + 10x + 2 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>5(x<sup>2</sup> + 2x) + 2 = 0</li>
+                <li>5(x<sup>2</sup> + 2x + 1 - 1) + 2 = 0 &rarr; 5(x + 1)<sup>2</sup> - 5 + 2 = 0</li>
+                <li><strong>Final Answer:</strong> 5(x + 1)<sup>2</sup> = 3</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>8. x<sup>2</sup> - 2&radic;2x + 1 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Half of -2&radic;2 is -&radic;2. Square is 2.</li>
+                <li>(x<sup>2</sup> - 2&radic;2x + 2) - 2 + 1 = 0</li>
+                <li><strong>Final Answer:</strong> (x - &radic;2)<sup>2</sup> = 1</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>9. 4x<sup>2</sup> + 16x + 7 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>4(x<sup>2</sup> + 4x) + 7 = 0</li>
+                <li>4(x<sup>2</sup> + 4x + 4 - 4) + 7 = 0 &rarr; 4(x + 2)<sup>2</sup> - 16 + 7 = 0</li>
+                <li><strong>Final Answer:</strong> 4(x + 2)<sup>2</sup> = 9</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>10. Turning Point: f(x) = 2x<sup>2</sup> - 8x + 15</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>f(x) = 2(x<sup>2</sup> - 4x) + 15</li>
+                <li>f(x) = 2(x<sup>2</sup> - 4x + 4 - 4) + 15</li>
+                <li>f(x) = 2(x - 2)<sup>2</sup> - 8 + 15</li>
+                <li><strong>Turning Point:</strong> (2 ; 7)</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>2. Fractions Challenges</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. [x / (x-2)] + [(x-2) / x] = 2,5</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = x/(x-2). Then 1/k = (x-2)/x.</li>
+                <li>k + 1/k = 5/2 &rarr; 2k<sup>2</sup> - 5k + 2 = 0 &rarr; (2k - 1)(k - 2) = 0.</li>
+                <li>If k = 2: x/(x-2) = 2 &rarr; x = 2x - 4 &rarr; x = 4.</li>
+                <li>If k = 0,5: x/(x-2) = 0,5 &rarr; x = 0,5x - 1 &rarr; x = -2.</li>
+                <li><strong>Ans:</strong> x = 4 or -2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. 4/(x+2) - 3/(x-1) = 1</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>LCD = (x+2)(x-1). Multiply through:</li>
+                <li>4(x-1) - 3(x+2) = (x+2)(x-1)</li>
+                <li>4x - 4 - 3x - 6 = x<sup>2</sup> + x - 2 &rarr; x - 10 = x<sup>2</sup> + x - 2</li>
+                <li>x<sup>2</sup> = -8. <strong>Ans:</strong> No real solution.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>3. (x+3)/(x-3) - (x-3)/(x+3) = 8/3</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = (x+3)/(x-3). k - 1/k = 8/3.</li>
+                <li>3k<sup>2</sup> - 8k - 3 = 0 &rarr; (3k + 1)(k - 3) = 0 &rarr; k = 3 or -1/3.</li>
+                <li>If k = 3: (x+3)/(x-3) = 3 &rarr; x+3 = 3x - 9 &rarr; x = 6.</li>
+                <li>If k = -1/3: (x+3)/(x-3) = -1/3 &rarr; 3x+9 = -x+3 &rarr; x = -1,5.</li>
+                <li><strong>Ans:</strong> x = 6 or -1,5</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>4. 1 + 6/x<sup>2</sup> = 5/x</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Multiply by x<sup>2</sup>: x<sup>2</sup> + 6 = 5x &rarr; x<sup>2</sup> - 5x + 6 = 0</li>
+                <li>(x - 3)(x - 2) = 0</li>
+                <li><strong>Ans:</strong> x = 3 or 2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>5. x/(x+1) + (x+1)/x = 25/12</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = x/(x+1). k + 1/k = 25/12.</li>
+                <li>12k<sup>2</sup> - 25k + 12 = 0 &rarr; (4k - 3)(3k - 4) = 0 &rarr; k = 3/4 or 4/3.</li>
+                <li>If k = 3/4: x/(x+1) = 3/4 &rarr; 4x = 3x + 3 &rarr; x = 3.</li>
+                <li>If k = 4/3: x/(x+1) = 4/3 &rarr; 3x = 4x + 4 &rarr; x = -4.</li>
+                <li><strong>Ans:</strong> x = 3 or -4</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>6. 2/(x<sup>2</sup>-1) + 1/(x-1) = 3</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>2/((x-1)(x+1)) + 1/(x-1) = 3</li>
+                <li>Multiply by (x-1)(x+1): 2 + (x+1) = 3(x<sup>2</sup>-1)</li>
+                <li>x + 3 = 3x<sup>2</sup> - 3 &rarr; 3x<sup>2</sup> - x - 6 = 0</li>
+                <li>Use formula: x = (1 &plusmn; &radic;(1 + 72))/6</li>
+                <li><strong>Ans:</strong> x &asymp; 1,59 or -1,26</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>7. 3/(x-2)<sup>2</sup> - 5/(x-2) - 2 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = 1/(x-2). 3k<sup>2</sup> - 5k - 2 = 0.</li>
+                <li>(3k + 1)(k - 2) = 0 &rarr; k = 2 or -1/3.</li>
+                <li>If k = 2: 1/(x-2) = 2 &rarr; 1 = 2x - 4 &rarr; x = 2,5.</li>
+                <li>If k = -1/3: 1/(x-2) = -1/3 &rarr; -3 = x - 2 &rarr; x = -1.</li>
+                <li><strong>Ans:</strong> x = 2,5 or -1</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>8. (x+2)/(x-2) = (x-1)/(x+3)</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Cross multiply: (x+2)(x+3) = (x-2)(x-1)</li>
+                <li>x<sup>2</sup> + 5x + 6 = x<sup>2</sup> - 3x + 2</li>
+                <li>8x = -4 &rarr; x = -0,5</li>
+                <li><strong>Ans:</strong> x = -0,5</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>9. 2/x + 3/(x-5) = 1</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Multiply by x(x-5): 2(x-5) + 3x = x(x-5)</li>
+                <li>2x - 10 + 3x = x<sup>2</sup> - 5x &rarr; x<sup>2</sup> - 10x + 10 = 0</li>
+                <li>Formula: x = (10 &plusmn; &radic;(100 - 40))/2 &rarr; 5 &plusmn; &radic;15</li>
+                <li><strong>Ans:</strong> x &asymp; 8,87 or 1,13</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>10. 1/(x+2) + 1/x = 1/24</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Multiply by 24x(x+2): 24x + 24(x+2) = x(x+2)</li>
+                <li>24x + 24x + 48 = x<sup>2</sup> + 2x &rarr; x<sup>2</sup> - 46x - 48 = 0</li>
+                <li>(x - 47,02)(x + 1,02) &asymp; 0</li>
+                <li><strong>Ans:</strong> x &asymp; 47,02 or -1,02</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>3. Simultaneous with Fractions</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. 1/x + 1/y = 5/6; y - x = 1</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>y = x + 1. Sub into first: 1/x + 1/(x+1) = 5/6.</li>
+                <li>6(x+1) + 6x = 5x(x+1) &rarr; 5x<sup>2</sup> - 7x - 6 = 0.</li>
+                <li>(5x + 3)(x - 2) = 0 &rarr; x = 2 or -0,6.</li>
+                <li><strong>Ans:</strong> (2 ; 3) and (-0,6 ; 0,4)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. 2/x - 3/y = 1; x + y = 5</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>y = 5 - x. Sub: 2/x - 3/(5-x) = 1.</li>
+                <li>2(5-x) - 3x = x(5-x) &rarr; 10 - 2x - 3x = 5x - x<sup>2</sup>.</li>
+                <li>x<sup>2</sup> - 10x + 10 = 0.</li>
+                <li><strong>Ans:</strong> (8,87 ; -3,87) and (1,13 ; 3,87)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>3. (x + y)/xy = 2; x - y = 4</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>x = y + 4. Sub: (y+4 + y)/(y(y+4)) = 2.</li>
+                <li>2y + 4 = 2y<sup>2</sup> + 8y &rarr; 2y<sup>2</sup> + 6y - 4 = 0 &rarr; y<sup>2</sup> + 3y - 2 = 0.</li>
+                <li><strong>Ans:</strong> (4,56 ; 0,56) and (0,44 ; -3,56)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>4. 3/x + 4/y = 2; 2x - y = 1</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>y = 2x - 1. Sub: 3/x + 4/(2x-1) = 2.</li>
+                <li>3(2x-1) + 4x = 2x(2x-1) &rarr; 6x - 3 + 4x = 4x<sup>2</sup> - 2x.</li>
+                <li>4x<sup>2</sup> - 12x + 3 = 0.</li>
+                <li><strong>Ans:</strong> (2,72 ; 4,44) and (0,28 ; -0,44)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>5. 1/(x+1) + 1/(y-1) = 1; x + 2y = 5</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>x = 5 - 2y. Sub: 1/(6-2y) + 1/(y-1) = 1.</li>
+                <li>(y-1) + (6-2y) = (6-2y)(y-1) &rarr; 5 - y = 6y - 6 - 2y<sup>2</sup> + 2y.</li>
+                <li>2y<sup>2</sup> - 9y + 11 = 0. No real roots. <strong>Ans:</strong> None.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>6. 4/x - 1/y = 2; 3x + y = 10</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>y = 10 - 3x. Sub: 4/x - 1/(10-3x) = 2.</li>
+                <li>4(10-3x) - x = 2x(10-3x) &rarr; 40 - 12x - x = 20x - 6x<sup>2</sup>.</li>
+                <li>6x<sup>2</sup> - 33x + 40 = 0.</li>
+                <li><strong>Ans:</strong> (3,46 ; -0,38) and (2,04 ; 3,88)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>7. x/y + y/x = 2,5; x + y = 6</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = x/y. k + 1/k = 2,5 &rarr; k = 2 or 0,5.</li>
+                <li>If x/y = 2, x = 2y &rarr; 3y = 6 &rarr; y = 2, x = 4.</li>
+                <li>If x/y = 0,5, x = 0,5y &rarr; 1,5y = 6 &rarr; y = 4, x = 2.</li>
+                <li><strong>Ans:</strong> (4 ; 2) and (2 ; 4)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>8. 2/(x-1) + 3/(y+2) = 5; 2x + y = 4</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>y = 4 - 2x. Sub: 2/(x-1) + 3/(6-2x) = 5.</li>
+                <li>2(6-2x) + 3(x-1) = 5(x-1)(6-2x) &rarr; 12 - 4x + 3x - 3 = 5(6x - 2x<sup>2</sup> - 6 + 2x).</li>
+                <li>10x<sup>2</sup> - 41x + 39 = 0. (x-1,5)(10x-26) &asymp; 0.</li>
+                <li><strong>Ans:</strong> (1,5 ; 1) and (2,6 ; -1,2)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>9. 1/x<sup>2</sup> + 1/y<sup>2</sup> = 13/36; xy = 6</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>(x<sup>2</sup> + y<sup>2</sup>)/(xy)<sup>2</sup> = 13/36 &rarr; (x<sup>2</sup> + y<sup>2</sup>)/36 = 13/36.</li>
+                <li>x<sup>2</sup> + y<sup>2</sup> = 13. Sub y = 6/x: x<sup>2</sup> + 36/x<sup>2</sup> = 13.</li>
+                <li>x<sup>4</sup> - 13x<sup>2</sup> + 36 = 0 &rarr; (x<sup>2</sup>-9)(x<sup>2</sup>-4) = 0.</li>
+                <li><strong>Ans:</strong> (&plusmn;3 ; &plusmn;2) and (&plusmn;2 ; &plusmn;3)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>10. 5/x - 2/y = 3; 3x + 2y = 7</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>y = (7 - 3x)/2. Sub: 5/x - 2/((7-3x)/2) = 3 &rarr; 5/x - 4/(7-3x) = 3.</li>
+                <li>5(7-3x) - 4x = 3x(7-3x) &rarr; 35 - 15x - 4x = 21x - 9x<sup>2</sup>.</li>
+                <li>9x<sup>2</sup> - 40x + 35 = 0.</li>
+                <li><strong>Ans:</strong> (3,15 ; -1,23) and (1,23 ; 1,65)</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggle(btn) {
+        const body = btn.parentElement.nextElementSibling;
+        if (body.style.display === "block") {
+            body.style.display = "none";
+            btn.innerText = "Show Steps";
+        } else {
+            body.style.display = "block";
+            btn.innerText = "Hide Steps";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Otto → Ms Katlego Dlamini | Feedback + Next Steps (GGH) — Slow Walkthrough</title>
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --panel:#12100a;
+      --card:#19160e;
+      --card2:#1f1a10;
+      --text:#f7f2e7;
+      --muted:#cbbf9f;
+      --muted2:#a89a77;
+
+      --amber:#f4b741;
+      --amber2:#ffcf6b;
+
+      --ok:#5ee6a8;
+      --warn:#ff9f4a;
+      --bad:#ff6b6b;
+
+      --line:rgba(244,183,65,.18);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --r:18px;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1100px 700px at 15% -10%, rgba(244,183,65,.20), transparent 55%),
+        radial-gradient(900px 650px at 85% 10%, rgba(255,207,107,.10), transparent 60%),
+        radial-gradient(900px 650px at 35% 120%, rgba(210,138,0,.12), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+
+    .top{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,10,7,.92), rgba(11,10,7,.58));
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:16px}
+    .top .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(18,16,10,.55);
+      box-shadow:0 12px 28px rgba(0,0,0,.25);
+      color:var(--muted);
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:var(--amber);
+      box-shadow:0 0 0 6px rgba(244,183,65,.12);
+    }
+
+    .nav{display:flex;gap:8px;flex-wrap:wrap}
+    .nav a{
+      text-decoration:none;
+      color:var(--text);
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(18,16,10,.55);
+    }
+
+    .hero{
+      margin-top:14px;
+      padding:16px;
+      border-radius:var(--r);
+      background: linear-gradient(180deg, rgba(31,26,16,.88), rgba(18,16,10,.78));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-70px -90px auto auto;
+      width:240px;height:240px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,207,107,.35), rgba(244,183,65,.08), transparent 70%);
+      transform: rotate(15deg);
+    }
+
+    h1{margin:0 0 6px;font-size:22px}
+    .sub{margin:0;color:var(--muted);font-size:14px;max-width:82ch}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+    @media (min-width: 880px){
+      .grid{grid-template-columns:1fr 1fr}
+      h1{font-size:26px}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(25,22,14,.92), rgba(18,16,10,.84));
+      border-radius:var(--r);
+      padding:14px;
+      box-shadow:0 14px 36px rgba(0,0,0,.35);
+    }
+    .card h2{margin:0 0 10px;font-size:16px}
+
+    .step{
+      padding:12px;
+      border-radius:16px;
+      background:rgba(31,26,16,.52);
+      border:1px dashed rgba(244,183,65,.22);
+      margin-top:10px;
+    }
+    .step:first-of-type{margin-top:0}
+    .t{font-weight:900}
+    .d{color:var(--muted);font-size:13px;margin-top:6px}
+
+    .mini{
+      margin-top:10px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(244,183,65,.18);
+      background:rgba(18,16,10,.55);
+    }
+    .mini p{margin:0 0 8px;color:var(--muted)}
+    .tiny{font-size:12px;color:var(--muted2)}
+    .ok{color:var(--ok)}
+    .warn{color:var(--warn)}
+    .bad{color:var(--bad)}
+
+    .math{
+      font-family: var(--mono);
+      font-size:14px;
+      color:#ffe7b1;
+      background:rgba(11,10,7,.55);
+      border:1px solid rgba(255,207,107,.18);
+      border-radius:14px;
+      padding:10px 12px;
+      overflow:auto;
+      white-space:pre-wrap;
+    }
+
+    .callout{
+      margin-top:10px;
+      border-left:3px solid var(--amber);
+      padding:10px 12px;
+      background:rgba(244,183,65,.08);
+      border-radius:12px;
+      color:var(--muted);
+    }
+    .callout.good{
+      border-left-color:var(--ok);
+      background:rgba(94,230,168,.06);
+      color:rgba(245,242,231,.95)
+    }
+    .callout.warn{
+      border-left-color:var(--warn);
+      background:rgba(255,159,74,.08);
+    }
+
+    .divider{height:1px;background:var(--line);margin:12px 0}
+
+    .audio{
+      display:flex;flex-direction:column;gap:10px;
+      padding:12px;border-radius:16px;
+      border:1px solid rgba(94,230,168,.18);
+      background:rgba(94,230,168,.06);
+      margin-top:10px;
+    }
+    input[type="file"]{
+      width:100%;
+      padding:10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(11,10,7,.45);
+      color:var(--muted);
+    }
+    audio{width:100%}
+    .sr{position:absolute;left:-9999px}
+
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      flex:1 1 220px;
+      display:inline-flex;align-items:center;justify-content:center;
+      gap:10px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(244,183,65,.22);
+      background:linear-gradient(180deg, rgba(244,183,65,.18), rgba(18,16,10,.50));
+      color:var(--text);
+      font-weight:900;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:active{transform:scale(.98)}
+
+    .footer{margin:14px 0 6px;color:var(--muted2);font-size:12px;text-align:center}
+
+    /* Make superscripts readable on mobile */
+    sup{font-size:.8em; vertical-align:super}
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="badge"><span class="dot"></span><span><b>Otto → Ms Katlego Dlamini</b> • Slow Walkthrough</span></div>
+      <nav class="nav" aria-label="page">
+        <a href="#message">Message</a>
+        <a href="#wins">Wins</a>
+        <a href="#rules">Rules (slow)</a>
+        <a href="#examples">Examples (slow)</a>
+        <a href="#drill">Drill</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="message">
+      <h1>Ms Katlego 👋 I slowed this down for you. Clean steps. No rushing.</h1>
+      <p class="sub">
+    
+  <p class="t">Before we touch the math…</p>
+  <p class="tiny">
+    Ms Katlego, I want you to know this: your working shows you’re not “bad at maths”.
+    You’re doing what strong students do — you try, you write, you test ideas. That’s the real skill.
+  </p>
+  <p class="tiny">
+    This page is built to remove confusion, not add pressure. We’re going to move slowly and we’re going to use the same 3 checkpoints every time:
+  </p>
+  <div class="math">Checkpoint 1: Is my input allowed? (domain / restrictions)
+Checkpoint 2: Did I use the rule correctly? (one rule at a time)
+Checkpoint 3: Did I finish the last mile? (final answer + checks)</div>
+  <p class="tiny">
+    When doubt shows up, it’s usually at one of those checkpoints. That’s not failure — that’s a signal.
+    We’ll use the signal.
+  </p>
+
+        <br>
+        Your work shows real structure. Now we make the “rule checkpoints” feel automatic so you stop losing marks.
+      </p>
+
+      <div class="callout good">
+        You’re not behind. You’re building exam habits: restrictions + last-mile finishing. That’s all.
+      </div>
+
+      <div class="audio" aria-label="Audio support">
+        <div class="t">🎧 Optional: If I send you a voice note, you can play it here</div>
+        <div class="d">This file stays on your phone/computer. It doesn’t upload anywhere.</div>
+        <label class="sr" for="audioFile">Choose audio file</label>
+        <input id="audioFile" type="file" accept="audio/*" />
+        <audio id="player" controls></audio>
+        <div class="tiny">Tip: WhatsApp voice note → save → choose it here.</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="wins">
+        <h2>✅ What you did right (don’t skip this)</h2>
+
+        <div class="step">
+          <div class="t">1) Your log-law instincts are solid</div>
+          <div class="d">You did this type correctly:</div>
+          <div class="math">log₂(x) + log₂(5) = log₂(5x)</div>
+          <div class="d tiny">This is a correct rule: “plus becomes multiply inside”.</div>
+        </div>
+
+        <div class="step">
+          <div class="t">2) You spotted the k-sub pattern correctly</div>
+          <div class="d">
+            You recognised that 2<sup>2x</sup> relates to 2<sup>x</sup>. That’s exactly why k-substitution works.
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="t">3) Your substitution for intersections is correct</div>
+          <div class="d">
+            Substitute, solve for x, then get y. That’s proper exam method.
+          </div>
+        </div>
+
+        <div class="callout good">
+          Your “method” is strong. We’re just locking two habits so the method earns full marks.
+        </div>
+      </section>
+
+      <section class="card" id="rules">
+        <h2>🧰 Rules (slow + clear)</h2>
+
+        <div class="mini">
+          <p><b class="t">Rule A: Domain for logs (allowed inputs)</b></p>
+          <p class="tiny">A log only accepts positive numbers. So the inside must be greater than 0.</p>
+          <div class="math">If you see log(x - 1), you must write:
+x - 1 > 0
+so x > 1</div>
+          <p class="tiny">This is not “extra”. This is your mark-protection step.</p>
+        </div>
+
+        <div class="mini">
+          <p><b class="t">Rule B: Base restrictions (when the base is a variable)</b></p>
+          <p class="tiny">If the base is a variable (example: log base x), then x must be legal as a base.</p>
+          <div class="math">For logₓ( something ):
+x > 0
+x ≠ 1</div>
+          <p class="tiny">So negative answers for the base must be thrown away.</p>
+        </div>
+
+        <div class="mini">
+          <p><b class="t">Rule C: k-substitution has a “return trip”</b></p>
+          <p class="tiny">You solve for k first, then you must return to x.</p>
+          <div class="math">If k = 2ˣ and you find k = 4,
+you are NOT finished yet.
+
+Now solve:
+2ˣ = 4</div>
+          <p class="tiny">That last step is where many people lose marks.</p>
+        </div>
+
+        <div class="mini">
+          <p><b class="t">Rule D: Square root trap</b></p>
+          <p class="tiny">You cannot split a square root over plus or minus.</p>
+          <div class="math">√(A − B)  ≠  √A − √B</div>
+          <p class="tiny">When a root is there, slow down. It’s a trap zone.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" id="examples" style="margin-top:12px;">
+      <h2>📌 Examples (slow walkthrough)</h2>
+
+      <div class="mini">
+        <p><b class="ok">Example 1: logₓ(16) = 2</b></p>
+
+        <p class="tiny"><b>Step 1:</b> Convert to exponential form (this is what logs mean).</p>
+        <div class="math">logₓ(16) = 2  means  x² = 16</div>
+
+        <p class="tiny"><b>Step 2:</b> Solve x² = 16.</p>
+        <div class="math">x² = 16
+x = 4  or  x = −4</div>
+
+        <p class="tiny"><b>Step 3:</b> Apply base restrictions (x must be a legal base).</p>
+        <div class="math">Base restriction: x > 0 and x ≠ 1
+So x = −4 is not allowed
+
+Final answer: x = 4</div>
+
+        <div class="callout good">Your math was basically there — we just add the restriction check at the end.</div>
+      </div>
+
+      <div class="mini">
+        <p><b class="ok">Example 2: log(x − 1) + log(x + 3) = log(10)</b></p>
+
+        <p class="tiny"><b>Step 1 (FIRST):</b> Domain check.</p>
+        <div class="math">x − 1 > 0  →  x > 1
+x + 3 > 0  →  x > −3
+Overall domain: x > 1</div>
+
+        <p class="tiny"><b>Step 2:</b> Combine logs (plus becomes multiply inside).</p>
+        <div class="math">log((x − 1)(x + 3)) = log(10)</div>
+
+        <p class="tiny"><b>Step 3:</b> If log(A) = log(B), then A = B (same base).</p>
+        <div class="math">(x − 1)(x + 3) = 10</div>
+
+        <p class="tiny"><b>Step 4:</b> Expand carefully.</p>
+        <div class="math">x² + 2x − 3 = 10
+x² + 2x − 13 = 0</div>
+
+        <p class="tiny"><b>Step 5:</b> Solve the quadratic (factor if possible; if not, use quadratic formula).</p>
+        <div class="math">x = −1 + √14
+or
+x = −1 − √14</div>
+
+        <p class="tiny"><b>Step 6 (LAST):</b> Domain check: x > 1.</p>
+        <div class="math">x = −1 − √14 is negative → reject
+x = −1 + √14 is about 2.74 → accept
+
+Final answer: x = −1 + √14</div>
+      </div>
+
+      <div class="mini">
+        <p><b class="warn">Example 3: 2<sup>2x</sup> − 6(2<sup>x</sup>) + 8 = 0</b></p>
+
+        <p class="tiny"><b>Step 1:</b> Notice the repeated “2<sup>x</sup>”. That’s our target.</p>
+
+        <p class="tiny"><b>Step 2:</b> Let k = 2<sup>x</sup>.</p>
+        <div class="math">Let k = 2ˣ</div>
+
+        <p class="tiny"><b>Step 3:</b> Rewrite 2<sup>2x</sup>.</p>
+        <div class="math">2²ˣ = (2ˣ)(2ˣ) = k·k = k²</div>
+
+        <p class="tiny"><b>Step 4:</b> Substitute into the full equation.</p>
+        <div class="math">k² − 6k + 8 = 0</div>
+
+        <p class="tiny"><b>Step 5:</b> Solve in k.</p>
+        <div class="math">(k − 2)(k − 4) = 0
+k = 2  or  k = 4</div>
+
+        <p class="tiny"><b>Step 6 (RETURN TRIP):</b> Replace k with 2<sup>x</sup> and solve for x.</p>
+        <div class="math">k = 2  →  2ˣ = 2  →  x = 1
+k = 4  →  2ˣ = 4  →  x = 2
+
+Final answers: x = 1 or x = 2</div>
+
+        <div class="callout warn">
+          Key habit: k is the helper. x is the final answer.
+          Every time you do k-sub, you must do the return trip.
+        </div>
+      </div>
+
+      <div class="callout good">
+        Ms Katlego, when you feel doubt, it usually isn’t “I can’t do it”.
+        It’s “I’m at a checkpoint”: domain, restrictions, or return trip.
+        That’s fixable and we’re fixing it.
+      </div>
+    </section>
+
+    <section class="card" id="drill" style="margin-top:12px;">
+      <h2>🎯 Short drill (calm, repeatable)</h2>
+      <p style="margin:0;color:var(--muted)">
+        Do these slowly. After each answer, write one line: <b>“Checks done ✅”</b>.
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="step">
+        <div class="t">Daily 10 minutes (5 days)</div>
+        <div class="d">
+          <div class="math">1) logₓ(81) = 2
+   (Base restrictions at the end)
+
+2) log(x − 2) + log(x + 6) = 1
+   (Domain first)
+
+3) 3<sup>(2x − 1)</sup> = 7
+   (Solve using logs / change of base)
+
+4) 2<sup>2x</sup> − 5(2<sup>x</sup>) + 6 = 0
+   (k-sub + return trip)
+
+5) √(x + 7) − √(x − 1) = 2
+   (No illegal splitting)</div>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <div class="btn" onclick="scrollToId('rules')">🧰 Re-open rules</div>
+        <div class="btn" onclick="scrollToId('examples')">📌 Re-open examples</div>
+      </div>
+
+      <p class="footer">• Slow is smooth. Smooth is fast. •</p>
+    </section>
+  </main>
+
+  <script>
+    // Audio: local file playback only (no uploads)
+    const audioFile = document.getElementById('audioFile');
+    const player = document.getElementById('player');
+
+    audioFile?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      const url = URL.createObjectURL(file);
+      player.src = url;
+      player.play().catch(()=>{});
+    });
+
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  </script>
+</body>
+</html>

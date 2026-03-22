@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ms Katleho Lebeko — Functions Feedback Pack (Questions + Step Lifelines)</title>
+  <style>
+    :root{
+      --bg:#0b0a08;
+      --card:#14110d;
+      --card2:#191510;
+      --text:#f3f0ea;
+      --muted:#c8c0b3;
+      --line:#2a241b;
+      --accent:#f5b24a;   /* amber */
+      --accent2:#d89a3b;
+      --good:#6ee7b7;
+      --warn:#fca5a5;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+
+    [data-theme="light"]{
+      --bg:#f5f5f3;         /* white-smoke */
+      --card:#ffffff;
+      --card2:#fbfaf7;
+      --text:#171412;
+      --muted:#4b453d;
+      --line:#e6e0d6;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(245,178,74,.12), transparent 55%),
+                  radial-gradient(900px 700px at 85% 15%, rgba(216,154,59,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.4;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:980px;margin:0 auto;padding:18px 14px 120px}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,10,8,.82), rgba(11,10,8,.55));
+      border-bottom:1px solid var(--line);
+    }
+    [data-theme="light"] .topbar{
+      background: linear-gradient(to bottom, rgba(245,245,243,.92), rgba(245,245,243,.72));
+    }
+    .topbar-inner{max-width:980px;margin:0 auto;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+    .title{
+      display:flex;flex-direction:column;gap:2px;min-width:0;
+    }
+    .title h1{font-size:16px;margin:0;font-weight:800;letter-spacing:.2px}
+    .title .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      box-shadow: var(--shadow);
+      cursor:pointer;
+      font-weight:700;
+      font-size:13px;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn .ico{width:18px;height:18px;display:inline-block}
+    .chip{
+      border:1px solid var(--line);
+      padding:6px 10px;border-radius:999px;
+      font-size:12px;color:var(--muted);
+      background: rgba(255,255,255,.02);
+      white-space:nowrap;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-h{
+      padding:14px 14px 10px;
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      border-bottom:1px solid var(--line);
+    }
+    .card-h h2{
+      margin:0;
+      font-size:15px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .card-h p{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:68ch}
+    .card-b{padding:12px 14px 16px}
+
+    .good{color:var(--good);font-weight:800}
+    .warn{color:var(--warn);font-weight:800}
+
+    .mini{
+      font-family:var(--mono);
+      font-size:13px;
+      background: rgba(245,178,74,.08);
+      border:1px dashed rgba(245,178,74,.35);
+      padding:10px 12px;
+      border-radius:14px;
+      overflow:auto;
+    }
+    [data-theme="light"] .mini{
+      background: rgba(245,178,74,.12);
+    }
+
+    details{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      border-radius: 14px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+    summary{
+      cursor:pointer;
+      padding:12px 12px;
+      list-style:none;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-weight:900;
+    }
+    summary::-webkit-details-marker{display:none}
+    .details-body{padding:0 12px 12px;color:var(--muted);font-size:13px}
+    .details-body ul{margin:8px 0 0 18px}
+    .details-body li{margin:6px 0}
+
+    .q{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.02);
+      padding:12px;
+      margin-top:12px;
+    }
+    .qhead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+    .qtitle{font-weight:1000}
+    .qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .tag{
+      font-size:12px;
+      border:1px solid var(--line);
+      padding:4px 9px;border-radius:999px;
+      color:var(--muted);
+      background: rgba(255,255,255,.02);
+    }
+    .tag.good{border-color: rgba(110,231,183,.35); color: var(--good); background: rgba(110,231,183,.06)}
+    .tag.warn{border-color: rgba(252,165,165,.35); color: var(--warn); background: rgba(252,165,165,.06)}
+    .q p{margin:10px 0 0;color:var(--text);font-size:14px}
+    .math{font-family:var(--mono)}
+    .math sup{font-size:.8em}
+    .math sub{font-size:.8em}
+    .steps{
+      margin-top:10px;
+      display:none;
+      border-top:1px dashed var(--line);
+      padding-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .steps ol{margin:8px 0 0 18px}
+    .steps li{margin:6px 0}
+    .row{
+      display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px
+    }
+    .btn2{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      padding:9px 11px;border-radius:12px;
+      cursor:pointer;
+      font-weight:900;font-size:13px;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+    .btn2:active{transform:translateY(1px)}
+    .hint{color:var(--muted);font-size:12px}
+
+    .footerbar{
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
+      border-top:1px solid var(--line);
+      background: rgba(11,10,8,.80);
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="light"] .footerbar{background: rgba(245,245,243,.86)}
+    .footerbar-inner{max-width:980px;margin:0 auto;padding:10px 14px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .nav{display:flex;gap:8px;flex-wrap:wrap}
+    .nav a{
+      text-decoration:none;
+      font-weight:900;
+      font-size:13px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+
+    .toast{
+      position:fixed;right:14px;bottom:82px;z-index:80;
+      padding:10px 12px;border-radius:14px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      box-shadow: var(--shadow);
+      font-size:13px;color:var(--muted);
+      display:none;
+      max-width:min(360px, calc(100% - 28px));
+    }
+
+    @media (min-width: 860px){
+      .grid{grid-template-columns: 1fr 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="title">
+        <h1>Ms Katleho Lebeko — Functions Feedback Pack</h1>
+        <div class="sub">Questions only • Step lifelines (tap “Show steps”) • No answers given • Keep your working clean</div>
+      </div>
+
+      <div class="actions">
+        <span class="chip" id="progressChip">0 steps opened</span>
+        <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">
+          <span class="ico">🌓</span><span>Theme</span>
+        </button>
+        <button class="btn" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+          <span class="ico">⬆️</span><span>Top</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+
+      <!-- SECTION 1 -->
+      <section class="card" id="quad">
+        <div class="card-h">
+          <div>
+            <h2>1) Parabola in Turning Point Form ✅</h2>
+            <p>
+              You used the turning point + one extra point correctly to find <span class="math">a</span>, then expanded neatly.
+              That’s exam-level thinking. Respect. 💪
+            </p>
+          </div>
+          <span class="tag good">Mostly correct</span>
+        </div>
+        <div class="card-b">
+          <details>
+            <summary>Why your method is strong (and what weaker students usually mess up)</summary>
+            <div class="details-body">
+              <ul>
+                <li><b class="good">You:</b> You treated the turning point like an anchor: <span class="math">(p, q)</span> goes straight into <span class="math">a(x - p)<sup>2</sup> + q</span>.</li>
+                <li><b class="warn">Common trap:</b> People write <span class="math">a(x + p)<sup>2</sup> + q</span> but forget that <span class="math">p</span> is the x-value of the turning point with the opposite sign inside the bracket.</li>
+                <li><b class="warn">Common trap:</b> Substituting the point but squaring wrong: <span class="math">(-2)<sup>2</sup> = 4</span> (not -4).</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Stress Test A (same procedure)</div>
+              <div class="qmeta">
+                <span class="tag">4 marks</span>
+                <span class="tag">Turning point form</span>
+              </div>
+            </div>
+            <p>
+              The turning point of <span class="math">f</span> is <span class="math">(2, -1)</span> and the point <span class="math">(0, 7)</span> lies on the curve.
+              Determine <span class="math">f(x)</span> in standard form.
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Only steps. No answers.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Start with turning point form: <span class="math">f(x) = a(x - 2)<sup>2</sup> - 1</span>.</li>
+                <li>Substitute the point <span class="math">(0, 7)</span> to solve for <span class="math">a</span>.</li>
+                <li>Simplify carefully: remember <span class="math">(-2)<sup>2</sup> = 4</span>.</li>
+                <li>Expand <span class="math">(x - 2)<sup>2</sup></span> and collect like terms to get standard form.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Stress Test B (same procedure)</div>
+              <div class="qmeta">
+                <span class="tag">4 marks</span>
+                <span class="tag">Expand & simplify</span>
+              </div>
+            </div>
+            <p>
+              The turning point of <span class="math">g</span> is <span class="math">(-3, 5)</span> and <span class="math">(-1, 1)</span> lies on the graph.
+              Determine <span class="math">g(x)</span> in standard form.
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Watch the sign inside the bracket.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Write: <span class="math">g(x) = a(x + 3)<sup>2</sup> + 5</span>.</li>
+                <li>Substitute <span class="math">(-1, 1)</span> to solve for <span class="math">a</span>.</li>
+                <li>Expand: <span class="math">(x + 3)<sup>2</sup> = x<sup>2</sup> + 6x + 9</span>.</li>
+                <li>Distribute <span class="math">a</span>, then add 5, then collect terms.</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="card" id="kshift">
+        <div class="card-h">
+          <div>
+            <h2>2) “No real roots” after a vertical shift 🧠</h2>
+            <p>
+              You wrote the correct idea: <span class="math">h(x) = f(x) + k</span>.
+              Now we sharpen the weapon: “no real roots” means the graph never touches the x-axis.
+            </p>
+          </div>
+          <span class="tag">Concept</span>
+        </div>
+        <div class="card-b">
+
+          <details>
+            <summary>The fast way to think (exam logic)</summary>
+            <div class="details-body">
+              <ul>
+                <li>A vertical shift changes <span class="math">y</span>-values only. Shape stays the same.</li>
+                <li>For a parabola, “no real roots” means the maximum/minimum point is on the wrong side of the x-axis (depending on whether it opens up or down).</li>
+                <li>Alternative method: set <span class="math">h(x)=0</span> and require <span class="math">b<sup>2</sup> - 4ac &lt; 0</span> (discriminant negative).</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Core Task</div>
+              <div class="qmeta">
+                <span class="tag">3–4 marks</span>
+                <span class="tag">Vertical shift</span>
+              </div>
+            </div>
+            <p>
+              Given <span class="math">f(x) = -2x<sup>2</sup> - 4x + 2</span>, find the values of <span class="math">k</span> for which
+              <span class="math">h(x) = f(x) + k</span> has <b>no real roots</b>.
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Use turning point OR discriminant.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Write <span class="math">h(x) = (-2x<sup>2</sup> - 4x + 2) + k</span>.</li>
+                <li>Method 1 (Turning point): find the turning point y-value of <span class="math">f</span>, then shift it by <span class="math">k</span>. Decide what inequality makes the whole parabola stay above/below the x-axis.</li>
+                <li>Method 2 (Discriminant): set <span class="math">h(x)=0</span>, identify <span class="math">a, b, c</span> (where <span class="math">c = 2 + k</span>), then solve <span class="math">b<sup>2</sup> - 4ac &lt; 0</span> for <span class="math">k</span>.</li>
+                <li>State final inequality clearly (not just one number).</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Combo Drill (same idea, different numbers)</div>
+              <div class="qmeta">
+                <span class="tag">4 marks</span>
+                <span class="tag">Parabola + k</span>
+                <span class="tag">Exam style</span>
+              </div>
+            </div>
+            <p>
+              For <span class="math">p(x) = x<sup>2</sup> - 6x + 5</span>, determine the values of <span class="math">k</span> such that
+              <span class="math">p(x) + k</span> has no real roots.
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Same logic. Different direction (opens up).</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Write <span class="math">p(x) + k = x<sup>2</sup> - 6x + (5 + k)</span>.</li>
+                <li>Use discriminant: <span class="math">b<sup>2</sup> - 4ac &lt; 0</span>.</li>
+                <li>Or use turning point: vertex y-value must be &gt; 0 because the parabola opens upward.</li>
+                <li>Solve the inequality for <span class="math">k</span>.</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="card" id="hyperbola">
+        <div class="card-h">
+          <div>
+            <h2>3) Hyperbola: <span class="math">f(x)= 4/(x-3) + 4</span> ✅ / ⚠️</h2>
+            <p>
+              You nailed the asymptotes + intercept work.
+              The leak happened at the inequality part (you stopped at the intercept). We fix that now.
+            </p>
+          </div>
+          <span class="tag warn">One key leak</span>
+        </div>
+
+        <div class="card-b">
+          <details>
+            <summary>What you did right (and why it matters)</summary>
+            <div class="details-body">
+              <ul>
+                <li><span class="good">M is correct:</span> intersection of asymptotes is <span class="math">(3, 4)</span>.</li>
+                <li><span class="good">D is correct:</span> y-intercept by substituting <span class="math">x=0</span>.</li>
+                <li><span class="good">Symmetry line is correct:</span> for <span class="math">a/(x-p)+q</span>, lines are <span class="math">y - q = ±(x - p)</span>. You found <span class="math">t</span> correctly.</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Fix the leak: Inequality (this is where marks are won)</div>
+              <div class="qmeta">
+                <span class="tag warn">4 marks</span>
+                <span class="tag">Sign chart</span>
+              </div>
+            </div>
+            <p>
+              Determine the values of <span class="math">x</span> for which <span class="math">f(x) ≤ 0</span>, where
+              <span class="math">f(x)= 4/(x-3) + 4</span>.
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Intercept alone is not the answer.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Start with: <span class="math">4/(x-3) + 4 ≤ 0</span>.</li>
+                <li>Move 4: <span class="math">4/(x-3) ≤ -4</span>.</li>
+                <li>Bring to one fraction (recommended): subtract the right side as a fraction: <span class="math">4/(x-3) + 4/1 ≤ 0</span> then combine into one fraction.</li>
+                <li>Identify critical points: where numerator is zero AND where denominator is zero.</li>
+                <li>Draw a sign chart (interval test): test one value in each interval.</li>
+                <li>Write the final solution using interval notation / inequality notation.</li>
+                <li>Remember: <span class="math">x ≠ 3</span> always (vertical asymptote).</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Closest point to the center (you did this right ✅)</div>
+              <div class="qmeta">
+                <span class="tag good">3 marks</span>
+                <span class="tag">Distance idea</span>
+              </div>
+            </div>
+            <p>
+              Re-do the “closest point to <span class="math">M</span>” question, but this time show the reasoning:
+              why does <span class="math">x-3 = ±2</span> show up when the function is <span class="math">4/(x-3) + 4</span>?
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">You already know the destination. Show the road.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Shift coordinates: let <span class="math">u = x - 3</span>, <span class="math">v = y - 4</span>. Then the curve becomes <span class="math">v = 4/u</span>.</li>
+                <li>Distance from the center <span class="math">(0,0)</span> is <span class="math">d<sup>2</sup> = u<sup>2</sup> + v<sup>2</sup></span>.</li>
+                <li>Substitute <span class="math">v = 4/u</span>: <span class="math">d<sup>2</sup> = u<sup>2</sup> + (4/u)<sup>2</sup></span>.</li>
+                <li>Minimise <span class="math">d<sup>2</sup></span> by differentiating OR by symmetry argument (both are valid).</li>
+                <li>You should land on <span class="math">u<sup>4</sup> = 16</span> so <span class="math">u = ±2</span>.</li>
+                <li>Convert back: <span class="math">x = u + 3</span>, <span class="math">y = v + 4</span>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Transformation + distance (you didn’t finish — we finish it)</div>
+              <div class="qmeta">
+                <span class="tag">3 marks</span>
+                <span class="tag">Transformations</span>
+              </div>
+            </div>
+            <p>
+              A single transformation is applied to <span class="math">f</span> to obtain
+              <span class="math">h(x) = -4/(x+3) + 4</span>.
+              Point <span class="math">A</span> on <span class="math">f</span> is mapped to <span class="math">A'</span> on <span class="math">h</span>.
+              Calculate the length <span class="math">AA'</span>.
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Find the mapping rule first.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Compare: <span class="math">f(x)= 4/(x-3) + 4</span> vs <span class="math">h(x)= -4/(x+3) + 4</span>.</li>
+                <li>Notice <span class="math">x-3</span> became <span class="math">x+3</span> → that’s a horizontal shift from <span class="math">x=3</span> to <span class="math">x=-3</span>.</li>
+                <li>Also notice the numerator <span class="math">4</span> became <span class="math">-4</span> → reflection in the horizontal asymptote (relative to the center).</li>
+                <li>State the single transformation clearly in words OR as a mapping rule.</li>
+                <li>Write <span class="math">A(x, y)</span> and express <span class="math">A'(x', y')</span> using the mapping.</li>
+                <li>Use the distance formula: <span class="math">AA' = √((x' - x)<sup>2</sup> + (y' - y)<sup>2</sup>)</span>.</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="card" id="algebra">
+        <div class="card-h">
+          <div>
+            <h2>4) Solve for <span class="math">x</span> (Algebra accuracy) ⚠️</h2>
+            <p>
+              Your expansion was fine, but you lost a root sign.
+              This is the kind of tiny thing that steals big marks in Paper 1.
+            </p>
+          </div>
+          <span class="tag warn">Accuracy leak</span>
+        </div>
+
+        <div class="card-b">
+          <details>
+            <summary>The exact trap you fell into (and how to never do it again)</summary>
+            <div class="details-body">
+              <ul>
+                <li>If a bracket is <span class="math">(x + 4)</span>, then setting it to zero gives <span class="math">x = -4</span> (not 4).</li>
+                <li>Quick check: if <span class="math">x=4</span>, then <span class="math">(x + 4)=8</span> → not zero → reject.</li>
+                <li>Always do a 2-second substitution check when you finish. It saves your life.</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Re-do (same question, clean working)</div>
+              <div class="qmeta">
+                <span class="tag warn">2 marks</span>
+                <span class="tag">Factors</span>
+              </div>
+            </div>
+            <p class="math">
+              Solve for <span class="math">x</span>: (x - 2)(x + 4) = 0
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Two roots. Both must be correct.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Use the zero-product rule: if <span class="math">AB = 0</span>, then <span class="math">A = 0</span> or <span class="math">B = 0</span>.</li>
+                <li>Set <span class="math">x - 2 = 0</span> → solve for <span class="math">x</span>.</li>
+                <li>Set <span class="math">x + 4 = 0</span> → solve for <span class="math">x</span>.</li>
+                <li>Check quickly by substitution.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Next one (you didn’t finish)</div>
+              <div class="qmeta">
+                <span class="tag">4 marks</span>
+                <span class="tag">Quadratic equation</span>
+              </div>
+            </div>
+            <p class="math">
+              Solve for <span class="math">x</span>: 3x<sup>2</sup> - 2x = 14
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">Bring everything to one side first.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Rewrite as: <span class="math">3x<sup>2</sup> - 2x - 14 = 0</span>.</li>
+                <li>Try factorising first (look for two numbers that multiply to <span class="math">3 × (-14)</span> and add to <span class="math">-2</span>).</li>
+                <li>If factorising is messy, use the quadratic formula:
+                  <span class="math">x = (-b ± √(b<sup>2</sup> - 4ac)) / (2a)</span>.
+                </li>
+                <li>State final answers clearly, then substitute back to check.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="q">
+            <div class="qhead">
+              <div class="qtitle">Exam Drill (same accuracy focus)</div>
+              <div class="qmeta">
+                <span class="tag">4 marks</span>
+                <span class="tag">Factor + check</span>
+              </div>
+            </div>
+            <p class="math">
+              Solve: (2x - 5)(x + 3) = 0
+            </p>
+            <div class="row">
+              <button class="btn2" onclick="toggleSteps(this)">Show steps</button>
+              <span class="hint">One fraction answer may appear.</span>
+            </div>
+            <div class="steps">
+              <ol>
+                <li>Set <span class="math">2x - 5 = 0</span> → solve.</li>
+                <li>Set <span class="math">x + 3 = 0</span> → solve.</li>
+                <li>Substitute to verify.</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="footerbar">
+    <div class="footerbar-inner">
+      <div class="nav">
+        <a href="#quad">Parabola</a>
+        <a href="#kshift">No real roots</a>
+        <a href="#hyperbola">Hyperbola</a>
+        <a href="#algebra">Solve for x</a>
+      </div>
+      <button class="btn" type="button" onclick="collapseAll()">
+        <span class="ico">🧹</span><span>Hide all steps</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KEY = "ggH_theme";
+    const root = document.documentElement;
+
+    function setTheme(mode){
+      if(mode === "light"){
+        root.setAttribute("data-theme","light");
+      }else{
+        root.removeAttribute("data-theme");
+      }
+      localStorage.setItem(KEY, mode);
+      toast("Theme: " + mode);
+    }
+
+    (function initTheme(){
+      const saved = localStorage.getItem(KEY);
+      if(saved){ setTheme(saved); }
+      else{
+        // default: dark
+        setTheme("dark");
+      }
+    })();
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      setTheme(isLight ? "dark" : "light");
+    });
+
+    let openedCount = 0;
+    const chip = document.getElementById("progressChip");
+
+    function toggleSteps(btn){
+      const q = btn.closest(".q");
+      const steps = q.querySelector(".steps");
+      const isOpen = steps.style.display === "block";
+      steps.style.display = isOpen ? "none" : "block";
+      btn.textContent = isOpen ? "Show steps" : "Hide steps";
+      if(!isOpen){ openedCount += 1; }
+      chip.textContent = openedCount + (openedCount === 1 ? " steps opened" : " steps opened");
+    }
+
+    function collapseAll(){
+      document.querySelectorAll(".q .steps").forEach(s => s.style.display = "none");
+      document.querySelectorAll(".q .btn2").forEach(b => b.textContent = "Show steps");
+      toast("All step lifelines hidden.");
+    }
+
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=>{ t.style.display = "none"; }, 1600);
+    }
+  </script>
+</body>
+</html>
