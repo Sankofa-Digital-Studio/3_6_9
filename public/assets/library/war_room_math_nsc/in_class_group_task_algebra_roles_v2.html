@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>In-Class Group Task (Algebra) — Roles + Captain Board Protocol</title>
+  <style>
+    :root{
+      --bg:#070a0f;
+      --panel:#0d121a;
+      --card:#121a27;
+      --ink:#eaf2ff;
+      --muted:#a8b3c7;
+      --muted2:#8d9ab3;
+      --line:rgba(255,255,255,.10);
+      --amber:#f6a04d;
+      --amber2:#ffd27a;
+      --ok:#46d39a;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --r:18px;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(246,160,77,.16), transparent 60%),
+        radial-gradient(900px 650px at 90% 10%, rgba(255,210,122,.10), transparent 60%),
+        radial-gradient(1000px 700px at 35% 120%, rgba(70,211,154,.08), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,10,15,.92), rgba(7,10,15,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:14px 16px 80px}
+    .toprow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--muted);
+      font-size:13px;
+      box-shadow:0 10px 28px rgba(0,0,0,.25);
+      white-space:nowrap;
+    }
+    .dot{width:10px;height:10px;border-radius:99px;background:var(--amber);box-shadow:0 0 0 6px rgba(246,160,77,.12)}
+    h1{margin:10px 0 4px;font-size: clamp(18px, 3vw, 26px)}
+    .sub{margin:0;color:var(--muted);font-size:14px;max-width:85ch}
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(18,26,39,.88), rgba(13,18,26,.78));
+      border-radius:var(--r);
+      padding:14px;
+      box-shadow:var(--shadow);
+      margin-top:12px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(900px 260px at 20% 0%, rgba(246,160,77,.10), transparent 55%);
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+    .k{
+      display:inline-flex;align-items:center;gap:8px;
+      font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+      font-size:11px;color:var(--amber2);
+      border:1px solid rgba(246,160,77,.25);
+      background:rgba(246,160,77,.10);
+      padding:6px 10px;border-radius:999px;
+    }
+    .grid{display:grid;gap:12px}
+    @media(min-width:900px){ .grid.cols2{grid-template-columns:1fr 1fr} }
+    .callout{
+      border-left:4px solid var(--amber);
+      padding:10px 12px;border-radius:14px;
+      background:rgba(246,160,77,.08);
+      color:var(--muted);
+      margin-top:10px;
+    }
+    .callout.ok{border-left-color:var(--ok);background:rgba(70,211,154,.08);color:rgba(234,242,255,.92)}
+    .callout.warn{border-left-color:var(--warn);background:rgba(255,204,102,.09)}
+    .callout.bad{border-left-color:var(--bad);background:rgba(255,107,107,.08)}
+    .mono{
+      font-family:var(--mono);
+      font-size:13px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      overflow:auto;
+      white-space:pre-wrap;
+      color:#ffe7b1;
+    }
+    ul,ol{margin:8px 0 0;padding-left:18px}
+    li{margin:7px 0}
+    .role{
+      border:1px solid var(--line);
+      background:rgba(7,10,15,.25);
+      border-radius:16px;
+      padding:12px;
+    }
+    .role h3{margin:0 0 6px;color:var(--amber2);font-size:14px}
+    .role .mini{color:var(--muted);font-size:13px}
+    .table{width:100%;border-collapse:collapse;margin-top:10px;border-radius:14px;overflow:hidden}
+    .table th,.table td{border:1px solid var(--line);padding:10px;vertical-align:top}
+    .table th{color:var(--amber2);text-align:left;background:rgba(0,0,0,.18)}
+    .bn{
+      position:fixed; left:0; right:0; bottom:0;
+      background: linear-gradient(180deg, rgba(7,10,15,.40), rgba(7,10,15,.92));
+      border-top:1px solid var(--line);
+      backdrop-filter: blur(10px);
+      z-index:50;
+    }
+    .bn .wrap{padding:10px 12px}
+    .bnrow{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+    .bnrow a{
+      flex:1 1 120px;
+      text-align:center;
+      text-decoration:none;
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--ink);
+      font-size:12px;
+      font-weight:900;
+    }
+    .timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(13,18,26,.55);
+      color:var(--ink);
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:900;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn.primary{border-color:rgba(246,160,77,.35);background:rgba(246,160,77,.12);color:var(--amber2)}
+    .timebox{font-family:var(--mono);color:#ffe7b1;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.25);padding:8px 10px;border-radius:14px}
+    @media print{
+      header,.bn{display:none !important}
+      body{background:#fff;color:#000}
+      .card{box-shadow:none}
+      .mono{color:#111;background:#fff}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="toprow">
+      <div class="badge"><span class="dot"></span><span><b>In-class activity</b> • Group task + captain protocol • Algebra focus</span></div>
+      <div style="color:var(--muted2);font-size:12px">20 learners → 4 groups of 5 • 20 min group work • 15 min presentations • 5 min new file intro</div>
+    </div>
+    <h1>Group Task: “Solve for x” — method is open, order is not</h1>
+    <p class="sub">
+      Goal: groups prove they can choose a valid method, start correctly, and explain the method under a marker’s lens.
+      Strong learners lead the explanation; everyone else must be able to repeat the steps.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="roles">
+    <span class="k">Roles (must be assigned)</span>
+    <div class="grid cols2">
+      <div class="role">
+        <h3>Captain (Presenter)</h3>
+        <div class="mini">
+          Your job is to present the solution on the board <b>slowly</b> and <b>explain the why</b>.
+          You do not speed-run. You do not skip checks. You ask the class questions.
+        </div>
+        <div class="callout ok">
+          Captain rule: you are graded on clarity, not on speed.
+        </div>
+      </div>
+
+      <div class="role">
+        <h3>Scribe (Cleaner)</h3>
+        <div class="mini">
+          Writes the solution neatly on the group paper: standard form, restrictions, a/b/c, critical values.
+          Your notes become the captain’s board plan.
+        </div>
+      </div>
+
+      <div class="role">
+        <h3>Checker (Marker’s Lens)</h3>
+        <div class="mini">
+          Hunts for illegal moves:
+          <ul>
+            <li>Forgot restrictions (x ≠ …, radicand ≥ 0, etc.)</li>
+            <li>Forgot ±</li>
+            <li>Answered inequality as points instead of intervals</li>
+            <li>Stopped at substitution variable (k) instead of returning to x</li>
+          </ul>
+        </div>
+        <div class="callout warn">
+          Checker phrase: “Where is the restriction/check line?”
+        </div>
+      </div>
+
+      <div class="role">
+        <h3>Questioner (The “Why” Person)</h3>
+        <div class="mini">
+          Your job is to force understanding by asking:
+          <ul>
+            <li>“What type of question is this?”</li>
+            <li>“What is the first legal line?”</li>
+            <li>“Why this method and not the other?”</li>
+            <li>“How do we know this answer is valid?”</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role">
+        <h3>Runner (1-token help)</h3>
+        <div class="mini">
+          Can ask the teacher <b>one question</b> only. After that, the group must solve with internal reasoning.
+        </div>
+        <div class="callout bad">
+          Runner rule: use your token only after the group agrees what exactly is unclear.
+        </div>
+      </div>
+    </div>
+
+    <div class="timer">
+      <div class="timebox" id="tbox">20:00</div>
+      <button class="btn primary" id="start20">Start 20 min group work</button>
+      <button class="btn" id="stop">Stop</button>
+      <button class="btn" id="reset">Reset</button>
+    </div>
+  </section>
+
+
+  <section class="card" id="allocation">
+    <span class="k">Teacher setup (2 minutes)</span>
+    <h2>How to assign groups fast (20 learners)</h2>
+    <ol class="mini">
+      <li>Make <b>4 groups of 5</b>: Group A, B, C, D.</li>
+      <li>Place <b>1 strong learner</b> as Captain in each group.</li>
+      <li>Rotate roles inside the group every new question (so nobody hides).</li>
+      <li>Tell the class: “Captains are not allowed to do all the writing. They must ask questions.”</li>
+    </ol>
+    <div class="callout warn">
+      <b>Optional IEB challenge:</b> If a group finishes early, give them the small IEB-style justification prompt on their method family.
+      Explain to them: DBE often marks method; IEB often asks for more written reasoning. This is a “challenge rep”, not the main target.
+    </div>
+  </section>
+
+
+  <section class="card" id="questions">
+    <span class="k">Group questions</span>
+    <h2>Each group gets ONE method family (so presentations are different)</h2>
+    <p class="sub">Teacher assigns Group A/B/C/D (repeat if class is large). Each group must prepare a board explanation.</p>
+
+    <table class="table">
+      <tr>
+        <th>Group</th>
+        <th>Method family</th>
+        <th>Questions (do both)</th>
+        <th>Captain must elicit from class</th>
+      </tr>
+
+      <tr>
+        <td><b>A</b></td>
+        <td>Quadratic: factorise OR formula (open method)</td>
+        <td class="mono">A1. 2x² - 7x + 3 = 0
+A2. 3x² + 10x - 8 = 0</td>
+        <td class="mini">
+          Ask: “Which method is safer here — factorise or formula — and why?”<br/>
+          Ask: “Where do we show standard form and a,b,c?”
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>B</b></td>
+        <td>Disguised quadratic: substitution + return trip</td>
+        <td class="mono">B1. 2^(2x) - 5(2^x) + 6 = 0
+B2. 3^(2x) - 10(3^x) + 9 = 0</td>
+        <td class="mini">
+          Ask: “What is the repeated chunk?”<br/>
+          Ask: “What does the question ask for: k or x?”<br/>
+          Ask: “Where is the return trip?”
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>C</b></td>
+        <td>Inequality: critical values → intervals</td>
+        <td class="mono">C1. x² - 2x - 3 > 0
+C2. (x - 3)(x + 1) ≤ 0</td>
+        <td class="mini">
+          Ask: “Are we looking for points or intervals?”<br/>
+          Ask: “What are the critical values?”<br/>
+          Ask: “Which intervals satisfy the sign?”
+        </td>
+      </tr>
+
+      <tr>
+        <td><b>D</b></td>
+        <td>Restrictions + check: rational / surd (risk management)</td>
+        <td class="mono">D1. (x + 1)/(x - 2) = 3
+D2. √(2x + 1) = x - 1</td>
+        <td class="mini">
+          Ask: “What restriction must be written before solving?”<br/>
+          Ask: “Why must we check answers at the end?”
+        </td>
+      </tr>
+    </table>
+
+    <div class="callout ok">
+      <b>Non-negotiable board standard:</b> Captains must show the first legal line (standard form/restriction),
+      then proceed. If the first line is missing, the class stops and fixes it.
+    </div>
+  </section>
+
+  <section class="card" id="captain">
+    <span class="k">Captain board protocol</span>
+    <h2>How to present (step-by-step, with eliciting prompts)</h2>
+    <ol class="mini">
+      <li><b>Open with type:</b> “This is a ___ question. Our mission is ___.”</li>
+      <li><b>First legal line:</b> restriction line OR standard form OR critical values.</li>
+      <li><b>Method choice:</b> explain why this method is valid/safe.</li>
+      <li><b>Work slowly:</b> after each key step, ask the class to confirm.</li>
+      <li><b>Last mile:</b> return trip / interval final / reject invalid answers.</li>
+      <li><b>Marker’s lens close:</b> point at the line(s) that would earn method marks.</li>
+    </ol>
+
+    <div class="callout warn">
+      <b>Captain warning:</b> If you do all the thinking and the class watches, you failed the mission.
+      You must pull the thinking out of them with questions.
+    </div>
+  </section>
+
+</main>
+
+<div class="bn">
+  <div class="wrap">
+    <div class="bnrow">
+      <a href="#roles">Roles</a>
+      <a href="#questions">Group Qs</a>
+      <a href="#captain">Captain</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  let timer = null;
+  let remaining = 20 * 60;
+  const tbox = document.getElementById('tbox');
+  const start20 = document.getElementById('start20');
+  const stopBtn = document.getElementById('stop');
+  const resetBtn = document.getElementById('reset');
+
+  function render(){
+    const m = Math.floor(remaining / 60);
+    const s = remaining % 60;
+    tbox.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function tick(){
+    if(remaining <= 0){ stop(); remaining = 0; render(); try{ navigator.vibrate?.([250,120,250]); }catch(e){}; return; }
+    remaining -= 1; render();
+  }
+  start20.addEventListener('click', () => {
+    stop();
+    remaining = 20*60;
+    render();
+    timer = setInterval(tick, 1000);
+  });
+  stopBtn.addEventListener('click', stop);
+  resetBtn.addEventListener('click', () => { stop(); remaining = 20*60; render(); });
+
+  render();
+</script>
+
+</body>
+</html>

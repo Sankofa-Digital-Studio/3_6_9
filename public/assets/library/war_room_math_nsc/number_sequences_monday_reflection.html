@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Golden Grace Honey | Sequences V2 | Monday Feedback Protocol (Lecturer)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =========================
+   GOLDEN GRACE HONEY CORE
+   ========================= */
+
+:root{
+  --bg:#070a0f;
+  --panel:#0f1623;
+  --panel-soft:#121a2b;
+  --amber:#f59e0b;
+  --amber-soft:rgba(245,158,11,0.15);
+  --text:#fff3c7;
+  --muted:rgba(255,243,199,0.65);
+  --line:rgba(245,158,11,0.18);
+  --danger:#fb7185;
+  --ok:#34d399;
+  --info:#60a5fa;
+  --radius:18px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body{
+  margin:0;
+  background:#05070b;
+  color:var(--text);
+  font-family:system-ui;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:14px;
+}
+
+/* Honeycomb */
+.bg-honeycomb{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23f59e0b' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E");
+  background-attachment:fixed;
+}
+
+/* =========================
+   SWIPE DECK
+   ========================= */
+
+.deck{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:10px;
+}
+
+.panel{
+  min-width:90%;
+  scroll-snap-align:start;
+  background:linear-gradient(180deg,var(--panel),#0a0f1c);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:16px;
+}
+
+@media(min-width:900px){
+  .panel{min-width:65%;}
+}
+
+h1,h2,h3{margin:0 0 6px 0;}
+p{margin:0 0 10px 0; color:var(--muted); line-height:1.6;}
+
+.badge{
+  display:inline-block;
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--amber-soft);
+  margin-bottom:10px;
+}
+
+.card{
+  background:rgba(0,0,0,0.25);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  margin-bottom:12px;
+}
+
+.math{
+  font-family:var(--mono);
+  background:#05070b;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+  font-size:13px;
+}
+
+ul{
+  padding-left:18px;
+  margin:0;
+}
+li{margin:6px 0;}
+
+details{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#05070b;
+  margin-bottom:10px;
+}
+summary{
+  cursor:pointer;
+  padding:10px;
+  font-weight:600;
+}
+details p{padding:0 10px 10px;}
+
+.code{
+  font-family:var(--mono);
+  font-size:12px;
+  background:#05070b;
+  border-radius:8px;
+  padding:8px;
+}
+</style>
+</head>
+
+<body class="bg-honeycomb">
+<div class="container">
+
+<h1>Golden Grace Honey · Sequences V2</h1>
+<p><strong>Monday Feedback & Control Protocol</strong> — Lecturer Only</p>
+
+<div class="deck">
+
+<!-- PANEL 1 -->
+<section class="panel">
+<span class="badge">PANEL 1 · PURPOSE</span>
+<h2>What Monday actually is</h2>
+
+<div class="card">
+<p>
+Monday is <strong>not</strong> a teaching day in the traditional sense.
+It is a <strong>diagnostic + behavioural alignment day</strong>.
+</p>
+
+<ul>
+<li>You are measuring <strong>who can operate without a memo</strong>.</li>
+<li>You are separating <strong>content understanding</strong> from <strong>work discipline</strong>.</li>
+<li>You are teaching students how feedback works in this class.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Non-negotiable posture</h3>
+<p>
+Calm. Procedural. Predictable.  
+No disappointment. No praise inflation. No negotiation.
+</p>
+</div>
+</section>
+
+<!-- PANEL 2 -->
+<section class="panel">
+<span class="badge">PANEL 2 · BOARD BEFORE CLASS</span>
+<h2>What you write before they enter</h2>
+
+<div class="math">
+PATTERN → TOOL → ALGEBRA → CHECK → ANSWER
+
+Arithmetic:
+Tn = a + (n−1)d
+Sn = n/2(2a + (n−1)d)
+
+Geometric:
+Tn = ar^(n−1)
+Sn = a(1−r^n)/(1−r)
+S∞ = a/(1−r), |r|<1
+</div>
+
+<div class="card">
+<p>
+You do <strong>not</strong> explain this in detail.
+This is visual authority.
+</p>
+</div>
+</section>
+
+<!-- PANEL 3 -->
+<section class="panel">
+<span class="badge">PANEL 3 · SCRIPT</span>
+<h2>Exactly what you say (2–3 minutes)</h2>
+
+<div class="card">
+<p>
+“Today is about evidence, not confidence.
+If work exists, we can coach it.
+If it doesn’t exist, we can’t.
+No drama. No judgement.”
+</p>
+
+<p>
+“You already proved with Q1–6 that you can follow a method.
+Q7–15 proves whether you can <strong>drive it yourself</strong>.”
+</p>
+</div>
+</section>
+
+<!-- PANEL 4 -->
+<section class="panel">
+<span class="badge">PANEL 4 · SUBMISSION LOGIC</span>
+<h2>How you handle Q7–15</h2>
+
+<div class="card">
+<ul>
+<li>Students who submitted Q7–15 → you mark in class.</li>
+<li>Students who did not → they receive a <strong>new Q7–15</strong> immediately.</li>
+<li>No commentary. No apology.</li>
+</ul>
+</div>
+
+<div class="card">
+<p>
+This is not punishment.
+This is <strong>time cost</strong>.
+</p>
+</div>
+</section>
+
+<!-- PANEL 5 -->
+<section class="panel">
+<span class="badge">PANEL 5 · MARKING METHOD</span>
+<h2>How you mark in class (sampling)</h2>
+
+<div class="card">
+<p>You only look for three things:</p>
+
+<ul>
+<li><strong>P</strong> — Pattern / tool choice</li>
+<li><strong>F</strong> — Formula selection / substitution</li>
+<li><strong>A</strong> — Algebra execution / order</li>
+</ul>
+</div>
+
+<div class="math">
+Feedback codes only:
+P / F / A / R
+</div>
+
+<div class="card">
+<p>
+No re-teaching.
+No fixing on their paper.
+Only identification.
+</p>
+</div>
+</section>
+
+<!-- PANEL 6 -->
+<section class="panel">
+<span class="badge">PANEL 6 · PERSONAL FEEDBACK</span>
+<h2>Who gets personalized feedback</h2>
+
+<div class="card">
+<ul>
+<li>Only students who attempted <strong>all 15</strong>.</li>
+<li>Feedback sent <strong>after class</strong>.</li>
+<li>WhatsApp only.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Exact feedback structure</h3>
+<div class="code">
+1. Type: Arithmetic / Geometric / Quadratic  
+2. Method: Pattern → Tool → Algebra → Check  
+3. Leak: P / F / A / R  
+4. Correction: one sentence  
+5. Action: redo question #
+</div>
+</div>
+</section>
+
+<!-- PANEL 7 -->
+<section class="panel">
+<span class="badge">PANEL 7 · OPTIONAL HARD / ELITE</span>
+<h2>Why no one has submitted yet (and why that’s fine)</h2>
+
+<div class="card">
+<p>
+Hard and Elite are not avoidance.
+They are <strong>fear + uncertainty</strong>.
+You do not chase that.
+</p>
+
+<p>
+You leave the ladder there.
+Only those who want to climb will.
+</p>
+</div>
+
+<div class="card">
+<p>
+Condition remains:
+<strong>No Q1–15 → no hard/elite feedback.</strong>
+</p>
+</div>
+</section>
+
+<!-- PANEL 8 -->
+<section class="panel">
+<span class="badge">PANEL 8 · SELF-TRUST PROTECTION</span>
+<h2>How feedback does not damage belief</h2>
+
+<div class="card">
+<ul>
+<li>You never say “you don’t understand”.</li>
+<li>You say “this step failed”.</li>
+<li>You never compare students.</li>
+</ul>
+</div>
+
+<div class="card">
+<p>
+Students learn:
+“My confidence comes from following steps,
+not from guessing or teacher reassurance.”
+</p>
+</div>
+</section>
+
+</div>
+</div>
+</body>
+</html>

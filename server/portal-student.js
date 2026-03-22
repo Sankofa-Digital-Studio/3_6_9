@@ -1,14 +1,22 @@
-const { json, getEnv, verifyJwt, supabaseFetch, readProjectJson } = require("./_utils");
+const { json, getEnv, verifyJwt, supabaseFetch, readProjectJson, readDevStudentsRegistry } = require("./_utils");
 
 function parseProfiles() {
+  let out = {};
   const raw = getEnv("STUDENT_PROFILES_JSON");
-  if (!raw) return null;
-  try {
-    const obj = JSON.parse(raw);
-    return obj && typeof obj === "object" ? obj : null;
-  } catch {
-    return null;
+  if (raw) {
+    try {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") out = obj;
+    } catch {
+      // ignore invalid env JSON in dev fallback mode
+    }
   }
+  const registry = readDevStudentsRegistry();
+  for (const [code, item] of Object.entries(registry.students || {})) {
+    if (!item || typeof item !== "object") continue;
+    out[String(code)] = { display_name: String(item.display_name || code) };
+  }
+  return out;
 }
 
 function displayNameFor(profiles, code) {
@@ -102,3 +110,4 @@ module.exports = async function handler(req, res) {
     warnings,
   });
 };
+

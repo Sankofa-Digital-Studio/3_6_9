@@ -52,3 +52,52 @@ Auth visuals are screenshot-diffed per target after the corresponding auth E2E r
 3. Add targeted E2E coverage for lecturer roadmap deep links and support handoff completion.
 
 
+
+
+## Planning Artifacts
+- Pass C planning source: `PASS_C_BUILD_SPEC.md`
+- Pilot planning source: `V1_PILOT_PLAN.md`
+- Word planning pack: `output/doc/Pass_C_Planning_Pack.docx`
+
+## Pass C Modular Foundations
+- Diagnostics and provisioning logic should live in focused modules under `src/portal/*`.
+- Reusable interaction primitives should be extracted before large UI redesign slices land in `src/portal-app.js`.
+
+## Question Bank Architecture
+- Generator entry: `scripts/generate-question-bank.js`
+- Validator: `scripts/validate-question-bank.js`
+- Shared generator helpers: `scripts/question-bank/shared.js`
+- Source catalog: `scripts/question-bank/source-catalog.js`
+- Per-topic generators: `scripts/question-bank/topics/*.js`
+- Generated output: `data/question_bank/*.json`
+- Runtime bridge catalog: `data/question_bank_catalog.json`
+- Frontend provider: `src/portal/question-bank-provider.js`
+- Server locator: `server/question-bank.js`
+
+Each topic generator is isolated so Paper 1 coverage can expand without adding more logic to the portal runtime.
+Step Lab now uses the catalog/provider path so generated-bank topics can be selected and scored without hardcoding question sets inside `src/portal-app.js`.
+
+## Expanded Question Bank Architecture
+- Generator entry: `scripts/generate-expanded-question-bank.js`
+- Validator: `scripts/validate-expanded-question-bank.js`
+- Topic modules: `scripts/question-bank/expanded-topics/*.js`
+- Generated output: `data/question_bank_expanded/*.json`
+
+This bank is intentionally separate from the original Paper 1 manifest so additional topic families can grow without destabilizing the existing portal bank.
+
+## Curated Question Overlay
+- Curated lecturer variants live in `data/question_bank_curated.json`.
+- The lecturer review/editor surface is `src/portal/question-bank-panel.js`.
+- Local publish writes through `server/question-bank-publish.js` and `server/question-bank-repository.js`.
+- `src/portal/question-bank-provider.js` overlays curated questions ahead of generated-bank questions.
+- `server/question-bank.js` resolves curated questions first so Step Lab submission and feedback follow the lecturer-approved variant when one exists.
+- Curated moderation now supports `draft`, `reviewed`, `approved`, `published`, and `archived` states with source/review filters.
+- Generated-vs-curated diffing, duplicate-prompt warnings, and quality/readiness signals now live inside the lecturer moderation surface.
+- Curated pack assembly persists to `data/question_packs_curated.json` through `server/question-pack-repository.js` and `server/question-pack-save.js`.
+
+## Mobile and Print Layer
+- The recent command surfaces (`Overview`, `Diagnose`, `Step Lab`, and `Support / Question Bank`) use a mobile-density layer in `index.html` without changing application behavior.
+- Print output is CSS-driven for the active visible tab:
+  - accordion panels expand for the visible section
+  - live controls and buttons are hidden
+  - input and textarea borders are removed so printed output reads as clean paper content

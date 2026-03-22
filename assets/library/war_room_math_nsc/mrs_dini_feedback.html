@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mrs. Dini — Feedback (Exponential Equations) + Correction Drill Pack</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111c33;
+      --text:#eaf2ff;
+      --muted:#a9b7d6;
+      --amber:#fbbf24;
+      --green:#22c55e;
+      --red:#ef4444;
+      --blue:#60a5fa;
+      --line:rgba(251,191,36,.22);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 650px at 20% 10%, rgba(96,165,250,.10), transparent 60%),
+        radial-gradient(900px 700px at 85% 15%, rgba(251,191,36,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:50;
+      background: linear-gradient(to bottom, rgba(11,18,32,.95), rgba(11,18,32,.75));
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:18px 14px 26px;}
+    h1{margin:0 0 6px;font-size:1.08rem;letter-spacing:.2px}
+    .sub{margin:0;color:var(--muted);font-size:.95rem}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    nav a{
+      text-decoration:none;color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(17,28,51,.55);
+      padding:8px 10px;border-radius:999px;
+      font-size:.9rem;
+    }
+    nav a:hover{border-color: rgba(251,191,36,.55)}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+    @media(min-width: 900px){.grid{grid-template-columns: 1.1fr .9fr;}}
+    .card{
+      background: linear-gradient(180deg, rgba(17,28,51,.92), rgba(17,28,51,.62));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:16px;
+      box-shadow: 0 10px 34px rgba(0,0,0,.26);
+    }
+    .card h2{margin:0 0 10px;font-size:1.02rem}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);font-size:.88rem;margin-bottom:10px;
+    }
+    .pill b{color:var(--text)}
+    .tag{
+      display:inline-block;
+      padding:2px 8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      font-size:.82rem;margin-right:6px;
+    }
+    .tag.ok{border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.10); color: var(--text);}
+    .tag.warn{border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.10); color: var(--text);}
+    .tag.focus{border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.10); color: var(--text);}
+    .tag.info{border-color: rgba(96,165,250,.45); background: rgba(96,165,250,.10); color: var(--text);}
+    .ruleline{height:1px;background:var(--line);margin:12px 0}
+    .math{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.08);
+      padding:10px 12px;border-radius:12px;
+      overflow:auto;white-space:pre;
+      margin:10px 0;
+    }
+    ul{margin:8px 0 0 20px}
+    li{margin:6px 0}
+    .note{
+      background: rgba(0,0,0,.14);
+      border:1px solid rgba(255,255,255,.08);
+      border-left:4px solid rgba(251,191,36,.6);
+      border-radius:14px;
+      padding:10px 12px;
+      color:var(--muted);
+      font-size:.94rem;
+      margin-top:10px;
+    }
+    .two{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+    .qbox{
+      border:1px dashed rgba(96,165,250,.45);
+      background: rgba(96,165,250,.08);
+      border-radius:14px;
+      padding:12px;
+    }
+    .qbox h3{margin:0 0 8px;font-size:.98rem}
+    .small{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      background: rgba(0,0,0,.12);
+      margin-top:10px;
+    }
+    summary{cursor:pointer;font-weight:800}
+    .checklist{
+      border:1px solid rgba(251,191,36,.25);
+      background: rgba(251,191,36,.06);
+      border-radius:14px;
+      padding:12px;
+    }
+    .checklist label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+    .checklist input{margin-top:4px}
+    footer{color:var(--muted);padding:20px 0 30px;font-size:.9rem}
+    @media print{
+      header{position:static}
+      nav{display:none}
+      body{background:#fff;color:#000}
+      .card{box-shadow:none;background:#fff;border:1px solid #ddd}
+      .math{background:#f6f6f6;border:1px solid #ddd}
+      .tag,.pill{border:1px solid #ccc;background:#f4f4f4;color:#111}
+      .note{border-left:4px solid #999;background:#f7f7f7;color:#222}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>Mrs. Dini — Feedback + Correction Drill Pack (Exponential Equations)</h1>
+    <p class="sub">Standalone. NSC-style methods. No memo. Focus: substitution (k-method) + finishing answers correctly.</p>
+    <nav>
+      <a href="#feedback">Feedback</a>
+      <a href="#fixes">Exact Fixes</a>
+      <a href="#rules">Rules & Patterns</a>
+      <a href="#drills">Correction Drills</a>
+      <a href="#checklist">Discipline Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="grid" id="feedback">
+    <article class="card">
+      <div class="pill"><b>Overall</b> Your method choice is correct. Your finishing + mapping back is where marks leak.</div>
+
+      <h2>1) What you did well ✅</h2>
+      <ul>
+        <li><span class="tag ok">Correct strategy</span> You used the right idea: turn an exponential equation into a quadratic by setting <b>k = a^x</b>.</li>
+        <li><span class="tag ok">Correct structure</span> You rewrote <b>a^(2x)</b> as <b>(a^x)(a^x)</b>. That’s the key move.</li>
+      </ul>
+
+      <div class="ruleline"></div>
+
+      <h2>2) Where the marks leak ❌</h2>
+      <ul>
+        <li><span class="tag warn">Big leak</span> After solving in <b>k</b>, you must convert back to <b>x</b> for <i>each</i> k-value. You stopped too early / didn’t finish.</li>
+        <li><span class="tag warn">Symbol mistake</span> You wrote “k = 2 or k ≠ 3”. That should be “k = 2 or k = 3”.</li>
+        <li><span class="tag warn">Incomplete final</span> The second equation needs both x-values after mapping back (don’t leave it at k).</li>
+      </ul>
+
+      <div class="note">
+        <b>NSC truth:</b> If you solve for k but don’t map back to x, the marker treats it as incomplete — even if your quadratic was right.
+      </div>
+    </article>
+
+    <aside class="card">
+      <h2>3) “Open method” vs “Order” (quick clarity)</h2>
+      <p class="small">
+        “Open method” means you can choose the approach (substitution / factorising / quadratic formula).
+        But NSC still expects: <b>clear steps → correct mapping back → final answer</b>.
+      </p>
+
+      <div class="math">Your workflow should look like:
+
+1) Rewrite a^(2x) as (a^x)(a^x)
+2) Let k = a^x
+3) Solve quadratic in k
+4) Convert each k back to a^x = k
+5) Solve for x (exact if possible; otherwise in log form)
+6) Write final answers (all x-values)</div>
+
+      <div class="note">Method is “open”. Discipline is not. 🙂</div>
+    </aside>
+  </section>
+
+  <section class="card" id="fixes" style="margin-top:14px;">
+    <div class="pill"><b>Exact fixes</b> Here are the correct endings for your two equations.</div>
+    <h2>4) Question 1 — Correct endings (what you should have written)</h2>
+
+    <h3 style="margin:0 0 6px;"><span class="tag info">1.1</span> 2^(2x) − 5(2^x) + 6 = 0</h3>
+    <div class="math">Rewrite: 2^(2x) = (2^x)(2^x)
+
+Let k = 2^x
+Then: k^2 − 5k + 6 = 0
+Factorise: (k − 2)(k − 3) = 0
+So: k = 2  OR  k = 3
+
+Map back:
+2^x = 2  => x = 1
+2^x = 3  => x = log_2(3)   (leave in log form unless asked to approximate)
+
+Final: x = 1  OR  x = log_2(3)</div>
+
+    <h3 style="margin:12px 0 6px;"><span class="tag info">1.2</span> 3^(2x) − 10(3^x) + 9 = 0</h3>
+    <div class="math">Rewrite: 3^(2x) = (3^x)(3^x)
+
+Let k = 3^x
+Then: k^2 − 10k + 9 = 0
+Factorise: (k − 1)(k − 9) = 0
+So: k = 1  OR  k = 9
+
+Map back:
+3^x = 1  => x = 0
+3^x = 9  => x = 2   (because 9 = 3^2)
+
+Final: x = 0  OR  x = 2</div>
+
+    <div class="note">
+      <b>Marker tip:</b> If k is a power of the base (like 9 for base 3), you can solve x exactly without logs.
+    </div>
+  </section>
+
+  <section class="card" id="rules" style="margin-top:14px;">
+    <div class="pill"><b>Rules & patterns</b> These are the weapons for this topic.</div>
+    <h2>5) Rules you must know (NSC language)</h2>
+
+    <div class="two">
+      <div class="qbox">
+        <h3>Exponent patterns</h3>
+        <div class="math">a^(2x) = (a^x)(a^x) = (a^x)^2
+
+a^(x+1) = a^x · a
+a^(x-1) = a^x / a</div>
+      </div>
+
+      <div class="qbox">
+        <h3>k-method trigger</h3>
+        <div class="math">Use k-method when you see:
+
+a^(2x) and a^x in the same equation
+(or) (a^x)^2 and a^x
+
+Let k = a^x
+You get a quadratic in k.</div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Common mistakes (what NSC punishes)</summary>
+      <ul>
+        <li>Solving for k but not converting back to x.</li>
+        <li>Writing k ≠ something instead of k = something.</li>
+        <li>Approximating too early (keep exact answers unless asked).</li>
+        <li>Missing the easy exact power (e.g., 9 = 3^2, 16 = 2^4).</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="drills" style="margin-top:14px;">
+    <div class="pill"><b>Correction drills</b> Different questions. Progressive difficulty. Questions only.</div>
+    <h2>6) Correction Drill Pack — Questions Only</h2>
+
+    <div class="note">
+      <b>Rule:</b> For every question, your last two lines must be:
+      <b>“Map back: a^x = …”</b> and then <b>“Final: x = …”</b>
+    </div>
+
+    <h3 style="margin:0 0 6px;">Level 1 — Same structure, easy mapping</h3>
+    <div class="two">
+      <div class="qbox">
+        <h3>D1</h3>
+        <div class="math">4^x − 5(2^x) + 4 = 0</div>
+        <p class="small">Hint: 4^x = (2^x)^2.</p>
+      </div>
+      <div class="qbox">
+        <h3>D2</h3>
+        <div class="math">9^x − 8(3^x) + 7 = 0</div>
+        <p class="small">Hint: 9^x = (3^x)^2.</p>
+      </div>
+      <div class="qbox">
+        <h3>D3</h3>
+        <div class="math">2^(2x) − 7(2^x) + 10 = 0</div>
+      </div>
+      <div class="qbox">
+        <h3>D4</h3>
+        <div class="math">5^(2x) − 11(5^x) + 10 = 0</div>
+      </div>
+    </div>
+
+    <div class="ruleline"></div>
+
+    <h3 style="margin:0 0 6px;">Level 2 — One root needs log form</h3>
+    <div class="two">
+      <div class="qbox">
+        <h3>D5</h3>
+        <div class="math">3^(2x) − 11(3^x) + 10 = 0</div>
+      </div>
+      <div class="qbox">
+        <h3>D6</h3>
+        <div class="math">2^(2x) − 9(2^x) + 8 = 0</div>
+      </div>
+      <div class="qbox">
+        <h3>D7</h3>
+        <div class="math">7^(2x) − 9(7^x) + 2 = 0</div>
+      </div>
+      <div class="qbox">
+        <h3>D8</h3>
+        <div class="math">3^(2x) − 8(3^x) + 3 = 0</div>
+      </div>
+    </div>
+
+    <div class="ruleline"></div>
+
+    <h3 style="margin:0 0 6px;">Level 3 — Looks different but still k-method</h3>
+    <div class="two">
+      <div class="qbox">
+        <h3>D9</h3>
+        <div class="math">2^(x+1) · 2^(x-1) − 5(2^x) + 4 = 0</div>
+        <p class="small">Simplify the product first.</p>
+      </div>
+      <div class="qbox">
+        <h3>D10</h3>
+        <div class="math">3^(x+1) + 3^(x-1) = 30</div>
+        <p class="small">Factor out 3^(x-1) or use k = 3^(x-1).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="checklist" style="margin-top:14px;">
+    <div class="pill"><b>Discipline</b> Tick this while working. Stops repeat mistakes.</div>
+    <h2>7) Exponential Equation Checklist</h2>
+
+    <div class="checklist">
+      <label><input type="checkbox"> I rewrote a^(2x) as (a^x)(a^x) or (a^x)^2.</label>
+      <la

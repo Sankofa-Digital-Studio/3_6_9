@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mr Dandiso — Structured Feedback + Targeted Drills + Discipline Worksheet</title>
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#111a2b;
+      --muted:#a9b5d1;
+      --text:#eef2ff;
+      --amber:#f6c177;
+      --sky:#7dd3fc;
+      --danger:#fb7185;
+      --ok:#34d399;
+      --line:rgba(246,193,119,.22);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 800px at 20% 10%, rgba(125,211,252,.10), transparent 60%),
+        radial-gradient(900px 700px at 90% 25%, rgba(246,193,119,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:30;
+      background: linear-gradient(to bottom, rgba(11,15,23,.95), rgba(11,15,23,.72));
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .wrap{max-width:1020px;margin:0 auto;padding:18px 16px 28px;}
+    h1{font-size:1.12rem;margin:0 0 6px;letter-spacing:.2px}
+    .sub{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+    nav a{
+      text-decoration:none;color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(17,26,43,.55);
+      padding:8px 10px;border-radius:999px;font-size:.9rem;
+    }
+    nav a:hover{border-color: rgba(246,193,119,.6)}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px;}
+    @media (min-width: 900px){ .grid{grid-template-columns: 1.15fr .85fr;} }
+    .card{
+      background: linear-gradient(180deg, rgba(17,26,43,.92), rgba(17,26,43,.62));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:16px;
+      box-shadow: 0 10px 34px rgba(0,0,0,.26);
+    }
+    .card h2{margin:0 0 10px;font-size:1.02rem}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);font-size:.88rem;margin:0 0 10px;
+    }
+    .pill b{color:var(--text);font-weight:700}
+    .ruleline{height:1px;background:var(--line);margin:12px 0}
+    .tag{
+      display:inline-block;
+      padding:2px 8px;border-radius:999px;
+      border:1px solid rgba(125,211,252,.35);
+      background: rgba(125,211,252,.08);
+      color:var(--text);font-size:.82rem;margin-right:6px;
+    }
+    .tag.amber{border-color: rgba(246,193,119,.45); background: rgba(246,193,119,.09);}
+    .tag.danger{border-color: rgba(251,113,133,.45); background: rgba(251,113,133,.10);}
+    .tag.ok{border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.08);}
+    .math{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.08);
+      padding:10px 12px;border-radius:12px;
+      overflow:auto;white-space:pre;
+      margin:10px 0;
+    }
+    ul{margin:8px 0 0 20px;padding:0}
+    li{margin:6px 0}
+    .good{color:var(--ok);font-weight:700}
+    .warn{color:var(--danger);font-weight:700}
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      background: rgba(0,0,0,.12);
+      margin-top:10px;
+    }
+    summary{cursor:pointer;font-weight:750}
+    .two-col{display:grid;grid-template-columns:1fr;gap:12px;}
+    @media (min-width: 760px){ .two-col{grid-template-columns: 1fr 1fr;} }
+    .qbox{
+      border:1px dashed rgba(246,193,119,.35);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(246,193,119,.06);
+    }
+    .qbox h3{margin:0 0 8px;font-size:.98rem}
+    .small{color:var(--muted);font-size:.92rem}
+    .checklist{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(125,211,252,.06);
+    }
+    .checklist label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+    .checklist input{margin-top:4px}
+    footer{color:var(--muted);padding:18px 0 28px;font-size:.9rem}
+    .print-note{
+      font-size:.9rem;color:var(--muted);
+      border-left:3px solid rgba(246,193,119,.55);
+      padding:8px 10px;background: rgba(0,0,0,.10);
+      border-radius:10px;
+    }
+    @media print{
+      header{position:static}
+      nav{display:none}
+      body{background:white;color:black}
+      .card{box-shadow:none;background:white;border:1px solid #ddd}
+      .math{background:#f6f6f6;border:1px solid #ddd}
+      .tag,.pill{border:1px solid #ccc;background:#f4f4f4;color:#111}
+      .print-note{border-left:3px solid #999;background:#f7f7f7;color:#222}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Mr Dandiso — Feedback + Targeted Correction Drills + Discipline Training Worksheet</h1>
+      <p class="sub">NSC-aligned algebra focus. Mobile + print friendly. Questions only (no memo). No external libraries.</p>
+      <nav>
+        <a href="#feedback">Feedback</a>
+        <a href="#weakspots">Weak Spots</a>
+        <a href="#drills">Correction Drill Pack</a>
+        <a href="#discipline">Discipline Worksheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- FEEDBACK -->
+    <section class="grid" id="feedback">
+      <article class="card">
+        <div class="pill"><b>Purpose</b> Protect marks by fixing discipline errors (not intelligence).</div>
+        <h2>1) Structured Feedback (based on your submission)</h2>
+
+        <p class="good">✅ What you’re doing well (keep this)</p>
+        <ul>
+          <li><b>Substitution technique</b> for exponentials (e.g., let 3^x = k) is correct and exam-smart.</li>
+          <li><b>Quadratic inequality workflow</b>: critical values + sign sketch is correct thinking.</li>
+          <li><b>Algebra manipulation</b> is strong: expansions, factorisation, quadratic setup.</li>
+        </ul>
+
+        <div class="ruleline"></div>
+
+        <p class="warn">⚠ Where marks are leaking (must fix)</p>
+        <ul>
+          <li><b>Not checking answers after squaring</b> (radicals). Squaring can create fake solutions.</li>
+          <li><b>Missing solutions</b> when you have a product equals zero: (A)(B)=0 means A=0 OR B=0.</li>
+          <li><b>Rounding too early</b> in quadratic formula questions. Round at the end, not mid-way.</li>
+          <li><b>Restrictions/domain not stated</b> (root inside ≥ 0; denominators ≠ 0; if sqrt(...) = expression then expression ≥ 0).</li>
+        </ul>
+
+        <details>
+          <summary>Marker’s lens (how NSC gives/takes marks)</summary>
+          <ul>
+            <li><span class="tag ok">Method marks</span> are protected by clear steps + stating restrictions.</li>
+            <li><span class="tag danger">Final answer marks</span> are lost if you include an invalid solution (even if the algebra was fine).</li>
+            <li>Radicals and rational equations are “trap factories”: the check step is not optional.</li>
+          </ul>
+        </details>
+      </article>
+
+      <aside class="card" id="weakspots">
+        <h2>2) Your 3 Weak Spots (we drill only these)</h2>
+        <div class="ruleline"></div>
+
+        <p><span class="tag amber">WS1</span> <b>Checking after squaring</b></p>
+        <p class="small">If you square both sides, you MUST plug answers back into the original equation.</p>
+
+        <p><span class="tag amber">WS2</span> <b>Product = 0 logic</b></p>
+        <p class="small">If (A)(B)=0, then A=0 OR B=0. Do not “pick one”.</p>
+
+        <p><span class="tag amber">WS3</span> <b>Restrictions + late rounding</b></p>
+        <p class="small">State restrictions (domain) first. Round only in the final line if required.</p>
+
+        <div class="ruleline"></div>
+
+        <div class="print-note">
+          <b>Coach note:</b> Your maths ability is strong. Your exam discipline is the bottleneck. Fixing these 3 habits lifts your mark fast.
+        </div>
+      </aside>
+    </section>
+
+    <!-- CORRECTION DRILL PACK -->
+    <section class="card" id="drills" style="margin-top:14px;">
+      <div class="pill"><b>Correction Drill Pack</b> Only weak spots. Progressive difficulty (NSC style).</div>
+      <h2>3) Targeted Drills (Questions Only)</h2>
+      <p class="small">For every question: write restrictions first, then solve, then check (where needed). No skipping the check.</p>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">Level A — Product = 0 (don’t miss solutions)</h3>
+      <div class="two-col">
+        <div class="qbox"><h3>A1</h3><div class="math">(x - 5)(x + 2) = 0</div></div>
+        <div class="qbox"><h3>A2</h3><div class="math">(2x - 3)(x - 4) = 0</div></div>
+        <div class="qbox"><h3>A3</h3><div class="math">(x - 1)(x + 1)(x - 6) = 0</div></div>
+        <div class="qbox"><h3>A4</h3><div class="math">x(x - 7) = 0</div></div>
+      </div>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">Level B — Radicals (square + CHECK)</h3>
+      <p class="small"><span class="tag danger">Non-negotiable:</span> If you square, you must verify in the original equation.</p>
+      <div class="two-col">
+        <div class="qbox"><h3>B1</h3><div class="math">sqrt(2x + 1) = x - 1</div><p class="small">Restriction check: RHS must be ≥ 0.</p></div>
+        <div class="qbox"><h3>B2</h3><div class="math">sqrt(x + 6) = 4 - x</div></div>
+        <div class="qbox"><h3>B3</h3><div class="math">sqrt(3x - 5) = x</div></div>
+        <div class="qbox"><h3>B4</h3><div class="math">sqrt(x - 2) = (x - 6)/2</div></div>
+      </div>
+
+      <details>
+        <summary>Radical discipline recipe (write this in your book)</summary>
+        <div class="math">1) Restrictions:
+   - inside sqrt >= 0
+   - if sqrt(...) = expression, then expression >= 0
+2) Solve (square both sides carefully)
+3) Check every candidate in the ORIGINAL equation
+4) Final answer: only values that pass the check</div>
+      </details>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">Level C — Late rounding (quadratic formula discipline)</h3>
+      <p class="small">Give exact answers first; round only at the end if asked.</p>
+      <div class="two-col">
+        <div class="qbox"><h3>C1</h3><div class="math">Solve: x^2 - 6x + 1 = 0</div><p class="small">Exact form first, then round to 2 decimals.</p></div>
+        <div class="qbox"><h3>C2</h3><div class="math">Solve: 2x^2 + 3x - 7 = 0</div></div>
+        <div class="qbox"><h3>C3</h3><div class="math">Solve: x^2 + 4x - 9 = 0</div></div>
+        <div class="qbox"><h3>C4</h3><div class="math">Solve: 3x^2 - 5x - 2 = 0</div></div>
+      </div>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">Level D — Mixed “Trap” Combos (NSC feel)</h3>
+      <div class="two-col">
+        <div class="qbox"><h3>D1</h3><div class="math">sqrt(x + 5) = (x - 1)/2</div></div>
+        <div class="qbox"><h3>D2</h3><div class="math">(x - 2)(x + 4) = 0  AND  x/(x - 1) = 2</div><p class="small">Solve separately. State restriction for rational equation.</p></div>
+        <div class="qbox"><h3>D3</h3><div class="math">sqrt(2x - 3) = 1/(x - 2)</div><p class="small">Domain matters. Restrictions first.</p></div>
+        <div class="qbox"><h3>D4</h3><div class="math">(x + 1)(x - 3) = 0  AND  sqrt(x + 1) = 0</div><p class="small">Which values satisfy BOTH statements?</p></div>
+      </div>
+    </section>
+
+    <!-- DISCIPLINE WORKSHEET -->
+    <section class="card" id="discipline" style="margin-top:14px;">
+      <div class="pill"><b>Discipline Worksheet</b> Number patterns + logs + exponentials + algebra mix.</div>
+      <h2>4) “Exam Discipline” Worksheet (NSC Level)</h2>
+      <p class="small">Goal: build a habit loop — <span class="tag amber">Restrict → Solve → Check → Present</span>. This worksheet forces that loop across topics.</p>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">A) Discipline Checklist (tick while you work)</h3>
+      <div class="checklist">
+        <label><input type="checkbox" /> I wrote restrictions/domain first (denominator ≠ 0, root inside ≥ 0, log argument > 0).</label>
+        <label><input type="checkbox" /> I did not cancel across + or − signs.</label>
+        <label><input type="checkbox" /> I solved step-by-step without skipping lines.</label>
+        <label><input type="checkbox" /> I checked solutions in the original (roots/logs/rational equations).</label>
+        <label><input type="checkbox" /> I rounded only at the end (if required).</label>
+        <label><input type="checkbox" /> Final answer is written clearly (intervals / “or” / correct notation).</label>
+      </div>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">B) Number Patterns (NSC style)</h3>
+      <div class="two-col">
+        <div class="qbox">
+          <h3>P1 (Arithmetic)</h3>
+          <div class="math">Sequence: 7, 3, -1, -5, ...</div>
+          <ul class="small">
+            <li>Find the common difference.</li>
+            <li>Write T_n.</li>
+            <li>Find n if T_n = -89.</li>
+          </ul>
+        </div>
+        <div class="qbox">
+          <h3>P2 (Quadratic)</h3>
+          <div class="math">Sequence: 2, 7, 16, 29, 46, ...</div>
+          <ul class="small">
+            <li>Show it is quadratic using differences.</li>
+            <li>Find T_n in the form an^2 + bn + c.</li>
+            <li>Find T_20.</li>
+          </ul>
+        </div>
+        <div class="qbox">
+          <h3>P3 (Given formula)</h3>
+          <div class="math">Given: T_n = 3n - 5</div>
+          <ul class="small">
+            <li>Find the first 4 terms.</li>
+            <li>Find n if T_n = 58.</li>
+          </ul>
+        </div>
+        <div class="qbox">
+          <h3>P4 (Arithmetic reasoning)</h3>
+          <div class="math">First term = 5, common difference = -4</div>
+          <ul class="small">
+            <li>Write the first 5 terms.</li>
+            <li>Find T_n.</li>
+            <li>Determine if -103 is a term of the sequence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">C) Exponentials (substitution discipline)</h3>
+      <p class="small"><span class="tag">Tip</span> If you see a^(2x) and a^x, let a^x = k.</p>
+      <div class="two-col">
+        <div class="qbox"><h3>E1</h3><div class="math">2^(2x) - 7(2^x) + 12 = 0</div></div>
+        <div class="qbox"><h3>E2</h3><div class="math">3^(2x) - 4(3^x) - 5 = 0</div></div>
+        <div class="qbox"><h3>E3</h3><div class="math">5^(x+1) = 125</div></div>
+        <div class="qbox"><h3>E4</h3><div class="math">2^x = 7</div><p class="small">Leave exact form using logs if needed; round only at the end.</p></div>
+      </div>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">D) Logarithms (domain first, always)</h3>
+      <p class="small"><span class="tag danger">Rule</span> For log_a(M): M > 0 and a > 0, a ≠ 1.</p>
+      <div class="two-col">
+        <div class="qbox"><h3>L1</h3><div class="math">log_2(x - 1) = 3</div><p class="small">Write the restriction before solving.</p></div>
+        <div class="qbox"><h3>L2</h3><div class="math">log_10(x) + log_10(x - 3) = 1</div></div>
+        <div class="qbox"><h3>L3</h3><div class="math">log_3(2x + 1) = log_3(7 - x)</div></div>
+        <div class="qbox"><h3>L4</h3><div class="math">log_5(x) = 2 - log_5(5x)</div></div>
+      </div>
+
+      <div class="ruleline"></div>
+
+      <h3 style="margin:0 0 6px;">E) Mixed Algebra (NSC combo feel)</h3>
+      <div class="two-col">
+        <div class="qbox"><h3>M1</h3><div class="math">(x - 4)/(x + 1) = 2</div><p class="small">Restriction: x ≠ -1.</p></div>
+        <div class="qbox"><h3>M2</h3><div class="math">sqrt(x + 2) = x/3</div><p class="small">Square + check.</p></div>
+        <div class="qbox"><h3>M3</h3><div class="math">log_2(x) = 3 - log_2(x - 2)</div></div>
+        <div class="qbox"><h3>M4</h3><div class="math">4^x = 2^(x+3)</div><p class="small">Convert to the same base.</p></div>
+      </div>
+
+      <details>
+        <summary>Self-marking guide (without a memo)</summary>
+        <ul>
+          <li>Restrictions written first? (Yes/No)</li>
+          <li>Any illegal cancelling across + or −? (Yes/No)</li>
+          <li>Checks done where required? (Yes/No)</li>
+          <li>Final answer presented cleanly? (Yes/No)</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer>
+      <div class="card" style="background:rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.08);">
+        <p style="margin:0">
+          <span class="tag amber">Bottom line</span>
+          This pack targets 3 repeat mistakes only:
+          <b>missing factors</b>, <b>not checking after squaring</b>, and <b>ignoring restrictions / early rounding</b>.
+          Fix those and your marks stop leaking.
+        </p>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

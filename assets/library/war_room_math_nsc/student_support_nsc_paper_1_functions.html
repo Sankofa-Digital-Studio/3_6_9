@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <title>Sankofa Digital | Nov 2022 Deep Dive Walkthrough</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            /* Dark Theme (Default) */
+            --bg0: #070a0f; --bg1: #0b0f18; --card: #111a2a;
+            --ink: #fff3c7; --muted: rgba(255, 243, 199, .6);
+            --amber: #f59e0b; --amber-glow: rgba(245, 158, 11, 0.3);
+            --line: rgba(245, 158, 11, 0.15);
+            --radius: 20px;
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+
+        [data-theme="light"] {
+            --bg0: #f8fafc; --bg1: #f1f5f9; --card: #ffffff;
+            --ink: #0f172a; --muted: #64748b; --amber: #d97706;
+            --amber-glow: rgba(217, 119, 6, 0.1); --line: #e2e8f0;
+        }
+
+        body { background-color: var(--bg0); color: var(--ink); font-family: var(--font); line-height: 1.6; transition: background 0.3s ease; }
+        .glass-header { background: var(--bg1); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; }
+        
+        .chip-container { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; -ms-overflow-style: none; }
+        .chip-container::-webkit-scrollbar { display: none; }
+        
+        .tab-chip {
+            padding: 10px 22px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
+            cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); 
+            border: 1px solid var(--line); color: var(--muted);
+            white-space: nowrap; background: var(--bg1); flex-shrink: 0;
+        }
+        .tab-chip.active { background: var(--amber); color: #000; border-color: var(--amber); box-shadow: 0 4px 20px var(--amber-glow); }
+
+        .cbt-panel { display: none; }
+        .cbt-panel.active { display: block; animation: slideUp 0.4s cubic-bezier(0, 0, 0.2, 1); }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+        .cbt-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 24px; padding: 28px; position: relative; overflow: hidden; }
+        .law-badge { background: var(--amber-glow); border: 1px solid var(--amber); color: var(--amber); font-family: var(--mono); font-size: 0.65rem; text-transform: uppercase; padding: 4px 14px; border-radius: 99px; font-weight: 700; }
+
+        .math-box { background: rgba(0,0,0,0.3); border-left: 4px solid var(--amber); padding: 1.25rem; font-family: var(--mono); border-radius: 8px; font-size: 1rem; overflow-x: auto; margin: 20px 0; line-height: 2; }
+        .mark-lens { color: #10b981; font-weight: 900; font-size: 0.8rem; background: rgba(16, 185, 129, 0.1); padding: 4px 10px; border-radius: 6px; }
+
+        .walkthrough-step { border-bottom: 1px solid var(--line); padding: 12px 0; }
+        .step-num { font-family: var(--mono); color: var(--amber); font-weight: 900; margin-right: 12px; }
+        
+        .ref-tag { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; display: block; }
+    </style>
+</head>
+<body>
+
+<header class="glass-header">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div>
+            <h1 class="font-black text-amber-500 text-xl tracking-tighter">SANKOFA DIGITAL</h1>
+            <p class="text-[10px] uppercase font-black text-muted tracking-widest">Master Class • Nov 2022 Deep Dive Walkthrough</p>
+        </div>
+        <div id="theme-toggle" onclick="toggleTheme()" class="cursor-pointer">🌓</div>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 py-6">
+    
+    <!-- SPIRITUAL ANCHOR -->
+    <section class="text-center mb-10">
+        <p class="text-[11px] italic text-muted mb-3">"I can do all things through Christ which strengtheneth me." — Philippians 4:13 (KJV)</p>
+        <p class="text-xs max-w-lg mx-auto leading-relaxed">
+            Busisiwe, we approach this Paper 1 walkthrough with surgical precision. No guessing. No summaries. Only the laws of the house.
+        </p>
+    </section>
+
+    <!-- NAVIGATION CHIPS -->
+    <div class="chip-container mb-8">
+        <div class="tab-chip active" onclick="showTab(0, this)">Q4: HYPERBOLA SURGERY</div>
+        <div class="tab-chip" onclick="showTab(1, this)">Q5: LOGS & INVERSES</div>
+        <div class="tab-chip" onclick="showTab(2, this)">Q7: CALCULUS FIRST STRIKE</div>
+        <div class="tab-chip" onclick="showTab(3, this)">Q8: CUBIC ANALYSIS</div>
+        <div class="tab-chip" onclick="showTab(4, this)">Q9: OPTIMIZATION</div>
+    </div>
+
+    <!-- TAB 0: Q4 HYPERBOLA SURGERY -->
+    <div class="cbt-panel active">
+        <div class="cbt-card">
+            <span class="ref-tag">PAPER p4-5 • MEMO p10-11</span>
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="font-black text-xl">The Hyperbola Operation</h3>
+                <span class="law-badge">Foundational Baseline</span>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Q4.1.1 -->
+                <div class="walkthrough-step">
+                    <span class="step-num">01</span>
+                    <span class="text-xs uppercase font-bold text-amber-500">Reading the Species Anatomy (Q4.1.1)</span>
+                    <p class="text-[11px] mt-2 italic">The problem states asymptotes intersect at (1; 2).</p>
+                    <div class="math-box">
+                        h(x) = a / (x + p) + q<br/>
+                        Law: p is horizontal shift, q is vertical shift.<br/>
+                        p = -1 (x-asymptote) | q = 2 (y-asymptote)<br/>
+                        Result: p = -1, q = 2 <span class="mark-lens">✓ 2 Marks</span>
+                    </div>
+                </div>
+
+                <!-- Q4.1.2 -->
+                <div class="walkthrough-step">
+                    <span class="step-num">02</span>
+                    <span class="text-xs uppercase font-bold text-amber-500">The Intercept Recovery (Q4.1.2)</span>
+                    <p class="text-[11px] mt-2">Given a = -3, find the x-intercept.</p>
+                    <div class="math-box">
+                        Set h(x) = 0<br/>
+                        0 = -3 / (x - 1) + 2<br/>
+                        -2 = -3 / (x - 1)<br/>
+                        -2(x - 1) = -3 &rarr; -2x + 2 = -3<br/>
+                        -2x = -5 &rarr; x = 2.5<br/>
+                        Result: (2.5; 0) <span class="mark-lens">✓ 2 Marks</span>
+                    </div>
+                </div>
+
+                <!-- Q4.1.3 -->
+                <div class="walkthrough-step">
+                    <span class="step-num">03</span>
+                    <span class="text-xs uppercase font-bold text-amber-500">Distinction-Level Protocol: Transformations (Q4.1.3)</span>
+                    <p class="text-[11px] mt-2">g(x) = h(x + 3). Find the new x-coordinate.</p>
+                    <div class="math-box">
+                        Law: (x + k) means shift LEFT by k.<br/>
+                        Old x = 2.5<br/>
+                        Shift: 2.5 - 3 = -0.5<br/>
+                        Result: x = -0.5 <span class="mark-lens">✓ 2 Marks</span>
+                    </div>
+                </div>
+                
+                <!-- Q4.1.4 -->
+                <div class="walkthrough-step">
+                    <span class="step-num">04</span>
+                    <span class="text-xs uppercase font-bold text-amber-500">The Symmetry Protocol (Q4.1.4)</span>
+                    <p class="text-[11px] mt-2">y = x + t. Find t.</p>
+                    <div class="math-box">
+                        Law: Symmetry lines pass through intersection (1; 2).<br/>
+                        Sub (1; 2) into y = x + t<br/>
+                        2 = 1 + t<br/>
+                        Result: t = 1 <span class="mark-lens">✓ 2 Marks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 1: Q5 LOGS & INVERSES -->
+    <div class="cbt-panel">
+        <div class="cbt-card border-l-4 border-l-blue-500">
+            <span class="ref-tag">PAPER p6 • MEMO p12-13</span>
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="font-black text-xl text-blue-400">The Inverse Doctrine</h3>
+                <span class="law-badge">Distinction Protocol</span>
+            </div>
+
+            <div class="space-y-6">
+                <div class="walkthrough-step">
+                    <span class="step-num">01</span>
+                    <span class="text-xs uppercase font-bold text-amber-500">Defining the Function (Q5.1)</span>
+                    <p class="text-[11px] mt-2">g(x) = log<sub>a</sub>x passes through (2; 1).</p>
+                    <div class="math-box">
+                        1 = log<sub>a</sub>2<br/>
+                        Swap to exponential form: a<sup>1</sup> = 2<br/>
+                        Result: a = 2 <span class="mark-lens">✓ 1 Mark</span>
+                    </div>
+                </div>
+
+                <div class="walkthrough-step">
+                    <span class="step-num">02</span>
+                    <span class="text-xs uppercase font-bold text-amber-500">The Reflection Law (Q5.2)</span>
+                    <p class="text-[11px] mt-2">Determine the inverse of g.</p>
+                    <div class="math-box">
+                        1. Swap x and y: x = log<sub>2</sub>y<br/>
+                        2. Isolate y: y = 2<sup>x</sup><br/>
+                        Result: g<sup>-1</sup>(x) = 2<sup>x</sup> <span class="mark-lens">✓ 2 Marks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: Q7 CALCULUS FIRST STRIKE -->
+    <div class="cbt-panel">
+        <div class="cbt-card">
+            <span class="ref-tag">PAPER p7 • MEMO p15-17</span>
+            <h3 class="font-black text-xl mb-4 uppercase">The First Principles Protocol</h3>
+            
+            <div class="walkthrough-step">
+                <span class="step-num">01</span>
+                <span class="text-xs uppercase font-bold text-amber-500">First Principles Walkthrough (Q7.1)</span>
+                <p class="text-[11px] mt-2">f(x) = x<sup>2</sup> - x</p>
+                <div class="math-box">
+                    f(x + h) = (x + h)<sup>2</sup> - (x + h) = x<sup>2</sup> + 2xh + h<sup>2</sup> - x - h<br/>
+                    f(x + h) - f(x) = [x<sup>2</sup> + 2xh + h<sup>2</sup> - x - h] - [x<sup>2</sup> - x]<br/>
+                    = 2xh + h<sup>2</sup> - h<br/>
+                    f'(x) = lim<sub>h&rarr;0</sub> [h(2x + h - 1)] / h<br/>
+                    f'(x) = lim<sub>h&rarr;0</sub> (2x + h - 1)<br/>
+                    Result: 2x - 1 <span class="mark-lens">✓ 5 Marks</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: Q8 CUBIC ANALYSIS -->
+    <div class="cbt-panel">
+        <div class="cbt-card border-l-4 border-l-emerald-500">
+            <span class="ref-tag">PAPER p8 • MEMO p18-19</span>
+            <h3 class="font-black text-xl text-emerald-400 uppercase">The Cubic Architect</h3>
+            
+            <div class="walkthrough-step">
+                <span class="step-num">01</span>
+                <span class="text-xs uppercase font-bold text-amber-500">Substitution & Matching TP (Q8.1)</span>
+                <p class="text-[11px] mt-2">f'(x) = mx<sup>2</sup> + nx + k. Given x-intercepts (-1; 0) and (2; 0) and y-intercept (0; -12).</p>
+                <div class="math-box">
+                    f'(x) = a(x + 1)(x - 2)<br/>
+                    Sub y-intercept (0; -12):<br/>
+                    -12 = a(1)(-2) &rarr; -12 = -2a &rarr; a = 6<br/>
+                    Expand: f'(x) = 6(x<sup>2</sup> - x - 2)<br/>
+                    Result: 6x<sup>2</sup> - 6x - 12 <span class="mark-lens">✓ 4 Marks</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: Q9 OPTIMIZATION -->
+    <div class="cbt-panel">
+        <div class="cbt-card">
+            <span class="ref-tag">PAPER p9 • MEMO p20</span>
+            <h3 class="font-black text-xl mb-4 uppercase">The Optimization Protocol</h3>
+            
+            <div class="walkthrough-step">
+                <span class="step-num">01</span>
+                <span class="text-xs uppercase font-bold text-amber-500">Minimum Distance Walkthrough</span>
+                <p class="text-[11px] mt-2">D<sup>2</sup> = (x - x<sub>1</sub>)<sup>2</sup> + (y - y<sub>1</sub>)<sup>2</sup></p>
+                <div class="math-box">
+                    1. Use y = f(x) to substitute y into the distance formula.<br/>
+                    2. Differentiate D<sup>2</sup> with respect to x.<br/>
+                    3. Set derivative to 0.<br/>
+                    4. Solve for x. This is the coordinate of minimum distance.<br/>
+                    <span class="mark-lens">✓ Critical Mark: Differentiate & Set to Zero</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RISK & CRITIQUE -->
+    <section class="mt-12 p-8 bg-zinc-900 border border-zinc-700 rounded-3xl">
+        <h2 class="text-lg font-black text-red-400 mb-4 uppercase tracking-tighter">⚠️ Risk & Critique</h2>
+        <div class="text-sm space-y-4 leading-relaxed">
+            <p>
+                <strong>The Algebra Blocker:</strong> Busisiwe, the <strong>Distinction-Level Protocol</strong> fails if you cannot expand <span class="kbd">(x + h)<sup>2</sup></span> correctly in Question 7. This is a Grade 9 skill leaking into your Grade 12 marks. If your "Algebraic Operating System" is slow, you will run out of time on Question 9.
+            </p>
+            <p>
+                <strong>The Marker Lens Risk:</strong> If you omit "lim<sub>h&rarr;0</sub>" in any line before the final answer in Q7.1, you lose a method mark immediately. Accuracy is the side-effect of following the structure.
+            </p>
+        </div>
+    </section>
+
+    <footer class="text-center mt-12 pb-24 text-[10px] text-muted uppercase tracking-[0.4em] border-t border-line pt-10">
+        <p class="mb-3">"Reveal the algebra. Get the marks."</p>
+        <p>&copy; 2026 SANKOFA DIGITAL | FINAL EXAM RESCUE SERIES</p>
+    </footer>
+
+</main>
+
+<script>
+    function showTab(index, btn) {
+        const panels = document.querySelectorAll('.cbt-panel');
+        panels.forEach(p => p.classList.remove('active'));
+        panels[index].classList.add('active');
+        
+        const chips = document.querySelectorAll('.tab-chip');
+        chips.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    function toggleTheme() {
+        const doc = document.documentElement;
+        const cur = doc.getAttribute('data-theme');
+        doc.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    }
+
+    window.onload = () => { window.scrollTo(0,0); };
+</script>
+
+</body>
+</html>

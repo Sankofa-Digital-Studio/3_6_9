@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NSC Maths P1 • Mega Test (Prototype)</title>
+<style>
+:root{--bg:#0b0f14;--card:#111826;--text:#e5e7eb;--muted:#9aa4b2;--line:#223045;--accent:#f59e0b;}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#ffffff;--text:#0f172a;--muted:#556274;--line:#dbe3ef;--accent:#b45309;}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--bg),rgba(0,0,0,0));backdrop-filter:saturate(120%) blur(6px);padding:14px;}
+h1{margin:0;font-size:18px;line-height:1.25}
+.sub{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.35}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 8px 26px rgba(0,0,0,.16);}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{font-size:13px;color:var(--muted)}
+input[type="text"], textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);}
+textarea{min-height:110px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.steps{margin:0;padding-left:18px;line-height:1.65}
+.kicker{border-left:4px solid var(--accent);background:rgba(245,158,11,.08);padding:10px;border-radius:12px;}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+small{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.builder{border:1px dashed var(--line);border-radius:14px;padding:10px}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tok{padding:8px 10px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:13px}
+.tok:hover{border-color:var(--accent)}
+.expr{margin-top:10px;font-size:16px;line-height:1.4;word-break:break-word}
+.expr code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>NSC Mathematics Paper 1 • Mega Test (Prototype)</h1>
+  <div class="sub">Curated mix + Anchor past-paper questions • No answers shown • Export JSON for WhatsApp submission</div>
+  <div class="row" style="margin-top:10px">
+    <span class="pill">Paper first → photo</span>
+    <span class="pill">Then capture here</span>
+    <span class="pill">Export JSON</span>
+  </div>
+</header>
+
+<main>
+<section class="card">
+  <h2>Student details</h2>
+  <div class="grid">
+    <div>
+      <label>Full name</label>
+      <input id="studentName" type="text" placeholder="e.g., Thulo Dlamini"/>
+    </div>
+    <div>
+      <label>WhatsApp number (optional)</label>
+      <input id="studentPhone" type="text" placeholder="+27 ..."/>
+    </div>
+  </div>
+  <div class="kicker" style="margin-top:12px">
+    <b>Workflow:</b>
+    <ol class="steps">
+      <li>Answer each section on paper (photo it).</li>
+      <li>Capture your working + key values here (one step per line).</li>
+      <li>Export JSON and send it + your paper photo to Otto on WhatsApp.</li>
+    </ol>
+  </div>
+</section>
+
+<div id="sections"></div>
+
+<section class="card">
+  <h2>Export / Import JSON</h2>
+  <div class="row">
+    <button class="btn" id="exportBtn">Export JSON</button>
+    <button class="btn" id="copyBtn">Copy JSON</button>
+  </div>
+  <label>JSON output</label>
+  <textarea id="jsonOut" placeholder="Your exported JSON will appear here..."></textarea>
+  <hr/>
+  <label>Import JSON (reload / teacher preview)</label>
+  <textarea id="jsonIn" placeholder="Paste JSON here, then click Load JSON..."></textarea>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="loadBtn">Load JSON</button>
+  </div>
+</section>
+
+<footer>Prototype engine • Add more questions to scale to 100–150 marks per section.</footer>
+
+<script>
+/** ---------------------------
+ * DATA (Add questions here)
+ * --------------------------*/
+const DATA = {
+  meta: {
+    title: "NSC Mathematics Paper 1 — Mega Test (Prototype)",
+    anchors: {
+      nov2019_p1: "https://www.education.gov.za/LinkClick.aspx?fileticket=s6HzylxEHVo%3D&forcedownload=true&mid=8994&portalid=0&tabid=2556",
+      nov2019_memo1: "https://www.education.gov.za/LinkClick.aspx?fileticket=DtEIXt8fp_E%3D&forcedownload=true&mid=8994&portalid=0&tabid=2556",
+      jun2019_page: "https://www.education.gov.za/2019JuneNSCExamPapers.aspx",
+      jun2019_memo1: "https://www.education.gov.za/LinkClick.aspx?fileticket=YcRpZvGulPo%3D&forcedownload=true&mid=8935&portalid=0&tabid=2468"
+    }
+  },
+  sections: [
+    {
+      id: "ALG",
+      name: "Algebra (equations, inequalities, surds, simultaneous)",
+      targetMarks: "100–150 (scale by adding more questions)",
+      anchorLinks: [
+        { label: "Anchor: Nov 2019 P1 — Q1 (official paper)", urlKey: "nov2019_p1" },
+        { label: "Anchor memo: Nov 2019 Memo 1 — Q1", urlKey: "nov2019_memo1" }
+      ],
+      toolbox: [
+        "Step 1: Identify TYPE (quadratic / inequality / surd / simultaneous / exponent).",
+        "Step 2: Choose WEAPON (factorise / formula / sign chart / isolate then square / eliminate).",
+        "Step 3: Write SETUP line (standard form / restrictions / substitution statement).",
+        "Step 4: Execute one move per line (no jumps).",
+        "Step 5: Trap checks: squared? substitute back. inequality? sign chart. logs? domain.",
+        "Step 6: Box final answer in correct format."
+      ],
+      markSteps: [
+        "Setup line earns marks (standard form / correct substitution).",
+        "Correct method choice earns marks.",
+        "Both solutions shown where required earns marks.",
+        "Restriction / domain / extraneous control earns marks.",
+        "Final answer format earns marks."
+      ],
+      questions: [
+        {
+          id: "ALG-C1", type: "curated", marks: 6,
+          prompt: "Solve for x: (x − 3)(x + 5) = 2x − 15. Give both solutions.",
+          expectedSteps: [
+            "Rearrange into standard form = 0.",
+            "Factorise OR use quadratic formula.",
+            "State both roots.",
+            "Quick check by substitution."
+          ],
+          inputs: [
+            { kind: "builder", label: "Build your standard-form line:" },
+            { kind: "short", label: "Your two x-values (comma separated):" }
+          ]
+        },
+        {
+          id: "ALG-C2", type: "curated", marks: 7,
+          prompt: "Solve with extraneous control: √(2x+7) = x − 1.",
+          expectedSteps: [
+            "State restrictions (RHS ≥ 0; inside root ≥ 0).",
+            "Square both sides with brackets.",
+            "Solve resulting equation.",
+            "Substitute back to reject extraneous."
+          ],
+          inputs: [
+            { kind: "builder", label: "Build your isolated-surd line:" },
+            { kind: "builder", label: "Build your squared equation:" },
+            { kind: "short", label: "Final valid x:" }
+          ]
+        },
+        {
+          id: "ALG-A1", type: "anchor", marks: 10,
+          prompt: "Anchor (past paper): Nov 2019 P1 — Question 1. Open PDF; do NOT copy text here.",
+          expectedSteps: [
+            "Follow memo-mark lines: setup → method → check → final formatting."
+          ],
+          inputs: [
+            { kind: "long", label: "Write your working (one step per line):" },
+            { kind: "short", label: "Final answers:" }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+/** ---------------------------
+ * UI HELPERS
+ * --------------------------*/
+function el(tag, attrs={}, children=[]) {
+  const e=document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="class") e.className=v;
+    else if(k==="html") e.innerHTML=v;
+    else e.setAttribute(k,v);
+  });
+  children.forEach(c=>e.appendChild(c));
+  return e;
+}
+function esc(s){ return (s+"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+function renderExpr(tokens){
+  let out="";
+  for(let i=0;i<tokens.length;i++){
+    const t=tokens[i];
+    if(t==="^" && i+1<tokens.length){ out += "<sup>"+esc(tokens[i+1])+"</sup>"; i++; }
+    else out += esc(t);
+  }
+  return out;
+}
+
+/** Expression builder (token based + fallback typing) */
+function makeBuilder(){
+  const state={tokens:[]};
+  const wrap=el("div",{class:"builder"});
+  wrap.appendChild(el("div",{class:"sub", html:"Build expression token-by-token. Use <b>^</b> then the power."}));
+  const tokenRow=el("div",{class:"tokens"});
+  const expr=el("div",{class:"expr"});
+  const raw=el("input",{type:"text", placeholder:"Or type freely here (fallback)."});
+  const add=(t)=>{ state.tokens.push(t); expr.innerHTML="<code>"+renderExpr(state.tokens)+"</code>"; };
+  const back=()=>{ state.tokens.pop(); expr.innerHTML="<code>"+renderExpr(state.tokens)+"</code>"; };
+  const clear=()=>{ state.tokens=[]; raw.value=""; expr.innerHTML="<code></code>"; };
+
+  const quick=["x","y","(",")","+","-","*","/","=","^","2","3","4","5","6","7","8","9","0","√","<",">","≤","≥"];
+  quick.forEach(t=>{
+    const b=el("div",{class:"tok", html:esc(t)});
+    b.addEventListener("click",()=>add(t));
+    tokenRow.appendChild(b);
+  });
+
+  const controls=el("div",{class:"row", style:"margin-top:10px"});
+  const btnBack=el("button",{class:"btn", type:"button", html:"Back"});
+  const btnClear=el("button",{class:"btn", type:"button", html:"Clear"});
+  btnBack.addEventListener("click",back);
+  btnClear.addEventListener("click",clear);
+  controls.appendChild(btnBack); controls.appendChild(btnClear);
+
+  wrap.appendChild(tokenRow);
+  wrap.appendChild(expr);
+  wrap.appendChild(el("div",{style:"margin-top:10px"},[raw]));
+  wrap.appendChild(controls);
+
+  return {
+    node: wrap,
+    getValue: ()=>({ builtTokens: state.tokens.slice(), built: state.tokens.join(" "), rawText: raw.value.trim() }),
+    setValue: (val)=>{ state.tokens=(val?.builtTokens)||[]; raw.value=(val?.rawText)||""; expr.innerHTML="<code>"+renderExpr(state.tokens)+"</code>"; }
+  };
+}
+
+/** Render sections */
+function render(){
+  const container=document.getElementById("sections");
+  container.innerHTML="";
+  DATA.sections.forEach(section=>{
+    const sCard=el("section",{class:"card"});
+    sCard.appendChild(el("div",{class:"qhead"},[
+      el("div",{html:`<h2 style="margin:0">${esc(section.name)} <small>(${esc(section.id)})</small></h2><div class="sub">Target: ${esc(section.targetMarks)}</div>`}),
+      el("div",{class:"row"},[el("span",{class:"pill", html:`Questions: ${section.questions.length}`})])
+    ]));
+
+    // anchors
+    const aBox=el("div",{class:"kicker", style:"margin-top:10px"});
+    aBox.appendChild(el("div",{html:"<b>Anchor past-paper questions (brain trick):</b> do these to trust the curated set."}));
+    const aList=el("ul",{class:"steps"});
+    section.anchorLinks.forEach(a=>{
+      const url = DATA.meta.anchors[a.urlKey];
+      const li=el("li",{});
+      li.appendChild(el("a",{href:url, target:"_blank", rel:"noopener", class:"btn", style:"padding:6px 10px; margin-right:8px;", html:"Open"}));
+      li.appendChild(el("span",{html:esc(a.label)}));
+      aList.appendChild(li);
+    });
+    aBox.appendChild(aList);
+    sCard.appendChild(aBox);
+
+    // toolbox + marks
+    const g=el("div",{class:"grid", style:"margin-top:12px"});
+    const tb=el("div",{class:"kicker"});
+    tb.appendChild(el("div",{html:"<b>Toolbox / Step ladder (always works):</b>"}));
+    const tbOl=el("ol",{class:"steps"});
+    section.toolbox.forEach(x=>tbOl.appendChild(el("li",{html:esc(x)})));
+    tb.appendChild(tbOl);
+
+    const ms=el("div",{class:"kicker"});
+    ms.appendChild(el("div",{html:"<b>Mark recognition (common method marks):</b>"}));
+    const msUl=el("ul",{class:"steps"});
+    section.markSteps.forEach(x=>msUl.appendChild(el("li",{html:esc(x)})));
+    ms.appendChild(msUl);
+
+    g.appendChild(tb); g.appendChild(ms);
+    sCard.appendChild(g);
+
+    // questions
+    section.questions.forEach((q, qi)=>{
+      const qCard=el("div",{class:"card", style:"margin-top:12px"});
+      qCard.appendChild(el("div",{class:"qhead"},[
+        el("div",{html:`<h3 style="margin:0">Q ${qi+1} • <span class="muted">${esc(q.id)}</span></h3><div class="sub">${esc(q.type.toUpperCase())} • ${q.marks} marks</div>`})
+      ]));
+      qCard.appendChild(el("p",{html:`<b>Prompt:</b> ${esc(q.prompt)}`}));
+
+      const det=el("details",{open:""});
+      det.appendChild(el("summary",{class:"sub", html:"Mark-earning steps (no answers)"}));
+      const st=el("ol",{class:"steps"});
+      q.expectedSteps.forEach(x=>st.appendChild(el("li",{html:esc(x)})));
+      det.appendChild(st);
+      qCard.appendChild(det);
+
+      const inputsWrap=el("div",{style:"margin-top:10px"});
+      q._inputs=[];
+      q.inputs.forEach(inp=>{
+        const box=el("div",{style:"margin-top:10px"});
+        box.appendChild(el("label",{html:esc(inp.label)}));
+        if(inp.kind==="long"){
+          const ta=el("textarea",{placeholder:"One step per line."});
+          box.appendChild(ta);
+          q._inputs.push({kind:"long", node:ta});
+        } else if(inp.kind==="short"){
+          const it=el("input",{type:"text", placeholder:"Type value(s)..."});
+          box.appendChild(it);
+          q._inputs.push({kind:"short", node:it});
+        } else if(inp.kind==="builder"){
+          const b=makeBuilder();
+          box.appendChild(b.node);
+          q._inputs.push({kind:"builder", api:b});
+        }
+        inputsWrap.appendChild(box);
+      });
+      qCard.appendChild(inputsWrap);
+      sCard.appendChild(qCard);
+    });
+
+    container.appendChild(sCard);
+  });
+}
+
+/** Collect + export JSON */
+function collect(){
+  const name=document.getElementById("studentName").value.trim();
+  const phone=document.getElementById("studentPhone").value.trim();
+  const out={ meta:{title:DATA.meta.title, exportedAt:new Date().toISOString()},
+    student:{name, phone}, sections:[]
+  };
+  DATA.sections.forEach(section=>{
+    const s={ id:section.id, name:section.name, responses:[] };
+    section.questions.forEach(q=>{
+      const resp={ questionId:q.id, type:q.type, marks:q.marks, inputs:[] };
+      q._inputs.forEach(inp=>{
+        if(inp.kind==="builder") resp.inputs.push({kind:"builder", value:inp.api.getValue()});
+        else resp.inputs.push({kind:inp.kind, value:inp.node.value});
+      });
+      s.responses.push(resp);
+    });
+    out.sections.push(s);
+  });
+  return out;
+}
+
+function loadFrom(data){
+  if(data?.student?.name) document.getElementById("studentName").value=data.student.name;
+  if(data?.student?.phone) document.getElementById("studentPhone").value=data.student.phone;
+
+  const byId={};
+  DATA.sections.forEach(sec=>sec.questions.forEach(q=>byId[q.id]=q));
+  (data?.sections||[]).forEach(sec=>{
+    (sec.responses||[]).forEach(r=>{
+      const q=byId[r.questionId]; if(!q) return;
+      const inputs=r.inputs||[];
+      q._inputs.forEach((inp, idx)=>{
+        const v=inputs[idx]?.value;
+        if(inp.kind==="builder") inp.api.setValue(v);
+        else inp.node.value = (v!==undefined && v!==null) ? v : "";
+      });
+    });
+  });
+}
+
+render();
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  const data=collect();
+  const txt=JSON.stringify(data,null,2);
+  document.getElementById("jsonOut").value=txt;
+  const blob=new Blob([txt],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  const safe=(data.student.name||"student").replaceAll(" ","_");
+  a.download=`NSC_P1_MegaTest_${safe}.json`;
+  a.click();
+});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  const txt=JSON.stringify(collect(),null,2);
+  document.getElementById("jsonOut").value=txt;
+  try{ await navigator.clipboard.writeText(txt); alert("Copied JSON."); }
+  catch(e){ alert("Copy failed. Use Export."); }
+});
+
+document.getElementById("loadBtn").addEventListener("click",()=>{
+  try{
+    const data=JSON.parse(document.getElementById("jsonIn").value.trim());
+    loadFrom(data);
+    alert("Loaded JSON.");
+  }catch(e){
+    alert("Invalid JSON.");
+  }
+});
+</script>
+</body>
+</html>

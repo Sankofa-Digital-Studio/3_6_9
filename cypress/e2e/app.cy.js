@@ -271,8 +271,8 @@ describe("Portal UI scope", () => {
     loginStudent();
     cy.get("#roleBadge").should("contain.text", "STUDENT");
     cy.get("#workflowRail button").should("have.length", 5);
-    cy.get("#overviewTierTitle").should("contain.text", "Tier and Pass Rule");
-    cy.get("#tierHelperCopy").should("be.visible");
+    cy.get("#overviewCommandCenter").should("be.visible");
+    cy.contains("button", "Tier and Support Rule").should("be.visible");
   });
 
   it("shows lecturer premium overview controls after login", () => {
@@ -282,6 +282,33 @@ describe("Portal UI scope", () => {
     cy.get("#expertModeToggle").should("be.visible");
     cy.get("#activeContextChecklist button").should("have.length", 5);
     cy.get("#workflowRail button").should("have.length", 5);
+  });
+
+  it("loads generated question-bank topics into Step Lab selectors", () => {
+    cy.intercept("GET", "**/api/mastery-blueprint*", {
+      statusCode: 200,
+      body: {
+        papers: [
+          { id: "paper1", title: "Paper 1", exam_focus: "Core methods" },
+          { id: "paper2", title: "Paper 2", exam_focus: "Advanced methods" },
+        ],
+        topics: blueprint.topics.map((topic) => ({
+          ...topic,
+          paper_id: "paper1",
+        })),
+      },
+    }).as("masteryBlueprint");
+
+    loginLecturer();
+    cy.get("[data-tab='steplab']").click();
+    cy.get("[data-tab-section='steplab']").should("be.visible");
+    cy.get("#paperSelect").should("have.value", "paper1");
+    cy.contains("#topicSelect option", "Inequalities [Expanded Bank]", { timeout: 15000 }).should("exist");
+    cy.contains("#topicSelect option", "Inverses [Expanded Bank]", { timeout: 15000 }).should("exist");
+    cy.get("#topicSelect").select("inequalities", { force: true });
+    cy.get("#questionPrompt").should("contain.text", "Solve: 2x - 6 > 0.");
+    cy.get("#decoderBrief").should("contain.text", "Solve as a linear equation");
+    cy.get("#stepSlots select").should("have.length", 4);
   });
 
   it("deep-links roadmap topic cards into exact Step Lab targets", () => {
@@ -305,8 +332,139 @@ describe("Portal UI scope", () => {
     loginLecturer();
     cy.get("#expertModeToggle").click();
     cy.get("body").should("have.class", "expert-mode");
+    cy.contains("button", "Mastery Snapshot").click();
     cy.contains("Attempt -> Feedback").should("be.visible");
     cy.contains("First Intervention").should("be.visible");
     cy.contains("Handoff Completion").should("be.visible");
   });
+
+  it("creates a lecturer-managed student invite", () => {
+    loginLecturer();
+
+    cy.intercept("POST", "**/api/student-create", {
+      statusCode: 201,
+      body: {
+        ok: true,
+        student: {
+          student_code: "kagiso_mokoena",
+          display_name: "Kagiso Mokoena",
+          password: "Temp@123A",
+          invite_status: "invited",
+          share_message: "Welcome to NSC Maths Sankofa. Login with code kagiso_mokoena and temporary password Temp@123A.",
+        },
+      },
+    }).as("studentCreate");
+
+    cy.intercept("GET", "**/api/students-list*", {
+      statusCode: 200,
+      body: {
+        ok: true,
+        students: [
+          { student_code: "kagiso_mokoena", display_name: "Kagiso Mokoena" },
+        ],
+      },
+    }).as("studentsListAfterCreate");
+
+    cy.intercept("GET", "**/api/portal-lecturer?student_code=kagiso_mokoena*", {
+      statusCode: 200,
+      body: {
+        ...studentPortal,
+        feedback_latest: null,
+      },
+    }).as("portalLecturerNew");
+
+    cy.intercept("GET", "**/api/comfort-list?student_code=kagiso_mokoena*", {
+      statusCode: 200,
+      body: { ok: true, items: [] },
+    }).as("comfortListNew");
+
+    cy.intercept("GET", "**/api/roadmap?student_code=kagiso_mokoena*", {
+      statusCode: 200,
+      body: roadmap,
+    }).as("roadmapNew");
+
+    cy.intercept("GET", "**/api/step-attempts-list?student_code=kagiso_mokoena*&limit=60", {
+      statusCode: 200,
+      body: attempts,
+    }).as("stepAttemptsNew");
+    cy.get("[data-tab='support']").click();
+    cy.get("#inviteDisplayName").type("Kagiso Mokoena");
+    cy.get("#createStudentBtn").click();
+    cy.wait("@studentCreate");
+    cy.wait("@studentsListAfterCreate");
+    cy.wait("@portalLecturerNew");
+    cy.wait("@comfortListNew");
+    cy.wait("@roadmapNew");
+    cy.wait("@stepAttemptsNew");
+    cy.get("#statusBar").should("contain.text", "Created student kagiso_mokoena");
+    cy.contains("Latest Invite").should("be.visible");
+    cy.contains("Kagiso Mokoena").should("be.visible");
+    cy.contains("Temp@123A").should("be.visible");
+    cy.get("#studentPicker").should("have.value", "kagiso_mokoena");
+  });
+
+  it("extracts uploaded lesson HTML into normalized review panel", () => {
+    cy.intercept("POST", "**/api/library-publish", {
+      statusCode: 200,
+      body: {
+        ok: true,
+        lesson_count: 6,
+        manifest_count: 2,
+        published_count: 1,
+        published_ids: ["functions_input_output_reset"],
+      },
+    }).as("libraryPublish");
+
+    loginLecturer();
+    cy.get("[data-tab='support']").click();
+    cy.get("#lessonUploadInput").selectFile({
+      contents: Cypress.Buffer.from('<!doctype html><html><head><title>Functions: Input Output Reset</title></head><body><h1>Functions: Input Output Reset</h1><p>This lesson teaches learners how to interpret function notation before substituting.</p><h2>Method Steps</h2><ol><li>State the given function clearly.</li><li>Substitute the input value carefully.</li><li>Simplify and present the output.</li></ol><h2>Decoder / Interpreter</h2><ul><li>Read the instruction word before doing any algebra.</li></ul><h2>Common Traps</h2><ul><li>Mixing the input with the output variable.</li></ul><h2>Mark Allocation</h2><ul><li>1 mark for correct substitution.</li></ul><h2>Practice Questions</h2><ul><li>If f(x)=2x+1, find f(3).</li></ul></body></html>'),
+      fileName: "functions_reset.html",
+      mimeType: "text/html",
+    }, { force: true });
+    cy.contains("Lesson Intake and Extraction").should("be.visible");
+    cy.contains("Functions: Input Output Reset").should("be.visible");
+    cy.contains("Read the instruction word before doing any algebra.").should("be.visible");
+    cy.contains("1 mark for correct substitution.").should("be.visible");
+    cy.contains("button", "Mark Reviewed").click();
+    cy.get("#statusBar").should("contain.text", "Approve it before publishing");
+    cy.contains("button", "Approve Selected").click();
+    cy.get("#statusBar").should("contain.text", "eligible for publish");
+    cy.get("[data-intake-action='publish-selected']").should("not.be.disabled").click();
+    cy.wait("@libraryPublish");
+    cy.get("#statusBar").should("contain.text", "Published 1 approved lessons to the local library.");
+  });
+
+  it("reviews a generated question, creates a variant, and publishes it to the curated bank", () => {
+    cy.intercept("POST", "**/api/question-bank-publish", {
+      statusCode: 200,
+      body: {
+        ok: true,
+        count: 1,
+        published_ids: ["inequalities_001_variant_123456"],
+      },
+    }).as("questionBankPublish");
+
+    loginLecturer();
+    cy.get("[data-tab='support']").click();
+    cy.contains("Question Bank Review and Publish").should("be.visible");
+    cy.get("#questionBankTopicSelect").select("inequalities");
+    cy.contains("#questionBankQuestionSelect option", "inequalities_001", { timeout: 20000 }).should("exist");
+    cy.get("#questionBankQuestionSelect").select("inequalities_001");
+    cy.get("#questionBankPrompt").should("contain.value", "Solve: 2x - 6 > 0.");
+    cy.get("[data-question-bank-action='create-variant']").click();
+    cy.get("#questionBankPrompt").clear().type("Solve: 2x - 6 > 0. State the interval carefully.");
+    cy.get("[data-question-bank-action='mark-reviewed']").click();
+    cy.get("#statusBar").should("contain.text", "Approve it before publishing");
+    cy.get("[data-question-bank-action='approve']").click();
+    cy.get("[data-question-bank-action='publish-current']").should("not.be.disabled").click();
+    cy.wait("@questionBankPublish").its("request.body.questions.0").then((question) => {
+      expect(question.topicId).to.eq("inequalities");
+      expect(question.reviewState).to.eq("approved");
+      expect(question.prompt).to.contain("State the interval carefully.");
+    });
+    cy.get("#statusBar").should("contain.text", "Published question");
+  });
 });
+
+

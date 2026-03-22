@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "generatedAt": "2026-03-13T03:43:50.517Z",
+  "title": "Expanded Topic Question Bank",
+  "topicCount": 9,
+  "totalQuestions": 1350,
+  "topics": [
+    {
+      "topicId": "calculus",
+      "title": "Calculus",
+      "count": 150,
+      "file": "data/question_bank_expanded/calculus.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "inverses",
+      "title": "Inverse Functions",
+      "count": 150,
+      "file": "data/question_bank_expanded/inverses.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_lesson_bank",
+        "src_functions_support",
+        "src_functions_support_v2"
+      ]
+    },
+    {
+      "topicId": "euclidean_geometry",
+      "title": "Euclidean Geometry",
+      "count": 150,
+      "file": "data/question_bank_expanded/euclidean_geometry.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint"
+      ]
+    },
+    {
+      "topicId": "analytical_geometry",
+      "title": "Analytical Geometry",
+      "count": 150,
+      "file": "data/question_bank_expanded/analytical_geometry.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank"
+      ]
+    },
+    {
+      "topicId": "trigonometry",
+      "title": "Trigonometry",
+      "count": 150,
+      "file": "data/question_bank_expanded/trigonometry.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank"
+      ]
+    },
+    {
+      "topicId": "finance_growth_decay",
+      "title": "Finance (Growth and Decay)",
+      "count": 150,
+      "file": "data/question_bank_expanded/finance_growth_decay.json",
+      "sourceRefIds": [
+        "src_tasks_bank",
+        "src_lesson_bank",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "probability_counting_principle",
+      "title": "Probability (Counting Principle)",
+      "count": 150,
+      "file": "data/question_bank_expanded/probability_counting_principle.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_tasks_bank",
+        "src_lesson_bank"
+      ]
+    },
+    {
+      "topicId": "functions_graphs",
+      "title": "Functions (Graphs)",
+      "count": 150,
+      "file": "data/question_bank_expanded/functions_graphs.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_functions_support",
+        "src_functions_support_v2",
+        "src_mayjune_2024_p1"
+      ]
+    },
+    {
+      "topicId": "inequalities",
+      "title": "Inequalities",
+      "count": 150,
+      "file": "data/question_bank_expanded/inequalities.json",
+      "sourceRefIds": [
+        "src_mastery_blueprint",
+        "src_logs_rescue",
+        "src_logs_answers",
+        "src_tasks_bank"
+      ]
+    }
+  ]
+}

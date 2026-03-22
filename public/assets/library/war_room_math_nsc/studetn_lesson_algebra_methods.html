@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grade 12: Solving for x — Methods, Examples, Practice</title>
+  <meta name="description" content="Grade 12 Mathematics rewrite: all common methods to solve for x with step-by-step examples and practice." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121a33;
+      --panel2:#0f1730;
+      --text:#e9ecff;
+      --muted:#b8c0ff;
+      --hint:#9aa7ff;
+      --accent:#7cf7d4;
+      --accent2:#a98bff;
+      --warn:#ffd36e;
+      --danger:#ff6b88;
+      --ok:#6ef0a0;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --ring: 0 0 0 3px rgba(124,247,212,.22);
+      --max: 1040px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f7ff;
+        --panel:#ffffff;
+        --panel2:#f1f3ff;
+        --text:#111533;
+        --muted:#3a4377;
+        --hint:#4b5699;
+        --shadow: 0 16px 45px rgba(18,26,51,.12);
+        --ring: 0 0 0 3px rgba(124,247,212,.25);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(169,139,255,.18), transparent 60%),
+                  radial-gradient(1100px 700px at 80% 10%, rgba(124,247,212,.16), transparent 60%),
+                  linear-gradient(180deg, var(--bg), var(--bg));
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:18px 14px 80px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom:1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+    }
+    .bar{max-width:var(--max); margin:0 auto; padding:10px 14px; display:flex; gap:10px; align-items:center; justify-content:space-between}
+    .brand{display:flex; gap:10px; align-items:center}
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 30px rgba(124,247,212,.18);
+      display:grid; place-items:center;
+      font-weight:800; color:#071022;
+    }
+    .brand h1{font-size:14px; margin:0}
+    .brand p{margin:0; font-size:12px; color:var(--muted)}
+    .btn{
+      border:1px solid color-mix(in srgb, var(--muted) 28%, transparent);
+      background: color-mix(in srgb, var(--panel) 70%, transparent);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,.14);
+      transition:.15s transform, .15s background;
+      display:inline-flex; align-items:center; gap:8px;
+      user-select:none;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn:focus{outline:none; box-shadow: var(--shadow), var(--ring)}
+    .pill{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border:1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+      color: color-mix(in srgb, var(--text) 92%, var(--accent) 8%);
+    }
+    .hero{
+      margin-top:16px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 92%, transparent), color-mix(in srgb, var(--panel2) 92%, transparent));
+      border:1px solid color-mix(in srgb, var(--muted) 24%, transparent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .hero h2{margin:0 0 6px; font-size:22px; letter-spacing:.2px}
+    .hero p{margin:0; color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    @media (min-width:820px){
+      .grid{grid-template-columns: 1.2fr .8fr}
+    }
+    .panel{
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      border:1px solid color-mix(in srgb, var(--muted) 24%, transparent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel .hd{
+      padding:14px 16px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+      border-bottom:1px solid color-mix(in srgb, var(--muted) 18%, transparent);
+    }
+    .panel .hd h3{margin:0; font-size:16px}
+    .panel .hd .sub{margin:2px 0 0; font-size:12px; color:var(--muted)}
+    .panel .bd{padding:14px 16px}
+    .mini{
+      background: color-mix(in srgb, var(--panel2) 85%, transparent);
+      border:1px solid color-mix(in srgb, var(--muted) 20%, transparent);
+      border-radius: var(--radius2);
+      padding:12px;
+    }
+    .mini h4{margin:0 0 6px; font-size:13px}
+    .mini p{margin:0; color:var(--muted); font-size:13px}
+    .toc{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin-top:10px;
+    }
+    .tag{
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:6px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid color-mix(in srgb, var(--muted) 24%, transparent);
+      background: color-mix(in srgb, var(--panel2) 88%, transparent);
+      font-weight:700;
+      font-size:12px;
+    }
+    .tag:hover{background: color-mix(in srgb, var(--panel2) 78%, transparent)}
+    .kbd{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:2px 6px;
+      border-radius:8px;
+      border:1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+      background: color-mix(in srgb, var(--panel) 90%, transparent);
+      color:var(--hint);
+    }
+    .note{
+      border-left:4px solid var(--accent);
+      padding:10px 12px;
+      border-radius:12px;
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: color-mix(in srgb, var(--text) 92%, var(--accent) 8%);
+      margin:10px 0 0;
+      font-size:13px;
+    }
+    .warn{
+      border-left-color: var(--warn);
+      background: color-mix(in srgb, var(--warn) 16%, transparent);
+      color: color-mix(in srgb, var(--text) 92%, var(--warn) 8%);
+    }
+
+    section{
+      scroll-margin-top: 84px;
+      margin-top:14px;
+    }
+
+    .method{
+      padding:14px 16px;
+      border-top:1px solid color-mix(in srgb, var(--muted) 18%, transparent);
+    }
+    .method:first-of-type{border-top:0}
+    .method h4{margin:0 0 4px; font-size:15px}
+    .method .meta{color:var(--muted); font-size:12px; margin:0 0 10px}
+    .row{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    @media(min-width:860px){
+      .row{grid-template-columns: 1fr 1fr}
+    }
+    .math{
+      font-family:var(--serif);
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .eq{
+      font-family:var(--mono);
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:14px;
+      background: color-mix(in srgb, var(--panel2) 86%, transparent);
+      border:1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+      overflow:auto;
+      white-space:nowrap;
+    }
+    .steps{
+      margin:0;
+      padding-left:18px;
+      color:var(--text);
+      font-size:14px;
+    }
+    .steps li{margin:6px 0}
+    .muted{color:var(--muted)}
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    @media(min-width:900px){
+      .two-col{grid-template-columns: 1fr 1fr}
+    }
+    .reveal{
+      margin-top:10px;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .chip{
+      border:1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+      background: color-mix(in srgb, var(--panel2) 88%, transparent);
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+      cursor:pointer;
+    }
+    .chip:focus{outline:none; box-shadow:var(--ring)}
+    .hidden{display:none}
+    .answer{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid color-mix(in srgb, var(--ok) 26%, transparent);
+      background: color-mix(in srgb, var(--ok) 10%, transparent);
+      font-family:var(--mono);
+      font-size:13px;
+      overflow:auto;
+    }
+
+    .practice{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    @media(min-width:900px){
+      .practice{grid-template-columns: 1fr 1fr}
+    }
+    .q{
+      padding:12px;
+      border-radius: var(--radius2);
+      border:1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+      background: color-mix(in srgb, var(--panel2) 88%, transparent);
+    }
+    .q h5{margin:0 0 6px; font-size:13px}
+    .q p{margin:0; color:var(--muted); font-size:13px}
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      padding:18px 0 0;
+    }
+    .small{font-size:12px}
+  </style>
+</head>
+
+<body>
+
+
+<div class="wrap">
+  <div class="hero">
+    <h2>How to win at “solve for x” 🧠⚡</h2>
+    <p>
+      Every equation is basically a puzzle with rules. Your job is to isolate <b>x</b> by doing the same thing to both sides.
+      This page shows the main methods, when to use them, and worked examples with “reveal steps” so you can practice deliberately.
+    </p>
+    <div class="note">
+      <b>Golden rule:</b> Whatever you do to one side, do to the other side. Keep the equation balanced like a scale.
+    </div>
+
+    <div class="grid">
+      <!-- <div class="panel"> -->
+        <!-- <div class="hd"> -->
+          <!-- <div> -->
+            <!-- <h3>Quick Navigation</h3> -->
+            <!-- <div class="sub">Jump to a method (tap a chip).</div> -->
+          <!-- </div> -->
+          <!-- <span class="pill">TOC</span> -->
+        <!-- </div> -->
+        <!-- <div class="bd"> -->
+          <!-- <div class="toc"> -->
+            <!-- <a class="tag" href="#linear">🧩 Linear (basic)</a> -->
+            <!-- <a class="tag" href="#fractions">🧪 Fractions</a> -->
+            <!-- <a class="tag" href="#absolute">🔒 Absolute value</a> -->
+            <!-- <a class="tag" href="#simultaneous">🤝 Simultaneous (substitution & elimination)</a> -->
+            <!-- <a class="tag" href="#quadratic-factor">🧱 Quadratics (factorising)</a> -->
+            <!-- <a class="tag" href="#kmethod">🧷 K-method (split the middle term)</a> -->
+            <!-- <a class="tag" href="#complete-square">🟦 Completing the square</a> -->
+            <!-- <a class="tag" href="#formula">🧾 Quadratic formula</a> -->
+            <!-- <a class="tag" href="#exponential">🚀 Exponential</a> -->
+            <!-- <a class="tag" href="#logarithms">🪵 Logarithms</a> -->
+            <!-- <a class="tag" href="#inequalities">⚖️ Inequalities</a> -->
+            <!-- <a class="tag" href="#check">✅ Checking answers</a> -->
+            <!-- <a class="tag" href="#practice">🏋️ Practice set</a> -->
+          <!-- </div> -->
+          <!-- <div class="note warn" style="margin-top:12px;"> -->
+            <!-- <b>Exam hack:</b> Always write a final line like “∴ x = …” and <b>check</b> by substituting back. -->
+          <!-- </div> -->
+        <!-- </div> -->
+      <!-- </div> -->
+
+      <div class="panel">
+        <div class="hd">
+          <div>
+            <h3>Method Picker</h3>
+            <div class="sub">Which method should I use?</div>
+          </div>
+          <span class="pill">Decision</span>
+        </div>
+        <div class="bd">
+          <div class="mini">
+            <h4>Spot the “shape” of the equation 👀</h4>
+            <p>
+              • Looks like <span class="kbd">ax + b = c</span> → Linear (balance)<br/>
+              • Has two equations, two unknowns → Substitution or Elimination<br/>
+              • Has <span class="kbd">x²</span> → Quadratic methods<br/>
+              • Has <span class="kbd">x</span> in an exponent → Exponential / Logs<br/>
+              • Has <span class="kbd">| |</span> → Absolute value cases<br/>
+              • Has &lt; or &gt; → Inequalities (watch sign flips!)
+            </p>
+          </div>
+          <div class="note" style="margin-top:12px;">
+            <b>Deliberate practice tip:</b> Before solving, write: “Method = ____ because ____.”
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINEAR -->
+  <section id="linear" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🧩 Linear Equations (Balancing / Transposition)</h3>
+        <div class="sub">Best for: equations where the highest power of x is 1.</div>
+      </div>
+      <span class="pill">ax + b</span>
+    </div>
+
+    <div class="method">
+      <h4>Example 1: Solve <span class="math">5x − 7 = 18</span></h4>
+      <p class="meta">Idea: isolate x by undoing +/− first, then ×/÷.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">5x − 7 = 18</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="lin1-step">Reveal steps</button>
+            <button class="chip" data-reveal="lin1-ans">Reveal answer</button>
+          </div>
+
+          <ol class="steps hidden" id="lin1-step">
+            <li>Add 7 to both sides: <span class="kbd">5x − 7 + 7 = 18 + 7</span> → <span class="kbd">5x = 25</span></li>
+            <li>Divide both sides by 5: <span class="kbd">x = 25 ÷ 5</span></li>
+          </ol>
+
+          <div class="answer hidden" id="lin1-ans">∴ x = 5</div>
+        </div>
+
+        <div>
+          <div class="mini">
+            <h4>Mini-check ✅</h4>
+            <p class="muted">
+              Substitute <span class="kbd">x = 5</span>: <span class="kbd">5(5) − 7 = 25 − 7 = 18</span>. Works.
+            </p>
+          </div>
+          <div class="note">
+            <b>Common mistake:</b> dividing before removing the constant. Not illegal, just increases mess.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="method">
+      <h4>Example 2: Solve <span class="math">3(2x + 1) = 21</span></h4>
+      <p class="meta">Idea: simplify (expand) or divide first — choose the cleaner route.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">3(2x + 1) = 21</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="lin2-step">Reveal steps</button>
+            <button class="chip" data-reveal="lin2-ans">Reveal answer</button>
+          </div>
+
+          <ol class="steps hidden" id="lin2-step">
+            <li>Divide both sides by 3: <span class="kbd">2x + 1 = 7</span></li>
+            <li>Subtract 1: <span class="kbd">2x = 6</span></li>
+            <li>Divide by 2: <span class="kbd">x = 3</span></li>
+          </ol>
+
+          <div class="answer hidden" id="lin2-ans">∴ x = 3</div>
+        </div>
+
+        <div class="mini">
+          <h4>Why divide first?</h4>
+          <p class="muted">It avoids expanding and keeps numbers small. Less arithmetic risk = more marks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRACTIONS -->
+  <section id="fractions" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🧪 Equations with Fractions (Clear denominators)</h3>
+        <div class="sub">Best for: x appears in fractions like  (x/3) or (2/(x−1)).</div>
+      </div>
+      <span class="pill">LCM</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">x/3 + 2/5 = 4/15</span></h4>
+      <p class="meta">Idea: multiply everything by the LCM to remove fractions.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">x/3 + 2/5 = 4/15</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="frac1-step">Reveal steps</button>
+            <button class="chip" data-reveal="frac1-ans">Reveal answer</button>
+          </div>
+
+          <ol class="steps hidden" id="frac1-step">
+            <li>LCM of 3, 5, 15 is <span class="kbd">15</span>.</li>
+            <li>Multiply every term by 15:
+              <div class="eq">15(x/3) + 15(2/5) = 15(4/15)</div>
+            </li>
+            <li>Simplify:
+              <span class="kbd">5x + 6 = 4</span>
+            </li>
+            <li>Subtract 6: <span class="kbd">5x = -2</span></li>
+            <li>Divide by 5: <span class="kbd">x = -2/5</span></li>
+          </ol>
+
+          <div class="answer hidden" id="frac1-ans">∴ x = −2/5</div>
+        </div>
+
+        <div class="mini">
+          <h4>Micro-skill</h4>
+          <p class="muted">
+            When you multiply by the LCM, don’t “forget” a term. Exams love that mistake.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSOLUTE VALUE -->
+  <section id="absolute" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🔒 Absolute Value Equations (Casework)</h3>
+        <div class="sub">Best for: equations like |x − 3| = 5.</div>
+      </div>
+      <span class="pill">2 cases</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">|x − 3| = 5</span></h4>
+      <p class="meta">Idea: |A| = k means A = k OR A = −k (when k ≥ 0).</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">|x − 3| = 5</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="abs-step">Reveal steps</button>
+            <button class="chip" data-reveal="abs-ans">Reveal answers</button>
+          </div>
+
+          <ol class="steps hidden" id="abs-step">
+            <li>Case 1: <span class="kbd">x − 3 = 5</span> → <span class="kbd">x = 8</span></li>
+            <li>Case 2: <span class="kbd">x − 3 = −5</span> → <span class="kbd">x = −2</span></li>
+          </ol>
+
+          <div class="answer hidden" id="abs-ans">∴ x = 8 or x = −2</div>
+        </div>
+
+        <div class="note warn">
+          <b>Important:</b> If you get a negative on the right like <span class="kbd">|x − 3| = −2</span>, there is <b>no solution</b> (absolute values are never negative).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULTANEOUS -->
+  <section id="simultaneous" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🤝 Simultaneous Equations</h3>
+        <div class="sub">Two equations, usually two unknowns. Use substitution or elimination.</div>
+      </div>
+      <span class="pill">2×2</span>
+    </div>
+
+    <div class="method">
+      <h4>Substitution Method</h4>
+      <p class="meta">Best when one equation is already “solved” for a variable (or can be easily).</p>
+
+      <div class="row">
+        <div>
+          <div class="eq">
+            (1) y = x + 2<br/>
+            (2) 3x + y = 14
+          </div>
+          <div class="reveal">
+            <button class="chip" data-reveal="sub-step">Reveal steps</button>
+            <button class="chip" data-reveal="sub-ans">Reveal answer</button>
+          </div>
+
+          <ol class="steps hidden" id="sub-step">
+            <li>From (1): <span class="kbd">y = x + 2</span></li>
+            <li>Substitute into (2): <span class="kbd">3x + (x + 2) = 14</span></li>
+            <li>Simplify: <span class="kbd">4x + 2 = 14</span></li>
+            <li>Subtract 2: <span class="kbd">4x = 12</span> → <span class="kbd">x = 3</span></li>
+            <li>Now find y using (1): <span class="kbd">y = 3 + 2 = 5</span></li>
+          </ol>
+
+          <div class="answer hidden" id="sub-ans">∴ x = 3 and y = 5</div>
+        </div>
+
+        <div class="mini">
+          <h4>Why it works</h4>
+          <p class="muted">You replace a variable with something equal to it. Same value, different outfit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="method">
+      <h4>Elimination Method</h4>
+      <p class="meta">Best when coefficients line up (or can be made to line up) so a variable cancels.</p>
+
+      <div class="row">
+        <div>
+          <div class="eq">
+            (1) 2x + 3y = 19<br/>
+            (2) 2x − y = 7
+          </div>
+          <div class="reveal">
+            <button class="chip" data-reveal="elim-step">Reveal steps</button>
+            <button class="chip" data-reveal="elim-ans">Reveal answer</button>
+          </div>
+
+          <ol class="steps hidden" id="elim-step">
+            <li>Subtract (2) from (1) to eliminate x:
+              <div class="eq">(2x + 3y) − (2x − y) = 19 − 7</div>
+            </li>
+            <li>Simplify: <span class="kbd">4y = 12</span> → <span class="kbd">y = 3</span></li>
+            <li>Substitute y into (2): <span class="kbd">2x − 3 = 7</span></li>
+            <li><span class="kbd">2x = 10</span> → <span class="kbd">x = 5</span></li>
+          </ol>
+
+          <div class="answer hidden" id="elim-ans">∴ x = 5 and y = 3</div>
+        </div>
+
+        <div class="note">
+          <b>Exam habit:</b> Write what you’re doing: “Subtract (2) from (1)” so markers see your logic.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUADRATIC FACTOR -->
+  <section id="quadratic-factor" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🧱 Quadratics (Factorising) — when a = 1</h3>
+        <div class="sub">Best for: x² + bx + c = 0 that factorises nicely.</div>
+      </div>
+      <span class="pill">x² + bx + c</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">x² − 5x + 6 = 0</span></h4>
+      <p class="meta">Idea: find numbers that multiply to +6 and add to −5.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">x² − 5x + 6 = 0</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="fac-step">Reveal steps</button>
+            <button class="chip" data-reveal="fac-ans">Reveal answers</button>
+          </div>
+
+          <ol class="steps hidden" id="fac-step">
+            <li>We need two numbers with product <span class="kbd">+6</span> and sum <span class="kbd">−5</span>.</li>
+            <li>Those numbers are <span class="kbd">−2</span> and <span class="kbd">−3</span>.</li>
+            <li>Factorise: <span class="kbd">(x − 2)(x − 3) = 0</span></li>
+            <li>Zero-product rule: <span class="kbd">x − 2 = 0</span> or <span class="kbd">x − 3 = 0</span></li>
+            <li>So <span class="kbd">x = 2</span> or <span class="kbd">x = 3</span>.</li>
+          </ol>
+
+          <div class="answer hidden" id="fac-ans">∴ x = 2 or x = 3</div>
+        </div>
+
+        <div class="mini">
+          <h4>Zero-product rule</h4>
+          <p class="muted">If (A)(B)=0, then A=0 or B=0. That’s why factorising is powerful.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- K-METHOD -->
+  <section id="kmethod" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🧷 K-method (Split the Middle Term) — when a ≠ 1</h3>
+        <div class="sub">Also known as “factor by grouping” after splitting the middle term using ac.</div>
+      </div>
+      <span class="pill">ax² + bx + c</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">2x² + 7x + 3 = 0</span></h4>
+      <p class="meta">Idea: multiply a·c, find two numbers that multiply to ac and add to b, then split b.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">2x² + 7x + 3 = 0</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="k-step">Reveal steps</button>
+            <button class="chip" data-reveal="k-ans">Reveal answers</button>
+          </div>
+
+          <ol class="steps hidden" id="k-step">
+            <li>Compute <span class="kbd">a·c = 2·3 = 6</span>.</li>
+            <li>Find two numbers that multiply to <span class="kbd">6</span> and add to <span class="kbd">7</span>: <span class="kbd">6</span> and <span class="kbd">1</span>.</li>
+            <li>Split the middle term: <span class="kbd">2x² + 6x + x + 3 = 0</span></li>
+            <li>Group and factor:
+              <div class="eq">(2x² + 6x) + (x + 3) = 0</div>
+              <div class="eq">2x(x + 3) + 1(x + 3) = 0</div>
+            </li>
+            <li>Common factor: <span class="kbd">(x + 3)(2x + 1) = 0</span></li>
+            <li>Zero-product rule:
+              <span class="kbd">x + 3 = 0</span> → <span class="kbd">x = −3</span><br/>
+              <span class="kbd">2x + 1 = 0</span> → <span class="kbd">x = −1/2</span>
+            </li>
+          </ol>
+
+          <div class="answer hidden" id="k-ans">∴ x = −3 or x = −1/2</div>
+        </div>
+
+        <div class="note warn">
+          <b>K-method sanity check:</b> After splitting, the grouped pairs must share a common bracket (same binomial).
+          If they don’t, your split was wrong.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETING THE SQUARE -->
+  <section id="complete-square" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🟦 Completing the Square</h3>
+        <div class="sub">Best for: turning a quadratic into (x − h)² = k form, or when factorising is hard.</div>
+      </div>
+      <span class="pill">(x − h)²</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">x² + 6x + 2 = 0</span></h4>
+      <p class="meta">Idea: make a perfect square trinomial, then solve.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">x² + 6x + 2 = 0</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="sq-step">Reveal steps</button>
+            <button class="chip" data-reveal="sq-ans">Reveal answers</button>
+          </div>
+
+          <ol class="steps hidden" id="sq-step">
+            <li>Move constant to the right: <span class="kbd">x² + 6x = −2</span></li>
+            <li>Take half of 6 (which is 3) and square it (9).</li>
+            <li>Add 9 to both sides:
+              <div class="eq">x² + 6x + 9 = −2 + 9</div>
+            </li>
+            <li>Left becomes a square: <span class="kbd">(x + 3)² = 7</span></li>
+            <li>Square-root both sides: <span class="kbd">x + 3 = ±√7</span></li>
+            <li>Solve: <span class="kbd">x = −3 ± √7</span></li>
+          </ol>
+
+          <div class="answer hidden" id="sq-ans">∴ x = −3 + √7  or  x = −3 − √7</div>
+        </div>
+
+        <div class="mini">
+          <h4>Why ± appears</h4>
+          <p class="muted">Because both (+√7)² and (−√7)² equal 7. Quadratics usually have up to 2 solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUADRATIC FORMULA -->
+  <section id="formula" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🧾 Quadratic Formula</h3>
+        <div class="sub">Best for: any quadratic. Always works (as long as you substitute correctly).</div>
+      </div>
+      <span class="pill">Always valid</span>
+    </div>
+
+    <div class="method">
+      <h4>Formula</h4>
+      <div class="eq">For ax² + bx + c = 0:  x = (−b ± √(b² − 4ac)) / (2a)</div>
+      <div class="note">
+        <b>Deliberate habit:</b> Write <span class="kbd">a =</span>, <span class="kbd">b =</span>, <span class="kbd">c =</span> before substituting.
+      </div>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">3x² − 5x − 2 = 0</span></h4>
+      <p class="meta">Idea: identify a, b, c then substitute carefully.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">3x² − 5x − 2 = 0</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="qf-step">Reveal steps</button>
+            <button class="chip" data-reveal="qf-ans">Reveal answers</button>
+          </div>
+
+          <ol class="steps hidden" id="qf-step">
+            <li>Identify: <span class="kbd">a = 3</span>, <span class="kbd">b = −5</span>, <span class="kbd">c = −2</span></li>
+            <li>Compute discriminant:
+              <div class="eq">b² − 4ac = (−5)² − 4(3)(−2) = 25 + 24 = 49</div>
+            </li>
+            <li>Substitute:
+              <div class="eq">x = (−(−5) ± √49) / (2·3) = (5 ± 7)/6</div>
+            </li>
+            <li>Two solutions:
+              <div class="eq">x = (5 + 7)/6 = 12/6 = 2</div>
+              <div class="eq">x = (5 − 7)/6 = −2/6 = −1/3</div>
+            </li>
+          </ol>
+
+          <div class="answer hidden" id="qf-ans">∴ x = 2 or x = −1/3</div>
+        </div>
+
+        <div class="note warn">
+          <b>Common slip:</b> forgetting that b is negative. Write <span class="kbd">b = −5</span> clearly.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPONENTIAL -->
+  <section id="exponential" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🚀 Exponential Equations</h3>
+        <div class="sub">Best for: x appears in the exponent, like 2^(x+1) = 16.</div>
+      </div>
+      <span class="pill">same base</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">2^(x + 1) = 16</span></h4>
+      <p class="meta">Idea: rewrite both sides with the same base.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">2^(x + 1) = 16</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="exp-step">Reveal steps</button>
+            <button class="chip" data-reveal="exp-ans">Reveal answer</button>
+          </div>
+
+          <ol class="steps hidden" id="exp-step">
+            <li>Rewrite 16 as a power of 2: <span class="kbd">16 = 2^4</span></li>
+            <li>Now: <span class="kbd">2^(x + 1) = 2^4</span></li>
+            <li>Equal bases → equal exponents: <span class="kbd">x + 1 = 4</span></li>
+            <li>Solve: <span class="kbd">x = 3</span></li>
+          </ol>
+
+          <div class="answer hidden" id="exp-ans">∴ x = 3</div>
+        </div>
+
+        <div class="mini">
+          <h4>When bases don’t match…</h4>
+          <p class="muted">That’s when logs step in like a superhero with a calculator. See next section.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGARITHMS -->
+  <section id="logarithms" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🪵 Logarithms (when you can’t make the same base)</h3>
+        <div class="sub">Best for: 3^x = 20, or x is in an exponent and bases are awkward.</div>
+      </div>
+      <span class="pill">log both sides</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">3^x = 20</span></h4>
+      <p class="meta">Idea: take log of both sides, then isolate x.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">3^x = 20</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="log-step">Reveal steps</button>
+            <button class="chip" data-reveal="log-ans">Reveal form</button>
+          </div>
+
+          <ol class="steps hidden" id="log-step">
+            <li>Take log on both sides: <span class="kbd">log(3^x) = log(20)</span></li>
+            <li>Use rule: <span class="kbd">log(a^b) = b·log(a)</span>:
+              <span class="kbd">x·log(3) = log(20)</span>
+            </li>
+            <li>Divide by log(3): <span class="kbd">x = log(20)/log(3)</span></li>
+          </ol>
+
+          <div class="answer hidden" id="log-ans">∴ x = log(20) / log(3)  (Use calculator for decimal)</div>
+        </div>
+
+        <div class="note">
+          <b>Creativity tip:</b> Logs are just “undo exponent.” Like square-root undoes square, log undoes exponent.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INEQUALITIES -->
+  <section id="inequalities" class="panel">
+    <div class="hd">
+      <div>
+        <h3>⚖️ Inequalities (Solve for x, but as a range)</h3>
+        <div class="sub">Best for: x &gt; 3, x ≤ 7, etc. Watch for sign flips.</div>
+      </div>
+      <span class="pill">flip on ÷ negative</span>
+    </div>
+
+    <div class="method">
+      <h4>Example: Solve <span class="math">−2x + 5 &lt; 11</span></h4>
+      <p class="meta">Idea: same as linear, but if you divide/multiply by a negative, flip the sign.</p>
+
+      <div class="two-col">
+        <div>
+          <div class="eq">−2x + 5 &lt; 11</div>
+          <div class="reveal">
+            <button class="chip" data-reveal="ineq-step">Reveal steps</button>
+            <button class="chip" data-reveal="ineq-ans">Reveal answer</button>
+          </div>
+
+          <ol class="steps hidden" id="ineq-step">
+            <li>Subtract 5: <span class="kbd">−2x &lt; 6</span></li>
+            <li>Divide by −2 → flip inequality:
+              <span class="kbd">x &gt; −3</span>
+            </li>
+          </ol>
+
+          <div class="answer hidden" id="ineq-ans">∴ x &gt; −3</div>
+        </div>
+
+        <div class="note warn">
+          <b>Flip rule:</b> Only flip when multiplying/dividing by a negative. Adding/subtracting does not flip.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKING -->
+  <section id="check" class="panel">
+    <div class="hd">
+      <div>
+        <h3>✅ Checking Answers (marks-saving habit)</h3>
+        <div class="sub">After solving, plug your x back into the original equation.</div>
+      </div>
+      <span class="pill">verify</span>
+    </div>
+    <div class="bd">
+      <div class="mini">
+        <h4>Checklist</h4>
+        <p class="muted">
+          1) Substitute your x into the original equation.<br/>
+          2) Left side should equal right side (or inequality should be true).<br/>
+          3) If you squared both sides (or used absolute values), check for <b>extraneous</b> solutions (fake solutions created by squaring).
+        </p>
+      </div>
+      <div class="note" style="margin-top:12px;">
+        <b>Rewrite mindset:</b> You’re not just getting answers — you’re building a reliable process that survives exam pressure.
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice" class="panel">
+    <div class="hd">
+      <div>
+        <h3>🏋️ Practice Set (with “reveal” solutions)</h3>
+        <div class="sub">Do: pick a question → write method → solve → then reveal.</div>
+      </div>
+      <span class="pill">practice</span>
+    </div>
+
+    <div class="bd">
+      <div class="practice">
+        <div class="q">
+          <h5>1) Linear</h5>
+          <p class="math">7x − 4 = 24</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p1">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p1">x = 4</div>
+        </div>
+
+        <div class="q">
+          <h5>2) Fractions</h5>
+          <p class="math">x/4 − 1/2 = 3/8</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p2">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p2">x = 7/2</div>
+        </div>
+
+        <div class="q">
+          <h5>3) Absolute value</h5>
+          <p class="math">|2x − 1| = 9</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p3">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p3">x = 5 or x = −4</div>
+        </div>
+
+        <div class="q">
+          <h5>4) Simultaneous (substitution)</h5>
+          <p class="math">y = 2x − 1 and x + y = 8</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p4">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p4">x = 3 and y = 5</div>
+        </div>
+
+        <div class="q">
+          <h5>5) Quadratic factorising</h5>
+          <p class="math">x² + x − 12 = 0</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p5">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p5">x = 3 or x = −4</div>
+        </div>
+
+        <div class="q">
+          <h5>6) K-method (a ≠ 1)</h5>
+          <p class="math">3x² + 10x + 8 = 0</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p6">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p6">x = −2 or x = −4/3</div>
+        </div>
+
+        <div class="q">
+          <h5>7) Completing the square</h5>
+          <p class="math">x² − 4x − 1 = 0</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p7">Reveal form</button>
+          </div>
+          <div class="answer hidden" id="p7">x = 2 ± √5</div>
+        </div>
+
+        <div class="q">
+          <h5>8) Quadratic formula</h5>
+          <p class="math">2x² + x − 6 = 0</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p8">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p8">x = 3/2 or x = −2</div>
+        </div>
+
+        <div class="q">
+          <h5>9) Exponential (same base)</h5>
+          <p class="math">5^(x − 1) = 125</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p9">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p9">x = 4</div>
+        </div>
+
+        <div class="q">
+          <h5>10) Inequality</h5>
+          <p class="math">3x + 2 ≥ 14</p>
+          <div class="reveal">
+            <button class="chip" data-reveal="p10">Reveal answer</button>
+          </div>
+          <div class="answer hidden" id="p10">x ≥ 4</div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:12px;">
+        <b>Challenge mode:</b> For each question, write one sentence: “I chose this method because ____.”
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built for Grade 12 rewrite practice: clear steps, clean habits, minimal confusion. <br/>
+    Tip: screenshot sections you struggle with and rewrite them by hand (muscle memory for maths).
+  </footer>
+</div>
+
+<script>
+  // Smooth scroll to top
+  document.getElementById('topBtn').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Reveal toggles
+  document.querySelectorAll('[data-reveal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-reveal');
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('hidden');
+      btn.textContent = el.classList.contains('hidden') ? btn.textContent.replace('Hide','Reveal') : btn.textContent.replace('Reveal','Hide');
+      // If button text doesn't include "Reveal"/"Hide" consistently, keep it simple:
+      if (!btn.textContent.includes('Reveal') && !btn.textContent.includes('Hide')) {
+        btn.textContent = el.classList.contains('hidden') ? 'Reveal' : 'Hide';
+      }
+    });
+  });
+
+  // Collapse / Expand all answers & steps (simple: toggles all .steps and .answer)
+  let collapsed = true;
+  const collapseBtn = document.getElementById('collapseAllBtn');
+
+  function setAllHidden(makeHidden){
+    document.querySelectorAll('.steps, .answer').forEach(el => {
+      if (makeHidden) el.classList.add('hidden');
+      else el.classList.remove('hidden');
+    });
+    collapsed = makeHidden;
+  }
+
+  collapseBtn.addEventListener('click', () => {
+    setAllHidden(!collapsed);
+  });
+
+  // Start with everything collapsed (already hidden via class), but ensure:
+  setAllHidden(true);
+</script>
+</body>
+</html>

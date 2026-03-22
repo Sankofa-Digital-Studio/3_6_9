@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stretch Track — Rules & Worked Examples (Logs • Functions • Number Patterns)</title>
+  <style>
+    :root{--bg:#070a0f;--card:#121a27;--ink:#eaf2ff;--muted:#a8b3c7;--line:rgba(255,255,255,.10);
+      --amber:#f6a04d;--amber2:#ffd27a;--ok:#46d39a;--warn:#ffcc66;--bad:#ff6b6b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;--r:18px;--shadow:0 18px 50px rgba(0,0,0,.45);}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);
+      background:radial-gradient(1200px 700px at 15% -10%, rgba(246,160,77,.18), transparent 60%),
+      radial-gradient(900px 650px at 85% 10%, rgba(255,210,122,.10), transparent 60%),
+      radial-gradient(1000px 700px at 40% 120%, rgba(70,211,154,.08), transparent 60%),var(--bg);line-height:1.55}
+    header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+      background:linear-gradient(180deg, rgba(7,10,15,.92), rgba(7,10,15,.55));border-bottom:1px solid var(--line)}
+    .wrap{max-width:1000px;margin:0 auto;padding:14px 16px 80px}
+    .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(13,18,26,.55);color:var(--muted);font-size:13px;box-shadow:0 10px 28px rgba(0,0,0,.25);white-space:nowrap}
+    .dot{width:10px;height:10px;border-radius:99px;background:var(--amber);box-shadow:0 0 0 6px rgba(246,160,77,.12)}
+    h1{margin:10px 0 4px;font-size:clamp(18px,3vw,26px)}
+    .sub{margin:0;color:var(--muted);font-size:14px;max-width:90ch}
+    .card{border:1px solid var(--line);background:linear-gradient(180deg, rgba(18,26,39,.88), rgba(13,18,26,.78));
+      border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin-top:12px;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 260px at 20% 0%, rgba(246,160,77,.10), transparent 55%);pointer-events:none}
+    .card>*{position:relative}
+    .k{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--amber2);
+      border:1px solid rgba(246,160,77,.25);background:rgba(246,160,77,.10);padding:6px 10px;border-radius:999px}
+    .callout{border-left:4px solid var(--amber);padding:10px 12px;border-radius:14px;background:rgba(246,160,77,.08);color:var(--muted);margin-top:10px}
+    .callout.ok{border-left-color:var(--ok);background:rgba(70,211,154,.08);color:rgba(234,242,255,.92)}
+    .callout.warn{border-left-color:var(--warn);background:rgba(255,204,102,.09)}
+    .mono{font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:10px 12px;overflow:auto;white-space:pre-wrap;color:#ffe7b1}
+    details{border:1px solid var(--line);background:rgba(7,10,15,.25);border-radius:16px;padding:10px 12px;margin-top:10px}
+    summary{cursor:pointer;font-weight:900;color:var(--amber2)}
+    ul,ol{margin:8px 0 0;padding-left:18px} li{margin:7px 0}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tab{border:1px solid var(--line);background:rgba(13,18,26,.55);color:var(--ink);border-radius:999px;padding:10px 12px;cursor:pointer;font-weight:900;font-size:12px;user-select:none}
+    .tab[aria-selected="true"]{border-color:rgba(246,160,77,.35);background:rgba(246,160,77,.12);color:var(--amber2)}
+    .panel{display:none;margin-top:12px} .panel.active{display:block}
+    .bn{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg, rgba(7,10,15,.40), rgba(7,10,15,.92));
+      border-top:1px solid var(--line);backdrop-filter:blur(10px);z-index:50}
+    .bn .wrap{padding:10px 12px}
+    .bnrow{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+    .bnrow a{flex:1 1 120px;text-align:center;text-decoration:none;padding:10px 10px;border-radius:14px;border:1px solid var(--line);
+      background:rgba(13,18,26,.55);color:var(--ink);font-size:12px;font-weight:900}
+    @media print{header,.bn{display:none!important} body{background:#fff;color:#000} .card{box-shadow:none} .mono{color:#111;background:#fff}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span><span><b>Stretch Track</b> • Rules + worked examples • Logs • Functions • Number Patterns</span></div>
+    <h1>Advanced Learners Pack — “Same skeleton, harder disguise”</h1>
+    <p class="sub">DBE-aligned, with a few explicit IEB-style justification prompts (clearly labelled).</p>
+    <div class="tabs" role="tablist" aria-label="tabs">
+      <div class="tab" role="tab" tabindex="0" aria-selected="true" data-tab="logs">Logs</div>
+      <div class="tab" role="tab" tabindex="0" aria-selected="false" data-tab="functions">Functions</div>
+      <div class="tab" role="tab" tabindex="0" aria-selected="false" data-tab="patterns">Number Patterns</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="panel active" id="panel-logs">
+    <section class="card">
+      <span class="k">Logs: rules</span>
+      <h2>Log laws + restrictions</h2>
+      <ul>
+        <li><b>Domain:</b> base a&gt;0, a≠1, argument &gt; 0.</li>
+        <li><b>Product:</b> log_a(MN)=log_a(M)+log_a(N)</li>
+        <li><b>Quotient:</b> log_a(M/N)=log_a(M)-log_a(N)</li>
+        <li><b>Power:</b> log_a(M^k)=k log_a(M)</li>
+        <li><b>Convert:</b> log_a(M)=b ⇔ a^b=M</li>
+      </ul>
+      <div class="callout warn"><b>Trap:</b> don’t combine logs with different bases.</div>
+    </section>
+    <section class="card">
+      <span class="k">Worked example</span>
+      <h2>L1 — Solve (with domain + rejection)</h2>
+      <div class="mono">Solve:
+log(x - 1) + log(x + 2) = 1   (base 10)</div>
+      <details open><summary>Step-by-step (with WHY)</summary>
+        <ol>
+          <li><b>Restrictions:</b> x-1&gt;0 and x+2&gt;0 → x&gt;1.</li>
+          <li><b>Combine:</b> log((x-1)(x+2))=1.</li>
+          <li><b>Convert:</b> 10=(x-1)(x+2).</li>
+          <li><b>Standard form:</b> x^2+x-12=0.</li>
+          <li><b>Solve:</b> (x+4)(x-3)=0 → x=-4 or x=3.</li>
+          <li><b>Reject:</b> x&gt;1 → reject -4, accept 3.</li>
+          <li><b>Final:</b> x=3.</li>
+        </ol>
+      </details>
+      <details><summary>IEB-style prompt</summary><div class="mono">Explain why x=-4 must be rejected even though it solves the quadratic.</div></details>
+    </section>
+  </div>
+
+  <div class="panel" id="panel-functions">
+    <section class="card">
+      <span class="k">Functions: rules</span>
+      <h2>Core patterns</h2>
+      <ul>
+        <li><b>Composition:</b> (f∘g)(x)=f(g(x)) → inside first.</li>
+        <li><b>Domain:</b> denominator ≠0, √ radicand ≥0, log argument &gt;0.</li>
+        <li><b>Intersection:</b> set y equal → algebra (often quadratic).</li>
+      </ul>
+    </section>
+    <section class="card">
+      <span class="k">Worked example</span>
+      <h2>F1 — Composition + domain</h2>
+      <div class="mono">f(x)=x-2, g(x)=1/(x+1)
+Find (g∘f)(x) and its domain.</div>
+      <details open><summary>Step-by-step</summary>
+        <ol>
+          <li>(g∘f)(x)=g(f(x))</li>
+          <li>f(x)=x-2</li>
+          <li>g(f(x))=1/(f(x)+1)=1/((x-2)+1)=1/(x-1)</li>
+          <li>Domain: x≠1</li>
+        </ol>
+      </details>
+      <details><summary>IEB-style prompt</summary><div class="mono">Explain why x=1 is excluded using the idea of “undefined”.</div></details>
+    </section>
+
+    <section class="card">
+      <span class="k">Worked example</span>
+      <h2>F2 — Intersection gives a quadratic</h2>
+      <div class="mono">Find x where y=x+1 and y=x²-3x intersect.</div>
+      <details open><summary>Step-by-step</summary>
+        <ol>
+          <li>Set equal: x+1=x²-3x</li>
+          <li>Standard form: 0=x²-4x-1</li>
+          <li>Formula: x=2±√5</li>
+        </ol>
+      </details>
+    </section>
+  </div>
+
+  <div class="panel" id="panel-patterns">
+    <section class="card">
+      <span class="k">Patterns: rules</span>
+      <h2>Sequences toolkit</h2>
+      <ul>
+        <li><b>Arithmetic:</b> constant d → T_n=a+(n-1)d.</li>
+        <li><b>Geometric:</b> constant r → T_n=a·r^(n-1).</li>
+        <li><b>Quadratic pattern:</b> second differences constant.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <span class="k">Worked example</span>
+      <h2>P1 — Arithmetic sequence</h2>
+      <div class="mono">5, 9, 13, 17, ...
+Find T_n and T_20.</div>
+      <details open><summary>Step-by-step</summary>
+        <ol>
+          <li>d=4, a=5</li>
+          <li>T_n=5+(n-1)4=4n+1</li>
+          <li>T_20=81</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="card">
+      <span class="k">Worked example</span>
+      <h2>P2 — Quadratic pattern</h2>
+      <div class="mono">2, 6, 12, 20, 30, ...
+Show it’s quadratic and find a possible T_n.</div>
+      <details open><summary>Step-by-step</summary>
+        <ol>
+          <li>1st diffs: 4,6,8,10</li>
+          <li>2nd diffs: 2,2,2 → quadratic</li>
+          <li>Spot rule: T_n=n(n+1)</li>
+        </ol>
+      </details>
+      <div class="callout ok">IEB sometimes asks: justify why the rule works for all n (not just first 5 terms).</div>
+    </section>
+  </div>
+</main>
+
+<div class="bn"><div class="wrap"><div class="bnrow">
+  <a href="#panel-logs" onclick="setTab('logs');return false;">Logs</a>
+  <a href="#panel-functions" onclick="setTab('functions');return false;">Functions</a>
+  <a href="#panel-patterns" onclick="setTab('patterns');return false;">Patterns</a>
+</div></div></div>
+
+<script>
+  const tabs=[...document.querySelectorAll('.tab')];
+  const panels={logs:document.getElementById('panel-logs'),functions:document.getElementById('panel-functions'),patterns:document.getElementById('panel-patterns')};
+  function setTab(name){
+    tabs.forEach(t=>t.setAttribute('aria-selected', String(t.dataset.tab===name)));
+    Object.keys(panels).forEach(k=>panels[k].classList.toggle('active', k===name));
+    try{history.replaceState(null,"","#panel-"+name);}catch(e){}
+  }
+  tabs.forEach(t=>{
+    t.addEventListener('click',()=>setTab(t.dataset.tab));
+    t.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setTab(t.dataset.tab);}});
+  });
+  window.setTab=setTab;
+</script>
+</body>
+</html>

@@ -13,6 +13,8 @@
     "dev:css": "tailwindcss -i ./src/tailwind.css -o ./assets/tailwind.css --watch",
     "sanitize:library": "node scripts/sanitize-library-pii.js",
     "build:library": "node scripts/build-library-manifest.js",
+    "build:questions": "node scripts/generate-question-bank.js",
+    "build:questions:expanded": "node scripts/generate-expanded-question-bank.js",
     "pdf:extract": "node scripts/extract_pdf.js",
     "local": "python -m http.server 8080",
     "vercel-dev": "vercel dev --yes",
@@ -21,6 +23,8 @@
     "supabase": "supabase start",
     "test:auth:e2e:live": "node scripts/run-cypress.js run --browser electron --headless --spec cypress/e2e/auth-ux.cy.js --config baseUrl=http://127.0.0.1:3000,video=false,screenshotOnRunFailure=false --env TARGET=live",
     "test:auth:e2e:prod": "node scripts/run-cypress.js run --browser electron --headless --spec cypress/e2e/auth-ux.cy.js --config baseUrl=http://127.0.0.1:8080,video=false,screenshotOnRunFailure=false --env TARGET=prod",
+    "test:questions": "node scripts/validate-question-bank.js",
+    "test:questions:expanded": "node scripts/validate-expanded-question-bank.js",
     "test:auth:visual:live": "node scripts/auth-visual-diff.js live",
     "test:auth:visual:prod": "node scripts/auth-visual-diff.js prod",
     "test:auth:visual:update:live": "node scripts/auth-visual-diff.js live --update",
@@ -37,4 +41,8 @@
     "supabase": "^2.76.8"
   }
 }
+
+
+
+
 

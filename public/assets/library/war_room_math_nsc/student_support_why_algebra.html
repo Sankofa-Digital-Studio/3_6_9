@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sankofa Digital | The Algebra In Disguise Roadmap</title>
+    <style>
+        :root {
+            --bg0: #070a0f; --bg1: #0b0f18; --card: #111a2a;
+            --ink: #fff3c7; --muted: rgba(255, 243, 199, .6);
+            --amber: #f59e0b; --line: rgba(245, 158, 11, 0.25);
+            --mono: ui-monospace, SFMono-Regular, monospace;
+            --font: system-ui, -apple-system, sans-serif;
+        }
+        body { margin:0; font-family:var(--font); background:var(--bg0); color:var(--ink); line-height:1.6; }
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 40px; }
+        h1 { color: var(--amber); font-weight: 900; letter-spacing: -1px; margin: 0; }
+        .subtitle { color: var(--muted); font-size: 1.1em; }
+
+        .section-title { color: var(--amber); font-family: var(--mono); text-transform: uppercase; letter-spacing: 2px; border-left: 4px solid var(--amber); padding-left: 15px; margin: 40px 0 20px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+        .card h3 { margin-top: 0; color: #fff; }
+        
+        .disguise-box { background: rgba(0,0,0,0.3); border-left: 2px solid var(--amber); padding: 15px; margin-top: 15px; }
+        .disguise-label { font-family: var(--mono); color: var(--amber); font-size: 0.8em; text-transform: uppercase; display: block; margin-bottom: 5px; }
+        
+        .progression { display: flex; gap: 10px; margin-top: 15px; }
+        .step { background: var(--bg1); padding: 5px 10px; border-radius: 4px; font-size: 0.85em; border: 1px solid var(--line); }
+        .arrow { color: var(--muted); align-self: center; }
+
+        .blocker { border: 1px dashed #ef4444; background: rgba(239, 68, 68, 0.1); padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 0.9em; }
+        .blocker strong { color: #ef4444; }
+
+        .truth { font-family: var(--mono); color: var(--amber); margin-top: 10px; font-size: 0.9em; }
+
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <header>
+        <h1>The Algebra In Disguise Roadmap</h1>
+        <div class="subtitle">NSC Grade 12 Strategic Intervention Plan</div>
+    </header>
+
+    <div class="card" style="border: 2px solid var(--amber);">
+        <h3>🛡️ The Philosophy</h3>
+        <p>We do not teach "topics." We teach <strong>tools</strong>. The NSC exam is simply 150 marks of Algebra wearing different costumes. If the student can strip the costume, the marks are guaranteed.</p>
+    </div>
+
+    <div class="section-title">01. The Foundation (The Naked Algebra)</div>
+    <div class="grid">
+        <div class="card">
+            <h3>The K-Method</h3>
+            <p>The art of substitution to reduce complexity.</p>
+            <div class="progression">
+                <span class="step">Gr10: Simple Sub</span>
+                <span class="arrow">→</span>
+                <span class="step">Gr11: Quadratics</span>
+                <span class="arrow">→</span>
+                <span class="step">Gr12: Surds & Exp</span>
+            </div>
+            <div class="blocker"><strong>Blocker:</strong> Students expand instead of substituting. <br><em>Fix: Diamond League K-method drills.</em></div>
+        </div>
+        <div class="card">
+            <h3>Inequalities & Intervals</h3>
+            <p>The language of constraints.</p>
+            <div class="progression">
+                <span class="step">Gr10: Linear</span>
+                <span class="arrow">→</span>
+                <span class="step">Gr11: Quadratic</span>
+                <span class="arrow">→</span>
+                <span class="step">Gr12: Log Domains</span>
+            </div>
+            <div class="blocker"><strong>Blocker:</strong> Olona's Log diagnostic showed failure to check $x>0$.</div>
+        </div>
+    </div>
+
+    <div class="section-title">02. The Disguises (Paper 1 Mapping)</div>
+    
+    <div class="grid">
+        <div class="card">
+            <h3>Topic: Sequences & Series</h3>
+            <div class="disguise-box">
+                <span class="disguise-label">The Disguise</span>
+                $T_n = an^2 + bn + c$ or $S_n = \sum ...$
+            </div>
+            <div class="disguise-box">
+                <span class="disguise-label">The Algebra Reality</span>
+                It is just <strong>Substitution</strong> and <strong>Simultaneous Equations</strong>.
+                <br><br>
+                <span class="truth">Arithmetic = Linear Function ($y=mx+c$)</span>
+                <span class="truth">Geometric = Exponential Equation ($y=a.b^x$)</span>
+            </div>
+            <div class="blocker"><strong>Leak:</strong> Rea's submission showed correct tool choice but algebraic slip in simplification.</div>
+        </div>
+
+        <div class="card">
+            <h3>Topic: Functions & Inverses</h3>
+            <div class="disguise-box">
+                <span class="disguise-label">The Disguise</span>
+                $y = \log_a x$ or $f^{-1}(x)$
+            </div>
+            <div class="disguise-box">
+                <span class="disguise-label">The Algebra Reality</span>
+                It is just <strong>Subject of the Formula</strong>.
+                <br><br>
+                To find inverse: Swap $x$ and $y$, then use algebra to isolate $y$.
+            </div>
+             <div class="blocker"><strong>Leak:</strong> Siya struggles with composite functions $f(g(x))$. This is just "Substitution" with a new name.</div>
+        </div>
+
+        <div class="card">
+            <h3>Topic: Finance</h3>
+            <div class="disguise-box">
+                <span class="disguise-label">The Disguise</span>
+                Present Value / Future Value Annuities
+            </div>
+            <div class="disguise-box">
+                <span class="disguise-label">The Algebra Reality</span>
+                It is just <strong>Geometric Series Summation</strong> and <strong>Log Laws</strong> (solving for $n$).
+            </div>
+            <div class="blocker"><strong>Gap:</strong> Material on Log Laws for Finance is currently missing from the Diamond League stacks.</div>
+        </div>
+        
+         <div class="card">
+            <h3>Topic: Calculus</h3>
+            <div class="disguise-box">
+                <span class="disguise-label">The Disguise</span>
+                Cubic Graphs / Optimization
+            </div>
+            <div class="disguise-box">
+                <span class="disguise-label">The Algebra Reality</span>
+                <strong>Factorising Cubics</strong> and <strong>Solving Inequalities</strong> (for concave up/down).
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">03. The Recap Protocol</div>
+    <div class="card">
+        <h3>How we fix the leaks</h3>
+        <ol>
+            <li><strong>Identify the Disguise:</strong> Student must name the algebraic tool (e.g., "This is a K-method problem").</li>
+            <li><strong>Strip the Context:</strong> Rewrite the problem without the scary notation.</li>
+            <li><strong>Execute the Law:</strong> Apply the immutable rule (e.g., "Log base must be positive").</li>
+            <li><strong>Re-dress:</strong> Put the context back for the final answer.</li>
+        </ol>
+    </div>
+
+</div>
+
+</body>
+</html>

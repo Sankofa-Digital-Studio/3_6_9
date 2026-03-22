@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankofa Gold | Master Drill Audit & Justification</title>
+    <meta name="description" content="Comprehensive audit of all Sankofa Digital math drills with step-by-step pedagogical justification.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        honey: '#F59E0B',
+                        amber: '#D97706',
+                        gold: '#fbbf24',
+                        obsidian: '#020617',
+                        slate: '#1e293b',
+                        teal: '#14b8a6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        body {
+            background-color: #020617;
+            color: #fef3c7;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        details > summary {
+            list-style: none;
+            cursor: pointer;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .step-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 0.75rem 0;
+        }
+        @media (max-width: 640px) {
+            .step-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 selection:bg-honey selection:text-obsidian">
+
+    <div class="max-w-6xl mx-auto space-y-12">
+        
+        <!-- HEADER -->
+        <header class="text-center space-y-4 mb-12">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tighter text-white uppercase" title="Sankofa Master Drill Audit">
+                Master Drill <span class="text-honey">Audit</span>
+            </h1>
+            <p class="text-honey/60 font-light max-w-2xl mx-auto italic">
+                "We do not guess. We justify every step."
+            </p>
+            
+            <!-- Sticky Nav -->
+            <nav class="sticky top-4 z-50 flex flex-wrap justify-center gap-4 mt-8 bg-black/80 backdrop-blur-md p-4 rounded-full border border-honey/20 shadow-xl inline-flex">
+                <a href="#logs" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-honey hover:text-black transition border border-honey/30 text-honey">Logarithms</a>
+                <a href="#structure" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-honey hover:text-black transition border border-honey/30 text-honey">Structure</a>
+                <a href="#functions" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-honey hover:text-black transition border border-honey/30 text-honey">Functions</a>
+                <a href="#concepts" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-honey hover:text-black transition border border-honey/30 text-honey">Concepts</a>
+            </nav>
+        </header>
+
+        <!-- SECTION 1: LOGARITHMS -->
+        <section id="logs" class="space-y-6">
+            <div class="flex items-center gap-4 border-b border-honey/20 pb-4">
+                <div class="p-3 bg-honey/10 rounded-xl"><i class="fas fa-wave-square text-honey text-2xl"></i></div>
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tight">Logarithms (The Engine)</h2>
+            </div>
+
+            <!-- Q1 -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">1. Solve for x: 3<sup>x</sup> = 27</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: Section_2_Logs_Lab.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row border-b border-white/10 pb-2 mb-2">
+                            <span class="text-white/40 uppercase text-xs font-bold">Mathematical Step</span>
+                            <span class="text-white/40 uppercase text-xs font-bold">Justification (Why?)</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">3<sup>x</sup> = 3<sup>3</sup></span>
+                            <span>We express 27 as a base of 3 to match the LHS base. Matching bases is the primary goal in simple exponentials.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">x = 3</span>
+                            <span><strong>Equality of Exponentials:</strong> If a<sup>x</sup> = a<sup>y</sup>, then x = y (provided a &gt; 0, a &ne; 1).</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Q2 -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">2. Solve for x: log<sub>2</sub>(x) = 3</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: Section_2_Logs_Lab.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x = 2<sup>3</sup></span>
+                            <span><strong>Definition of Log:</strong> Convert from Log Form (log<sub>b</sub>a = c) to Exponential Form (a = b<sup>c</sup>). The base of the log becomes the base of the exponent.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">x = 8</span>
+                            <span>Simplify 2 × 2 × 2.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Q7 -->
+            <div class="glass-panel p-6 rounded-2xl border-l-4 border-amber-600">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">7. Solve: 2<sup>2x</sup> - 5 &middot; 2<sup>x</sup> + 4 = 0</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: Section_2_Logs_Lab.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">Let k = 2<sup>x</sup></span>
+                            <span><strong>K-Substitution:</strong> Recognize the quadratic form. 2<sup>2x</sup> is (2<sup>x</sup>)<sup>2</sup>. Substituting makes the structure visible.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">k<sup>2</sup> - 5k + 4 = 0</span>
+                            <span>Rewrite in terms of k to create a standard quadratic equation.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">(k-4)(k-1) = 0</span>
+                            <span>Factorize the quadratic trinomial.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">x = 2 or x = 0</span>
+                            <span>Substitute back: 2<sup>x</sup> = 4 &rarr; 2<sup>2</sup> (x=2) and 2<sup>x</sup> = 1 &rarr; 2<sup>0</sup> (x=0).</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Q8 -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">8. Solve: log(x) + log(x-3) = 1</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: Section_2_Logs_Lab.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">log(x(x-3)) = 1</span>
+                            <span><strong>Product Law:</strong> log(A) + log(B) = log(AB). We combine terms to create a single log on the LHS.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x(x-3) = 10<sup>1</sup></span>
+                            <span><strong>Definition of Log:</strong> The base is 10 (invisible). Convert to exponential form to remove the log.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x<sup>2</sup> - 3x - 10 = 0</span>
+                            <span>Standard Form: Expand and move 10 to the LHS to prepare for factorization.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">x = 5 (Reject x = -2)</span>
+                            <span><strong>Domain Check:</strong> We reject -2 because log inputs must be &gt; 0. log(-2) is undefined.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Log Laws Pack Mixed B -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">Mixed B: Simplify log(12) - log(3)</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: log_laws_exam_practice_pack.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">log(12/3)</span>
+                            <span><strong>Quotient Law:</strong> log(A) - log(B) = log(A/B). We condense subtraction into division.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">log(4)</span>
+                            <span>Simplify the fraction inside the log.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: STRUCTURE -->
+        <section id="structure" class="space-y-6 pt-12 border-t border-honey/10">
+            <div class="flex items-center gap-4 border-b border-honey/20 pb-4">
+                <div class="p-3 bg-honey/10 rounded-xl"><i class="fas fa-layer-group text-honey text-2xl"></i></div>
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tight">Structure & Fractions (The Frame)</h2>
+            </div>
+
+            <!-- Simultaneous Linear-Quad -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">1. Solve simultaneously: y = 2x - 1 AND x<sup>2</sup> + y<sup>2</sup> = 10</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: Section_3_Structure_Lab.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x<sup>2</sup> + (2x-1)<sup>2</sup> = 10</span>
+                            <span><strong>Substitution:</strong> Equation 1 is already isolated for y. We substitute (2x-1) into y in Equation 2 to create an equation with only one variable (x).</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x<sup>2</sup> + 4x<sup>2</sup> - 4x + 1 = 10</span>
+                            <span>Expand the bracket (FOIL). Be careful with the middle term (-4x).</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">5x<sup>2</sup> - 4x - 9 = 0</span>
+                            <span><strong>Standard Form:</strong> Gather like terms and set to 0 to prepare for factorization.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">(5x - 9)(x + 1) = 0</span>
+                            <span>Factorize.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">x = 9/5 or x = -1</span>
+                            <span>Solve for x. Then substitute back into y = 2x-1 to find corresponding y values.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Rational Equation -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">4. Solve: 3/x + 4/y = 2 AND 2x - y = 1</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: Section_3_Structure_Lab.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">Equation 1 LCM: xy</span>
+                            <span><strong>Linearize:</strong> Fractions are obstacles. We multiply the entire first equation by xy to remove denominators.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">3y + 4x = 2xy</span>
+                            <span>Result of clearing fractions.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">y = 2x - 1</span>
+                            <span>From Equation 2, isolate y (it has a coefficient of -1, which is easiest to isolate).</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">3(2x-1) + 4x = 2x(2x-1)</span>
+                            <span>Substitute y into the linearized Equation 1. Expand and solve the resulting quadratic.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Quadratic Fraction -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">Q10. Solve: (1/2)x<sup>2</sup> - (3/2)x + 1 = 0</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: fractions_decision_map_micro_support_v3.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">Multiply by 2 (LCM)</span>
+                            <span><strong>Remove Fractions Early:</strong> Instead of working with 1/2, multiply the entire equation by 2 to get integer coefficients. Integers are easier to factorize.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x<sup>2</sup> - 3x + 2 = 0</span>
+                            <span>Resulting standard form.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">(x-2)(x-1) = 0</span>
+                            <span>Basic Trinomial Factorization.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- SECTION 3: FUNCTIONS -->
+        <section id="functions" class="space-y-6 pt-12 border-t border-honey/10">
+            <div class="flex items-center gap-4 border-b border-honey/20 pb-4">
+                <div class="p-3 bg-honey/10 rounded-xl"><i class="fas fa-chart-line text-honey text-2xl"></i></div>
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tight">Functions (The Visuals)</h2>
+            </div>
+
+            <!-- Inverse -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">2. If g(x) = 3<sup>x</sup>, find g<sup>-1</sup>(x)</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: math_nsc_tuesday.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">y = 3<sup>x</sup></span>
+                            <span>Replace notation g(x) with y for easier manipulation.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x = 3<sup>y</sup></span>
+                            <span><strong>Swap Variables:</strong> The definition of an inverse function is swapping the input (x) and the output (y). Reflection about y=x.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">y = log<sub>3</sub>x</span>
+                            <span><strong>Log Definition:</strong> To isolate y from the exponent, we convert to logarithmic form.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Shifts -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">1. Shift f(x) = 2/x : 2 units left, 3 units up</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: math_nsc_tuesday.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">x &rarr; (x + 2)</span>
+                            <span><strong>Horizontal Shift Logic:</strong> "Left" is negative direction, but in the equation input, it appears as +p. x - (-2) = x + 2.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">y &rarr; y + 3</span>
+                            <span><strong>Vertical Shift Logic:</strong> "Up" is positive. We add q directly to the end of the function.</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">y = 2/(x+2) + 3</span>
+                            <span>Assemble the final equation.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Drill 1 -->
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-mono text-lg text-gold">Drill 1: f(x)=2x-5, g(x)=x<sup>2</sup>+2. Find f(g(2))</h3>
+                    <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded text-white/50">Source: class_mega_guide_drill_elite_template_swap.html</span>
+                </div>
+                <details>
+                    <summary class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-honey hover:text-white transition group">
+                        <i class="fas fa-chevron-right group-open:rotate-90 transition-transform"></i> Reveal Justification
+                    </summary>
+                    <div class="mt-4 bg-black/40 rounded-xl p-4 text-sm text-white/80">
+                        <div class="step-row">
+                            <span class="font-mono text-honey">Find g(2) first</span>
+                            <span><strong>Inside-Out Rule:</strong> In composite functions f(g(x)), always calculate the inner function first.</span>
+                        </div>
+                        <div class="step-row">
+                            <span class="font-mono text-honey">g(2) = 2<sup>2</sup> + 2 = 6</span>
+                            <span>Substitute 2 into g(x).</span>
+                        </div>
+                        <div class="step-row border-none">
+                            <span class="font-mono text-honey">f(6) = 2(6) - 5 = 7</span>
+                            <span>Take the output of g (which is 6) and use it as the input for f.</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CONCEPTS -->
+        <section id="concepts" class="space-y-6 pt-12 border-t border-honey/10 mb-20">
+            <div class="flex items-center gap-4 border-b border-honey/20 pb-4">
+                <div class="p-3 bg-honey/10 rounded-xl"><i class="fas fa-lightbulb text-honey text-2xl"></i></div>
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tight">Conceptual Check</h2>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <p class="text-white/90 font-bold">1. What is the first action when you see fractions in an equation?</p>
+                        <span class="text-[10px] uppercase text-honey/50">Source: rule_pack.docx</span>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-xl text-sm text-honey italic border-l-2 border-honey">
+                        "Find the LCM and multiply every term by it to clear the denominators immediately. Fractions are obstacles; remove them."
+                    </div>
+
+                    <div class="flex justify-between mt-6">
+                        <p class="text-white/90 font-bold">2. When must you check the domain in functions?</p>
+                        <span class="text-[10px] uppercase text-honey/50">Source: rule_pack.docx</span>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-xl text-sm text-honey italic border-l-2 border-honey">
+                        "Whenever you have a Logarithm (input must be > 0) or a Fraction (denominator cannot be 0)."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center border-t border-honey/10 pt-12 pb-24">
+            <p class="text-honey uppercase tracking-[0.2em] text-xs font-bold mb-2">Sankofa Digital</p>
+            <p class="text-white/40 text-sm">Audit Complete. Every step justified.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

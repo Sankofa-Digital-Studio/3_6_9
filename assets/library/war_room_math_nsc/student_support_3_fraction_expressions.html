@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fractions Decision Map + Micro Support Pack (Equations Focus)</title>
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --panel: rgba(255,255,255,.06);
+      --line: rgba(212,160,23,.35);
+      --amber:#d4a017;
+      --ink:#f6f2e8;
+      --muted:#d7d2c6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --ok:#2e7d32;
+      --warn:#b26a00;
+      --soft:#ffffff0f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 800px at 12% 0%, rgba(212,160,23,.18), transparent 55%),
+        radial-gradient(900px 700px at 90% 5%, rgba(212,160,23,.10), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden; /* prevent horizontal bleed on mobile */
+    }
+    header{max-width:1040px; margin:0 auto; padding:1.15rem 1rem .85rem;}
+    h1{margin:.15rem 0 .35rem; font-size:1.25rem;}
+    .sub{margin:0; color:var(--muted); font-size:.96rem}
+    main{max-width:1040px; margin:0 auto; padding:.25rem 1rem 2.2rem; display:grid; gap:.85rem}
+    .badge{
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:.25rem .6rem;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(212,160,23,.08);
+      color:#ffe9b8;
+      font-size:.85rem;
+      margin: .25rem .35rem .25rem 0;
+      white-space:nowrap;
+    }
+	
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+    h2{margin:.1rem 0 .6rem; font-size:1.08rem; color:#ffe3a0}
+    h3{margin:1rem 0 .35rem; font-size:1rem; color:#ffe3a0}
+    .note{
+      border-left:4px solid rgba(212,160,23,.75);
+      background: rgba(212,160,23,.07);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffeec9;
+    }
+    .warning{
+      border-left:4px solid rgba(178,106,0,.75);
+      background: rgba(178,106,0,.12);
+      padding:.65rem .8rem;
+      border-radius:10px;
+      color:#ffe6c2;
+    }
+    .ok{
+      border-left:4px solid rgba(46,125,50,.8);
+      background: rgba(46,125,50,.12);
+      padding:.6rem .8rem;
+      border-radius:10px;
+      color:#dff7e0;
+    }
+    .board{
+      background:#0f0f0f;
+      border:1px solid rgba(212,160,23,.35);
+      border-radius:12px;
+      padding:.75rem .85rem;
+      font-family: var(--mono);
+      color:#eaeaea;
+      white-space: pre-wrap;
+      overflow:auto;
+    }
+    .grid{display:grid; gap:.85rem}
+    @media(min-width: 920px){ .grid.two{grid-template-columns: 1fr 1fr} }
+    .pill{
+      display:inline-block;
+      padding:.18rem .55rem;
+      border-radius:999px;
+      border:1px solid rgba(212,160,23,.45);
+      background: rgba(212,160,23,.10);
+      color:#ffe7b7;
+      font-size:.85rem;
+      margin: .2rem .35rem .2rem 0;
+    }
+    .meta{display:flex; gap:.5rem; flex-wrap:wrap; margin:.35rem 0 .65rem;}
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius:12px;
+      padding:.65rem .8rem;
+      margin:.55rem 0;
+    }
+    summary{cursor:pointer; font-weight:850; color:#ffe3a0}
+    .q p{margin:.35rem 0}
+    .mini{font-size:.92rem; color:var(--muted);}
+    .indent{padding-left:.75rem; border-left:2px dashed rgba(212,160,23,.35); margin:.5rem 0;}
+    hr{border:0; border-top:1px solid rgba(255,255,255,.10); margin:1rem 0;}
+    .map{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius: 14px;
+      padding: .85rem;
+      overflow:auto;
+    }
+    .map .node{
+      border:1px solid rgba(212,160,23,.30);
+      background: rgba(212,160,23,.06);
+      border-radius: 14px;
+      padding: .75rem .8rem;
+      margin: .6rem 0;
+    }
+    .map .arrow{
+      color: #ffe3a0;
+      font-family: var(--mono);
+      margin: .35rem 0 .2rem;
+    }
+    .kbd{
+      font-family: var(--mono);
+      background: var(--soft);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: .1rem .35rem;
+      border-radius: 8px;
+      color: #fff3d3;
+      white-space:nowrap;
+    }
+  
+    /* Subtle scroll/swipe indicators */
+    .scroll-indicator{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .28rem .6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212,160,23,.30);
+      background: rgba(0,0,0,.35);
+      color: #ffe9b8;
+      font-size: .82rem;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: hintFade 8s ease forwards;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    .scroll-indicator .chev{
+      font-family: var(--mono);
+      opacity: .95;
+      animation: bob 1.2s ease-in-out infinite;
+    }
+    @keyframes bob{
+      0%,100%{ transform: translateY(0); opacity:.85;}
+      50%{ transform: translateY(2px); opacity:1;}
+    }
+    @keyframes hintFade{
+      0%{ opacity: 0; transform: translateX(-50%) translateY(10px); }
+      12%{ opacity: 1; transform: translateX(-50%) translateY(0); }
+      70%{ opacity: 1; }
+      100%{ opacity: 0; }
+    }
+    .swipe-indicator{
+      display:flex;
+      justify-content:flex-end;
+      margin: .15rem 0 .25rem;
+      color: var(--muted);
+      font-size: .88rem;
+      gap:.45rem;
+      align-items:center;
+    }
+    .swipe-indicator .hand{
+      filter: saturate(1.1);
+      opacity: .95;
+      animation: swipe 1.6s ease-in-out infinite;
+    }
+    @keyframes swipe{
+      0%,100%{ transform: translateX(0); opacity:.7;}
+      50%{ transform: translateX(10px); opacity:1;}
+    }
+
+  </style>
+</head>
+<body>
+<header>
+  <span class="badge">🧭 Fractions Decision Map</span>
+  <span class="badge">🧠 Gentle Support</span>
+  <span class="badge">📝 Equations Focus</span>
+  <span class="badge">⏱ Time-boxed</span>
+  <h1>Fractions Decision Map + Micro Support Pack</h1>
+  <p class="sub">Fractions are not the enemy — messy structure is. We focus on equations because that’s the base of everything.</p>
+</header>
+
+<main>
+
+    <section class="card">
+    <h2>Before you start: Quiet yourself and let your inner voice do the talking</h2>
+    <p class="mini">This is your 30‑second reset. Read it once. Then start .</p>
+
+    <details open>
+      <summary>Inner voice (gentle + strong)</summary>
+      <div class="note">
+        <p><b>1)</b> “Okay… breathe. I’m not rushing. I’m building <b>clean steps</b>.”</p>
+        <p><b>2)</b> “Fractions are just a <b>format</b>. I can change the format with my LCM.”</p>
+        <p><b>3)</b> “My first question is always: <b>Where are the fractions living?</b> Then I choose the tool.”</p>
+        <p><b>4)</b> “LCM is my broom. I multiply the <b>whole equation</b> — every term.”</p>
+        <p><b>5)</b> “If I get stuck, I’m still winning: I move on and I write <span class="kbd">Stuck at ___</span>.”</p>
+        <p class="mini">Tiny focus trick: after each line, whisper “<b>balanced</b>” — both sides still equal.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Mr Otto's irritating voice (10‑second rescue line)</summary>
+      <div class="ok">
+        <p>“You’re safe. Don’t solve yet. Do <b>Step 1 only</b>: find the LCM. Multiply the whole equation. Then we breathe and continue.”</p>
+      </div>
+    </details>
+  </section>
+<section class="card">
+    <h2>How to use this pack</h2>
+    <div class="note">
+      <p><b>Rule:</b> If you get stuck, <b>move on</b>. Write a note: <span class="kbd">“Stuck at Step __ (LCM / brackets / signs / simplifying)”</span>.</p>
+      <p><b>Goal:</b> Clean steps, not speed. Speed comes after structure.</p>
+    </div>
+    <div class="ok">
+      <p><b>Confidence anchor:</b> A fraction answer is often the <b>best</b> answer. Don’t “decimalize” early unless asked.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Fractions Decision Map (What do I do when I see fractions?)</h2>
+    <p class="mini">Read this like a “choose-your-path” map. You’re not guessing; you’re deciding.<br>
+	In mathematics we have 3 type of fractional expressions: see 1-3.</p>
+    <div class="swipe-indicator"><span>Swipe to read</span><span class="hand">👉</span></div>
+
+    <div class="map">
+      <div class="node">
+        <p><b>START:</b> I see fractions in a question.</p>
+        <p class="mini">First ask: “Where are the fractions living?”</p>
+      </div>
+
+      <div class="arrow">↓</div>
+
+      <div class="node">
+        <p><b>1) Fractions as coefficients?</b></p>
+        <p class="mini">Example: (3/2)x − (1/4) = 5</p>
+        <p><b>Do this:</b> Multiply the <b>entire equation</b> by the LCM of denominators. Then solve normally.</p>
+        <p class="mini">LCM is your broom. It sweeps fractions away.</p>
+      </div>
+
+      <div class="arrow">↓ OR</div>
+
+      <div class="node">
+        <p><b>2) Fractions inside a fraction bar?</b></p>
+        <p class="mini">Example: (x+1)/3 = (2x−5)/4</p>
+
+        <p><b>Do this:</b> Multiply by the LCM (safe), or cross-multiply only if it’s exactly A/B = C/D.</p>
+        <p class="mini"><b>Trap:</b> Cross-multiply only when it’s a clean fraction = fraction form.</p>
+      </div>
+
+      <div class="arrow">↓ OR</div>
+
+      <div class="node">
+        <p><b>3) Two equations (simultaneous) with fractions?</b></p>
+        <p class="mini">Example: x/2 + y/3 = 5 and x/2 − y/3 = 1</p>
+        <p><b>Do this:</b> Clear denominators in each equation first, <b>then</b> choose elimination or substitution.</p>
+        <p class="mini">Mantra: <b>Clear first. Solve later.</b></p>
+      </div>
+
+      <div class="arrow">↓ OR</div>
+
+      <div class="node">
+        <p><b>4) Quadratic with fractions?</b></p>
+        <p class="mini">Example: (1/2)x<sup>2</sup> − (3/2)x + 1 = 0</p>
+        <p><b>Do this:</b> Multiply by the LCM to get integer coefficients, then solve.</p>
+        <p class="mini">Fractions are the door. Quadratics are the room.</p>
+      </div>
+
+      <div class="arrow">↓</div>
+
+      <div class="node">
+        <p><b>FINAL CHECK (always):</b></p>
+        <ul>
+          <li>Did I multiply <b>every term</b> by the LCM?</li>
+          <li>Did I protect substitution with <b>brackets</b>?</li>
+          <li>Did I keep signs correct when subtracting?</li>
+          <li>Did I simplify fractions at the end?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warning">
+      <p><b>Big trap:</b> Multiplying only one side or one term by the LCM. The LCM multiplies the <b>whole equation</b>.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Micro-support practice (12 questions, very scaffolded)</h2>
+    <p class="mini">Time guide: 1 mark ≈ 1 minute. If stuck at the time limit, move on and note where you got stuck.</p>
+
+    <h3>Part A: Fractions in linear equations (single equation)</h3>
+
+    <details open>
+      <summary>Q1 (Guided) – Solve for x</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 4</span><span class="pill">Time: 4 min</span><span class="pill">Skill: LCM clearing</span></div>
+        <p>Solve for <b>x</b>:</p>
+        <p>(3/2)x − (1/4) = 5</p>
+        <div class="indent">
+          <p><b>Help:</b> Denominators are 2 and 4 → LCM = 4.</p>
+          <p>Multiply <b>every term</b> by 4:</p>
+          <p>4·(3/2)x − 4·(1/4) = 4·5</p>
+          <p>Simplify, then solve.</p>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Q2 (Guided) – Solve for x</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 5</span><span class="pill">Time: 5 min</span><span class="pill">Skill: LCM + collecting</span></div>
+        <p>Solve for <b>x</b>:</p>
+        <p>x/3 + 2 = (1/2)x</p>
+        <div class="indent">
+          <p><b>Help:</b> Denominators are 3 and 2 → LCM = 6.</p>
+          <p>Multiply the entire equation by 6:</p>
+          <p>6·(x/3) + 6·2 = 6·((1/2)x)</p>
+          <p>Simplify → collect x terms → solve.</p>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Q3 (Guided) – Solve for x</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 5</span><span class="pill">Time: 5 min</span><span class="pill">Skill: careful signs</span></div>
+        <p>Solve for <b>x</b>:</p>
+        <p>(5/6)x − (1/3) = (1/2)(x + 4)</p>
+        <div class="indent">
+          <p><b>Help:</b> First expand: (1/2)(x + 4) = (1/2)x + 2</p>
+          <p>Denominators: 6, 3, 2 → LCM = 6.</p>
+          <p>Multiply the whole equation by 6 and solve.</p>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q4 – Solve for x</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 4</span><span class="pill">Time: 4 min</span></div>
+        <p>(2/5)x + (3/10) = 1</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q5 – Solve for x</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 5</span><span class="pill">Time: 5 min</span></div>
+        <p>(x − 1)/4 = (x + 5)/6</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q6 – Solve for x</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 6</span><span class="pill">Time: 6 min</span></div>
+        <p>(2x + 3)/5 − (x − 1)/2 = 1</p>
+      </div>
+    </details>
+
+    <hr>
+
+    <h3>Part B: Fractions in simultaneous equations</h3>
+
+    <details>
+      <summary>Q7 – Solve simultaneously for x and y</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 8</span><span class="pill">Time: 9 min</span><span class="pill">Method: elimination</span></div>
+        <p>(1) x/2 + y/3 = 5</p>
+        <p>(2) x/2 − y/3 = 1</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q8 – Solve simultaneously for x and y</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 9</span><span class="pill">Time: 10 min</span><span class="pill">Method: substitution</span></div>
+        <p>(1) (1/3)x − (1/2)y = 1</p>
+        <p>(2) x + y = 7</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q9 – Solve simultaneously for x and y</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 10</span><span class="pill">Time: 11 min</span></div>
+        <p>(1) (2/5)x − (1/2)y = 3</p>
+        <p>(2) (1/5)x + (1/2)y = 1</p>
+      </div>
+    </details>
+
+    <hr>
+
+    <h3>Part C: Fractions inside quadratics (remove fractions early)</h3>
+
+    <details>
+      <summary>Q10 – Solve the quadratic equation</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 7</span><span class="pill">Time: 8 min</span></div>
+        <p>(1/2)x<sup>2</sup> − (3/2)x + 1 = 0</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q11 – Solve the quadratic equation</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 8</span><span class="pill">Time: 9 min</span></div>
+        <p>(3/4)x<sup>2</sup> + (1/2)x − 2 = 0</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q12 – Solve the quadratic equation</summary>
+      <div class="q">
+        <div class="meta"><span class="pill">Marks: 9</span><span class="pill">Time: 10 min</span></div>
+        <p>(x/3)<sup>2</sup> − (5/3)x + 2 = 0</p>
+      </div>
+    </details>
+
+    <div class="ok">
+      <p><b>Mini checklist before you stop:</b></p>
+      <ul>
+        <li>LCM multiplied the <b>whole equation</b></li>
+        <li>Brackets used during substitution</li>
+        <li>Signs protected during subtraction</li>
+        <li>Final answers simplified</li>
+      </ul>
+      <p class="mini">You’re building a “clean steps” habit. That habit wins marks under pressure. 💪</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

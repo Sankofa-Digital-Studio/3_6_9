@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rorisang Chaka – Algebra Closure Test Feedback + Reinforcement Pack</title>
+  <style>
+    :root{
+      --ink:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --card:#ffffff;
+      --soft:#f9fafb;
+      --accent:#111827;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background: #f3f4f6;
+      line-height:1.5;
+    }
+    .page{
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 64px;
+    }
+    header.hero{
+      background: linear-gradient(180deg, #111827, #0b1220);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+    header.hero h1{
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: .2px;
+    }
+    header.hero .meta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.85);
+      font-size: 13px;
+    }
+    .meta .pill{
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (min-width: 960px){
+      .grid{grid-template-columns: 1.25fr .75fr}
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(17,24,39,.06);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size: 16px;
+      letter-spacing:.2px;
+    }
+    .card h3{
+      margin: 16px 0 8px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .muted{color:var(--muted)}
+    .hr{
+      border-top: 1px dashed var(--line);
+      margin: 14px 0;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: 12px;
+      color: var(--ink);
+      margin: 6px 6px 0 0;
+    }
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kpi .box{
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .kpi .box .label{font-size:12px;color:var(--muted)}
+    .kpi .box .value{font-size:16px;font-weight:700;margin-top:2px}
+    .callout{
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .callout strong{display:block;margin-bottom:6px}
+    ul,ol{margin: 8px 0 0 18px}
+    li{margin: 6px 0}
+    .math{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 12px;
+      overflow:auto;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow:hidden;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background:#fff;
+    }
+    .table th, .table td{
+      border-bottom: 1px solid var(--line);
+      padding: 10px 10px;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    .table th{
+      text-align:left;
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .table tr:last-child td{border-bottom:none}
+    .section-title{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .section-title .right{
+      text-align:right;
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .print-note{
+      font-size:12px;
+      color: rgba(255,255,255,.85);
+      margin-top: 10px;
+    }
+
+    /* PRINT */
+    @media print{
+      body{background:#fff}
+      .page{max-width: none; margin:0; padding:0}
+      header.hero{
+        border-radius:0;
+        box-shadow:none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card{
+        box-shadow:none;
+        break-inside: avoid;
+      }
+      .page-break{
+        break-before: page;
+      }
+      a{color:inherit;text-decoration:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Rorisang Chaka – Algebra Closure Test Feedback + Reinforcement Pack</h1>
+      <div class="meta">
+        <div class="pill"><strong>Learner:</strong> Rorisang Chaka</div>
+        <div class="pill"><strong>Teacher:</strong> ____________________</div>
+        <div class="pill"><strong>Date:</strong> ____________________</div>
+      </div>
+      <div class="print-note">
+        Print-ready: save as PDF from your device print menu. Use “Fit to page” / “A4” / “Portrait”.
+      </div>
+    </header>
+
+    <!-- =========================
+         SECTION 1: FEEDBACK (VERBATIM CONTENT, ONLY SHIFTED TO 1ST PERSON)
+    ========================== -->
+    <div class="grid">
+      <section class="card">
+        <div class="section-title">
+          <h2>🔍 My Feedback (Read this first)</h2>
+          <div class="right">Focus: Algebra spine + mark leaks</div>
+        </div>
+
+        <p>Alright Rorisang. Deep breath. We’re not guessing. We’re reading the algebra spine. 🔎🔥<br/>
+        This is <strong>algebra in disguise</strong>, so I’m marking the backbone, not the costume.</p>
+
+        <p>This is feedback for <strong>you</strong> based strictly on what I see in your script and our algebra-core standard.</p>
+
+        <div class="hr"></div>
+
+        <h3>🧠 Big Picture First</h3>
+        <p>You are <strong>not weak in algebra</strong>.<br/>
+        Your issue is not capability — it is <strong>discipline at the finish line</strong> and sometimes logical control when expressions get messy.</p>
+
+        <p>When you commit to structure, you win.<br/>
+        When you rush or skip validation, marks leak.</p>
+
+        <p>That’s cognitive, not mathematical. That is trainable.</p>
+
+        <p>Now I’m going to dissect properly.</p>
+
+        <div class="hr"></div>
+
+        <h3>QUESTION–BY–QUESTION ANALYSIS (Algebra Core Focus)</h3>
+
+        <h3>Q1 – Trig Identity Equation</h3>
+        <div class="math">((2 sin x - 1) / cos x) = tan x</div>
+
+        <h3>What you did right:</h3>
+        <ul>
+          <li>✔ Replaced tan x with sin x / cos x</li>
+          <li>✔ Multiplied correctly to remove denominators</li>
+          <li>✔ Reached: 2sin x − 1 = sin x</li>
+          <li>✔ Reduced to: sin x = 1</li>
+        </ul>
+
+        <h3>Leak:</h3>
+        <p>You stopped there. No interval restriction handling. No solution set.</p>
+
+        <h3>Verdict:</h3>
+        <p><strong>Algebra spine = correct.</strong><br/>
+        Final solution discipline missing.</p>
+
+        <p><strong>Classification:</strong> Attempted (Strong algebra)<br/>
+        <strong>Mark (Full scope):</strong> 8/10<br/>
+        <strong>Algebra adjusted:</strong> 9/10</p>
+
+        <div class="hr"></div>
+
+        <h3>Q2 – Surd Equation</h3>
+        <p>You handled: <span class="math">√(x+7) − √(x−1) = 2</span></p>
+
+        <h3>What you did right:</h3>
+        <ul>
+          <li>✔ Squared properly</li>
+          <li>✔ Expanded correctly</li>
+          <li>✔ Isolated radical properly</li>
+          <li>✔ Squared again</li>
+          <li>✔ Solved cleanly</li>
+          <li>✔ Got x = 2</li>
+        </ul>
+
+        <h3>What you missed:</h3>
+        <p>No substitution check (important for extraneous roots).</p>
+        <p>But algebra? Solid.</p>
+
+        <p><strong>Classification:</strong> Strong<br/>
+        <strong>Mark:</strong> 10/10<br/>
+        <strong>Algebra adjusted:</strong> 10/10</p>
+
+        <div class="hr"></div>
+
+        <h3>Q3 – Quadratic Formula</h3>
+        <div class="math">12x² − 11x − 5 = 0</div>
+
+        <ul>
+          <li>✔ Used quadratic formula correctly</li>
+          <li>✔ Substitution correct</li>
+          <li>✔ Discriminant correct</li>
+          <li>✔ Arithmetic correct</li>
+          <li>✔ Final answers correct</li>
+        </ul>
+
+        <p>Clean.</p>
+        <p><strong>Strong</strong><br/><strong>10/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q4 – Log Equation</h3>
+        <div class="math">log(x−1) + log(x+3) = log(10)</div>
+
+        <ul>
+          <li>✔ Combined logs correctly</li>
+          <li>✔ Expanded correctly</li>
+          <li>✔ Quadratic solved correctly</li>
+          <li>✔ Got x = 1 or x = −3</li>
+        </ul>
+
+        <h3>Critical leak:</h3>
+        <p>You did NOT apply domain restriction:</p>
+        <ul>
+          <li>x − 1 &gt; 0</li>
+          <li>x + 3 &gt; 0</li>
+        </ul>
+
+        <p>So x = 1 invalid, x = −3 invalid.</p>
+        <p>You should have rejected both and concluded: <strong>No solution</strong></p>
+
+        <p>This is a directive error (explicit domain control).</p>
+        <p><strong>Classification:</strong> Attempted<br/>
+        <strong>Mark:</strong> 8/10<br/>
+        <strong>Algebra adjusted:</strong> 9/10</p>
+
+        <div class="hr"></div>
+
+        <h3>Q6 – Quadratic + Intersections</h3>
+        <ul>
+          <li>✔ Used quadratic formula correctly</li>
+          <li>✔ Turning point formula correct</li>
+          <li>✔ Intersection solving correct</li>
+          <li>✔ Factorisation correct</li>
+        </ul>
+
+        <p>Clean algebra.</p>
+        <p><strong>Strong</strong><br/><strong>10/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q5 – Exponential Log Equation</h3>
+        <div class="math">3^(2x−1) = 7</div>
+
+        <ul>
+          <li>✔ Took logs correctly</li>
+          <li>✔ Applied power rule correctly</li>
+          <li>✔ Isolated x properly</li>
+        </ul>
+
+        <p>Algebra solid. Presentation slightly messy but correct.</p>
+        <p><strong>Strong</strong><br/><strong>10/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q7 – Fraction Equation (LCM Test)</h3>
+        <ul>
+          <li>✔ Cleared denominators properly</li>
+          <li>✔ Multiplied correctly</li>
+          <li>✔ Combined terms correctly</li>
+          <li>✔ Solved correctly</li>
+        </ul>
+
+        <p>No illegal cancellation.</p>
+        <p>That’s algebra discipline.</p>
+        <p><strong>Strong</strong><br/><strong>10/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q9 – Derivative Question</h3>
+        <ul>
+          <li>✔ Differentiated correctly</li>
+          <li>✔ Found stationary points correctly</li>
+          <li>✔ Second derivative correct</li>
+          <li>✔ Determined nature (min/max) correctly</li>
+        </ul>
+
+        <p>Solid.</p>
+        <p><strong>Strong</strong><br/><strong>10/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q10 – Parameter via Discriminant</h3>
+        <p>You formed discriminant structure correctly.</p>
+        <p>But interpretation was weak.</p>
+        <p>Algebra spine present. Interpretation leak.</p>
+        <p><strong>Refinement</strong><br/><strong>8/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q11 – Trig quadratic</h3>
+        <p>You factorised correctly.</p>
+        <p>BUT you allowed: <span class="math">sin x = 2</span></p>
+        <p>That is illegal.</p>
+        <p>This is not algebra weakness — this is conceptual boundary control.</p>
+        <p>That costs marks.</p>
+        <p><strong>Refinement</strong><br/><strong>7/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q14 – Absolute Value</h3>
+        <ul>
+          <li>✔ Split case correctly</li>
+          <li>✔ Solved correctly</li>
+        </ul>
+        <p>Clean.</p>
+        <p><strong>Strong</strong><br/><strong>10/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>Q15 – Log Function Domain</h3>
+        <p>You stopped. Incomplete.</p>
+        <p><strong>No attempt beyond setup</strong></p>
+        <p><strong>0/10</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>📊 Mark Summary</h3>
+        <p>Let’s total realistically.</p>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Mark</th>
+              <th>Main Leak Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Q1</td><td>8</td><td>Finish discipline (solution set / interval)</td></tr>
+            <tr><td>Q2</td><td>10</td><td>Check for extraneous roots (not done)</td></tr>
+            <tr><td>Q3</td><td>10</td><td>—</td></tr>
+            <tr><td>Q4</td><td>8</td><td>Domain restriction (log)</td></tr>
+            <tr><td>Q5</td><td>10</td><td>Presentation only (minor)</td></tr>
+            <tr><td>Q6</td><td>10</td><td>—</td></tr>
+            <tr><td>Q7</td><td>10</td><td>—</td></tr>
+            <tr><td>Q9</td><td>10</td><td>—</td></tr>
+            <tr><td>Q10</td><td>8</td><td>Interpretation (parameter/discriminant conclusion)</td></tr>
+            <tr><td>Q11</td><td>7</td><td>Range constraint (sin x ∈ [−1,1])</td></tr>
+            <tr><td>Q14</td><td>10</td><td>—</td></tr>
+            <tr><td>Q15</td><td>0</td><td>Incomplete (domain not completed)</td></tr>
+          </tbody>
+        </table>
+
+        <p>That places you roughly around:</p>
+        <p><strong>Full Scope Mark ≈ 111–118 /150 range</strong></p>
+
+        <p>Now algebra-adjusted (remove interpretation penalties and last incomplete question):</p>
+        <p><strong>Adjusted Algebra Score ≈ 125–130 /130</strong></p>
+
+        <p>And here is the truth bomb:</p>
+        <p><strong>🔥 Your algebra is not your problem. Your finishing discipline is.</strong></p>
+
+        <div class="hr"></div>
+
+        <h3>🧠 Cognitive Pattern Observed</h3>
+        <p>You:</p>
+        <ul>
+          <li>Understand structure</li>
+          <li>Handle algebra pressure well</li>
+          <li>Make fewer mechanical errors than average</li>
+          <li>Leak marks when you stop thinking critically at the end</li>
+        </ul>
+
+        <p>That is fear of checking, not inability.</p>
+
+        <div class="hr"></div>
+
+        <h3>🧾 Final Classification</h3>
+        <table class="table">
+          <thead>
+            <tr><th>Category</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Algebra Core</td><td><strong>STRONG</strong></td></tr>
+            <tr><td>Interpretation</td><td>Needs discipline</td></tr>
+            <tr><td>Domain control</td><td>Needs tightening</td></tr>
+            <tr><td>Confidence under finish pressure</td><td>Needs training</td></tr>
+          </tbody>
+        </table>
+
+        <div class="hr"></div>
+
+        <h3>🎯 The heart behind the madness:</h3>
+        <p>You can accept or reject my statement, it is up to you ....</p>
+        <p>My hypothesis stands:</p>
+        <div class="callout">
+          <strong>“If the algebra spine is strong, you can survive disguise.”</strong>
+          <span class="muted">Look at your script, numbers do not lie. .</span>
+        </div>
+
+        <p>You are a <strong>130-level algebra student</strong> who loses marks in interpretation layers.</p>
+        <p>That is good news.</p>
+        <p>That is controllable.</p>
+
+        <div class="callout">
+          <strong>Our goal now:</strong>
+          Turn you from “good at steps” into “good at the last 10%” — because that’s where the marks hide.<br>
+		  Overall you are a gem and a pleasure to teach xX keep it up! Well done
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN SUMMARY -->
+      <aside class="card">
+        <h2>🧩 Leak Types (Your Mark-Leak Map)</h2>
+
+        <span class="badge">Finish Discipline</span>
+        <span class="badge">Domain Control</span>
+        <span class="badge">Range Constraints</span>
+        <span class="badge">Extraneous Root Check</span>
+        <span class="badge">Interpretation Conclusions</span>
+        <span class="badge">Completeness</span>
+
+        <div class="kpi">
+          <div class="box">
+            <div class="label">Algebra capability</div>
+            <div class="value">High</div>
+          </div>
+          <div class="box">
+            <div class="label">Main issue</div>
+            <div class="value">Finish line</div>
+          </div>
+          <div class="box">
+            <div class="label">Most costly leaks</div>
+            <div class="value">Domain + Range</div>
+          </div>
+          <div class="box">
+            <div class="label">Fastest wins</div>
+            <div class="value">Checklist habit</div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <h3>✅ Your “Last 10%” Checklist (Use every time)</h3>
+        <ol>
+          <li><strong>Domain:</strong> Are there logs / roots / fractions? Write restrictions.</li>
+          <li><strong>Range:</strong> Trig values must be in valid range (e.g., −1 ≤ sinx ≤ 1).</li>
+          <li><strong>Check:</strong> If you squared, substitute to confirm.</li>
+          <li><strong>Answer Form:</strong> Did you give the final form asked (solution set / interval / “no solution”)?</li>
+          <li><strong>Box it:</strong> Final answer must be obvious.</li>
+        </ol>
+
+        <div class="callout">
+          <strong>One habit that changes everything:</strong>
+          Every time you think you’re done, force yourself to do the checklist. You don’t need more talent — you need a routine.
+        </div>
+      </aside>
+    </div>
+
+    <!-- =========================
+         SECTION 2: REINFORCEMENT PACK (based on leak types)
+    ========================== -->
+    <section class="card page-break">
+      <div class="section-title">
+        <h2>🎯 Reinforcement Pack (Built from your leak types)</h2>
+        <div class="right">No shortcuts. Build the habit.</div>
+      </div>
+
+      <p class="muted">
+        This pack is targeted. It is not “more questions”. It is “the right questions” to fix the exact places your marks leak.
+      </p>
+
+      <div class="hr"></div>
+
+      <h3>PACK RULES (How you must do this)</h3>
+      <ol>
+        <li>Write the <strong>Last 10% Checklist</strong> at the top of the page before you start.</li>
+        <li>For every question: show steps clearly and leave space for a final check.</li>
+        <li>If the question includes logs/roots/fractions: <strong>write restrictions first</strong>.</li>
+        <li>If you squared at any point: <strong>substitute to confirm</strong>.</li>
+        <li>Your final answer must be boxed or underlined.</li>
+      </ol>
+
+      <div class="hr"></div>
+
+      <h3>Leak Type 1: Finish Discipline (Solution Set / Interval / Final Form)</h3>
+      <p><strong>Goal:</strong> Train your brain to finish properly, not “almost finish”.</p>
+
+      <div class="math">A) Solve:  2sinx − 1 = sinx   for x ∈ [0°, 360°]
+B) Solve:  tanx = √3   for x ∈ [0°, 360°]
+C) Solve:  cosx = −1/2  for x ∈ [0°, 360°]</div>
+
+      <h3>Step Lifeline (use this exact sequence)</h3>
+      <ol>
+        <li>Isolate trig function.</li>
+        <li>Find reference angle.</li>
+        <li>Decide quadrants by sign.</li>
+        <li>Write all solutions in the interval.</li>
+        <li>Final answer as a set: { … }</li>
+      </ol>
+
+      <div class="hr"></div>
+
+      <h3>Leak Type 2: Domain Control (Logs / Roots / Fractions)</h3>
+      <p><strong>Goal:</strong> You must automatically write restrictions first.</p>
+
+      <div class="math">A) Solve:  log(x−2) + log(x+1) = log(12)
+B) Solve:  log(x−5) = log(2x−1)
+C) Solve:  √(x+3) = 2 / (x−1)</div>
+
+      <h3>Step Lifeline</h3>
+      <ol>
+        <li><strong>Write restrictions first</strong> (each bracket must be &gt; 0; denominators ≠ 0; radicands ≥ 0).</li>
+        <li>Solve algebraically.</li>
+        <li>Check each solution against restrictions.</li>
+        <li>If none survive: write <strong>“No solution”</strong>.</li>
+      </ol>
+
+      <div class="hr"></div>
+
+      <h3>Leak Type 3: Range Constraints (Trig values must be valid)</h3>
+      <p><strong>Goal:</strong> You must instantly reject impossible trig values.</p>
+
+      <div class="math">A) Solve:  sinx = 1.2   (State what happens and why)
+B) Solve:  sin²x − sinx − 2 = 0  for x ∈ [0°,360°]
+C) Solve:  cos²x + 3cosx + 2 = 0  for x ∈ [0°,360°]</div>
+
+      <h3>Step Lifeline</h3>
+      <ol>
+        <li>Let u = sinx or u = cosx.</li>
+        <li>Solve quadratic in u.</li>
+        <li>Reject any u not in valid range (−1 to 1).</li>
+        <li>Then solve for x in the interval.</li>
+      </ol>
+
+      <div class="hr"></div>
+
+      <h3>Leak Type 4: Extraneous Roots (After Squaring)</h3>
+      <p><strong>Goal:</strong> You never accept a squared answer without substitution.</p>
+
+      <div class="math">A) √(x+5) − √(x−1) = 3
+B) √(2x+1) = x − 2
+C) √(x+8) + √(x−1) = 7</div>
+
+      <h3>Step Lifeline</h3>
+      <ol>
+        <li>Write restriction (each radicand ≥ 0, and if you isolate a root, keep sides meaningful).</li>
+        <li>Square carefully, isolate remaining root, square again if needed.</li>
+        <li>Solve.</li>
+        <li><strong>Substitute back into the original equation</strong> and keep only valid solutions.</li>
+      </ol>
+
+      <div class="hr"></div>
+
+      <h3>Leak Type 5: Interpretation (Discriminant / Parameter Conclusions)</h3>
+      <p><strong>Goal:</strong> Turn algebra into a correct conclusion sentence.</p>
+
+      <div class="math">A) For what values of k does:  x² + kx + 4 = 0  have:
+   (i) two real distinct roots
+   (ii) one real repeated root
+   (iii) no real roots
+
+B) For what values of m does:  2x² − 4x + m = 0  have exactly one solution?
+
+C) Determine k if:  x² + (k−3)x + k = 0  has no real solutions.</div>
+
+      <h3>Step Lifeline</h3>
+      <ol>
+        <li>Compute discriminant: Δ = b² − 4ac.</li>
+        <li>Use meaning:
+          <ul>
+            <li>Δ &gt; 0 → two real roots</li>
+            <li>Δ = 0 → one repeated root</li>
+            <li>Δ &lt; 0 → no real roots</li>
+          </ul>
+        </li>
+        <li>Solve the inequality/equality in k or m.</li>
+        <li>Write final answer in interval form (e.g., k &lt; …, k = …, k &gt; …).</li>
+      </ol>
+
+      <div class="hr"></div>
+
+      <h3>Leak Type 6: Completeness (Don’t leave marks on the table)</h3>
+      <p><strong>Goal:</strong> Train your finishing stamina for the last question(s).</p>
+
+      <div class="math">A) Let f(x) = log( x² − 5x + 6 )
+   (i) Determine the domain of f
+   (ii) Determine the vertical asymptote(s) if any (state if none)
+   (iii) State where f(x) is undefined (and why)</div>
+
+      <h3>Step Lifeline</h3>
+      <ol>
+        <li>For log: inside must be &gt; 0.</li>
+        <li>Solve inequality: x² − 5x + 6 &gt; 0.</li>
+        <li>Factor: (x−2)(x−3) &gt; 0.</li>
+        <li>Use sign chart → domain intervals.</li>
+        <li>Write final domain clearly.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>Non-negotiable habit:</strong>
+        When you see <em>log(…)</em>, your first move is always: “inside &gt; 0”.
+      </div>
+    </section>
+
+    <!-- =========================
+         SECTION 3: MINI-TRACKER (so she can self-correct)
+    ========================== -->
+    <section class="card">
+      <h2>🧠 Self-Correction Tracker (Use this for every practice session)</h2>
+      <p class="muted">After each question, tick the boxes. This is how you turn feedback into results.</p>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Did I write restrictions first?</th>
+            <th>Did I check after squaring?</th>
+            <th>Did I give the final form (set/interval/no solution)?</th>
+            <th>Did I box the answer?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Q____</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+          </tr>
+          <tr>
+            <td>Q____</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+          </tr>
+          <tr>
+            <td>Q____</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+          </tr>
+          <tr>
+            <td>Q____</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+            <td>□ Yes  □ No</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <div class="callout">
+        <strong>Final message to you, Rorisang:</strong>
+        Your algebra engine is strong. Now we install the “finisher software”. That’s how you stop donating marks. ✅🔥
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 2 Solutions | Sankofa Digital</title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --panel: #fdfefe; 
+            --border: #ecf0f1; 
+            --success: #27ae60;
+            --info: #2980b9;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; color: var(--main); margin: 0; padding: 10px; line-height: 1.6; }
+        .wrapper { max-width: 900px; margin: 20px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { border-left: 8px solid var(--success); padding-left: 15px; text-transform: uppercase; letter-spacing: 2px; font-size: 1.4em; }
+        h2 { background: var(--main); color: white; padding: 8px 15px; border-radius: 4px; margin-top: 30px; font-size: 1.1em; }
+        
+        /* Toolbox Styling */
+        .toolbox-summary { background: #f0f4f8; border: 1px solid var(--info); border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .tool-item { margin-bottom: 10px; font-size: 0.9em; }
+        .tool-item strong { color: var(--info); }
+
+        .solution-card { border: 1px solid var(--border); border-radius: 6px; margin: 15px 0; }
+        .sol-header { background: #f8f9fa; padding: 10px 15px; font-weight: bold; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .sol-body { padding: 15px; display: none; }
+        
+        .step-list { margin: 0; padding-left: 20px; font-size: 0.95em; }
+        .step-list li { margin-bottom: 10px; }
+        .math-block { display: block; font-family: 'Courier New', monospace; background: #eee; padding: 5px 10px; border-radius: 4px; margin: 5px 0; font-weight: bold; color: #b71c1c; }
+        .toggle-btn { background: var(--success); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Section 2 Solutions: Logarithmic Rescue</h1>
+
+    <div class="toolbox-summary">
+        <h3>Section 2 Mastery Toolbox</h3>
+        <div class="tool-item"><strong>Tool A (Product/Quotient):</strong> log A + log B = log(AB) | log A - log B = log(A/B)</div>
+        <div class="tool-item"><strong>Tool B (Definition Swap):</strong> log<sub>b</sub>A = C &rarr; b<sup>C</sup> = A</div>
+        <div class="tool-item"><strong>Tool C (Power Law):</strong> log(M<sup>n</sup>) = n.log(M)</div>
+        <div class="tool-item"><strong>Tool D (Identity):</strong> log<sub>b</sub>b = 1 | log<sub>b</sub>1 = 0</div>
+        <div class="tool-item"><strong>Tool E (Change of Base):</strong> log<sub>b</sub>A = log A / log b</div>
+    </div>
+
+    
+
+    <h2>Part 1: Toolbox Mechanics</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. log(25) + log(4)</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Bases match (10). Use Tool A (Addition &rarr; Multiplication).</li>
+                <li>log(25 &times; 4) = log(100)</li>
+                <li>100 = 10<sup>2</sup>. log(10<sup>2</sup>) = 2.log(10).</li>
+                <li><strong>Ans:</strong> 2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. log<sub>2</sub>x + log<sub>2</sub>3 - log<sub>2</sub>y</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Combine addition: log<sub>2</sub>(3x)</li>
+                <li>Combine subtraction (Division): log<sub>2</sub>(3x / y)</li>
+                <li><strong>Ans:</strong> log<sub>2</sub>(3x/y)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>3. log<sub>5</sub>x = 3</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Use Tool B (Definition Swap).</li>
+                <li>The small base (5) pushes the 3 into the air: x = 5<sup>3</sup></li>
+                <li><strong>Ans:</strong> x = 125</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>4. log<sub>x</sub>16 = 2</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Use Tool B (Definition Swap): x<sup>2</sup> = 16</li>
+                <li>x = &plusmn;4.</li>
+                <li>Constraint: Base of a log must be positive. Reject -4.</li>
+                <li><strong>Ans:</strong> x = 4</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>5. log(&radic;x)</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>&radic;x = x<sup>1/2</sup></li>
+                <li>Use Tool C (Power Law): Slide 1/2 to the front.</li>
+                <li><strong>Ans:</strong> 1/2 log x</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>6. log<sub>2</sub>32</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>32 = 2<sup>5</sup></li>
+                <li>log<sub>2</sub>(2<sup>5</sup>) = 5.log<sub>2</sub>2</li>
+                <li>Tool D: log<sub>2</sub>2 = 1. So 5 &times; 1 = 5.</li>
+                <li><strong>Ans:</strong> 5</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>Part 2: Hybrid Challenges</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. log<sub>3</sub>(x-2) + log<sub>3</sub>(x+6) = 2</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Merge: log<sub>3</sub>[(x-2)(x+6)] = 2</li>
+                <li>Swap: (x-2)(x+6) = 3<sup>2</sup> &rarr; x<sup>2</sup> + 4x - 12 = 9</li>
+                <li>x<sup>2</sup> + 4x - 21 = 0 &rarr; (x + 7)(x - 3) = 0</li>
+                <li>x = -7 or x = 3. Reject -7 (argument becomes negative).</li>
+                <li><strong>Ans:</strong> x = 3</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. (log x)<sup>2</sup> - log(x<sup>3</sup>) + 2 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Tool C: log(x<sup>3</sup>) = 3 log x</li>
+                <li>Let k = log x. Equation: k<sup>2</sup> - 3k + 2 = 0</li>
+                <li>(k - 2)(k - 1) = 0 &rarr; k = 2 or k = 1</li>
+                <li>log x = 2 &rarr; x = 10<sup>2</sup> = 100. log x = 1 &rarr; x = 10.</li>
+                <li><strong>Ans:</strong> x = 100 or 10</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>3. 2<sup>2x</sup> - 6(2<sup>x</sup>) + 8 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = 2<sup>x</sup>. Equation: k<sup>2</sup> - 6k + 8 = 0</li>
+                <li>(k - 4)(k - 2) = 0 &rarr; k = 4 or k = 2</li>
+                <li>2<sup>x</sup> = 4 (x=2) OR 2<sup>x</sup> = 2 (x=1)</li>
+                <li><strong>Ans:</strong> x = 2 or 1</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>4. log<sub>2</sub>x + 4.log<sub>x</sub>2 = 5</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Note: log<sub>x</sub>2 = 1 / log<sub>2</sub>x</li>
+                <li>Let k = log<sub>2</sub>x. Equation: k + 4/k = 5 &rarr; k<sup>2</sup> - 5k + 4 = 0</li>
+                <li>(k - 4)(k - 1) = 0 &rarr; k = 4 or 1</li>
+                <li>log<sub>2</sub>x = 4 (x=16) OR log<sub>2</sub>x = 1 (x=2)</li>
+                <li><strong>Ans:</strong> x = 16 or 2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>5. 3<sup>x+1</sup> - 3<sup>x-1</sup> = 24</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Split bases: 3<sup>x</sup>.3<sup>1</sup> - 3<sup>x</sup>.3<sup>-1</sup> = 24</li>
+                <li>Factor 3<sup>x</sup>: 3<sup>x</sup>(3 - 1/3) = 24</li>
+                <li>3<sup>x</sup>(8/3) = 24 &rarr; 3<sup>x</sup> = 24 &times; 3 / 8 = 9</li>
+                <li>3<sup>x</sup> = 3<sup>2</sup> &there4; x = 2.</li>
+                <li><strong>Ans:</strong> x = 2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>6. log(x+3) = log x + log 3</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Right side merge: log(3x)</li>
+                <li>Drop logs: x + 3 = 3x</li>
+                <li>2x = 3 &rarr; x = 1,5</li>
+                <li><strong>Ans:</strong> x = 1,5</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>7. 5<sup>2x</sup> - 24(5<sup>x</sup>) - 25 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = 5<sup>x</sup>. k<sup>2</sup> - 24k - 25 = 0</li>
+                <li>(k - 25)(k + 1) = 0 &rarr; k = 25 or k = -1</li>
+                <li>5<sup>x</sup> = 25 (x=2). 5<sup>x</sup> = -1 (No real solution).</li>
+                <li><strong>Ans:</strong> x = 2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>8. log<sub>2</sub>(9<sup>x-1</sup>+7) = 2 + log<sub>2</sub>(3<sup>x-1</sup>+1)</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>2 = log<sub>2</sub>4. Merge right: log<sub>2</sub>[4(3<sup>x-1</sup>+1)]</li>
+                <li>Drop logs: 9<sup>x-1</sup> + 7 = 4(3<sup>x-1</sup>) + 4</li>
+                <li>Let k = 3<sup>x-1</sup>. k<sup>2</sup> - 4k + 3 = 0</li>
+                <li>(k-3)(k-1)=0 &rarr; 3<sup>x-1</sup>=3<sup>1</sup> (x=2) or 3<sup>x-1</sup>=3<sup>0</sup> (x=1)</li>
+                <li><strong>Ans:</strong> x = 2 or 1</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>9. x<sup>log x</sup> = 100x</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Log both sides: log(x<sup>log x</sup>) = log(100x)</li>
+                <li>Tool C: (log x)(log x) = log 100 + log x</li>
+                <li>(log x)<sup>2</sup> - log x - 2 = 0 &rarr; (log x - 2)(log x + 1) = 0</li>
+                <li>log x = 2 (x=100) or log x = -1 (x=0,1).</li>
+                <li><strong>Ans:</strong> x = 100 or 0,1</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>10. log<sub>x</sub>2 + log<sub>x</sub>8 = 4</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Merge: log<sub>x</sub>(2 &times; 8) = log<sub>x</sub>16 = 4</li>
+                <li>Swap: x<sup>4</sup> = 16 &rarr; x<sup>4</sup> = 2<sup>4</sup></li>
+                <li><strong>Ans:</strong> x = 2</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>11. e<sup>2x</sup> - 4e<sup>x</sup> - 5 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = e<sup>x</sup>. k<sup>2</sup> - 4k - 5 = 0</li>
+                <li>(k - 5)(k + 1) = 0 &rarr; k = 5 or -1</li>
+                <li>e<sup>x</sup> = 5 &rarr; x = ln 5. e<sup>x</sup> = -1 (Rejected).</li>
+                <li><strong>Ans:</strong> x = ln 5 &asymp; 1,61</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>12. log<sub>2</sub>(log<sub>3</sub> x) = 1</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Outer Swap: log<sub>3</sub>x = 2<sup>1</sup> = 2</li>
+                <li>Inner Swap: x = 3<sup>2</sup> = 9</li>
+                <li><strong>Ans:</strong> x = 9</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>13. 4<sup>x</sup> - 3.2<sup>x+1</sup> + 8 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Rewrite: (2<sup>x</sup>)<sup>2</sup> - 6(2<sup>x</sup>) + 8 = 0</li>
+                <li>(2<sup>x</sup> - 4)(2<sup>x</sup> - 2) = 0</li>
+                <li>2<sup>x</sup> = 4 (x=2) or 2<sup>x</sup> = 2 (x=1)</li>
+                <li><strong>Ans:</strong> x = 2 or 1</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>14. 2 log<sub>3</sub>x - log<sub>3</sub>(x-2) = 2</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Power Law: log<sub>3</sub>(x<sup>2</sup>) - log<sub>3</sub>(x-2) = 2</li>
+                <li>Quotient merge: log<sub>3</sub>[x<sup>2</sup> / (x-2)] = 2</li>
+                <li>Swap: x<sup>2</sup> / (x-2) = 3<sup>2</sup> = 9 &rarr; x<sup>2</sup> = 9x - 18</li>
+                <li>x<sup>2</sup> - 9x + 18 = 0 &rarr; (x - 6)(x - 3) = 0</li>
+                <li><strong>Ans:</strong> x = 6 or 3</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>15. 7<sup>x</sup> = 50</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Definition: x = log<sub>7</sub>50</li>
+                <li>Tool E: x = log 50 / log 7 &asymp; 2,01</li>
+                <li><strong>Ans:</strong> x &asymp; 2,01</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggle(btn) {
+        const body = btn.parentElement.nextElementSibling;
+        if (body.style.display === "block") {
+            body.style.display = "none";
+            btn.innerText = "Show Steps";
+        } else {
+            body.style.display = "block";
+            btn.innerText = "Hide Steps";
+        }
+    }
+</script>
+
+</body>
+</html>

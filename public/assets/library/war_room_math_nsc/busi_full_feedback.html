@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Busi — Feedback Pack + Log & Domain Mastery Micro-Pack (Standalone)</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111c33;
+      --card2:#0f172a;
+      --text:#eaf2ff;
+      --muted:#a9b7d6;
+      --amber:#fbbf24;
+      --green:#22c55e;
+      --red:#ef4444;
+      --blue:#60a5fa;
+      --line:rgba(251,191,36,.22);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 650px at 20% 10%, rgba(96,165,250,.10), transparent 60%),
+        radial-gradient(900px 700px at 85% 15%, rgba(251,191,36,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:50;
+      background: linear-gradient(to bottom, rgba(11,18,32,.95), rgba(11,18,32,.75));
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:18px 14px 26px;}
+    h1{margin:0 0 6px;font-size:1.08rem;letter-spacing:.2px}
+    .sub{margin:0;color:var(--muted);font-size:.95rem}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    nav a{
+      text-decoration:none;color:var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(17,28,51,.55);
+      padding:8px 10px;border-radius:999px;
+      font-size:.9rem;
+    }
+    nav a:hover{border-color: rgba(251,191,36,.55)}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+    @media(min-width: 900px){.grid{grid-template-columns: 1.1fr .9fr;}}
+    .card{
+      background: linear-gradient(180deg, rgba(17,28,51,.92), rgba(17,28,51,.62));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:16px;
+      box-shadow: 0 10px 34px rgba(0,0,0,.26);
+    }
+    .card h2{margin:0 0 10px;font-size:1.02rem}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);font-size:.88rem;margin-bottom:10px;
+    }
+    .pill b{color:var(--text)}
+    .tag{
+      display:inline-block;
+      padding:2px 8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      font-size:.82rem;margin-right:6px;
+    }
+    .tag.ok{border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.10); color: var(--text);}
+    .tag.warn{border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.10); color: var(--text);}
+    .tag.focus{border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.10); color: var(--text);}
+    .tag.info{border-color: rgba(96,165,250,.45); background: rgba(96,165,250,.10); color: var(--text);}
+    .ruleline{height:1px;background:var(--line);margin:12px 0}
+    .math{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.08);
+      padding:10px 12px;border-radius:12px;
+      overflow:auto;white-space:pre;
+      margin:10px 0;
+    }
+    ul{margin:8px 0 0 20px}
+    li{margin:6px 0}
+    .good{color:var(--green);font-weight:800}
+    .bad{color:var(--red);font-weight:800}
+    .note{
+      background: rgba(0,0,0,.14);
+      border:1px solid rgba(255,255,255,.08);
+      border-left:4px solid rgba(251,191,36,.6);
+      border-radius:14px;
+      padding:10px 12px;
+      color:var(--muted);
+      font-size:.94rem;
+      margin-top:10px;
+    }
+    .two{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+    .qbox{
+      border:1px dashed rgba(96,165,250,.45);
+      background: rgba(96,165,250,.08);
+      border-radius:14px;
+      padding:12px;
+    }
+    .qbox h3{margin:0 0 8px;font-size:.98rem}
+    .small{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px 12px;
+      background: rgba(0,0,0,.12);
+      margin-top:10px;
+    }
+    summary{cursor:pointer;font-weight:800}
+    .checklist{
+      border:1px solid rgba(251,191,36,.25);
+      background: rgba(251,191,36,.06);
+      border-radius:14px;
+      padding:12px;
+    }
+    .checklist label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+    .checklist input{margin-top:4px}
+    footer{color:var(--muted);padding:20px 0 30px;font-size:.9rem}
+    @media print{
+      header{position:static}
+      nav{display:none}
+      body{background:#fff;color:#000}
+      .card{box-shadow:none;background:#fff;border:1px solid #ddd}
+      .math{background:#f6f6f6;border:1px solid #ddd}
+      .tag,.pill{border:1px solid #ccc;background:#f4f4f4;color:#111}
+      .note{border-left:4px solid #999;background:#f7f7f7;color:#222}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>Busi — Feedback Pack + Log & Domain Mastery Micro-Pack</h1>
+    <p class="sub">Standalone. NSC-aligned. No memo included. Focus = log domain + finishing discipline.</p>
+    <nav>
+      <a href="#feedback">Feedback</a>
+      <a href="#wins">What’s Strong</a>
+      <a href="#leaks">Where Marks Leak</a>
+      <a href="#micro">Log & Domain Micro-Pack</a>
+      <a href="#composite">Composite Finish Pack</a>
+      <a href="#presentation">Presentation Polish</a>
+      <a href="#checklist">Discipline Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- FEEDBACK OVERVIEW -->
+  <section class="grid" id="feedback">
+    <article class="card">
+      <div class="pill"><b>Big picture</b> You’re not weak — you’re “almost exam-clean”.</div>
+      <h2>1) Summary Feedback</h2>
+      <p>
+        Your algebra thinking is good. You solve quadratics well, you handle exponent/log methods correctly,
+        and you even catch extraneous solutions in radicals (that’s a rare W).
+      </p>
+      <p>
+        The main reason you can lose NSC marks is <span class="tag focus">domain / restrictions</span> in logarithms and
+        <span class="tag focus">finishing</span> in composite functions.
+      </p>
+
+      <div class="note">
+        <b>Coach truth:</b> NSC doesn’t mark “I understand”. It marks: restrictions written, steps shown, answer presented correctly.
+      </div>
+    </article>
+
+    <aside class="card" id="wins">
+      <h2>2) What’s Strong (Keep This)</h2>
+      <ul>
+        <li><span class="tag ok">Quadratics</span> Using quadratic formula correctly (Q1 simultaneous solving was correct).</li>
+        <li><span class="tag ok">Radicals</span> You checked and rejected the invalid solution (x=9) — excellent discipline.</li>
+        <li><span class="tag ok">Exponent/Log manipulation</span> log(a^x)=x log(a) used correctly.</li>
+        <li><span class="tag ok">Factorisation</span> K-method / factor pairs and clean solutions done well.</li>
+      </ul>
+      <div class="ruleline"></div>
+      <p class="small"><b>Presentation upgrade:</b> When solving intersections, write final answers as coordinate pairs.</p>
+    </aside>
+  </section>
+
+  <!-- MARK LEAKS -->
+  <section class="card" id="leaks" style="margin-top:14px;">
+    <div class="pill"><b>Marker lens</b> You lose marks on missing conditions, not on algebra ability.</div>
+    <h2>3) Where Marks Leak (Fix Immediately)</h2>
+
+    <h3 style="margin:0 0 6px;"><span class="tag warn">Leak #1</span> Logarithm domain restrictions not enforced</h3>
+    <p class="small">For logs you must check: argument &gt; 0 (and base conditions if the base changes).</p>
+
+    <div class="math">Example structure:
+log(x - 1) + log(x + 3) = log(2x)
+
+RESTRICTIONS:
+x - 1 > 0
+x + 3 > 0
+2x > 0
+=> x > 1 (the strongest restriction)</div>
+
+    <p class="small"><b>Why it matters:</b> Even if you solve correctly, you can include an illegal solution and lose final marks.</p>
+
+    <div class="ruleline"></div>
+
+    <h3 style="margin:0 0 6px;"><span class="tag warn">Leak #2</span> Composite functions not finished</h3>
+    <p class="small">You started g∘f but didn’t complete it. These are easy marks if you always follow the same 3 steps.</p>
+
+    <div class="math">Composite function discipline:
+1) Write: g(f(x)) =
+2) Substitute f(x) into g(   )
+3) Simplify + state domain (denominator ≠ 0, root inside ≥ 0, log argument > 0)</div>
+
+    <div class="ruleline"></div>
+
+    <h3 style="margin:0 0 6px;"><span class="tag info">Polish</span> Final answers should be clear</h3>
+    <ul>
+      <li>Intersections: write (x ; y).</li>
+      <li>Radical solutions: state “Reject … because …” (you already do this — good).</li>
+      <li>Logs: write restriction line before solving, always.</li>
+    </ul>
+  </section>
+
+  <!-- LOG & DOMAIN MICRO-PACK -->
+  <section class="card" id="micro" style="margin-top:14px;">
+    <div class="pill"><b>Micro-pack</b> Log & Domain Mastery (only the weak spot).</div>
+    <h2>4) Log & Domain Mastery — Questions Only (No Memo)</h2>
+
+    <div class="note">
+      <b>Rule you must write every time:</b><br/>
+      For log( A ): <b>A &gt; 0</b><br/>
+      For log_a(A): <b>A &gt; 0</b> and <b>a &gt; 0</b> and <b>a ≠ 1</b>
+    </div>
+
+    <details>
+      <summary>Domain checklist (copy into your book)</summary>
+      <div class="math">Before you solve any log equation:
+1) List every log argument and set it > 0
+2) Solve the equation
+3) Check each solution against the restrictions
+4) Final answer = only valid solutions</div>
+    </details>
+
+    <div class="ruleline"></div>
+
+    <h3 style="margin:0 0 6px;">Level A — Basic domain + solve</h3>
+    <div class="two">
+      <div class="qbox">
+        <h3>A1</h3>
+        <div class="math">log(x - 4) = 2</div>
+        <p class="small">Write restriction first.</p>
+      </div>
+      <div class="qbox">
+        <h3>A2</h3>
+        <div class="math">log(3x) = log(x + 10)</div>
+      </div>
+      <div class="qbox">
+        <h3>A3</h3>
+        <div class="math">log(x) + log(x - 5) = 1</div>
+      </div>
+      <div class="qbox">
+        <h3>A4</h3>
+        <div class="math">log(2x - 1) = log(7 - x)</div>
+      </div>
+    </div>
+
+    <div class="ruleline"></div>
+
+    <h3 style="margin:0 0 6px;">Level B — Using log laws + domain</h3>
+    <div class="two">
+      <div class="qbox">
+        <h3>B1</h3>
+        <div class="math">log(x - 2) + log(x + 1) = log(3x)</div>
+      </div>
+      <div class="qbox">
+        <h3>B2</h3>
+        <div class="math">log(5x) - log(x - 1) = log(10)</div>
+      </div>
+      <div class="qbox">
+        <h3>B3</h3>
+        <div class="math">log(x + 3) + log(x - 3) = log(4x)</div>
+      </div>
+      <div class="qbox">
+        <h3>B4</h3>
+        <div class="math">log(x - 1) + log(2x + 1) = log(3x + 4)</div>
+      </div>
+    </div>
+
+    <div class="ruleline"></div>
+
+    <h3 style="margin:0 0 6px;">Level C — Trickier (domain is the whole game)</h3>
+    <div class="two">
+      <div class="qbox">
+        <h3>C1</h3>
+        <div class="math">log(x - 1) = log(2 - x)</div>
+        <p class="small">This one is a trap. Restrictions decide everything.</p>
+      </div>
+      <div class="qbox">
+        <h3>C2</h3>
+        <div class="math">log(x - 2) + log(2 - x) = 0</div>
+      </div>
+      <div class="qbox">
+        <h3>C3</h3>
+        <div class="math">log(x^2 - 9) = 1</div>
+        <p class="small">Remember: x^2 - 9 > 0 first.</p>
+      </div>
+      <div class="qbox">
+        <h3>C4</h3>
+        <div class="math">log(x - 4) + log(x - 1) = log(x + 2)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPOSITE FINISH PACK -->
+  <section class="card" id="composite" style="margin-top:14px;">
+    <div class="pill"><b>Finish pack</b> Composite functions + domain (easy marks).</div>
+    <h2>5) Composite Functions — Finishing Discipline Pack</h2>
+
+    <div class="note">
+      <b>Always do these steps:</b> write g(f(x)) → substitute → simplify → state domain.
+    </div>
+
+    <div class="two">
+      <div class="qbox">
+        <h3>CF1</h3>
+        <div class="math">f(x) = x - 2
+g(x) = 1/(x + 1)
+
+Find: (g∘f)(x) and the domain.</div>
+      </div>
+
+      <div class="qbox">
+        <h3>CF2</h3>
+        <div class="math">f(x) = 2x + 1
+g(x) = 1/(x - 3)
+
+Find: (g∘f)(x) and the domain.</div>
+      </div>
+
+      <div class="qbox">
+        <h3>CF3</h3>
+        <div class="math">f(x) = x^2 - 4
+g(x) = sqrt(x)
+
+Find: (g∘f)(x) and the domain.</div>
+        <p class="small">Domain requires the inside of sqrt to be ≥ 0.</p>
+      </div>
+
+      <div class="qbox">
+        <h3>CF4</h3>
+        <div class="math">f(x) = 1/x
+g(x) = x - 5
+
+Find: (f∘g)(x) and the domain.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTATION POLISH -->
+  <section class="card" id="presentation" style="margin-top:14px;">
+    <div class="pill"><b>Exam polish</b> Same maths, higher marks.</div>
+    <h2>6) Presentation Polish Mini-Pack</h2>
+
+    <p class="small">
+      When you find intersection points, the final answer must be written as ordered pairs:
+      <b>(x ; y)</b>.
+    </p>
+
+    <div class="two">
+      <div class="qbox">
+        <h3>P1</h3>
+        <div class="math">Find the intersection points:
+y = x - 1
+y = x^2 - 4x</div>
+      </div>
+      <div class="qbox">
+        <h3>P2</h3>
+        <div class="math">Find the intersection points:
+y = 2x + 3
+y = x^2 - 5</div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Intersection answer format (copy)</summary>
+      <div class="math">Step format:
+1) Set equations equal to solve x
+2) Solve for x (factorise or formula)
+3) Substitute x into the easiest equation to get y
+4) Final answer: (x1 ; y1) and (x2 ; y2)</div>
+    </details>
+  </section>
+
+  <!-- DISCIPLINE CHECKLIST -->
+  <section class="card" id="checklist" style="margin-top:14px;">
+    <div class="pill"><b>Discipline</b> This is where marks live.</div>
+    <h2>7) NSC Discipline Checklist (Tick while working)</h2>
+
+    <div class="checklist">
+      <label><input type="checkbox"> For logs: I wrote every restriction (argument &gt; 0) before solving.</label>
+      <label><input type="checkbox"> I solved the equation step-by-step (no giant jumps).</label>
+      <label><input type="checkbox"> I checked each solution against restrictions and rejected invalid ones.</label>
+      <label><input type="checkbox"> For composites: I substituted f(x) into g( ) and simplified fully.</label>
+      <label><input type="checkbox"> I stated the domain in the final line (x ≠ …, x &gt; …, etc.).</label>
+      <label><input type="checkbox"> My final answers are clearly written: (x ; y) or x = …</label>
+    </div>
+
+    <div class="note">
+      <b>Target:</b> If you do restrictions + checking every time, your log questions become “free marks”.
+    </div>
+  </section>
+
+  <footer>
+    <div class="card" style="background:rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.08);">
+      <p style="margin:0">
+        <span class="tag focus">Final message</span>
+        You already have the maths ability. This pack is about exam-clean habits:
+        <b>domain → solve → check → present</b>. That’s the whole upgrade.
+      </p>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

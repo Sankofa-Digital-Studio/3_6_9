@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grade 12 Maths | K‑Method Masterclass </title>
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --paper:#12100b;
+      --card:#16130c;
+      --text:#f5f3ee;
+      --muted:#c9c2b2;
+      --line:rgba(255,255,255,.10);
+      --amber:#f59e0b;
+      --honey:#fbbf24;
+      --wax:#fef3c7;
+      --brown:#3a2a12;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --info:#60a5fa;
+      --shadow: 0 14px 36px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#fff7ed;
+        --paper:#fffaf0;
+        --card:#ffffff;
+        --text:#1f160b;
+        --muted:#5b4a2a;
+        --line:rgba(31,22,11,.12);
+        --shadow: 0 12px 28px rgba(31,22,11,.12);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(900px 420px at 10% 0%, rgba(245,158,11,.28), transparent 60%),
+        radial-gradient(900px 420px at 90% 0%, rgba(251,191,36,.22), transparent 60%),
+        radial-gradient(700px 360px at 50% 110%, rgba(245,158,11,.12), transparent 60%),
+        var(--bg);
+      line-height:1.65;
+    }
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--honey)}
+    .top{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background: color-mix(in oklab, var(--bg) 78%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .top-inner{
+      max-width:1080px; margin:0 auto; padding:14px 16px;
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: color-mix(in oklab, var(--paper) 82%, transparent);
+    }
+    .pill{
+      font-weight:900;
+      letter-spacing:.08em;
+      font-size:12px;
+      color:#1a1207;
+      background: linear-gradient(90deg, var(--amber), var(--honey));
+      padding:7px 10px;
+      border-radius:999px;
+      box-shadow: 0 10px 24px rgba(245,158,11,.22);
+    }
+    .meta b{display:block; font-size:14px}
+    .meta span{display:block; font-size:12px; color:var(--muted)}
+    .cta{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:8px 10px;
+      background: color-mix(in oklab, var(--paper) 82%, transparent);
+      max-width: 360px;
+    }
+    .wrap{max-width:1080px; margin:0 auto; padding:16px}
+    .layout{display:grid; grid-template-columns: 280px 1fr; gap:16px; align-items:start}
+    @media (max-width: 920px){ .layout{grid-template-columns:1fr} }
+    .toc{
+      position:sticky; top:86px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: color-mix(in oklab, var(--paper) 84%, transparent);
+      box-shadow: var(--shadow);
+    }
+    .toc h3{
+      margin:0;
+      padding:14px 14px 10px;
+      font-size:12px;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      color:var(--muted);
+      border-bottom:1px solid var(--line);
+    }
+    .toc a{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 14px;
+      border-bottom:1px solid var(--line);
+      font-size:14px;
+    }
+    .toc a:last-child{border-bottom:none}
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      margin-top:6px;
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--amber) 18%, transparent);
+    }
+    .toc a.active{
+      background: color-mix(in oklab, var(--amber) 12%, transparent);
+    }
+    .toc a.active .dot{
+      background: linear-gradient(180deg, var(--amber), var(--honey));
+      border-color: color-mix(in oklab, var(--amber) 60%, var(--line));
+    }
+    details.mobile{
+      display:none;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: color-mix(in oklab, var(--paper) 84%, transparent);
+      box-shadow: var(--shadow);
+    }
+    details.mobile summary{cursor:pointer; padding:14px; font-weight:900}
+    details.mobile a{display:block; padding:10px 14px; border-top:1px solid var(--line)}
+    @media (max-width: 920px){
+      .toc{display:none}
+      details.mobile{display:block}
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklab, var(--paper) 86%, transparent);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      margin-bottom:14px;
+    }
+    .card-h{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(245,158,11,.18), transparent 58%),
+        color-mix(in oklab, var(--paper) 84%, transparent);
+    }
+    .card-h h1{margin:0; font-size:20px; letter-spacing:-.02em}
+    .card-h h2{margin:0; font-size:16px; letter-spacing:-.01em}
+    .sub{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .card-b{padding:16px}
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width: 720px){ .grid2{grid-template-columns:1fr} }
+    .callout{
+      border-left:4px solid var(--amber);
+      background: color-mix(in oklab, var(--amber) 12%, transparent);
+      padding:10px 12px;
+      border-radius: 14px;
+      margin:12px 0;
+    }
+    .callout.good{border-left-color: var(--good); background: color-mix(in oklab, var(--good) 10%, transparent);}
+    .callout.warn{border-left-color: var(--warn); background: color-mix(in oklab, var(--warn) 12%, transparent);}
+    .callout.info{border-left-color: var(--info); background: color-mix(in oklab, var(--info) 10%, transparent);}
+    ul,ol{margin:10px 0 10px 20px}
+    li{margin:6px 0}
+    .mono, code{
+      font-family:var(--mono);
+      font-size:.98em;
+      padding:2px 6px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--paper) 70%, transparent);
+      white-space:nowrap;
+    }
+    .steps{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      overflow:hidden;
+      background: color-mix(in oklab, var(--paper) 82%, transparent);
+    }
+    .step{
+      padding:12px 12px;
+      border-top:1px solid var(--line);
+    }
+    .step:first-child{border-top:none}
+    .step b{display:inline-block; margin-bottom:4px}
+    .work{
+      margin-top:10px;
+      border-radius: 14px;
+      border:1px dashed color-mix(in oklab, var(--line) 90%, transparent);
+      padding:12px;
+      background:
+        linear-gradient(transparent 0, transparent 28px, color-mix(in oklab, var(--line) 75%, transparent) 29px) 0 0/100% 29px;
+    }
+    .work span{display:block; color:var(--muted); font-size:12px; margin-bottom:8px}
+    .eq{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: color-mix(in oklab, var(--paper) 84%, transparent);
+      margin:10px 0;
+    }
+    .tag{
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding:6px 8px;
+      border-radius:999px;
+      background: color-mix(in oklab, var(--amber) 18%, transparent);
+      border:1px solid var(--line);
+      color: var(--muted);
+    }
+    .tag.hard{background: color-mix(in oklab, var(--warn) 20%, transparent)}
+    .tag.new{background: color-mix(in oklab, var(--info) 14%, transparent)}
+    details.reveal{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      overflow:hidden;
+      background: color-mix(in oklab, var(--paper) 84%, transparent);
+      margin:10px 0;
+    }
+    details.reveal summary{
+      cursor:pointer;
+      padding:12px 12px;
+      font-weight:900;
+    }
+    .reveal-b{padding:12px 12px; border-top:1px solid var(--line)}
+    .audio{
+      display:grid; gap:10px;
+      padding:12px;
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: color-mix(in oklab, var(--paper) 84%, transparent);
+    }
+    input[type="file"]{
+      width:100%;
+      padding:10px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--paper) 88%, transparent);
+      color:var(--text);
+    }
+    audio{width:100%}
+    .footer{color:var(--muted); font-size:12px; padding:6px 2px}
+    @media print{
+      body{background:white; color:black}
+      .top, .toc, details.mobile{display:none !important}
+      .layout{display:block}
+      .card{box-shadow:none}
+      .mono, code{white-space:normal}
+    }
+.display-center{
+display: flex;
+display: center;
+justify-context: center;
+aligin-items: center
+}
+
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="pill">v2.0.0</span>
+        <div class="meta">
+          <b>K‑Method Masterclass</b>
+          <span>Quadratics • Zero Rule • Zero Product • “bug‑free solving”</span>
+        </div>
+      </div>
+      <div class="cta">Goal: make the K‑method feel <b>obvious</b>, not mysterious. One engine. Repeatable marks. 🍯</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="layout">
+      <aside>
+        <nav class="toc" aria-label="Table of contents">
+          <h3>Navigate</h3>
+          <a href="#what" data-id="what"><span class="dot"></span><span>What is the K‑method?</span></a>
+          <a href="#when" data-id="when"><span class="dot"></span><span>When can I use it?</span></a>
+          <a href="#validate" data-id="validate"><span class="dot"></span><span>Input Validation Trick (AC)</span></a>
+          <a href="#why" data-id="why"><span class="dot"></span><span>Why does it work?</span></a>
+          <a href="#names" data-id="names"><span class="dot"></span><span>Other names (same idea)</span></a>
+          <a href="#engine" data-id="engine"><span class="dot"></span><span>The engine steps (foolproof)</span></a>
+          <a href="#examples" data-id="examples"><span class="dot"></span><span>Worked examples (6 equations)</span></a>
+          <a href="#script" data-id="script"><span class="dot"></span><span>Lecturer read‑out script</span></a>
+          <a href="#audio" data-id="audio"><span class="dot"></span><span>Add your audio recording</span></a>
+        </nav>
+
+        <details class="mobile">
+          <summary>Navigate masterclass</summary>
+          <a href="#what">What is the K‑method?</a>
+          <a href="#when">When can I use it?</a>
+          <a href="#validate">Input Validation Trick (AC)</a>
+          <a href="#why">Why does it work?</a>
+          <a href="#names">Other names</a>
+          <a href="#engine">Engine steps</a>
+          <a href="#examples">Worked examples</a>
+        </details>
+
+        <div class="footer">Inner Voice: keep saying “What’s step 1?” until it becomes your instinct.</div>
+      </aside>
+
+      <main>
+        <section class="card" id="what">
+          <header class="card-h">
+            <h1>What is the K‑method?</h1>
+            <p class="sub">It’s not magic. It’s a <b>logic method</b> for solving quadratic equations by turning them into a product equal to zero.</p>
+          </header>
+          <div class="card-b">
+            <div class="callout info">
+              <b>Simple definition:</b> The K‑method is “<b>make it zero</b>, then <b>break it into factors</b>, then use the rule that a product is zero only if one factor is zero.”
+            </div>
+
+            <div class="grid2">
+              <div>
+                <h2 style="margin:0 0 8px 0;">What you are trying to find</h2>
+                <p>You want the values of <span class="mono">x</span> that make the equation true. Those values are called:</p>
+                <ul>
+                  <li><b>solutions</b> / <b>roots</b> / <b>zeros</b></li>
+                  <li>and on a graph they are the <b>x‑intercepts</b> (where <span class="mono">y=0</span>)</li>
+                </ul>
+              </div>
+              <div>
+                <h2 style="margin:0 0 8px 0;">Why students get stuck</h2>
+                <p>Most confusion comes from one of these:</p>
+                <ul>
+                  <li>Trying to “solve” while the equation is not equal to <span class="mono">0</span></li>
+                  <li>Not seeing that a quadratic can become brackets</li>
+                  <li>Dividing by <span class="mono">x</span> (and deleting a solution)</li>
+                </ul>
+                <div class="callout warn"><b>Key idea:</b> This method feels hard only until you run it a few times. Then it becomes muscle memory.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="when">
+          <header class="card-h">
+            <h2>When can I use it?</h2>
+            <p class="sub">Use it when you can rewrite the equation as <span class="mono">(something)(something) = 0</span>.</p>
+          </header>
+          <div class="card-b">
+            <h3 style="margin:0 0 6px 0;">Fast “Yes/No” test</h3>
+            <div class="steps">
+              <div class="step">
+                <b>Test 1 — Is it a quadratic?</b><br>
+                If the highest power of <span class="mono">x</span> is <span class="mono">x²</span>, you’re in the right neighbourhood.
+              </div>
+              <div class="step">
+                <b>Test 2 — Can you make it equal to zero?</b><br>
+                Move everything to one side until you get <span class="mono">ax² + bx + c = 0</span>.
+              </div>
+              <div class="step">
+                <b>Test 3 — Can it factorise?</b><br>
+                If you can write it as brackets (factors), the K‑method is your fastest path.
+              </div>
+            </div>
+
+            <div class="callout">
+              <b>Deliberate thinking cue:</b> Don’t jump to the answer. Ask: “What form do I need?” → “<span class="mono">=0</span>” → “Can it factorise?” → then solve.
+            </div>
+
+            <details class="reveal">
+              <summary>How do I quickly guess if it factorises?</summary>
+              <div class="reveal-b">
+                <ul>
+                  <li>If <span class="mono">a=1</span> (like <span class="mono">x² + bx + c</span>), you look for two numbers that multiply to <span class="mono">c</span> and add to <span class="mono">b</span>.</li>
+                  <li>If <span class="mono">a≠1</span>, it can still factorise, but it’s more “exam style.” If it doesn’t factor nicely, use the quadratic formula (still part of your engine).</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        
+
+        <section class="card" id="validate">
+          <header class="card-h">
+            <h2>The “Input Validation” Trick (AC / Middle‑Term Check)</h2>
+            <p class="sub">This is how you stop factorising from feeling like guessing. You validate your inputs like a developer before you factorise.</p>
+          </header>
+          <div class="card-b">
+            <div class="callout info">
+              <b>Why we do this:</b> when <span class="mono">a ≠ 1</span>, your brain wants to panic. This checklist forces order.
+              You’ll write the same variables every time until it becomes automatic.
+            </div>
+
+            <div class="grid2">
+              <div>
+                <h3 style="margin:0 0 8px 0;">The variables you MUST write (memory drill)</h3>
+                <ol>
+                  <li><b>Correct / standard form:</b> <span class="mono">ax^2 + bx + c = 0</span> (type exponent as <span class="mono">^</span>, e.g. <span class="mono">x^2</span>)</li>
+                  <li><b>a</b> (alone)</li>
+                  <li><b>b</b> (alone)</li>
+                  <li><b>c</b> (alone)</li>
+                  <li><b>a·c</b></li>
+                  <li><b>m</b> (alone)</li>
+                  <li><b>n</b> (alone)</li>
+                  <li><b>Middle‑term check:</b> <span class="mono">m + n = b</span> ✅</li>
+                </ol>
+
+                <div class="callout warn">
+                  <b>Common bug:</b> Some learners write <span class="mono">m·n = b</span>. That’s <b>not</b> the middle term.
+                  The correct rule is: <span class="mono">m·n = a·c</span> and <span class="mono">m+n=b</span>.
+                </div>
+              </div>
+
+              <div>
+                <h3 style="margin:0 0 8px 0;">How it works (in one breath)</h3>
+                <div class="steps">
+                  <div class="step"><b>Step A:</b> Compute <span class="mono">a·c</span>.</div>
+                  <div class="step"><b>Step B:</b> Find <span class="mono">m</span> and <span class="mono">n</span> so <span class="mono">m·n = a·c</span>.</div>
+                  <div class="step"><b>Step C:</b> Check the middle term: <span class="mono">m + n = b</span>.</div>
+                  <div class="step"><b>Step D:</b> Split <span class="mono">bx</span> into <span class="mono">mx + nx</span>, then group‑factor.</div>
+                </div>
+                <div class="callout good">
+                  <b>ELI12:</b> You’re finding two “helper numbers” that <b>multiply</b> to the product, and <b>add</b> to the middle.
+                  That’s why it’s called “split the middle term”.
+                </div>
+              </div>
+            </div>
+
+            <h3 style="margin:14px 0 6px 0;">Pair‑Finder (systematic, no guessing)</h3>
+            <p class="sub" style="margin-top:0;">If you get stuck finding <span class="mono">m</span> and <span class="mono">n</span>, do this. It works on your mobile device, laptop or desktop and keeps your mind calm.</p>
+
+            <div class="callout info">
+              <b>Rule:</b> List factor pairs of <span class="mono">a·c</span>. Then pick the pair whose <b>sum</b> equals <span class="mono">b</span>.
+              <br><span style="color:var(--muted); font-size:13px">If <span class="mono">a·c</span> is negative, one number is positive and one is negative.</span>
+            </div>
+
+            <div class="panel" style="margin-top:10px">
+              <h4 style="margin:0 0 10px 0;">Mini tool (optional): find <span class="mono">m</span> and <span class="mono">n</span></h4>
+              <div class="grid2">
+                <div>
+                  <label style="display:block; font-weight:900; margin-bottom:6px">Enter <span class="mono">a·c</span></label>
+                  <input id="acInput" inputmode="numeric" placeholder="e.g. 24 or -12"
+                         style="width:100%; padding:12px; border-radius:14px; border:1px solid var(--line); background: color-mix(in oklab, var(--paper) 88%, transparent); color:var(--text);" />
+                </div>
+                <div>
+                  <label style="display:block; font-weight:900; margin-bottom:6px">Enter <span class="mono">b</span> (middle coefficient)</label>
+                  <input id="bInput" inputmode="numeric" placeholder="e.g. 10 or -1"
+                         style="width:100%; padding:12px; border-radius:14px; border:1px solid var(--line); background: color-mix(in oklab, var(--paper) 88%, transparent); color:var(--text);" />
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+                <button id="pairBtn" type="button"
+                  style="cursor:pointer; border:1px solid var(--line); border-radius:999px; padding:10px 14px; font-weight:900;
+                         background: linear-gradient(90deg, rgba(245,158,11,.22), rgba(251,191,36,.18)); color:var(--text);">
+                  Find pairs
+                </button>
+                <button id="clearBtn" type="button"
+                  style="cursor:pointer; border:1px solid var(--line); border-radius:999px; padding:10px 14px; font-weight:900;
+                         background: color-mix(in oklab, var(--paper) 86%, transparent); color:var(--muted);">
+                  Clear
+                </button>
+              </div>
+
+              <div id="pairResult" style="margin-top:12px"></div>
+            </div>
+
+            <details class="reveal">
+              <summary>Manual method (no tool): how to list pairs fast</summary>
+              <div class="reveal-b">
+                <ol>
+                  <li>Write <span class="mono">a·c</span>. Example: <span class="mono">24</span>.</li>
+                  <li>List factor pairs: <span class="mono">1×24</span>, <span class="mono">2×12</span>, <span class="mono">3×8</span>, <span class="mono">4×6</span>.</li>
+                  <li>Check sums: <span class="mono">1+24=25</span>, <span class="mono">2+12=14</span>, <span class="mono">3+8=11</span>, <span class="mono">4+6=10</span> ✅</li>
+                  <li>So <span class="mono">m=4</span>, <span class="mono">n=6</span> (or the other way around).</li>
+                  <li>If <span class="mono">a·c</span> is negative, make one number negative so the product stays negative, then check the sum.</li>
+                </ol>
+              </div>
+            </details>
+
+
+
+            <h3 style="margin:0 0 6px 0;">Mini‑Lab: Validate these 3 equations (no factorising yet)</h3>
+            <p class="sub" style="margin-top:0;">Do the checklist only: standard form, a, b, c, a·c, then find m and n. If you can do this, factorising becomes easier.</p>
+
+            <div class="eq"><span class="tag">Lab</span><b>Equation A:</b> <span class="mono">3x^2 + 10x + 8 = 0</span></div>
+            <details class="reveal">
+              <summary>Reveal the validation (m, n)</summary>
+              <div class="reveal-b">
+                <ul>
+                  <li><span class="mono">a=3</span>, <span class="mono">b=10</span>, <span class="mono">c=8</span></li>
+                  <li><span class="mono">a·c = 24</span></li>
+                  <li>Choose <span class="mono">m=6</span>, <span class="mono">n=4</span> because <span class="mono">6·4=24</span> and <span class="mono">6+4=10</span>.</li>
+                  <li>So you will later split: <span class="mono">10x = 6x + 4x</span>.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="eq"><span class="tag">Lab</span><b>Equation B:</b> <span class="mono">6x^2 - x - 2 = 0</span></div>
+            <details class="reveal">
+              <summary>Reveal the validation (m, n)</summary>
+              <div class="reveal-b">
+                <ul>
+                  <li><span class="mono">a=6</span>, <span class="mono">b=-1</span>, <span class="mono">c=-2</span></li>
+                  <li><span class="mono">a·c = -12</span></li>
+                  <li>Choose <span class="mono">m=3</span>, <span class="mono">n=-4</span> because <span class="mono">3·(-4)=-12</span> and <span class="mono">3+(-4)=-1</span>.</li>
+                  <li>Later split: <span class="mono">-x = 3x - 4x</span>.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="eq"><span class="tag">Lab</span><b>Equation C:</b> <span class="mono">2x^2 + 7x + 3 = 0</span></div>
+            <details class="reveal">
+              <summary>Reveal the validation (m, n)</summary>
+              <div class="reveal-b">
+                <ul>
+                  <li><span class="mono">a=2</span>, <span class="mono">b=7</span>, <span class="mono">c=3</span></li>
+                  <li><span class="mono">a·c = 6</span></li>
+                  <li>Choose <span class="mono">m=6</span>, <span class="mono">n=1</span> because <span class="mono">6·1=6</span> and <span class="mono">6+1=7</span>.</li>
+                  <li>Later split: <span class="mono">7x = 6x + x</span>.</li>
+                </ul>
+              </div>
+            </details>
+
+            <div class="callout">
+              <b>Confidence rule:</b> If you can’t find <span class="mono">m</span> and <span class="mono">n</span> quickly, you are not lost, you just need directions.
+              Therefore: (1) try factor pairs systematically, or (2) use the quadratic formula safety net.
+            </div>
+
+            <div class="work"><span>Write your validation table here (repeat for each equation):</span></div>
+          </div>
+        </section>
+
+<section class="card" id="why">
+          <header class="card-h">
+            <h2>Why does it work?</h2>
+            <p class="sub">Because of a rule that’s always true in real numbers.</p>
+          </header>
+          <div class="card-b">
+            <div class="callout good">
+              <b>Zero Product Rule (the heart of it):</b><br>
+              If <span class="mono">A × B = 0</span>, then <span class="mono">A = 0</span> or <span class="mono">B = 0</span> (or both).
+            </div>
+
+            <p><b>Why that rule is “foolproof”:</b> In real life numbers, you can’t multiply two non‑zero numbers and magically get zero. Zero is special.</p>
+
+            <div class="grid2">
+              <div class="panel">
+                <h3 style="margin:0 0 8px 0;">What “foolproof” really means</h3>
+                <ul>
+                  <li>Every step is a <b>legal move</b> that keeps the equation true.</li>
+                  <li>You don’t guess roots. You <b>prove</b> them using logic.</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <h3 style="margin:0 0 8px 0;">One big warning (the only way people break it)</h3>
+                <p>If you <b>divide by something that could be zero</b>, you can delete a valid solution.</p>
+                <div class="callout warn"><b>Rule:</b> Never divide by <span class="mono">x</span> (or any expression) unless you first check if it can equal <span class="mono">0</span>.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="names">
+          <header class="card-h">
+            <h2>Other names (same idea)</h2>
+            <p class="sub">Different textbooks use different labels. Don’t let names intimidate you.</p>
+          </header>
+          <div class="card-b">
+            <ul>
+              <li><b>Factorisation method</b> (common in school)</li>
+              <li><b>Zero Product Property</b> / <b>Zero Product Rule</b></li>
+              <li><b>Null Factor Law</b></li>
+              <li><b>Finding the roots/zeros</b> by factorising</li>
+            </ul>
+            <div class="callout info"><b>Translation:</b> It’s the same engine with different branding.</div>
+          </div>
+        </section>
+
+        <section class="card" id="engine">
+          <header class="card-h">
+            <h2>The engine steps (deliberate, repeatable)</h2>
+            <p class="sub">When learners say “it doesn’t make sense,” it’s usually because they’re skipping a step.</p>
+          </header>
+          <div class="card-b">
+            <div class="steps">
+              <div class="step">
+                <b>Step 1 — Make it zero</b><br>
+                Put everything on one side so you get <span class="mono">ax² + bx + c = 0</span>.
+                <div class="callout info"><b>Reason:</b> The Zero Product Rule needs a product equal to zero.</div>
+              </div>
+              <div class="step">
+                <b>Step 2 — Factorise</b><br>
+                Rewrite <span class="mono">ax² + bx + c</span> as brackets (factors) if possible.
+                <div class="callout info"><b>Reason:</b> Brackets give you “A×B”. Without factors, you can’t use the rule.</div>
+              </div>
+              <div class="step">
+                <b>Step 3 — Zero Product</b><br>
+                If <span class="mono">(A)(B)=0</span>, then set <span class="mono">A=0</span> <b>or</b> <span class="mono">B=0</span>.
+                <div class="callout info"><b>Reason:</b> This creates two simpler equations you can solve.</div>
+              </div>
+              <div class="step">
+                <b>Step 4 — Solve + Check</b><br>
+                Solve each small equation and check your answers in the original.
+                <div class="callout warn"><b>Reason:</b> Checks catch mistakes and protect you from illegal moves.</div>
+              </div>
+              <div class="step">
+                <b>Step 5 — Safety Net (if it won’t factorise)</b><br>
+                Use the quadratic formula: <span class="mono">x = (-b ± √(b² - 4ac)) / (2a)</span>.
+                <div class="callout good"><b>Reason:</b> You still get marks even when factorising fails.
+				<br>
+				When given a file, I can't display the denomenator, therefore you'll see e.g / (2a) 
+				</br>
+				<br>
+				That means divided or over 2a
+				</br>
+				</div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="card" id="examples">
+          <header class="card-h">
+            <h2>Worked examples (6 equations)</h2>
+            <p class="sub">We start with the same equations you’ve already seen — including one more: 3x² + 10x + 8 = 0 — then we add two new ones. Two are exam‑level hard.</p>
+          </header>
+          <div class="card-b"><!-- Example 2 -->
+            <div class="eq"><span class="tag">Seen</span><b>Equation 2:</b> <span class="mono">x(x + 4) = 0</span></div>
+            <details class="reveal">
+              <summary>Show deliberate steps</summary>
+              <div class="reveal-b">
+                <ol>
+                  <li><b>Already a product:</b> <span class="mono">x</span> times <span class="mono">(x+4)</span> equals zero.</li>
+                  <li><b>Zero Product:</b> <span class="mono">x = 0</span> or <span class="mono">x + 4 = 0</span>.</li>
+                  <li><b>Solve:</b> <span class="mono">x = 0</span> or <span class="mono">x = -4</span>.</li>
+                  <li><b>Important:</b> This is why dividing by <span class="mono">x</span> is dangerous — you would delete <span class="mono">x=0</span>.</li>
+                </ol>
+              </div>
+            </details>
+
+            
+            <!-- Example: Added (Seen) -->
+            <div class="eq"><span class="tag">Seen</span><b>Equation:</b> <span class="mono">3x² + 10x + 8 = 0</span></div>
+            <details class="reveal" open>
+              <summary>Show deliberate steps (no quadratic formula needed)</summary>
+              <div class="reveal-b">
+                <ol>
+                  <li><b>Step 1 (already = 0):</b> Good. We can try to factorise.</li>
+                  <li><b>Step 2 (factorise idea):</b> We want brackets that multiply to <span class="mono">3x²</span> and to <span class="mono">+8</span>, and the middle must become <span class="mono">+10x</span>.</li>
+                  <li><b>Build the brackets:</b> Try <span class="mono">(3x + 4)(x + 2)</span>.<br>
+                      Check quickly: <span class="mono">(3x)(x)=3x²</span> and <span class="mono">4·2=8</span>.<br>
+                      Middle terms: <span class="mono">3x·2 = 6x</span> and <span class="mono">4·x = 4x</span>. Total <span class="mono">6x + 4x = 10x</span>. ✅</li>
+                  <li><b>So:</b> <span class="mono">3x² + 10x + 8 = (3x + 4)(x + 2)</span></li>
+                  <li><b>Step 3 (Zero Product):</b> <span class="mono">(3x + 4)(x + 2) = 0</span> means:<br>
+                      <span class="mono">3x + 4 = 0</span> <b>or</b> <span class="mono">x + 2 = 0</span></li>
+                  <li><b>Solve:</b> <span class="mono">x = -4/3</span> or <span class="mono">x = -2</span></li>
+                  <li><b>Why this is “still K‑method”:</b> You did the full engine: make it 0 → factorise → zero product → solve. The quadratic formula is only the safety net when factorising fails.</li>
+                </ol>
+              </div>
+            </details>
+<!-- Example 3 -->
+            <div class="eq"><span class="tag">Seen</span><b>Equation 3:</b> <span class="mono">x² = 5x + 6</span></div>
+            <details class="reveal">
+              <summary>Show deliberate steps</summary>
+              <div class="reveal-b">
+                <ol>
+                  <li><b>Step 1 (make it zero):</b> move everything to one side:<br>
+                    <span class="mono">x² - 5x - 6 = 0</span></li>
+                  <li><b>Step 2 (factorise):</b> find two numbers that multiply to <span class="mono">-6</span> and add to <span class="mono">-5</span>: that is <span class="mono">-6</span> and <span class="mono">+1</span>.<br>
+                    <span class="mono">(x - 6)(x + 1) = 0</span></li>
+                  <li><b>Step 3 (zero product):</b> <span class="mono">x - 6 = 0</span> or <span class="mono">x + 1 = 0</span></li>
+                  <li><b>Solve:</b> <span class="mono">x = 6</span> or <span class="mono">x = -1</span></li>
+                </ol>
+              </div>
+            </details>
+
+            <!-- Example 4 -->
+            <div class="eq"><span class="tag">Seen</span><b>Equation 4:</b> <span class="mono">2x² = 8x</span></div>
+            <details class="reveal">
+              <summary>Show deliberate steps</summary>
+              <div class="reveal-b">
+                <ol>
+                  <li><b>Step 1 (make it zero):</b> <span class="mono">2x² - 8x = 0</span></li>
+                  <li><b>Step 2 (factorise):</b> take out the common factor:<br>
+                    <span class="mono">2x(x - 4) = 0</span></li>
+                  <li><b>Step 3 (zero product):</b> <span class="mono">2x = 0</span> or <span class="mono">x - 4 = 0</span></li>
+                  <li><b>Solve:</b> <span class="mono">x = 0</span> or <span class="mono">x = 4</span></li>
+                  <li><b>Note:</b> You could divide by <span class="mono">2</span> safely (because it can’t be zero), but don’t divide by <span class="mono">x</span>.</li>
+                </ol>
+              </div>
+            </details>
+
+            <!-- New Example 5 (Exam hard - factor) -->
+            <div class="eq"><span class="tag new">New</span><span class="tag hard">Exam‑Hard</span><b>Equation 5:</b> <span class="mono">6x² - x - 2 = 0</span></div>
+            <details class="reveal">
+              <summary>Show deliberate steps</summary>
+              <div class="reveal-b">
+                <ol>
+                  <li><b>Step 1:</b> It’s already <span class="mono">=0</span>.</li>
+                  <li><b>Step 2 (factorise):</b> we want brackets that multiply to <span class="mono">6x²</span> and <span class="mono">-2</span> and give middle term <span class="mono">-x</span>.<br>
+                    One factorisation is: <span class="mono">(3x - 2)(2x + 1) = 0</span></li>
+                  <li><b>Step 3:</b> <span class="mono">3x - 2 = 0</span> or <span class="mono">2x + 1 = 0</span></li>
+                  <li><b>Solve:</b> <span class="mono">x = 2/3</span> or <span class="mono">x = -1/2</span></li>
+                  <li><b>Check quickly:</b> plug into original to confirm signs.</li>
+                </ol>
+              </div>
+            </details>
+
+            <!-- New Example 6 (Exam hard - formula) -->
+            <div class="eq"><span class="tag new">New</span><span class="tag hard">Exam‑Hard</span><b>Equation 6:</b> <span class="mono">4x² + 3x - 7 = 0</span></div>
+            <details class="reveal">
+              <summary>Show deliberate steps (use Safety Net)</summary>
+              <div class="reveal-b">
+                <ol>
+                  <li><b>Step 1:</b> already <span class="mono">=0</span>.</li>
+                  <li><b>Step 2:</b> This one doesn’t factor nicely for most learners, so we use the quadratic formula (still part of the engine).</li>
+                  <li><b>Set a, b, c:</b> <span class="mono">a=4</span>, <span class="mono">b=3</span>, <span class="mono">c=-7</span>.</li>
+                  <li><b>Compute discriminant:</b> <span class="mono">b² - 4ac = 3² - 4(4)(-7) = 9 + 112 = 121</span></li>
+                  <li><b>Square root:</b> <span class="mono">√121 = 11</span></li>
+                  <li><b>Formula:</b> <span class="mono">x = (-b ± √(b²-4ac)) / (2a)</span><br>
+                    <span class="mono">x = (-3 ± 11) / 8</span></li>
+                  <li><b>Solutions:</b> <span class="mono">x = 1</span> or <span class="mono">x = -7/4</span></li>
+                </ol>
+              </div>
+            </details>
+
+            <div class="callout good">
+              <b>Exam words you now understand:</b> “Solve for x”, “Find the roots/solutions”, “Find the zeros”, “Find x‑intercepts”, “Hence determine…”.
+            </div>
+
+          </div>
+        </section>
+ <div class="display-center"
+      <b>  <div class="footer">"In math, mistakes are not failures — they’re stepping stones to understanding"
+		<p>
+		"themba inqubo, sizoyifinyelela"
+		</p>
+		</div>
+</b>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // TOC active state
+    const links = Array.from(document.querySelectorAll('.toc a[data-id]'));
+    const sections = links.map(a => document.getElementById(a.dataset.id)).filter(Boolean);
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          links.forEach(l => l.classList.toggle('active', l.dataset.id === e.target.id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px", threshold: 0.01 });
+    sections.forEach(s => obs.observe(s));
+
+    // Audio upload -> player
+    const file = document.getElementById('audioFile');
+    const player = document.getElementById('player');
+    const hint = document.getElementById('audioHint');
+    file.addEventListener('change', () => {
+      const f = file.files && file.files[0];
+      if(!f){ return; }
+      const url = URL.createObjectURL(f);
+      player.src = url;
+      hint.textContent = "Loaded: " + f.name + " • Press play ▶️";
+    });
+  
+    // Pair-Finder tool (AC method helper)
+    function factorPairs(n){
+      const absN = Math.abs(n);
+      const pairs = [];
+      for(let i=1; i*i<=absN; i++){
+        if(absN % i === 0){
+          const j = absN / i;
+          pairs.push([i, j]);
+        }
+      }
+      return pairs;
+    }
+
+    function renderPairs(ac, b){
+      const host = document.getElementById('pairResult');
+      if(!host) return;
+
+      if(!Number.isFinite(ac) || !Number.isFinite(b)){
+        host.innerHTML = '<div class="callout warn"><b>Enter numbers first.</b> Example: a·c = 24, b = 10</div>';
+        return;
+      }
+
+      const pairs = factorPairs(ac);
+      const chips = [];
+      let found = [];
+
+      pairs.forEach(([p,q]) => {
+        const combos = ac < 0 ? [[p, -q], [-p, q]] : [[p, q], [-p, -q]];
+        combos.forEach(([m,n]) => {
+          const sum = m + n;
+          const ok = sum === b;
+          if(ok) found.push([m,n]);
+          const style = ok
+            ? 'border-left:4px solid var(--good); background: color-mix(in oklab, var(--good) 12%, transparent);'
+            : 'border-left:4px solid var(--line); background: color-mix(in oklab, var(--paper) 86%, transparent);';
+          chips.push(`<div style="padding:10px 12px; border:1px solid var(--line); border-radius:14px; ${style}">
+              <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap">
+                <div><b>m</b>=<span class="mono">${m}</span> &nbsp; <b>n</b>=<span class="mono">${n}</span></div>
+                <div style="color:var(--muted); font-size:13px">m·n=<span class="mono">${m*n}</span> &nbsp; m+n=<span class="mono">${sum}</span></div>
+              </div>
+            </div>`);
+        });
+      });
+
+      const header = found.length
+        ? `<div class="callout good"><b>Match found:</b> choose any highlighted pair where <span class="mono">m+n=b</span>. Then split <span class="mono">bx</span> into <span class="mono">mx + nx</span>.</div>`
+        : `<div class="callout warn"><b>No pair matched</b> (for integers). That usually means the quadratic may not factor nicely. Use the quadratic formula safety net.</div>`;
+
+      host.innerHTML = header + `<div style="display:grid; gap:10px; margin-top:10px">${chips.join('')}</div>`;
+    }
+
+    const pairBtn = document.getElementById('pairBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const acInput = document.getElementById('acInput');
+    const bInput = document.getElementById('bInput');
+
+    if(pairBtn && clearBtn && acInput && bInput){
+      pairBtn.addEventListener('click', () => {
+        const ac = parseInt(acInput.value, 10);
+        const b = parseInt(bInput.value, 10);
+        renderPairs(ac, b);
+      });
+      clearBtn.addEventListener('click', () => {
+        acInput.value = '';
+        bInput.value = '';
+        const host = document.getElementById('pairResult');
+        if(host) host.innerHTML = '';
+      });
+    }
+
+  </script>
+</body>
+</html>

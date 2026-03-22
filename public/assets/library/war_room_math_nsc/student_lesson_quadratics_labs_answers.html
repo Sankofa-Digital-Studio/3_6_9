@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title title="Sankofa Digital Mastery System">Section 1 Solutions | Sankofa Digital</title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --panel: #fdfefe; 
+            --border: #ecf0f1; 
+            --success: #27ae60;
+            --info: #2980b9;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; color: var(--main); margin: 0; padding: 10px; line-height: 1.6; }
+        .wrapper { max-width: 900px; margin: 20px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { border-left: 8px solid var(--success); padding-left: 15px; text-transform: uppercase; letter-spacing: 2px; font-size: 1.4em; }
+        h2 { background: var(--main); color: white; padding: 8px 15px; border-radius: 4px; margin-top: 30px; font-size: 1.1em; }
+        
+        .toolbox-summary { background: #f0f4f8; border: 1px solid var(--info); border-radius: 6px; padding: 20px; margin: 20px 0; }
+        .tool-item { margin-bottom: 10px; font-size: 0.9em; }
+        .tool-item strong { color: var(--info); }
+
+        .solution-card { border: 1px solid var(--border); border-radius: 6px; margin: 15px 0; }
+        .sol-header { background: #f8f9fa; padding: 10px 15px; font-weight: bold; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .sol-body { padding: 15px; display: none; }
+        
+        .step-list { margin: 0; padding-left: 20px; font-size: 0.95em; }
+        .step-list li { margin-bottom: 10px; }
+        .math-block { display: block; font-family: 'Courier New', monospace; background: #eee; padding: 5px 10px; border-radius: 4px; margin: 5px 0; font-weight: bold; color: #b71c1c; }
+        .toggle-btn { background: var(--success); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>Section 1 Solutions: The Quadratic Architect</h1>
+
+    <div class="toolbox-summary">
+        <h3>Section 1 Mastery Toolbox</h3>
+        <div class="tool-item"><strong>Tool A (The Discriminant):</strong> &Delta; = b<sup>2</sup> - 4ac. Determines the nature of roots.</div>
+        <div class="tool-item"><strong>Tool B (K-Method):</strong> Identify a repeating complex pattern and replace it with 'k' to simplify.</div>
+        <div class="tool-item"><strong>Tool C (Standard Form):</strong> ax<sup>2</sup> + bx + c = 0. Always equate to zero before factoring.</div>
+    </div>
+
+    
+
+    <h2>Part 1: Toolbox Mechanics</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. Solve: (x + 2)<sup>2</sup> - 5(x + 2) + 6 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Pattern detected: (x + 2). Let k = (x + 2).</li>
+                <li>Equation: k<sup>2</sup> - 5k + 6 = 0.</li>
+                <li>Factor: (k - 3)(k - 2) = 0 &there4; k = 3 or k = 2.</li>
+                <li>Unmask: (x + 2) = 3 &rarr; x = 1.</li>
+                <li>Unmask: (x + 2) = 2 &rarr; x = 0.</li>
+                <li><strong>Ans:</strong> x = 1 or x = 0.</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>Part 2: The Deep End Challenges</h2>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>1. (x<sup>2</sup> - 2x)<sup>2</sup> - 2(x<sup>2</sup> - 2x) = 3</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = (x<sup>2</sup> - 2x).</li>
+                <li>k<sup>2</sup> - 2k - 3 = 0 &rarr; (k - 3)(k + 1) = 0.</li>
+                <li>k = 3 OR k = -1.</li>
+                <li><strong>Path A:</strong> x<sup>2</sup> - 2x = 3 &rarr; x<sup>2</sup> - 2x - 3 = 0 &rarr; (x - 3)(x + 1) = 0 &rarr; x = 3 or -1.</li>
+                <li><strong>Path B:</strong> x<sup>2</sup> - 2x = -1 &rarr; x<sup>2</sup> - 2x + 1 = 0 &rarr; (x - 1)<sup>2</sup> = 0 &rarr; x = 1.</li>
+                <li><strong>Ans:</strong> x = 3; -1; 1.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>2. x<sup>2</sup> - 3x - 10 = 4 / (x<sup>2</sup> - 3x)</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = (x<sup>2</sup> - 3x).</li>
+                <li>k - 10 = 4/k &rarr; k<sup>2</sup> - 10k - 4 = 0.</li>
+                <li>Use Quadratic Formula for k: k = [10 &plusmn; &radic;(100 + 16)] / 2 = 5 &plusmn; &radic;29.</li>
+                <li>Unmask: x<sup>2</sup> - 3x = 5 &plusmn; &radic;29.</li>
+                <li>Solve for x using the formula again. This creates irrational roots.</li>
+                <li><strong>Ans:</strong> x &asymp; 4,46; -1,46; 3,57; -0,57.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>3. (2x<sup>2</sup> + x)<sup>2</sup> - 14(2x<sup>2</sup> + x) = -48</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = (2x<sup>2</sup> + x).</li>
+                <li>k<sup>2</sup> - 14k + 48 = 0 &rarr; (k - 8)(k - 6) = 0.</li>
+                <li>k = 8 OR k = 6.</li>
+                <li><strong>Path A:</strong> 2x<sup>2</sup> + x - 8 = 0 &rarr; x = (-1 &plusmn; &radic;65) / 4.</li>
+                <li><strong>Path B:</strong> 2x<sup>2</sup> + x - 6 = 0 &rarr; (2x - 3)(x + 2) = 0 &rarr; x = 1,5 or -2.</li>
+                <li><strong>Ans:</strong> x = 1,5; -2; (-1 &plusmn; &radic;65)/4.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>4. x - 5&radic;x + 6 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = &radic;x. Then x = k<sup>2</sup>.</li>
+                <li>k<sup>2</sup> - 5k + 6 = 0 &rarr; (k - 3)(k - 2) = 0.</li>
+                <li>k = 3 OR k = 2.</li>
+                <li>Unmask: &radic;x = 3 &rarr; x = 9. &radic;x = 2 &rarr; x = 4.</li>
+                <li><strong>Ans:</strong> x = 9 or 4.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>5. 3(x + 1)<sup>2</sup> - 5(x + 1) = 2</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = (x + 1).</li>
+                <li>3k<sup>2</sup> - 5k - 2 = 0 &rarr; (3k + 1)(k - 2) = 0.</li>
+                <li>k = 2 OR k = -1/3.</li>
+                <li>Unmask: x + 1 = 2 (x=1) OR x + 1 = -1/3 (x = -4/3).</li>
+                <li><strong>Ans:</strong> x = 1 or -4/3.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>6. (x<sup>2</sup> - 5x)<sup>2</sup> + 10(x<sup>2</sup> - 5x) + 24 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = x<sup>2</sup> - 5x.</li>
+                <li>k<sup>2</sup> + 10k + 24 = 0 &rarr; (k + 6)(k + 4) = 0.</li>
+                <li>k = -6 OR k = -4.</li>
+                <li><strong>Path A:</strong> x<sup>2</sup> - 5x + 6 = 0 &rarr; (x - 3)(x - 2) = 0 &rarr; x = 3; 2.</li>
+                <li><strong>Path B:</strong> x<sup>2</sup> - 5x + 4 = 0 &rarr; (x - 4)(x - 1) = 0 &rarr; x = 4; 1.</li>
+                <li><strong>Ans:</strong> x = 4; 3; 2; 1.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>7. 2(x<sup>2</sup> + 1/x<sup>2</sup>) - 9(x + 1/x) + 14 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = (x + 1/x). Then k<sup>2</sup> = x<sup>2</sup> + 2 + 1/x<sup>2</sup>.</li>
+                <li>Sub: 2(k<sup>2</sup> - 2) - 9k + 14 = 0 &rarr; 2k<sup>2</sup> - 9k + 10 = 0.</li>
+                <li>(2k - 5)(k - 2) = 0 &rarr; k = 2,5 or 2.</li>
+                <li>Unmask: x + 1/x = 2 &rarr; x<sup>2</sup> - 2x + 1 = 0 &rarr; x = 1.</li>
+                <li>Unmask: x + 1/x = 2,5 &rarr; 2x<sup>2</sup> - 5x + 2 = 0 &rarr; x = 2 or 0,5.</li>
+                <li><strong>Ans:</strong> x = 2; 1; 0,5.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>8. (x<sup>2</sup> + 2x - 5)(x<sup>2</sup> + 2x - 2) = 40</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = x<sup>2</sup> + 2x.</li>
+                <li>(k - 5)(k - 2) = 40 &rarr; k<sup>2</sup> - 7k + 10 = 40.</li>
+                <li>k<sup>2</sup> - 7k - 30 = 0 &rarr; (k - 10)(k + 3) = 0.</li>
+                <li>k = 10 OR k = -3.</li>
+                <li><strong>Path A:</strong> x<sup>2</sup> + 2x - 10 = 0 &rarr; x = (-2 &plusmn; &radic;44) / 2 = -1 &plusmn; &radic;11.</li>
+                <li><strong>Path B:</strong> x<sup>2</sup> + 2x + 3 = 0 &rarr; No real solution (&Delta; < 0).</li>
+                <li><strong>Ans:</strong> x = -1 &plusmn; &radic;11.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>9. 1 / (x<sup>2</sup> - 3x + 3) + 1 / (x<sup>2</sup> - 3x + 5) = 1/2</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = x<sup>2</sup> - 3x.</li>
+                <li>1/(k+3) + 1/(k+5) = 1/2.</li>
+                <li>LCD 2(k+3)(k+5): 2(k+5) + 2(k+3) = (k+3)(k+5).</li>
+                <li>4k + 16 = k<sup>2</sup> + 8k + 15 &rarr; k<sup>2</sup> + 4k - 1 = 0.</li>
+                <li>k = (-4 &plusmn; &radic;20) / 2 = -2 &plusmn; &radic;5.</li>
+                <li>Unmask and solve for x using formula.</li>
+                <li><strong>Ans:</strong> x &asymp; 3,08; -0,08; 3,57; -0,57.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="solution-card">
+        <div class="sol-header"><span>10. x<sup>4</sup> - 13x<sup>2</sup> + 36 = 0</span><button class="toggle-btn" onclick="toggle(this)">Show Steps</button></div>
+        <div class="sol-body">
+            <ol class="step-list">
+                <li>Let k = x<sup>2</sup>.</li>
+                <li>k<sup>2</sup> - 13k + 36 = 0 &rarr; (k - 9)(k - 4) = 0.</li>
+                <li>k = 9 OR k = 4.</li>
+                <li>Unmask: x<sup>2</sup> = 9 (x = &plusmn;3) OR x<sup>2</sup> = 4 (x = &plusmn;2).</li>
+                <li><strong>Ans:</strong> x = &plusmn;3 or &plusmn;2.</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggle(btn) {
+        const body = btn.parentElement.nextElementSibling;
+        if (body.style.display === "block") {
+            body.style.display = "none";
+            btn.innerText = "Show Steps";
+        } else {
+            body.style.display = "block";
+            btn.innerText = "Hide Steps";
+        }
+    }
+</script>
+
+</body>
+</html>

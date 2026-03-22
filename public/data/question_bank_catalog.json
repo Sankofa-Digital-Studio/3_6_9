@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "topics": [
+    { "topicId": "algebra", "title": "Algebraic Equations and Structure", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/algebra.json", "label": "Algebraic Equations [Core Bank]" },
+    { "topicId": "functions", "title": "Functions and Transformations", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/functions.json", "label": "Functions and Transformations [Core Bank]" },
+    { "topicId": "logarithms", "title": "Logarithms", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/logarithms.json", "label": "Logarithms [Core Bank]" },
+    { "topicId": "exponentials", "title": "Exponentials", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/exponentials.json", "label": "Exponentials [Core Bank]" },
+    { "topicId": "finance", "title": "Finance, Growth, and Depreciation", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/finance.json", "label": "Finance [Core Bank]" },
+    { "topicId": "probability", "title": "Probability", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/probability.json", "label": "Probability [Core Bank]" },
+    { "topicId": "number_patterns", "title": "Number Patterns", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/number_patterns.json", "label": "Number Patterns [Core Bank]" },
+    { "topicId": "series", "title": "Sequences and Series", "paperId": "paper1", "sourceKind": "core_bank", "dataPath": "./data/question_bank/series.json", "label": "Series [Core Bank]" },
+    { "topicId": "calculus", "title": "Calculus", "paperId": "paper2", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/calculus.json", "label": "Calculus [Expanded Bank]" },
+    { "topicId": "inverses", "title": "Inverse Functions", "paperId": "paper1", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/inverses.json", "label": "Inverses [Expanded Bank]" },
+    { "topicId": "euclidean_geometry", "title": "Euclidean Geometry", "paperId": "paper2", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/euclidean_geometry.json", "label": "Euclidean Geometry [Expanded Bank]" },
+    { "topicId": "analytical_geometry", "title": "Analytical Geometry", "paperId": "paper2", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/analytical_geometry.json", "label": "Analytical Geometry [Expanded Bank]" },
+    { "topicId": "trigonometry", "title": "Trigonometry", "paperId": "paper2", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/trigonometry.json", "label": "Trigonometry [Expanded Bank]" },
+    { "topicId": "finance_growth_decay", "title": "Finance (Growth and Decay)", "paperId": "paper1", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/finance_growth_decay.json", "label": "Finance Growth and Decay [Expanded Bank]" },
+    { "topicId": "probability_counting_principle", "title": "Probability (Counting Principle)", "paperId": "paper2", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/probability_counting_principle.json", "label": "Probability Counting Principle [Expanded Bank]" },
+    { "topicId": "functions_graphs", "title": "Functions (Graphs)", "paperId": "paper1", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/functions_graphs.json", "label": "Functions Graphs [Expanded Bank]" },
+    { "topicId": "inequalities", "title": "Inequalities", "paperId": "paper1", "sourceKind": "expanded_bank", "dataPath": "./data/question_bank_expanded/inequalities.json", "label": "Inequalities [Expanded Bank]" }
+  ]
+}

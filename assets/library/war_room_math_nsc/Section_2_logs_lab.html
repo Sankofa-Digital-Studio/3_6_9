@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title title="Sankofa Digital Mastery System">Section 2: The Logarithmic Rescue | </title>
+    <style>
+        :root { 
+            --main: #1a1a1a; 
+            --accent: #d35400; 
+            --panel: #fdfefe; 
+            --border: #ecf0f1; 
+            --success: #27ae60;
+            --danger: #c0392b;
+            --info: #2980b9;
+        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f4f9; color: var(--main); margin: 0; padding: 10px; }
+        .wrapper { max-width: 1100px; margin: 20px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { border-left: 8px solid var(--accent); padding-left: 15px; text-transform: uppercase; letter-spacing: 2px; }
+        h2 { background: var(--main); color: white; padding: 12px 20px; border-radius: 4px; margin-top: 40px; display: flex; align-items: center; }
+        .section-num { background: var(--accent); color: white; padding: 2px 10px; border-radius: 4px; margin-right: 15px; font-size: 0.8em; }
+        
+        /* Toolbox Styling */
+        .toolbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin: 20px 0; }
+        .tool-card { border: 2px solid var(--main); border-radius: 8px; overflow: hidden; background: white; display: flex; flex-direction: column; }
+        .tool-header { background: var(--main); color: white; padding: 10px; font-weight: bold; text-align: center; text-transform: uppercase; font-size: 0.9em; }
+        .tool-body { padding: 15px; flex-grow: 1; }
+        .formula-display { font-size: 1.3em; color: var(--accent); text-align: center; font-weight: bold; margin: 10px 0; font-family: 'Courier New', monospace; background: #fff4ed; padding: 10px; border-radius: 4px; }
+        
+        .usage-tag { font-size: 0.8em; color: var(--info); font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 5px; }
+        .tool-body p { margin: 8px 0; font-size: 0.9em; line-height: 1.5; }
+        .translation { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; color: #444; font-style: italic; }
+
+        /* General Layout */
+        .narrative-box { background: #ebf5fb; border-left: 5px solid var(--info); padding: 20px; margin: 20px 0; border-radius: 4px; }
+        .theory-deep-dive { background: #fffefe; border: 1px solid var(--border); padding: 20px; margin: 20px 0; border-radius: 8px; border-left: 5px solid var(--accent); }
+        .theory-deep-dive h4 { margin: 0 0 10px 0; color: var(--accent); font-size: 1em; text-transform: uppercase; }
+
+        /* Interactive Question UI */
+        .question { background: var(--panel); border: 1px solid var(--border); padding: 15px; margin: 10px 0; border-radius: 5px; position: relative; }
+        .q-text { font-weight: bold; display: block; margin-bottom: 10px; padding-right: 80px; }
+        .mark-badge { position: absolute; top: 15px; right: 15px; background: #eee; color: #555; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; }
+        .btn-group { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+        .action-btn { background: none; border: 1px solid var(--main); color: var(--main); padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 0.8em; transition: 0.2s; }
+        .action-btn:hover { background: var(--main); color: white; }
+        .sol-btn { border-color: var(--success); color: var(--success); }
+        .sol-btn:hover { background: var(--success); }
+        
+        .toggle-box { display: none; margin-top: 15px; padding: 15px; border-radius: 4px; font-size: 0.9em; border-left: 4px solid; }
+        .sol-box { background: #e8f6ef; border-color: var(--success); color: #1b5e20; font-weight: bold; }
+        .step-box { background: #f0f4f8; border-color: var(--info); color: #2c3e50; }
+        
+        .hint-btn { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 5px 10px; cursor: pointer; border-radius: 3px; font-size: 0.8em; margin-top: 10px; }
+        .hint-text { display: none; color: #7f8c8d; font-style: italic; margin-top: 10px; border-top: 1px solid #eee; padding-top: 5px; }
+        .mechanics-header { color: var(--info); border-bottom: 2px solid var(--info); display: inline-block; margin-top: 30px; text-transform: uppercase; font-size: 0.9em; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>NSC_ Mastery Module</h1>
+
+    <section id="sec2">
+        <h2><span class="section-num">02</span> Section 2: The Logarithmic Rescue</h2>
+        
+        <div class="narrative-box">
+            <strong>The Narrative: The Inverse Search</strong><br>
+            Exponentials tell us the result of growth. Logarithms do the opposite: they search for the "Time" or "Power" needed to reach that result. If 2<sup>x</sup> = 8, the Log asks: <em>"How many times must 2 multiply itself to get 8?"</em>
+        </div>
+
+        <div class="toolbox-grid">
+            <div class="tool-card">
+                <div class="tool-header">1. Definition Law (The Swap)</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> The core bridge between log and exponential forms.</p>
+                    <p>2. <strong>Why:</strong> To liberate a variable trapped in the exponent or the log argument.</p>
+                    <div class="formula-display">log<sub>b</sub>(A) = C &harr; b<sup>C</sup> = A</div>
+                    <div class="translation">
+                        <p>1. <strong>Real Values:</strong> log<sub>2</sub>(8) = 3 because 2<sup>3</sup> = 8.</p>
+                        <p>2. <strong>Step:</strong> Identify the small base (b), the power (C), and the answer (A).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-header">2. Product Law</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> Combining two logs with the same base that are being added.</p>
+                    <p>2. <strong>Why:</strong> To condense multiple terms into one "solvable" term.</p>
+                    <div class="formula-display">log<sub>b</sub>(M) + log<sub>b</sub>(N) = log<sub>b</sub>(MN)</div>
+                    <div class="translation">
+                        <p>1. <strong>Real Values:</strong> log(2) + log(5) = log(10) = 1.</p>
+                        <p>2. <strong>Step:</strong> Check bases are identical, then multiply the arguments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-header">3. Quotient Law</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> Consolidating logs that are being subtracted.</p>
+                    <p>2. <strong>Why:</strong> To simplify fractional relationships within logs.</p>
+                    <div class="formula-display">log<sub>b</sub>(M) - log<sub>b</sub>(N) = log<sub>b</sub>(M/N)</div>
+                    <div class="translation">
+                        <p>1. <strong>Real Values:</strong> log(200) - log(2) = log(100) = 2.</p>
+                        <p>2. <strong>Step:</strong> Subtracting logs results in the division of the insides.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-header">4. Change of Base Law</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> Breaking a log into a fraction of two standard logs.</p>
+                    <p>2. <strong>Why:</strong> To solve logs with "unfriendly" bases using a standard calculator.</p>
+                    <div class="formula-display">log<sub>b</sub>(A) = log(A) / log(b)</div>
+                    <div class="translation">
+                        <p>1. <strong>Real Values:</strong> log<sub>3</sub>(7) = log 7 / log 3.</p>
+                        <p>2. <strong>Step:</strong> Put the "Big" number on top and the "Base" on the bottom.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-header">5. Power Law</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> Moving an exponent from inside the log to the front.</p>
+                    <p>2. <strong>Why:</strong> To turn exponential problems into simple multiplication.</p>
+                    <div class="formula-display">log<sub>b</sub>(M<sup>p</sup>) = p . log<sub>b</sub>(M)</div>
+                    <div class="translation">
+                        <p>1. <strong>Real Values:</strong> log(10<sup>3</sup>) = 3 . log(10).</p>
+                        <p>2. <strong>Step:</strong> The exponent inside "slides" down to the ground level.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-header">6. Identity & Zero Laws</div>
+                <div class="tool-body">
+                    <span class="usage-tag">The Behind:</span>
+                    <p>1. <strong>How:</strong> Fundamental constants of the log world.</p>
+                    <p>2. <strong>Why:</strong> Rapid simplification of complex-looking terms.</p>
+                    <div class="formula-display">log<sub>b</sub>(b) = 1 | log<sub>b</sub>(1) = 0</div>
+                    <div class="translation">
+                        <p>1. <strong>Identity:</strong> If base and argument match, the result is 1.</p>
+                        <p>2. <strong>Zero:</strong> Any log of 1 is always 0, no matter the base.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory-deep-dive">
+            <h4>Deep Theory: The Constraints of Logarithms</h4>
+            <p>1. <strong>Positive Argument:</strong> log<sub>b</sub>(x) only exists if x &gt; 0. You cannot take the log of a negative number or zero.</p>
+            <p>2. <strong>Positive Base:</strong> The base (b) must be positive and b &ne; 1.</p>
+            <p>3. <strong>Hidden Base:</strong> If no base is written (e.g., log 100), it is always assumed to be <strong>Base 10</strong>.</p>
+        </div>
+
+        
+
+        <h3 class="mechanics-header">Toolbox Mechanics (Fundamental Practice)</h3>
+        
+        <div class="question">
+            <span class="mark-badge">3 Marks</span>
+            <span class="q-text">1. [Tool 2] Simplify: log(2) + log(50)</span>
+            <div class="btn-group">
+                <button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button>
+                <button class="action-btn sol-btn" onclick="toggleElem(this, 'sol')">Show Solution</button>
+            </div>
+            <div class="toggle-box step-box">
+                <p>1. Identify common base (10).</p>
+                <p>2. Apply Product Law: log(2 &times; 50).</p>
+                <p>3. Simplify: log(100) = 2.</p>
+            </div>
+            <div class="toggle-box sol-box">Ans: 2</div>
+        </div>
+
+        <div class="question">
+            <span class="mark-badge">4 Marks</span>
+            <span class="q-text">2. [Tool 4] Evaluate: log<sub>2</sub>(10) correct to 2 decimal places.</span>
+            <div class="btn-group"><button class="action-btn" onclick="toggleElem(this, 'step')">Show Steps</button></div>
+            <div class="toggle-box step-box">
+                <p>1. Calculator cannot do Base 2 directly.</p>
+                <p>2. Apply Change of Base: log(10) / log(2).</p>
+                <p>3. Calculate: 1 / 0,301... &asymp; 3,32.</p>
+            </div>
+        </div>
+
+        <h3>The Challenge (Hybrid Questions)</h3>
+        <div class="question"><span class="mark-badge">5 Marks</span> 1. Solve for x: log<sub>3</sub>(x - 2) + log<sub>3</sub>(x + 6) = 2 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Use Product Law, then Definition Swap.</div></div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 2. Solve for x: (log x)<sup>2</sup> - log(x<sup>3</sup>) + 2 = 0 <button class="hint-btn" onclick="t(this)">Hint</button><div class="hint-text">Use Power Law on middle term, then let k = log x.</div></div>
+        <div class="question"><span class="mark-badge">5 Marks</span> 3. Solve for x: 2<sup>2x</sup> - 6(2<sup>x</sup>) + 8 = 0</div>
+        <div class="question"><span class="mark-badge">7 Marks</span> 4. Solve for x: log<sub>2</sub>x + 4 . log<sub>x</sub>2 = 5</div>
+        <div class="question"><span class="mark-badge">5 Marks</span> 5. Solve for x: 3<sup>x+1</sup> - 3<sup>x-1</sup> = 24</div>
+        <div class="question"><span class="mark-badge">4 Marks</span> 6. log(x + 3) = log(x) + log(3)</div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 7. 5<sup>2x</sup> - 24(5<sup>x</sup>) - 25 = 0</div>
+        <div class="question"><span class="mark-badge">8 Marks</span> 8. log<sub>2</sub>(9<sup>x-1</sup> + 7) = 2 + log<sub>2</sub>(3<sup>x-1</sup> + 1)</div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 9. x<sup>log x</sup> = 100x</div>
+        <div class="question"><span class="mark-badge">4 Marks</span> 10. log<sub>x</sub>(2) + log<sub>x</sub>(8) = 4</div>
+        <div class="question"><span class="mark-badge">5 Marks</span> 11. e<sup>2x</sup> - 4e<sup>x</sup> - 5 = 0</div>
+        <div class="question"><span class="mark-badge">4 Marks</span> 12. log<sub>2</sub>(log<sub>3</sub> x) = 1</div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 13. 4<sup>x</sup> - 3 . 2<sup>x+1</sup> + 8 = 0</div>
+        <div class="question"><span class="mark-badge">6 Marks</span> 14. 2 . log<sub>3</sub>x - log<sub>3</sub>(x - 2) = 2</div>
+        <div class="question"><span class="mark-badge">3 Marks</span> 15. 7<sup>x</sup> = 50</div>
+    </section>
+</div>
+
+<script>
+    function t(btn) {
+        var txt = btn.nextElementSibling;
+        txt.style.display = (txt.style.display === 'block') ? 'none' : 'block';
+    }
+    function toggleElem(btn, type) {
+        const parent = btn.closest('.question');
+        const solBox = parent.querySelector('.sol-box');
+        const stepBox = parent.querySelector('.step-box');
+        if(type === 'sol') {
+            solBox.style.display = solBox.style.display === 'block' ? 'none' : 'block';
+            if (stepBox) stepBox.style.display = 'none';
+        } else {
+            stepBox.style.display = stepBox.style.display === 'block' ? 'none' : 'block';
+            if (solBox) solBox.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>

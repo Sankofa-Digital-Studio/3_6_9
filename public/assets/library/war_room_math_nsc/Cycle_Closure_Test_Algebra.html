@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sink-or-Swim — Elite Algebra-Backbone Drill (150 Marks)</title>
+
+  <!--
+    ✅ Single-file app. Runs offline. No local server needed.
+    ✅ Update requests applied:
+      1) Universal Weapons: rules displayed as individual <p> tags AND inside an accordion (<details>).
+      2) Questions: question content also displayed inside an accordion to look cleaner.
+      3) Removed LaTeX/Math libraries and replaced with HTML-only math formatting.
+      4) Header line rewritten in first-person (as you).
+      5) Leave everything else as-is (logic + structure preserved).
+  -->
+
+  <style>
+    :root{
+      --bg:#0b0a07;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(0,0,0,.35);
+      --line: rgba(212,160,23,.35);
+      --amber:#d4a017;
+      --ink:#f6f2e8;
+      --muted:#d7d2c6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --ok:#2e7d32;
+      --warn:#b26a00;
+      --danger:#a33;
+      --soft:#ffffff12;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 800px at 12% 0%, rgba(212,160,23,.18), transparent 55%),
+        radial-gradient(900px 700px at 90% 5%, rgba(212,160,23,.10), transparent 55%),
+        var(--bg);
+      color:var(--ink);
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+    header{
+      position: sticky; top:0; z-index:50;
+      background: linear-gradient(180deg, rgba(11,10,7,.95), rgba(11,10,7,.68));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .wrap{max-width:1150px;margin:0 auto;padding:.9rem 1rem}
+    h1{margin:.05rem 0 .2rem;font-size:1.15rem;color:#ffe3a0}
+    .sub{margin:0;color:var(--muted);font-size:.93rem}
+    .badges{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .25rem}
+    .badge{
+      display:inline-flex;gap:.45rem;align-items:center;
+      padding:.25rem .6rem;border:1px solid var(--line);
+      border-radius:999px;background:rgba(212,160,23,.08);
+      color:#ffe9b8;font-size:.84rem;white-space:nowrap;
+    }
+    nav{margin-top:.65rem;display:flex;gap:.5rem;flex-wrap:wrap}
+    nav a{
+      text-decoration:none;color:#ffe9b8;
+      border:1px solid rgba(212,160,23,.25);
+      background:rgba(0,0,0,.18);
+      padding:.35rem .55rem;border-radius:10px;font-size:.9rem
+    }
+    main{max-width:1150px;margin:0 auto;padding:.9rem 1rem 2.3rem;display:grid;gap:.9rem}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:1rem;
+    }
+    h2{margin:.1rem 0 .6rem;font-size:1.08rem;color:#ffe3a0}
+    h3{margin:1rem 0 .35rem;font-size:1rem;color:#ffe3a0}
+    p{margin:.45rem 0}
+    .mini{color:var(--muted);font-size:.92rem}
+    .note{
+      border-left:4px solid rgba(212,160,23,.75);
+      background:rgba(212,160,23,.07);
+      padding:.65rem .8rem;border-radius:10px;color:#ffeec9
+    }
+    .warn{
+      border-left:4px solid rgba(178,106,0,.75);
+      background:rgba(178,106,0,.12);
+      padding:.65rem .8rem;border-radius:10px;color:#ffe6c2
+    }
+    .ok{
+      border-left:4px solid rgba(46,125,50,.8);
+      background:rgba(46,125,50,.12);
+      padding:.65rem .8rem;border-radius:10px;color:#dff7e0
+    }
+    .danger{
+      border-left:4px solid rgba(170,51,51,.8);
+      background:rgba(170,51,51,.12);
+      padding:.65rem .8rem;border-radius:10px;color:#ffd6d6
+    }
+    .math{
+      background:#0f0f0f;
+      border:1px solid rgba(212,160,23,.35);
+      border-radius:12px;
+      padding:.75rem .85rem;
+      font-family:var(--mono);
+      color:#eaeaea;
+      overflow:auto;
+    }
+    .math p{margin:.35rem 0}
+    .kbd{
+      font-family:var(--mono);
+      background:var(--soft);
+      border:1px solid rgba(255,255,255,.14);
+      padding:.1rem .35rem;border-radius:8px;
+      color:#fff3d3;white-space:nowrap;
+    }
+    .grid{display:grid;gap:.9rem}
+    @media(min-width: 980px){ .grid.two{grid-template-columns: 1.1fr .9fr} }
+    .pill{
+      display:inline-block;
+      padding:.18rem .55rem;
+      border-radius:999px;
+      border:1px solid rgba(212,160,23,.45);
+      background:rgba(212,160,23,.10);
+      color:#ffe7b7;
+      font-size:.85rem;
+      margin:.2rem .35rem .2rem 0;
+      white-space:nowrap;
+    }
+    .q{
+      padding:.75rem .85rem;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+    }
+    .q h4{margin:.05rem 0 .4rem;color:#ffe3a0}
+    .q .head{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .q .meta{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .btnrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+    button{
+      border:1px solid rgba(212,160,23,.30);
+      background:rgba(0,0,0,.28);
+      color:#ffe9b8;
+      padding:.45rem .65rem;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    button:hover{border-color:rgba(212,160,23,.55);background:rgba(0,0,0,.35)}
+    button:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      border-color:rgba(255,255,255,.12);
+      background:rgba(255,255,255,.03);
+      color:rgba(246,242,232,.55);
+    }
+    .timer{
+      font-family:var(--mono);
+      padding:.15rem .45rem;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.22);
+      color:#fff3d3;
+      white-space:nowrap;
+    }
+    .status{
+      font-family:var(--mono);
+      font-size:.85rem;
+      color:var(--muted);
+    }
+
+    /* Accordion (details) styling */
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius:12px;
+      padding:.65rem .8rem;
+      margin:.55rem 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      color:#ffe3a0;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    .summaryRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.6rem;
+      flex-wrap:wrap;
+    }
+    .chev{
+      font-family:var(--mono);
+      opacity:.85;
+    }
+
+    /* Modal */
+    .overlay{
+      position:fixed;inset:0;
+      background:rgba(0,0,0,.55);
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      padding:1rem;
+      z-index:100;
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width:min(920px, 100%);
+      max-height:88vh;
+      overflow:auto;
+      background:rgba(12,12,12,.92);
+      border:1px solid rgba(212,160,23,.35);
+      border-radius:16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+      padding:1rem;
+    }
+    .modal h3{margin:.1rem 0 .35rem}
+    .modal .toprow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .modal .close{
+      border-color:rgba(255,255,255,.14);
+      color:#f6f2e8;
+      background:rgba(255,255,255,.06);
+    }
+    .fieldrow{display:grid;gap:.6rem;margin-top:.75rem}
+    @media(min-width: 860px){ .fieldrow{grid-template-columns: 1fr 1fr 1.4fr} }
+    label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.25rem}
+    input, select{
+      width:100%;
+      padding:.55rem .6rem;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25);
+      color:var(--ink);
+      font-family:var(--mono);
+      outline:none;
+    }
+    input[readonly]{
+      opacity:.75;
+      background:rgba(255,255,255,.04);
+    }
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:.8rem;
+      font-family:var(--mono);
+      font-size:.92rem;
+    }
+    .table th,.table td{
+      border-bottom:1px solid rgba(255,255,255,.10);
+      padding:.55rem .4rem;
+      vertical-align:top;
+    }
+    .table th{color:#ffe3a0;text-align:left}
+    .tag{
+      display:inline-block;
+      padding:.12rem .45rem;
+      border-radius:999px;
+      border:1px solid rgba(212,160,23,.35);
+      background:rgba(212,160,23,.10);
+      color:#ffe7b7;
+      font-size:.82rem;
+      margin-right:.35rem;
+      white-space:nowrap;
+    }
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:.9rem;
+      padding:.4rem 0 1rem;
+    }
+    .scroll-indicator{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .28rem .6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212,160,23,.30);
+      background: rgba(0,0,0,.35);
+      color: #ffe9b8;
+      font-size: .82rem;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+      animation: hintFade 9s ease forwards;
+    }
+    .scroll-indicator .chev{font-family: var(--mono); opacity: .95; animation: bob 1.15s ease-in-out infinite;}
+    @keyframes bob{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(2px);opacity:1}}
+    @keyframes hintFade{0%{opacity:0;transform:translateX(-50%) translateY(10px)}12%{opacity:1;transform:translateX(-50%) translateY(0)}70%{opacity:1}100%{opacity:0}}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">🍯 Sankofa • Sink-or-Swim</span>
+      <span class="badge">🧰 Toolbox-first</span>
+      <span class="badge">⏱ Locked after timebox</span>
+      <span class="badge">🧪 Elite NSC/IEB-style</span>
+      <span class="badge">🧠 Algebra backbone</span>
+    </div>
+    <h1>Elite Drill: 150 Marks • Strict Discipline • No Full Answers</h1>
+    <p class="sub">They want better? Cool. <b>I’m testing better.</b> You capture the rule-chain, submit a choice, and you earn the reveal. ✅</p>
+    <nav>
+      <a href="#how">How this works</a>
+      <a href="#rules">Universal weapons</a>
+      <a href="#paper">Questions (150)</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="how" class="card">
+    <h2>How this drill works (non-negotiable)</h2>
+    <div class="grid two">
+      <div class="note">
+        <p><b>Game rule:</b> you don’t get the “reveal answer” just because you’re stressed. You earn it.</p>
+        <div class="math">
+          <p>To unlock Reveal (per question):</p>
+          <p>1) Must be within timebox</p>
+          <p>2) Must capture ≥ 80% of the rule-chain steps</p>
+          <p>3) Must submit an answer choice</p>
+        </div>
+        <p class="mini">This forces exam thinking: correct decisions before “final answer”.</p>
+      </div>
+
+      <div class="warn">
+        <p><b>Discipline rules:</b></p>
+        <ul>
+          <li>Start the timer before working.</li>
+          <li>Use <span class="kbd">Rules / Steps</span> to log your method chain.</li>
+          <li>If you can’t name the rule, you can’t claim the marks.</li>
+          <li>When time ends: steps lock. No edits. (Exam reality.)</li>
+        </ul>
+        <p class="mini"><b>Teacher support policy:</b> send a photo of your work + “I broke the rule at …”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" class="card">
+    <h2>Universal Weapons (formula mode reminders)</h2>
+
+    <!-- ✅ CLEANER: accordion + each rule line in its own <p> -->
+    <details open>
+      <summary>
+        <div class="summaryRow">
+          <span>Open Weapons Pack (use this before you touch the algebra)</span>
+          <span class="chev">⌄</span>
+        </div>
+      </summary>
+
+      <div class="math">
+        <p><b>LOGS:</b> log(a<sup>x</sup>) = x·log(a)</p>
+        <p><b>LOGS:</b> log(A) + log(B) = log(AB)</p>
+        <p><b>LOGS:</b> log(A) − log(B) = log(A/B)</p>
+        <p><b>LOGS:</b> log(A) = log(B) ⇒ A = B</p>
+        <p><b>LOGS (domain):</b> A &gt; 0, B &gt; 0 (and anything inside a log must be &gt; 0)</p>
+
+        <p><b>FUNCTIONS:</b> (g∘f)(x) = g(f(x))</p>
+        <p><b>FUNCTIONS:</b> Inside-first rule: do f first, then g</p>
+
+        <p><b>FRACTIONS:</b> LCM = lcm(denominators)</p>
+        <p><b>FRACTIONS:</b> Multiply the whole equation: LCM·(LHS) = LCM·(RHS)</p>
+
+        <p><b>QUADRATICS:</b> ax<sup>2</sup> + bx + c = 0</p>
+        <p><b>QUADRATICS:</b> x = (−b ± √(b<sup>2</sup> − 4ac)) / (2a)</p>
+        <p><b>QUADRATICS:</b> Structure: factor / complete square / formula</p>
+
+        <p><b>SURDS:</b> √a·√b = √(ab)</p>
+        <p><b>SURDS:</b> √a/√b = √(a/b)</p>
+        <p><b>SURDS:</b> Rationalise the denominator when required</p>
+
+        <p><b>TRIG IDENTITY:</b> sin<sup>2</sup>x + cos<sup>2</sup>x = 1</p>
+        <p><b>TRIG:</b> tan x = sin x / cos x</p>
+        <p><b>TRIG IDENTITY:</b> 1 + tan<sup>2</sup>x = sec<sup>2</sup>x</p>
+
+        <p><b>CALCULUS:</b> If y = x<sup>n</sup>, then dy/dx = n·x<sup>n−1</sup></p>
+        <p><b>CALCULUS:</b> Gradient at x = a is f′(a)</p>
+      </div>
+
+      <div class="ok">
+        <p><b>Marker lens:</b> correct structure + correct transformations = marks, even before the final number.</p>
+        <p class="mini">This drill is built to force structure first. That’s why steps matter.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="paper" class="card">
+    <h2>Questions (150 marks)</h2>
+    <p class="mini">Each question is “algebra backbone”. You can solve on paper. Here you log the method chain + submit a choice.</p>
+
+    <div id="questions"></div>
+
+    <div class="footer">🍯 Sankofa rule: stop arguing with standards. Train to meet them.</div>
+  </section>
+</main>
+
+<div class="scroll-indicator"><span class="chev">↓</span><span>Scroll</span></div>
+
+<!-- RULES / STEPS MODAL -->
+<div class="overlay" id="stepsOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stepsTitle">
+    <div class="toprow">
+      <div>
+        <h3 id="stepsTitle">Rules / Steps</h3>
+        <p class="mini" id="stepsSub">Log the method chain. Locked after timebox.</p>
+      </div>
+      <button class="close" id="stepsCloseBtn">Close</button>
+    </div>
+
+    <div class="note" id="stepsLockNote" style="display:none;">
+      <p><b>Locked.</b> Timebox ended. No edits allowed.</p>
+    </div>
+
+    <div class="fieldrow">
+      <div>
+        <label>Step:</label>
+        <input id="stepReadonly" readonly value="Step:" />
+      </div>
+      <div>
+        <label>Number (1…∞)</label>
+        <input id="stepNumber" type="number" min="1" placeholder="e.g. 1" />
+      </div>
+      <div>
+        <label>Rule / Law / Keyword</label>
+        <select id="ruleSelect"></select>
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <button id="saveStepBtn">Save</button>
+      <button id="cancelStepBtn">Cancel</button>
+      <button id="editModeBtn">Edit selected</button>
+      <button id="deleteStepBtn">Delete selected</button>
+    </div>
+
+    <table class="table" id="stepsTable">
+      <thead>
+        <tr>
+          <th style="width:90px;">#</th>
+          <th>Rule / Law / Keyword</th>
+          <th style="width:150px;">Status</th>
+        </tr>
+      </thead>
+      <tbody id="stepsTbody"></tbody>
+    </table>
+
+    <div class="warn" style="margin-top:.8rem">
+      <p><b>How scoring works:</b> completion % = (saved steps ÷ required steps) × 100, capped at 100%.</p>
+      <p class="mini">Your steps don’t need to match a single “perfect method”, but they must show a coherent rule-chain.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ANSWER MODAL -->
+<div class="overlay" id="answerOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="answerTitle">
+    <div class="toprow">
+      <div>
+        <h3 id="answerTitle">Submit Answer</h3>
+        <p class="mini" id="answerSub">Choose 1 of 5. You’ll get correct/incorrect only.</p>
+      </div>
+      <button class="close" id="answerCloseBtn">Close</button>
+    </div>
+
+    <div class="note" id="answerLockNote" style="display:none;">
+      <p><b>Locked.</b> Timebox ended. You can view status but cannot submit/modify.</p>
+    </div>
+
+    <div id="answerChoices" class="q"></div>
+
+    <div class="btnrow">
+      <button id="submitAnswerBtn">Submit</button>
+      <button id="clearAnswerBtn">Clear</button>
+      <button id="revealAnswerBtn">Reveal Answer (earned)</button>
+    </div>
+
+    <div id="answerFeedback" class="q" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+/* =============================
+   DATA: 15 questions = 150 marks
+   ============================= */
+
+const QUESTIONS = [
+  {
+    id: "Q1",
+    title: "Complex Algebraic Equation + Trig Ratios (10)",
+    marks: 10,
+    timeMin: 10,
+    topic: "Algebra + Trig",
+    stem: `
+      <p>Solve for <b>x</b> where 0&deg; &le; x &le; 360&deg;:</p>
+      <div class="math">
+        <p>(2sin x − 1) / cos x = tan x</p>
+      </div>
+      <p class="mini">This is algebra wearing a trig costume. If you don’t clear fractions, you drown.</p>
+    `,
+    requiredSteps: 5,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Trig definition", v:"tan x = sin x / cos x"},
+      {k:"Clear denominators", v:"Multiply BOTH sides by cos x (LCM idea)"},
+      {k:"Algebra simplify", v:"Collect like terms; isolate trig ratio"},
+      {k:"Factorisation", v:"Factor common factor if possible"},
+      {k:"Zero-product", v:"If A·B=0 then A=0 or B=0"},
+      {k:"Domain / validity", v:"Check cos x ≠ 0 and solutions within 0°..360°"}
+    ],
+    choices: [
+      "x = 30°, 150°",
+      "x = 0°, 180°",
+      "x = 45°, 225°",
+      "x = 60°, 300°",
+      "x = 90°, 270°"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q2",
+    title: "Surds + Rationalising + Equation (10)",
+    marks: 10,
+    timeMin: 10,
+    topic: "Surds",
+    stem: `
+      <p>Solve for <b>x</b>:</p>
+      <div class="math">
+        <p>√(x + 7) − √(x − 1) = 2</p>
+      </div>
+      <p class="mini">Marker trap: squaring too early without isolating first. Keep it clean.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Isolate a surd", v:"Isolate one square root before squaring"},
+      {k:"Square both sides", v:"(A)^2 = (B)^2 carefully"},
+      {k:"Expand", v:"(a-b)^2 = a^2 - 2ab + b^2"},
+      {k:"Isolate second surd", v:"Isolate remaining root then square again"},
+      {k:"Solve algebra", v:"Simplify to linear/quadratic, solve"},
+      {k:"Check solutions", v:"Substitute back; reject extraneous roots"}
+    ],
+    choices: [
+      "x = 5",
+      "x = 3",
+      "x = 1",
+      "x = 9",
+      "No real solution"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q3",
+    title: "Complex Trinomial Factorisation (10)",
+    marks: 10,
+    timeMin: 9,
+    topic: "Trinomials",
+    stem: `
+      <p>Factorise fully:</p>
+      <div class="math">
+        <p>12x<sup>2</sup> − 11x − 5</p>
+      </div>
+      <p class="mini">This is where discipline beats talent. Use the method, not vibes.</p>
+    `,
+    requiredSteps: 5,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"a·c method", v:"Compute a·c then find pair summing to b"},
+      {k:"Split middle term", v:"Rewrite bx as mx + nx"},
+      {k:"Factor by grouping", v:"Group pairs and factor common factors"},
+      {k:"Common binomial", v:"Extract common binomial factor"},
+      {k:"Check", v:"Expand to confirm original"}
+    ],
+    choices: [
+      "(3x + 1)(4x − 5)",
+      "(3x − 1)(4x + 5)",
+      "(6x + 1)(2x − 5)",
+      "(12x + 5)(x − 1)",
+      "Prime (cannot factor)"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q4",
+    title: "Logarithms → Quadratic → Validity (10)",
+    marks: 10,
+    timeMin: 10,
+    topic: "Logs",
+    stem: `
+      <p>Solve for <b>x</b>:</p>
+      <div class="math">
+        <p>log(x − 1) + log(x + 3) = log(10)</p>
+      </div>
+      <p class="mini">Law then algebra then domain. Miss the domain and the marker smiles… then deletes your marks.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Product law", v:"log(A)+log(B)=log(AB)"},
+      {k:"One-to-one", v:"log(A)=log(B) ⇒ A=B"},
+      {k:"Expand", v:"Multiply out (x-1)(x+3)"},
+      {k:"Solve quadratic", v:"Factor / formula / complete square"},
+      {k:"Domain check", v:"Require x-1>0 and x+3>0"},
+      {k:"Final answer", v:"State valid solution(s) only"}
+    ],
+    choices: [
+      "x = 2 only",
+      "x = −2 only",
+      "x = 2 or x = −2",
+      "x = 1 or x = −3",
+      "No real solution"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q5",
+    title: "Exponential Equation (Elite) (10)",
+    marks: 10,
+    timeMin: 10,
+    topic: "Exponentials / Logs",
+    stem: `
+      <p>Solve for <b>x</b>:</p>
+      <div class="math">
+        <p>3<sup>2x − 1</sup> = 7</p>
+      </div>
+      <p class="mini">Algebra backbone: isolate the exponential, then log both sides.</p>
+    `,
+    requiredSteps: 5,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Isolate exponential", v:"Keep 3^(...) alone"},
+      {k:"Log both sides", v:"Apply log to both sides"},
+      {k:"Power law", v:"log(a^k)=k·log(a)"},
+      {k:"Solve linear", v:"Solve for x cleanly"},
+      {k:"Exact form", v:"Leave as log ratio unless asked decimal"}
+    ],
+    choices: [
+      "x = (1 + log7/log3)/2",
+      "x = (1 + log3/log7)/2",
+      "x = (1 + log7)/ (2log3)",
+      "x = (log7 - 1)/ (2log3)",
+      "x = log7 / (2log3)"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q6",
+    title: "Functions & Graphing: Intercepts + TP + Intersection (10)",
+    marks: 10,
+    timeMin: 12,
+    topic: "Functions / Graphs",
+    stem: `
+      <p>Given <b>f(x) = −x<sup>2</sup> + 4x + 1</b> and <b>g(x) = x + 1</b>:</p>
+      <div class="math">
+        <p>(i) Determine the x-intercepts of f.</p>
+        <p>(ii) Determine the coordinates of the turning point of f.</p>
+        <p>(iii) Determine the points of intersection of f and g.</p>
+      </div>
+      <p class="mini">All three parts reduce to equations. Graphs are algebra with a picture.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"x-intercepts", v:"Set f(x)=0 and solve"},
+      {k:"Turning point", v:"TP of ax^2+bx+c at x=-b/(2a) or complete square"},
+      {k:"y-value", v:"Substitute x(TP) into f(x)"},
+      {k:"Intersection", v:"Solve f(x)=g(x)"},
+      {k:"Solve quadratic", v:"Factor/complete square/formula"},
+      {k:"Coordinate form", v:"State points as (x;y)"}
+    ],
+    choices: [
+      "Intersections at x = 0 and x = 3",
+      "Intersections at x = -1 and x = 4",
+      "Intersections at x = 1 and x = 2",
+      "Intersections at x = 0 and x = 4",
+      "Intersections at x = -3 and x = 1"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q7",
+    title: "Fractions → LCM → Solve (10)",
+    marks: 10,
+    timeMin: 10,
+    topic: "Fractions / Algebra",
+    stem: `
+      <p>Solve for <b>x</b>:</p>
+      <div class="math">
+        <p>(x − 1)/4 + (x + 2)/6 = 5/12</p>
+      </div>
+      <p class="mini">Marker trap: multiplying only one term. LCM multiplies everything.</p>
+    `,
+    requiredSteps: 5,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Identify denominators", v:"List 4,6,12"},
+      {k:"Choose LCM", v:"LCM(4,6,12)=12"},
+      {k:"Multiply entire equation", v:"12·(LHS)=12·(RHS)"},
+      {k:"Simplify", v:"Cancel carefully; combine like terms"},
+      {k:"Solve", v:"Solve linear/quadratic and simplify"}
+    ],
+    choices: [
+      "x = 1/2",
+      "x = 1",
+      "x = 2",
+      "x = -1/2",
+      "x = 3/2"
+    ],
+    correctIndex: 4
+  },
+
+  {
+    id: "Q8",
+    title: "Simultaneous Equations with Fractions (10)",
+    marks: 10,
+    timeMin: 12,
+    topic: "Simultaneous",
+    stem: `
+      <p>Solve simultaneously for <b>x</b> and <b>y</b>:</p>
+      <div class="math">
+        <p>x/2 − y/3 = 1</p>
+        <p>x/3 + y/2 = 2</p>
+      </div>
+      <p class="mini">Algebra backbone: clear fractions first, then eliminate/substitute with discipline.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Clear fractions", v:"Multiply both equations by LCM 6"},
+      {k:"Standard form", v:"Ax+By=C"},
+      {k:"Elimination", v:"Align coefficients then add/subtract"},
+      {k:"Substitute", v:"Solve one variable then substitute into other"},
+      {k:"Check", v:"Substitute back to verify"},
+      {k:"Final", v:"State (x;y)"}
+    ],
+    choices: [
+      "(x;y) = (3;2)",
+      "(x;y) = (2;3)",
+      "(x;y) = (4;1)",
+      "(x;y) = (1;4)",
+      "(x;y) = (0;3)"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q9",
+    title: "Differential Calculus: Gradient + Stationary Points (10)",
+    marks: 10,
+    timeMin: 12,
+    topic: "Calculus",
+    stem: `
+      <p>Given <b>f(x) = x<sup>3</sup> − 6x<sup>2</sup> + 9x + 4</b>:</p>
+      <div class="math">
+        <p>(i) Find f′(x).</p>
+        <p>(ii) Determine the x-values of stationary points.</p>
+        <p>(iii) Determine the nature of the stationary points (max/min) using f″(x) or sign change.</p>
+      </div>
+      <p class="mini">Calculus is algebra with a derivative operator. If your algebra is messy, your calculus collapses.</p>
+    `,
+    requiredSteps: 7,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Differentiate", v:"Power rule: d/dx[x^n]=n·x^(n-1)"},
+      {k:"Stationary points", v:"Set f′(x)=0"},
+      {k:"Solve quadratic", v:"Factor / formula"},
+      {k:"Second derivative", v:"Compute f″(x)"},
+      {k:"Nature test", v:"f″(a)>0 min; f″(a)<0 max"},
+      {k:"Coordinates", v:"Find y-values if asked"},
+      {k:"Conclusion", v:"State max/min clearly"}
+    ],
+    choices: [
+      "Stationary at x = 1 and x = 3",
+      "Stationary at x = 0 and x = 2",
+      "Stationary at x = -1 and x = 3",
+      "Stationary at x = 2 only",
+      "No stationary points"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q10",
+    title: "Quadratic Parameter (k-method style) (10)",
+    marks: 10,
+    timeMin: 12,
+    topic: "Quadratics / Parameters",
+    stem: `
+      <p>The quadratic <b>f(x) = x<sup>2</sup> + kx + (k − 3)</b> has a turning point on the x-axis.</p>
+      <div class="math">
+        <p>Determine the value(s) of k.</p>
+      </div>
+      <p class="mini">Backbone: turning point on x-axis means the minimum/maximum value is 0 → discriminant/vertex condition.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"TP on x-axis", v:"Vertex y-value = 0 OR discriminant = 0"},
+      {k:"Discriminant", v:"For ax^2+bx+c, Δ=b^2−4ac"},
+      {k:"Set condition", v:"Δ=0 for one real root (touch)"},
+      {k:"Solve for k", v:"Algebraic solving"},
+      {k:"Check", v:"Verify condition"},
+      {k:"Final", v:"State k value(s)"}
+    ],
+    choices: [
+      "k = 3 or k = -3",
+      "k = 3 only",
+      "k = -3 only",
+      "k = 1 or k = -1",
+      "k = 0"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q11",
+    title: "Trig Identity + Solve (10)",
+    marks: 10,
+    timeMin: 11,
+    topic: "Trig",
+    stem: `
+      <p>Solve for <b>x</b> where 0&deg; &le; x &le; 360&deg;:</p>
+      <div class="math">
+        <p>sin<sup>2</sup>x − sin x − 2 = 0</p>
+      </div>
+      <p class="mini">Treat sin x as a variable. Then algebra does the heavy lifting.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Let u=sin x", v:"Substitute u for sin x"},
+      {k:"Solve quadratic", v:"Factor u^2 - u - 2 = 0"},
+      {k:"Back-substitute", v:"u = sin x values"},
+      {k:"Reference angle", v:"Find angles for each sin value"},
+      {k:"Quadrants", v:"Choose correct quadrants"},
+      {k:"Final", v:"List solutions in 0°..360°"}
+    ],
+    choices: [
+      "x = 90° only",
+      "x = 30°, 150°",
+      "x = 90°, 270°",
+      "x = 0°, 180°",
+      "x = 45°, 135°, 225°, 315°"
+    ],
+    correctIndex: 2
+  },
+
+  {
+    id: "Q12",
+    title: "Euclidean Geometry with Algebraic Angle (10)",
+    marks: 10,
+    timeMin: 12,
+    topic: "Euclidean / Circle geometry",
+    stem: `
+      <p>In a circle, a tangent at A and chord AB form an angle of <b>(2x + 10)&deg;</b>.</p>
+      <p>The angle in the alternate segment subtended by chord AB is <b>(x + 35)&deg;</b>.</p>
+      <div class="math">
+        <p>Use the tangent-chord theorem to determine x.</p>
+      </div>
+      <p class="mini">Geometry proof steps often end in algebra. If you hate algebra, geometry will also hate you back.</p>
+    `,
+    requiredSteps: 5,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Tangent-chord theorem", v:"Angle between tangent & chord = angle in alternate segment"},
+      {k:"Form equation", v:"Set (2x+10) = (x+35)"},
+      {k:"Solve linear", v:"Solve for x"},
+      {k:"Substitute back", v:"Optional: compute angle value"},
+      {k:"Conclusion", v:"State x clearly"}
+    ],
+    choices: [
+      "x = 25",
+      "x = 15",
+      "x = 30",
+      "x = 20",
+      "x = 35"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q13",
+    title: "Finance: Growth + Log Rearrangement (10)",
+    marks: 10,
+    timeMin: 12,
+    topic: "Finance / Logs",
+    stem: `
+      <p>An investment grows according to:</p>
+      <div class="math">
+        <p>A = 12000(1.08)<sup>t</sup></p>
+      </div>
+      <p>Determine t when A = 20000. Give your answer correct to 2 decimal places (use calculator only after correct rearrangement).</p>
+      <p class="mini">Backbone: isolate the exponential then log both sides. This is the same skeleton as Q5.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Substitute values", v:"Set 20000 = 12000(1.08)^t"},
+      {k:"Isolate exponential", v:"(1.08)^t = 20000/12000"},
+      {k:"Log both sides", v:"Apply log to both sides"},
+      {k:"Power law", v:"t·log(1.08) = log(20000/12000)"},
+      {k:"Solve for t", v:"t = log(ratio)/log(1.08)"},
+      {k:"Rounding", v:"Round to 2 decimals"}
+    ],
+    choices: [
+      "t ≈ 6.59",
+      "t ≈ 5.12",
+      "t ≈ 7.84",
+      "t ≈ 4.33",
+      "t ≈ 3.21"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q14",
+    title: "Absolute Value → Casework → Solve (10)",
+    marks: 10,
+    timeMin: 12,
+    topic: "Algebra / Cases",
+    stem: `
+      <p>Solve for <b>x</b>:</p>
+      <div class="math">
+        <p>|2x − 3| = x + 4</p>
+      </div>
+      <p class="mini">Backbone: split into cases correctly. Then check validity. Markers love case discipline.</p>
+    `,
+    requiredSteps: 6,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Case split", v:"|u|=v ⇒ (u=v and v≥0) OR (u=-v and v≥0)"},
+      {k:"Case 1", v:"2x-3 = x+4"},
+      {k:"Case 2", v:"2x-3 = -(x+4)"},
+      {k:"Solve", v:"Solve each linear equation"},
+      {k:"Validity check", v:"Ensure RHS (x+4) ≥ 0"},
+      {k:"Final", v:"State valid solution(s)"}
+    ],
+    choices: [
+      "x = 7 and x = -1/3",
+      "x = 7 only",
+      "x = -1/3 only",
+      "x = -4 only",
+      "No real solution"
+    ],
+    correctIndex: 0
+  },
+
+  {
+    id: "Q15",
+    title: "Mega Combo (Logs + Quadratic + Domain + Graph Link) (10)",
+    marks: 10,
+    timeMin: 14,
+    topic: "Combo",
+    stem: `
+      <p>Consider the function:</p>
+      <div class="math">
+        <p>f(x) = log(x<sup>2</sup> − 5x + 6)</p>
+      </div>
+      <div class="math">
+        <p>(i) Determine the domain of f.</p>
+        <p>(ii) Hence state the intervals where f is defined.</p>
+        <p>(iii) Explain (in one sentence) why a turning point of the quadratic inside affects the graph of f.</p>
+      </div>
+      <p class="mini">This is what “exam thinking” looks like: domain = inequality = factorisation.</p>
+    `,
+    requiredSteps: 7,
+    rules: [
+      {k:"All listed", v:"All listed (show coherent chain)"},
+      {k:"Log domain", v:"For log(U), require U>0"},
+      {k:"Inequality setup", v:"x^2−5x+6 > 0"},
+      {k:"Factorise", v:"(x−2)(x−3) > 0"},
+      {k:"Sign analysis", v:"Use number line / intervals"},
+      {k:"Interval answer", v:"State x<2 or x>3"},
+      {k:"Graph link", v:"Quadratic controls where log exists & vertical behaviour"},
+      {k:"Conclusion", v:"Domain written clearly"}
+    ],
+    choices: [
+      "Domain: x<2 or x>3",
+      "Domain: 2<x<3",
+      "Domain: x>0",
+      "Domain: all real numbers",
+      "Domain: x≠2,3"
+    ],
+    correctIndex: 0
+  },
+];
+
+const TOTAL_MARKS = QUESTIONS.reduce((s,q)=>s+q.marks,0);
+
+/* =============================
+   STATE + STORAGE
+   ============================= */
+const storeKey = (qid, part) => `SINK_${qid}_${part}`;
+function loadSteps(qid){
+  try{ return JSON.parse(localStorage.getItem(storeKey(qid,"steps"))||"[]"); }
+  catch(e){ return []; }
+}
+function saveSteps(qid, steps){
+  localStorage.setItem(storeKey(qid,"steps"), JSON.stringify(steps));
+}
+function loadAnswer(qid){
+  try{ return JSON.parse(localStorage.getItem(storeKey(qid,"answer"))||"null"); }
+  catch(e){ return null; }
+}
+function saveAnswer(qid, ansObj){
+  localStorage.setItem(storeKey(qid,"answer"), JSON.stringify(ansObj));
+}
+function loadTimer(qid){
+  try{ return JSON.parse(localStorage.getItem(storeKey(qid,"timer"))||"null"); }
+  catch(e){ return null; }
+}
+function saveTimer(qid, timerObj){
+  localStorage.setItem(storeKey(qid,"timer"), JSON.stringify(timerObj));
+}
+
+/* =============================
+   TIMER ENGINE
+   ============================= */
+function nowMs(){ return Date.now(); }
+
+function startTimerFor(q){
+  const existing = loadTimer(q.id);
+  if(existing && existing.startMs && existing.endMs){
+    if(nowMs() < existing.endMs){
+      renderAllStatuses();
+      return;
+    }
+  }
+  const start = nowMs();
+  const end = start + q.timeMin*60*1000;
+  saveTimer(q.id, {startMs:start, endMs:end});
+  renderAllStatuses();
+}
+
+function getTimerState(q){
+  const t = loadTimer(q.id);
+  if(!t || !t.startMs || !t.endMs){
+    return {started:false, locked:false, remainingMs:q.timeMin*60*1000, endMs:null};
+  }
+  const rem = t.endMs - nowMs();
+  const locked = rem <= 0;
+  return {started:true, locked, remainingMs: Math.max(0, rem), endMs: t.endMs};
+}
+
+function formatMs(ms){
+  const totalSec = Math.floor(ms/1000);
+  const m = Math.floor(totalSec/60);
+  const s = totalSec%60;
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function tick(){
+  document.querySelectorAll("[data-timer]").forEach(el=>{
+    const qid = el.getAttribute("data-timer");
+    const q = QUESTIONS.find(x=>x.id===qid);
+    const ts = getTimerState(q);
+    if(!ts.started){
+      el.textContent = `⏱ ${q.timeMin}:00 (not started)`;
+      return;
+    }
+    el.textContent = `⏱ ${formatMs(ts.remainingMs)}${ts.locked ? " (locked)" : ""}`;
+  });
+  renderAllStatuses(true);
+}
+setInterval(tick, 500);
+
+/* =============================
+   COMPLETION SCORING
+   ============================= */
+function completionPct(q){
+  const steps = loadSteps(q.id);
+  const req = Math.max(1, q.requiredSteps);
+  const pct = Math.min(1, steps.length/req);
+  return Math.round(pct*100);
+}
+
+function canReveal(q){
+  const ts = getTimerState(q);
+  if(!ts.started || ts.locked) return {ok:false, reason:"Timer not active"};
+  const pct = completionPct(q);
+  if(pct < 80) return {ok:false, reason:"Need ≥80% steps"};
+  const ans = loadAnswer(q.id);
+  if(!ans || ans.selectedIndex==null) return {ok:false, reason:"Submit an answer first"};
+  return {ok:true, reason:"OK"};
+}
+
+/* =============================
+   RENDER QUESTIONS
+   ============================= */
+const questionsEl = document.getElementById("questions");
+
+function renderQuestions(){
+  questionsEl.innerHTML = "";
+
+  const top = document.createElement("div");
+  top.className = "note";
+  top.innerHTML = `
+    <p><b>Total:</b> ${TOTAL_MARKS} marks • <b>Questions:</b> ${QUESTIONS.length} • <b>Level:</b> elite</p>
+    <p class="mini">Start each timer, do the paper on paper, then log your method chain + submit a choice.</p>
+  `;
+  questionsEl.appendChild(top);
+
+  QUESTIONS.forEach(q=>{
+    const el = document.createElement("div");
+    el.className = "q";
+    el.id = q.id;
+
+    const pct = completionPct(q);
+    const ans = loadAnswer(q.id);
+
+    /* ✅ Cleaner: Question content placed inside an accordion with <p> based content already */
+    el.innerHTML = `
+      <div class="head">
+        <div class="meta">
+          <h4 style="margin:0">${q.id}. ${q.title}</h4>
+          <span class="pill">Topic: ${q.topic}</span>
+          <span class="pill">Marks: ${q.marks}</span>
+          <span class="pill">Time: ${q.timeMin} min</span>
+        </div>
+        <div>
+          <span class="timer" data-timer="${q.id}">⏱ ${q.timeMin}:00 (not started)</span>
+        </div>
+      </div>
+
+      <details open>
+        <summary>
+          <div class="summaryRow">
+            <span>Open Question</span>
+            <span class="chev">⌄</span>
+          </div>
+        </summary>
+        ${q.stem}
+      </details>
+
+      <div class="btnrow">
+        <button data-action="start" data-q="${q.id}">Start timebox</button>
+        <button data-action="steps" data-q="${q.id}">Rules / Steps</button>
+        <button data-action="answer" data-q="${q.id}">Submit Answer</button>
+      </div>
+
+      <p class="status" data-status="${q.id}">
+        Steps: <span class="kbd">${pct}%</span> • Answer: <span class="kbd">${ans && ans.selectedIndex!=null ? ("chosen") : ("not submitted")}</span>
+      </p>
+    `;
+
+    questionsEl.appendChild(el);
+  });
+}
+
+function renderAllStatuses(quiet=false){
+  document.querySelectorAll("[data-status]").forEach(el=>{
+    const qid = el.getAttribute("data-status");
+    const q = QUESTIONS.find(x=>x.id===qid);
+    const pct = completionPct(q);
+    const ans = loadAnswer(qid);
+    const ts = getTimerState(q);
+
+    el.innerHTML = `
+      Steps: <span class="kbd">${pct}%</span>
+      • Answer: <span class="kbd">${ans && ans.selectedIndex!=null ? "chosen" : "not submitted"}</span>
+      • ${ts.started ? (ts.locked ? '<span class="kbd">LOCKED</span>' : '<span class="kbd">LIVE</span>') : '<span class="kbd">not started</span>'}
+    `;
+  });
+}
+
+/* =============================
+   STEPS MODAL LOGIC
+   ============================= */
+const stepsOverlay = document.getElementById("stepsOverlay");
+const stepsCloseBtn = document.getElementById("stepsCloseBtn");
+const stepsSub = document.getElementById("stepsSub");
+const stepsLockNote = document.getElementById("stepsLockNote");
+const ruleSelect = document.getElementById("ruleSelect");
+const stepNumber = document.getElementById("stepNumber");
+const stepsTbody = document.getElementById("stepsTbody");
+
+const saveStepBtn = document.getElementById("saveStepBtn");
+const cancelStepBtn = document.getElementById("cancelStepBtn");
+const editModeBtn = document.getElementById("editModeBtn");
+const deleteStepBtn = document.getElementById("deleteStepBtn");
+
+let currentQ = null;
+let selectedRowIndex = null;
+let editIndex = null;
+
+function openStepsModal(qid){
+  currentQ = QUESTIONS.find(q=>q.id===qid);
+  selectedRowIndex = null;
+  editIndex = null;
+
+  const ts = getTimerState(currentQ);
+  const locked = ts.started && ts.locked;
+
+  stepsSub.textContent = `${currentQ.id} • Required steps: ${currentQ.requiredSteps} • Completion: ${completionPct(currentQ)}%`;
+  stepsLockNote.style.display = locked ? "block" : "none";
+
+  ruleSelect.innerHTML = "";
+  currentQ.rules.forEach(r=>{
+    const opt = document.createElement("option");
+    opt.value = r.v;
+    opt.textContent = r.v;
+    ruleSelect.appendChild(opt);
+  });
+
+  saveStepBtn.disabled = locked;
+  cancelStepBtn.disabled = locked;
+  editModeBtn.disabled = locked;
+  deleteStepBtn.disabled = locked;
+
+  renderStepsTable();
+  stepNumber.value = "";
+  ruleSelect.selectedIndex = 0;
+
+  stepsOverlay.classList.add("show");
+  stepsOverlay.setAttribute("aria-hidden","false");
+}
+
+function closeStepsModal(){
+  stepsOverlay.classList.remove("show");
+  stepsOverlay.setAttribute("aria-hidden","true");
+}
+
+function renderStepsTable(){
+  const steps = loadSteps(currentQ.id);
+  stepsTbody.innerHTML = "";
+  selectedRowIndex = null;
+
+  steps.forEach((s, idx)=>{
+    const tr = document.createElement("tr");
+    tr.style.cursor = "pointer";
+    tr.innerHTML = `
+      <td><span class="tag">${s.num}</span></td>
+      <td>${escapeHtml(s.rule)}</td>
+      <td>${escapeHtml(s.status || "saved")}</td>
+    `;
+    tr.addEventListener("click", ()=>{
+      [...stepsTbody.querySelectorAll("tr")].forEach(r=>r.style.background="transparent");
+      tr.style.background = "rgba(212,160,23,.10)";
+      selectedRowIndex = idx;
+      stepNumber.value = s.num;
+      const optIdx = [...ruleSelect.options].findIndex(o=>o.value===s.rule);
+      ruleSelect.selectedIndex = optIdx>=0 ? optIdx : 0;
+    });
+    stepsTbody.appendChild(tr);
+  });
+
+  stepsSub.textContent = `${currentQ.id} • Required steps: ${currentQ.requiredSteps} • Completion: ${completionPct(currentQ)}%`;
+  renderAllStatuses(true);
+}
+
+function saveStep(){
+  if(!currentQ) return;
+  const ts = getTimerState(currentQ);
+  if(ts.started && ts.locked) return;
+
+  const num = parseInt(stepNumber.value, 10);
+  if(!Number.isFinite(num) || num < 1){
+    alert("Enter a valid step number (>=1).");
+    return;
+  }
+  const rule = ruleSelect.value;
+
+  const steps = loadSteps(currentQ.id);
+
+  if(editIndex!=null){
+    steps[editIndex] = {num, rule, status:"edited"};
+    editIndex = null;
+  }else{
+    steps.push({num, rule, status:"saved"});
+  }
+
+  steps.sort((a,b)=>a.num-b.num);
+
+  saveSteps(currentQ.id, steps);
+  stepNumber.value = "";
+  ruleSelect.selectedIndex = 0;
+  renderStepsTable();
+}
+
+function cancelStep(){
+  stepNumber.value = "";
+  ruleSelect.selectedIndex = 0;
+  editIndex = null;
+  selectedRowIndex = null;
+  [...stepsTbody.querySelectorAll("tr")].forEach(r=>r.style.background="transparent");
+}
+
+function enableEditSelected(){
+  if(selectedRowIndex==null){
+    alert("Select a saved step row first.");
+    return;
+  }
+  editIndex = selectedRowIndex;
+  alert("Edit mode enabled for the selected row. Change fields then click Save.");
+}
+
+function deleteSelected(){
+  if(selectedRowIndex==null){
+    alert("Select a saved step row first.");
+    return;
+  }
+  const steps = loadSteps(currentQ.id);
+  steps.splice(selectedRowIndex, 1);
+  saveSteps(currentQ.id, steps);
+  selectedRowIndex = null;
+  editIndex = null;
+  renderStepsTable();
+}
+
+/* =============================
+   ANSWER MODAL LOGIC
+   ============================= */
+const answerOverlay = document.getElementById("answerOverlay");
+const answerCloseBtn = document.getElementById("answerCloseBtn");
+const answerSub = document.getElementById("answerSub");
+const answerChoices = document.getElementById("answerChoices");
+const answerFeedback = document.getElementById("answerFeedback");
+const submitAnswerBtn = document.getElementById("submitAnswerBtn");
+const clearAnswerBtn = document.getElementById("clearAnswerBtn");
+const revealAnswerBtn = document.getElementById("revealAnswerBtn");
+const answerLockNote = document.getElementById("answerLockNote");
+
+let currentAQ = null;
+
+function openAnswerModal(qid){
+  currentAQ = QUESTIONS.find(q=>q.id===qid);
+  const ts = getTimerState(currentAQ);
+  const locked = ts.started && ts.locked;
+
+  answerSub.textContent = `${currentAQ.id} • Completion: ${completionPct(currentAQ)}% • Reveal requires ≥80% steps + answer + time remaining.`;
+  answerLockNote.style.display = locked ? "block" : "none";
+
+  const saved = loadAnswer(currentAQ.id);
+
+  answerChoices.innerHTML = `
+    <p class="mini"><b>Pick one:</b> (Exam-style: no partial credit here.)</p>
+    ${currentAQ.choices.map((c,i)=>`
+      <div style="margin:.35rem 0">
+        <label style="display:flex;gap:.55rem;align-items:flex-start;cursor:pointer">
+          <input type="radio" name="ans" value="${i}" ${saved && saved.selectedIndex===i ? "checked" : ""} ${locked ? "disabled" : ""} />
+          <span><span class="tag">${String.fromCharCode(65+i)}</span> ${escapeHtml(c)}</span>
+        </label>
+      </div>
+    `).join("")}
+  `;
+
+  answerFeedback.style.display = "none";
+  answerFeedback.innerHTML = "";
+
+  submitAnswerBtn.disabled = locked;
+  clearAnswerBtn.disabled = locked;
+
+  const r = canReveal(currentAQ);
+  revealAnswerBtn.disabled = !r.ok;
+
+  answerOverlay.classList.add("show");
+  answerOverlay.setAttribute("aria-hidden","false");
+}
+
+function closeAnswerModal(){
+  answerOverlay.classList.remove("show");
+  answerOverlay.setAttribute("aria-hidden","true");
+}
+
+function submitAnswer(){
+  const ts = getTimerState(currentAQ);
+  if(ts.started && ts.locked) return;
+
+  const checked = answerChoices.querySelector('input[name="ans"]:checked');
+  if(!checked){
+    alert("Select an answer choice first.");
+    return;
+  }
+  const idx = parseInt(checked.value,10);
+  const correct = idx === currentAQ.correctIndex;
+
+  saveAnswer(currentAQ.id, {selectedIndex: idx, correct, submittedMs: nowMs()});
+
+  answerFeedback.style.display = "block";
+  answerFeedback.innerHTML = correct
+    ? `<div class="ok"><p><b>Correct ✅</b> (You still need clean working for marks in the real paper.)</p></div>`
+    : `<div class="danger"><p><b>Incorrect ❌</b> That means either the rule-chain was wrong, or the algebra execution broke.</p><p class="mini">Fix: identify the broken step (shape/law/order/LCM/structure), then retry on paper.</p></div>`;
+
+  const r = canReveal(currentAQ);
+  revealAnswerBtn.disabled = !r.ok;
+
+  renderAllStatuses(true);
+}
+
+function clearAnswer(){
+  const ts = getTimerState(currentAQ);
+  if(ts.started && ts.locked) return;
+
+  localStorage.removeItem(storeKey(currentAQ.id,"answer"));
+  const radios = answerChoices.querySelectorAll('input[name="ans"]');
+  radios.forEach(r=>r.checked=false);
+
+  answerFeedback.style.display = "none";
+  answerFeedback.innerHTML = "";
+
+  const r = canReveal(currentAQ);
+  revealAnswerBtn.disabled = !r.ok;
+  renderAllStatuses(true);
+}
+
+function revealAnswer(){
+  const r = canReveal(currentAQ);
+  if(!r.ok){
+    alert("Reveal not earned yet: " + r.reason);
+    return;
+  }
+  const correctChoice = currentAQ.choices[currentAQ.correctIndex];
+  answerFeedback.style.display = "block";
+  answerFeedback.innerHTML = `
+    <div class="ok">
+      <p><b>Reveal (earned) ✅</b></p>
+      <p class="mini">Correct option is: <span class="kbd">${String.fromCharCode(65+currentAQ.correctIndex)}</span></p>
+      <div class="math"><p>${escapeHtml(correctChoice)}</p></div>
+      <p class="mini">In the real exam, the marker still needs your method marks: your paper must show the chain.</p>
+    </div>
+  `;
+}
+
+/* =============================
+   EVENTS
+   ============================= */
+document.addEventListener("click", (e)=>{
+  const btn = e.target.closest("button");
+  if(!btn) return;
+
+  const action = btn.getAttribute("data-action");
+  const qid = btn.getAttribute("data-q");
+  if(!action || !qid) return;
+
+  const q = QUESTIONS.find(x=>x.id===qid);
+
+  if(action==="start"){
+    startTimerFor(q);
+  }
+  if(action==="steps"){
+    openStepsModal(qid);
+  }
+  if(action==="answer"){
+    openAnswerModal(qid);
+  }
+});
+
+stepsCloseBtn.addEventListener("click", closeStepsModal);
+answerCloseBtn.addEventListener("click", closeAnswerModal);
+
+saveStepBtn.addEventListener("click", saveStep);
+cancelStepBtn.addEventListener("click", cancelStep);
+editModeBtn.addEventListener("click", enableEditSelected);
+deleteStepBtn.addEventListener("click", deleteSelected);
+
+submitAnswerBtn.addEventListener("click", submitAnswer);
+clearAnswerBtn.addEventListener("click", clearAnswer);
+revealAnswerBtn.addEventListener("click", revealAnswer);
+
+stepsOverlay.addEventListener("click", (e)=>{ if(e.target===stepsOverlay) closeStepsModal(); });
+answerOverlay.addEventListener("click", (e)=>{ if(e.target===answerOverlay) closeAnswerModal(); });
+
+window.addEventListener("storage", ()=>{
+  renderAllStatuses(true);
+});
+
+/* =============================
+   HELPERS
+   ============================= */
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+/* =============================
+   INIT
+   ============================= */
+renderQuestions();
+tick();
+document.title = `Sink-or-Swim • 150 Marks • Elite Drill`;
+</script>
+</body>
+</html>

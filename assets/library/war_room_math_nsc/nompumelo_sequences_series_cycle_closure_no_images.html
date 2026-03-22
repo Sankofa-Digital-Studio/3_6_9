@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nompumelo — Sequences & Series Cycle Closure</title>
+<style>
+
+    :root{
+      --ink:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --card:#ffffff;
+      --soft:#f9fafb;
+      --accent:#111827;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background: #f3f4f6;
+      line-height:1.5;
+    }
+    .page{
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 64px;
+    }
+    header.hero{
+      background: linear-gradient(180deg, #111827, #0b1220);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+    header.hero h1{
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: .2px;
+    }
+    header.hero .meta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.85);
+      font-size: 13px;
+    }
+    .meta .pill{
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (min-width: 960px){
+      .grid{grid-template-columns: 1.25fr .75fr}
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(17,24,39,.06);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size: 16px;
+      letter-spacing:.2px;
+    }
+    .card h3{
+      margin: 16px 0 8px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .muted{color:var(--muted)}
+    .hr{
+      border-top: 1px dashed var(--line);
+      margin: 14px 0;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: 12px;
+      color: var(--ink);
+      margin: 6px 6px 0 0;
+    }
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kpi .box{
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .kpi .box .label{font-size:12px;color:var(--muted)}
+    .kpi .box .value{font-size:16px;font-weight:700;margin-top:2px}
+    .callout{
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .callout strong{display:block;margin-bottom:6px}
+    ul,ol{margin: 8px 0 0 18px}
+    li{margin: 6px 0}
+    .math{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 12px;
+      overflow:auto;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow:hidden;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background:#fff;
+    }
+    .table th, .table td{
+      border-bottom: 1px solid var(--line);
+      padding: 10px 10px;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    .table th{
+      text-align:left;
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .table tr:last-child td{border-bottom:none}
+    .section-title{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .section-title .right{
+      text-align:right;
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .print-note{
+      font-size:12px;
+      color: rgba(255,255,255,.85);
+      margin-top: 10px;
+    }
+
+    /* PRINT */
+    @media print{
+      body{background:#fff}
+      .page{max-width: none; margin:0; padding:0}
+      header.hero{
+        border-radius:0;
+        box-shadow:none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card{
+        box-shadow:none;
+        break-inside: avoid;
+      }
+      .page-break{
+        break-before: page;
+      }
+      a{color:inherit;text-decoration:none}
+    }
+  
+
+/* small additions */
+.kpi {display:flex; gap:12px; flex-wrap:wrap; margin: 10px 0 0;}
+.kpi .pill {border:1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); padding:10px 12px; border-radius: 999px; font-size: 14px;}
+hr.sep {border:0; height:1px; background: rgba(255,255,255,.12); margin: 22px 0;}
+.small {opacity:.9; font-size: 14px;}
+.callout {border-left:4px solid rgba(255, 196, 0, .65); padding: 10px 12px; background: rgba(255, 196, 0, .08); border-radius: 10px;}
+.bad {border-left-color: rgba(255, 92, 92, .65); background: rgba(255, 92, 92, .08);}
+.good {border-left-color: rgba(102, 255, 204, .55); background: rgba(102, 255, 204, .08);}
+.twoCol {display:grid; grid-template-columns: 1fr; gap: 14px;}
+@media(min-width: 900px){ .twoCol{grid-template-columns: 1fr 1fr;} }
+ol.tight li {margin: 6px 0;}
+.check {list-style: none; padding-left:0;}
+.check li::before {content:"✅ ";}
+.warn li::before {content:"⚠️ ";}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="tag">Cycle Closure • Sequences & Series • Grade 12 NSC Prep</div>
+    <h1>Nompumelo — Feedback Script (Sequences & Series)</h1>
+    <p class="subtitle">This is your clean, standalone cycle-closure feedback: what you nailed, what needs tightening, and the exact drill work to lock it in. No images. No fluff. Just weapons.</p>
+    <div class="kpi">
+      <div class="pill">Focus: arithmetic + geometric + sums + quadratic sequences</div>
+      <div class="pill">Goal: fewer sign mistakes, cleaner formulas, faster execution</div>
+      <div class="pill">Rule: write the formula first, then substitute</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>1) The good news (what you already can do) 💪</h2>
+  <ul class="check">
+    <li><b>Arithmetic nth term</b>: you used <span class="math">T<sub>n</sub> = a + (n − 1)d</span> correctly in multiple places (example: turning a pattern into a clean <span class="math">T<sub>n</sub></span> and getting values like <span class="math">T<sub>100</sub></span>).</li>
+    <li><b>Geometric ratio recognition</b>: you spotted the constant ratio correctly (example: 48, 24, 12, 6 gives <span class="math">r = 1/2</span>).</li>
+    <li><b>Solving for n</b>: you can isolate the power and match exponents (example: turning 384 into a power of 2 and getting the right <span class="math">n</span>).</li>
+    <li><b>Infinite series</b>: you used <span class="math">S∞ = a / (1 − r)</span> correctly when <span class="math">|r| &lt; 1</span>.</li>
+  </ul>
+
+  <div class="callout good">
+    <b>Pattern I’m seeing:</b> when you trust the formula and keep the signs clean, you’re accurate. The “misses” are not concept gaps — they’re mostly <b>sign control</b> and <b>substitution discipline</b>.
+  </div>
+</section>
+
+<section class="card">
+  <h2>2) The weak spots (what’s leaking marks) 🕳️</h2>
+
+  <div class="twoCol">
+    <div class="callout bad">
+      <h3 style="margin-top:0">Weak spot A — Sign of d (common difference)</h3>
+      <p class="small">You had a moment where you effectively showed <span class="math">T<sub>2</sub> = 12</span> and <span class="math">T<sub>1</sub> = 7</span>, then wrote <span class="math">d = −5</span>. That’s a sign slip.</p>
+      <p><b>Rule:</b> <span class="math">d = T<sub>2</sub> − T<sub>1</sub></span>. If the terms are going up, <span class="math">d</span> is positive. If going down, <span class="math">d</span> is negative.</p>
+      <p><b>Discipline line:</b> “I will not guess the sign. I will prove it with two consecutive terms.”</p>
+    </div>
+
+    <div class="callout bad">
+      <h3 style="margin-top:0">Weak spot B — Sum of an arithmetic series (S<sub>n</sub>)</h3>
+      <p class="small">Your <span class="math">T<sub>n</sub></span> work is mostly good, but your <span class="math">S<sub>n</sub></span> setup drifted (wrong bracket, wrong multiplier, or mixing <span class="math">a</span> and <span class="math">T<sub>n</sub></span>).</p>
+      <p><b>Rule:</b> choose ONE of these and stick to it:</p>
+      <ul class="warn">
+        <li><span class="math">S<sub>n</sub> = n/2 (a + T<sub>n</sub>)</span></li>
+        <li><span class="math">S<sub>n</sub> = n/2 (2a + (n − 1)d)</span></li>
+      </ul>
+      <p><b>Discipline line:</b> “I will calculate <span class="math">T<sub>n</sub></span> first, then use <span class="math">S<sub>n</sub> = n/2 (a + T<sub>n</sub>)</span>.”</p>
+    </div>
+
+    <div class="callout bad">
+      <h3 style="margin-top:0">Weak spot C — Quadratic sequences (a, b, c)</h3>
+      <p class="small">You were close, but your final formula had the correct <span class="math">b</span> and <span class="math">c</span> vibe, and the <span class="math">a</span> was off by a factor (half-size problem). That happens when you don’t anchor with enough equations.</p>
+      <p><b>Rule:</b> for a quadratic sequence, write <span class="math">T<sub>n</sub> = an<sup>2</sup> + bn + c</span>, then use <span class="math">n = 1, 2, 3</span> to build 3 equations. Solve cleanly.</p>
+      <p><b>Discipline line:</b> “No shortcuts unless I can still test with term 4.”</p>
+    </div>
+
+    <div class="callout">
+      <h3 style="margin-top:0">Weak spot D — Confidence under pressure (CBT lens) 🧠</h3>
+      <p class="small">You sometimes do the right step, then second-guess and drift. That’s not “math weakness” — that’s an <b>anxiety habit</b>.</p>
+      <ol class="tight">
+        <li><b>Thought:</b> “I’m not sure; I’ll mess it up.”</li>
+        <li><b>Feeling:</b> tension → rushing → skipping checks</li>
+        <li><b>Behaviour:</b> sign errors, formula switching mid-solution</li>
+        <li><b>New thought:</b> “I don’t need confidence. I need a checklist.”</li>
+      </ol>
+      <p><b>Your 15-second reset:</b> Write the formula. Check sign using two terms. Substitute. Only then simplify.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3) Your non-negotiable method cards (copy these into your book) 📌</h2>
+
+  <div class="twoCol">
+    <div>
+      <h3>Card 1 — Arithmetic</h3>
+      <pre class="math">Given: a (first term), d (common difference)
+
+Nth term:
+Tn = a + (n − 1)d
+
+Sum:
+Sn = n/2 (a + Tn)   OR   Sn = n/2 (2a + (n − 1)d)
+
+Quick sign test:
+d = T2 − T1</pre>
+    </div>
+
+    <div>
+      <h3>Card 2 — Geometric</h3>
+      <pre class="math">Given: a (first term), r (common ratio)
+
+Nth term:
+Tn = a · r^(n − 1)
+
+Sum (finite):
+Sn = a(1 − r^n) / (1 − r)    (r ≠ 1)
+
+Sum (infinite):
+S∞ = a / (1 − r)    only if |r| &lt; 1</pre>
+    </div>
+
+    <div>
+      <h3>Card 3 — Quadratic sequence</h3>
+      <pre class="math">Write: Tn = an^2 + bn + c
+
+Use term 1, 2, 3:
+n = 1 gives a + b + c = T1
+n = 2 gives 4a + 2b + c = T2
+n = 3 gives 9a + 3b + c = T3
+
+Solve, then TEST with term 4.</pre>
+    </div>
+
+    <div>
+      <h3>Card 4 — Discipline checklist (before you move on)</h3>
+      <ul class="check">
+        <li>Formula written first</li>
+        <li>Sign of d or r confirmed from two terms</li>
+        <li>Substitution done with brackets</li>
+        <li>Answer tested with one term (or term 4 for quadratics)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4) Correction Drill Pack (ONLY your weak spots) 🎯</h2>
+  <p class="small">No solutions here. You must show full method. If you get stuck: write the <b>method card</b> steps only.</p>
+
+  <h3>A) Sign control and arithmetic Sn (easy → medium)</h3>
+  <ol class="tight">
+    <li>Arithmetic sequence: <span class="math">T<sub>1</sub> = 14</span>, <span class="math">T<sub>2</sub> = 9</span>. Find <span class="math">d</span>, then <span class="math">T<sub>20</sub></span>.</li>
+    <li>Arithmetic sequence: <span class="math">a = −3</span>, <span class="math">d = 5</span>. Find <span class="math">T<sub>12</sub></span> and <span class="math">S<sub>12</sub></span>.</li>
+    <li>Arithmetic sequence: <span class="math">T<sub>5</sub> = 7</span>, <span class="math">T<sub>12</sub> = 35</span>. Find <span class="math">a</span> and <span class="math">d</span>.</li>
+    <li>Arithmetic series: <span class="math">a = 8</span>, <span class="math">d = −2</span>. Find <span class="math">S<sub>15</sub></span>.</li>
+    <li>Arithmetic series: <span class="math">T<sub>n</sub> = 6n − 11</span>. Find <span class="math">S<sub>20</sub></span>.</li>
+  </ol>
+
+  <h3>B) Quadratic sequence locking (medium)</h3>
+  <ol class="tight" start="6">
+    <li>Quadratic sequence: 4, 13, 28, 49, ... Find <span class="math">T<sub>n</sub></span>.</li>
+    <li>Quadratic sequence: 2, 9, 22, 41, ... Find <span class="math">T<sub>n</sub></span> and verify using term 4.</li>
+    <li>Quadratic sequence: 5, 16, 33, 56, ... Determine <span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span> in <span class="math">T<sub>n</sub> = an<sup>2</sup> + bn + c</span>.</li>
+  </ol>
+
+  <h3>C) Geometric series precision (medium → hard)</h3>
+  <ol class="tight" start="9">
+    <li>Geometric sequence: 81, 27, 9, ... Find <span class="math">r</span>, then <span class="math">T<sub>8</sub></span>.</li>
+    <li>Geometric sequence: <span class="math">a = 6</span>, <span class="math">r = 2/3</span>. Find <span class="math">S∞</span> (state why it exists).</li>
+    <li>Geometric series: 12 + 8 + 16/3 + ... Find <span class="math">S∞</span>.</li>
+    <li>Geometric series: first term 5, ratio 3. Find the smallest <span class="math">n</span> such that <span class="math">T<sub>n</sub> &gt; 1000</span>.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>5) Discipline Training Worksheet (NSC mixed) ⏱️</h2>
+  <p class="small">This is the “no vibes, just reps” sheet. Do it like an exam: neat, numbered, method shown, final answers boxed. Mix includes number patterns, logs, exponentials, functions and LCM. No memo here.</p>
+
+  <h3>Part A — Number patterns (NSC style)</h3>
+  <ol class="tight">
+    <li>The arithmetic sequence has <span class="math">T<sub>3</sub> = 11</span> and <span class="math">T<sub>9</sub> = 35</span>. Find <span class="math">a</span> and <span class="math">d</span>.</li>
+    <li>For the arithmetic sequence <span class="math">T<sub>n</sub> = 4n + 1</span>, find <span class="math">S<sub>25</sub></span>.</li>
+    <li>The geometric sequence has <span class="math">T<sub>1</sub> = 48</span> and <span class="math">T<sub>4</sub> = 6</span>. Find <span class="math">r</span> and <span class="math">T<sub>10</sub></span>.</li>
+    <li>A geometric series has first term 9 and ratio 2/3. Calculate <span class="math">S∞</span>.</li>
+    <li>Given the quadratic sequence: 3, 12, 33, 66, ... Determine <span class="math">T<sub>n</sub></span>.</li>
+  </ol>
+
+  <h3>Part B — Logs and exponentials</h3>
+  <ol class="tight" start="6">
+    <li>Solve: <span class="math">log(3x − 1) + log(x + 5) = log(32)</span>. State the domain before solving.</li>
+    <li>Solve: <span class="math">2<sup>x+1</sup> = 16</span>.</li>
+    <li>Solve: <span class="math">3<sup>2x</sup> − 10·3<sup>x</sup> + 9 = 0</span> (use substitution).</li>
+    <li>Solve: <span class="math">log(5<sup>x</sup>) = 2</span> (give exact form, then a decimal to 2 d.p.).</li>
+    <li>Solve: <span class="math">log(x − 2) = 1/2</span>. State domain.</li>
+  </ol>
+
+  <h3>Part C — Functions (quick NSC moves)</h3>
+  <ol class="tight" start="11">
+    <li>Let <span class="math">f(x) = x − 3</span> and <span class="math">g(x) = 1/(x + 1)</span>. Find <span class="math">g(f(2))</span> and state the domain of <span class="math">g ∘ f</span>.</li>
+    <li>Two graphs: <span class="math">y = x + 2</span> and <span class="math">y = x<sup>2</sup> − 4x</span>. Find their points of intersection.</li>
+    <li>Given <span class="math">h(x) = 2<sup>x</sup></span>, find <span class="math">h(3)</span> and solve <span class="math">h(x) = 64</span>.</li>
+  </ol>
+
+  <h3>Part D — LCM and algebra discipline</h3>
+  <ol class="tight" start="14">
+    <li>Find the LCM of: <span class="math">12x<sup>2</sup>y</span> and <span class="math">18xy<sup>3</sup></span>.</li>
+    <li>Simplify fully: <span class="math">(6x<sup>2</sup>y)/(9xy<sup>2</sup>)</span>.</li>
+    <li>Solve: <span class="math">4/(x + 2) − 3/(x − 1) = 1</span>. State restrictions.</li>
+  </ol>
+
+  <div class="callout">
+    <b>How to mark yourself (discipline, not ego):</b>
+    <ul class="check">
+      <li>Did I write domain / restrictions when logs or denominators appear?</li>
+      <li>Did I keep brackets when substituting?</li>
+      <li>Did I test my answer in the original equation?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6) Final note to you (coach voice) 🧱</h2>
+  <p>Nompumelo, you’re not “bad at sequences.” You’re <b>inconsistent</b> because you sometimes abandon your own method mid-flight. We fix that with two things: (1) a tiny checklist, (2) enough reps that your hands do the right thing even when your brain is loud.</p>
+  <p><b>Your mantra:</b> “Formula first. Sign proof. Substitute with brackets. Test one value.”</p>
+</section>
+
+<footer class="footer">
+  <p class="small">Standalone feedback pack for Nompumelo • built for NSC readiness • no external libraries used.</p>
+</footer>
+
+</main>
+</body>
+</html>
