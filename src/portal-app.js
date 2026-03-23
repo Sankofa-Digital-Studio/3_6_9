@@ -20,6 +20,7 @@ import { createLibraryIntakePanel } from "./portal/library-intake-panel.js";
 import { createQuestionBankPanel } from "./portal/question-bank-panel.js";
 import { createStudentProvisionPanel } from "./portal/student-provision-panel.js";
 import { createQuestionBankProvider } from "./portal/question-bank-provider.js";
+import { mapTaskTypeToPackType, resolvePackRecord } from "./portal/question-pack-rules.js";
 import {
   ensureStepDefaults as ensureStepDefaultsMod,
   renderStepLabSelectors as renderStepLabSelectorsMod,
@@ -477,6 +478,35 @@ function getStepLabQuestionByIds(topicId, questionId) {
   return getQuestionByIds(topicId, questionId);
 }
 
+function getSavedQuestionPacks(topicId, taskType) {
+  const normalizedTopicId = String(topicId || "").trim();
+  const normalizedPackType = mapTaskTypeToPackType(taskType || state.stepConfig.taskType || "baseline_pack");
+  return (Array.isArray(state.questionPacks) ? state.questionPacks : []).filter((pack) => {
+    return String(pack?.topicId || "").trim() === normalizedTopicId
+      && String(pack?.packType || "").trim() === normalizedPackType;
+  });
+}
+
+function getStepLabPackRecord(topicId, taskType = state.stepConfig.taskType) {
+  const normalizedTopicId = String(topicId || "").trim();
+  if (!normalizedTopicId) return null;
+  const questions = getStepLabQuestionsByTopic(normalizedTopicId);
+  return resolvePackRecord({
+    topicId: normalizedTopicId,
+    taskType,
+    savedPacks: getSavedQuestionPacks(normalizedTopicId, taskType),
+    questions,
+    attempts: state.attempts,
+    comfortRecord: comfortRecordFor(normalizedTopicId),
+  });
+}
+
+function getStepLabPackQuestions(topicId, taskType = state.stepConfig.taskType) {
+  const pack = getStepLabPackRecord(topicId, taskType);
+  if (pack && Array.isArray(pack.questions) && pack.questions.length) return pack.questions;
+  return getStepLabQuestionsByTopic(topicId);
+}
+
 function studentCodeForContext() {
   if (state.mode === "student") return state.studentProfile?.student_code || "";
   return state.selectedStudentCode || "";
@@ -610,7 +640,7 @@ function ensureStepDefaults() {
     getStepLabPapers,
     getStepLabTopics,
     getStepLabTopicById,
-    getStepLabQuestionsByTopic,
+    getStepLabPackQuestions,
     getStepLabQuestionByIds,
   });
 }
@@ -1425,7 +1455,7 @@ function renderStepLabSelectors() {
     state,
     getStepLabPapers,
     getStepLabTopics,
-    getStepLabQuestionsByTopic,
+    getStepLabPackQuestions,
     escapeHtml,
     ensureStepDefaults,
   });
@@ -1461,6 +1491,7 @@ function renderStepLabQuestion() {
     state,
     getStepLabTopicById,
     getStepLabQuestionByIds,
+    getStepLabPackRecord,
     escapeHtml,
     ensureStepDefaults,
     updateStepLabActionState,
@@ -1524,6 +1555,7 @@ function buildStepLabModel() {
   const paper = papers.find((item) => item.id === state.stepConfig.paperId) || null;
   const topic = getStepLabTopicById(state.stepConfig.topicId);
   const question = getStepLabQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
+  const pack = getStepLabPackRecord(state.stepConfig.topicId, state.stepConfig.taskType);
   const summary = getStepLabSelectionSummary();
   const slotCount = Array.isArray(question?.correct_order) ? question.correct_order.length : 0;
   const taskTypeMap = {
@@ -1537,7 +1569,9 @@ function buildStepLabModel() {
 
   return {
     setupSummary: [paper?.title, topic?.title, taskTypeLabel].filter(Boolean).join(" | ") || "Select paper, topic, and pack type",
-    packSummary: question ? `Library anchor: ${question.prompt}` : "Choose the anchor question from the library",
+    packSummary: pack
+      ? `${pack.source === "saved" ? "Saved" : "Suggested"} ${pack.title || "pack"} | ${pack.questions?.length || pack.questionIds?.length || 0} question${(pack.questions?.length || pack.questionIds?.length || 0) === 1 ? "" : "s"}`
+      : (question ? `Library anchor: ${question.prompt}` : "Choose the anchor question from the library"),
     briefSummary: question ? `${slotCount} mark-bearing step${slotCount === 1 ? "" : "s"} expected` : "Question brief will appear after a question is selected",
     timerSummary: state.timerStartAt ? "Whole-pack timer running" : "Whole-pack timer idle",
     mappingSummary: summary.total ? `${summary.filled}/${summary.total} slots filled` : "Build the step order before submitting",
@@ -1756,6 +1790,7 @@ function openTopicInStepLab(topicId, { focusTop = true } = {}) {
 
   state.stepConfig.paperId = targetAttempt?.paper_id || topic.paper_id || topic.paperId || state.stepConfig.paperId;
   state.stepConfig.topicId = topic.topic_id || topic.id;
+  state.stepConfig.taskType = targetAttempt && Number(targetAttempt?.score || 0) < PASS_THRESHOLD ? "guided_recovery" : "baseline_pack";
   state.stepConfig.questionId = question.id;
   state.stepConfig.mode = targetAttempt?.mode || "practice";
   state.stepConfig.testLevel = targetAttempt?.test_level || state.stepConfig.testLevel || "level4";

@@ -1,4 +1,9 @@
 import { escapeHtml } from "./utils.js";
+import {
+  assemblePackQuestions,
+  getPackTypeMeta,
+  questionEligibleForPack,
+} from "./question-pack-rules.js";
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -81,43 +86,6 @@ function findPromptMatches(question, allQuestions) {
     .slice(0, 4);
 }
 
-function packTypeMeta(packType) {
-  const meta = {
-    baseline: {
-      label: "Baseline",
-      targetCount: 4,
-      marksTarget: 24,
-      rule: "Use approved or published questions with a clear decoder and at least three method steps.",
-    },
-    recovery: {
-      label: "Recovery",
-      targetCount: 3,
-      marksTarget: 18,
-      rule: "Use approved or published questions with explicit traps, drills, and CBT framing.",
-    },
-    cycle_closure: {
-      label: "Cycle Closure",
-      targetCount: 6,
-      marksTarget: 40,
-      rule: "Use approved or published questions with deeper method structure and fuller success checks.",
-    },
-  };
-  return meta[packType] || meta.baseline;
-}
-
-function questionEligibleForPack(question, packType) {
-  const reviewState = reviewStateFor(question);
-  if (!(reviewState === "approved" || reviewState === "published")) return false;
-  const stepCount = Array.isArray(question?.methodPath) ? question.methodPath.length : Array.isArray(question?.correct_order) ? question.correct_order.length : 0;
-  const trapCount = Array.isArray(question?.commonTraps) ? question.commonTraps.length : Array.isArray(question?.common_traps) ? question.common_traps.length : 0;
-  const drillCount = Array.isArray(question?.recoveryDrills) ? question.recoveryDrills.length : Array.isArray(question?.recovery_drills) ? question.recovery_drills.length : 0;
-  const successChecks = Array.isArray(question?.successChecks) ? question.successChecks.length : 0;
-  if (packType === "baseline") return stepCount >= 3 && cleanText(question?.decoder) && cleanText(question?.whyThisPath || question?.why_this_path);
-  if (packType === "recovery") return trapCount >= 2 && drillCount >= 1 && cleanText(question?.cbtFrame?.coachResponse || question?.cbt_frame?.coachResponse);
-  if (packType === "cycle_closure") return Number(question?.marks || 0) >= 5 && stepCount >= 4 && successChecks >= 2;
-  return false;
-}
-
 function buildModerationSummary(questions, packs) {
   const summary = {
     visible: Array.isArray(questions) ? questions.length : 0,
@@ -145,7 +113,7 @@ function buildModerationSummary(questions, packs) {
 }
 
 function buildPackDraft(topic, packType, existingPack) {
-  const meta = packTypeMeta(packType);
+  const meta = getPackTypeMeta(packType);
   return {
     id: cleanText(existingPack?.id || `${cleanText(topic?.id || "topic")}_${packType}`),
     title: cleanText(existingPack?.title || `${cleanText(topic?.title || topic?.label || topic?.id || "Topic")} ${meta.label}`),
@@ -288,6 +256,14 @@ export function createQuestionBankPanel({ root, onStatus, onLoadQuestions, onPub
 
   function ensurePackDraft() {
     const existingPack = state.packs.find((pack) => cleanText(pack.topicId) === cleanText(state.topicId) && cleanText(pack.packType) === cleanText(state.packType)) || null;
+    if (
+      state.packDraft
+      && cleanText(state.packDraft.topicId) === cleanText(state.topicId)
+      && cleanText(state.packDraft.packType) === cleanText(state.packType)
+      && !existingPack
+    ) {
+      return;
+    }
     state.packDraft = buildPackDraft(currentTopic(), state.packType, existingPack);
   }
 
@@ -500,7 +476,7 @@ export function createQuestionBankPanel({ root, onStatus, onLoadQuestions, onPub
     if (!state.draft) return;
     const draft = serializeDraft();
     if (!questionEligibleForPack(draft, state.packType)) {
-      notify(`${packTypeMeta(state.packType).label} rules are not met yet for ${draft.id}.`);
+      notify(`${getPackTypeMeta(state.packType).label} rules are not met yet for ${draft.id}.`);
       return;
     }
     ensurePackDraft();
@@ -511,13 +487,35 @@ export function createQuestionBankPanel({ root, onStatus, onLoadQuestions, onPub
     render();
   }
 
+  function autoAssemblePack() {
+    ensurePackDraft();
+    const assembled = assemblePackQuestions(state.questions, state.packType, {
+      targetCount: state.packDraft.questionCountTarget,
+      marksTarget: state.packDraft.marksTarget,
+      preferredIds: state.packDraft.questionIds,
+    });
+    state.packDraft.questionIds = assembled.selectedIds;
+    state.packDraft.ruleSummary = assembled.meta.rule;
+    if (!state.packDraft.notes) {
+      state.packDraft.notes = assembled.selectedIds.length
+        ? `${assembled.meta.label} pack assembled from eligible moderated questions.`
+        : `${assembled.meta.label} pack has no eligible moderated questions yet.`;
+    }
+    render();
+    if (!assembled.selectedIds.length) {
+      notify(`No eligible questions currently satisfy the ${assembled.meta.label.toLowerCase()} pack rules.`);
+      return;
+    }
+    notify(`Auto-assembled ${assembled.selectedIds.length} ${assembled.meta.label.toLowerCase()} question${assembled.selectedIds.length === 1 ? "" : "s"}.`);
+  }
+
   async function savePack() {
     if (!state.packDraft || typeof onSavePack !== "function") return;
     state.savingPack = true;
     render();
     try {
       await onSavePack(clone({ ...state.packDraft, status: "active" }));
-      notify(`Saved ${packTypeMeta(state.packType).label} pack ${state.packDraft.id}.`);
+      notify(`Saved ${getPackTypeMeta(state.packType).label} pack ${state.packDraft.id}.`);
       await loadQuestionsForTopic(state.topicId);
     } catch (error) {
       notify(`Question pack save failed: ${error.message}`);
@@ -645,6 +643,7 @@ export function createQuestionBankPanel({ root, onStatus, onLoadQuestions, onPub
       if (action === "create-variant") createVariant();
       if (action === "create-new") createNewQuestion();
       if (action === "toggle-pack-question") toggleCurrentQuestionInPack();
+      if (action === "auto-assemble-pack") autoAssemblePack();
       if (action === "save-pack") await savePack();
     });
 
@@ -672,9 +671,14 @@ export function createQuestionBankPanel({ root, onStatus, onLoadQuestions, onPub
     const summary = buildModerationSummary(state.questions, state.packs);
     const qualityScore = computeQualityScore(selectedDraft);
     const duplicateMatches = findPromptMatches(selectedDraft, state.questions);
-    const packMeta = packTypeMeta(state.packType);
+    const packMeta = getPackTypeMeta(state.packType);
     const packQuestions = state.questions.filter((question) => (state.packDraft?.questionIds || []).includes(question.id));
     const packMarks = packQuestions.reduce((total, question) => total + Number(question.marks || 0), 0);
+    const assembledPreview = assemblePackQuestions(state.questions, state.packType, {
+      targetCount: state.packDraft?.questionCountTarget || packMeta.targetCount,
+      marksTarget: state.packDraft?.marksTarget || packMeta.marksTarget,
+      preferredIds: state.packDraft?.questionIds || [],
+    });
     const currentInPack = !!(selectedDraft && (state.packDraft?.questionIds || []).includes(selectedDraft.id));
     const diffRows = selectedDraft ? [
       ["Prompt", cleanText(state.baseQuestion?.prompt), cleanText(selectedDraft.prompt)],
@@ -906,9 +910,11 @@ export function createQuestionBankPanel({ root, onStatus, onLoadQuestions, onPub
                 <textarea id="questionBankPackNotes" rows="2" data-pack-field="notes">${escapeHtml(state.packDraft?.notes || "")}</textarea>
                 <div class="question-bank-actions">
                   <button class="btn small" type="button" data-question-bank-action="toggle-pack-question" ${selectedDraft ? "" : "disabled"}>${currentInPack ? "Remove Current From Pack" : "Add Current To Pack"}</button>
+                  <button class="btn small" type="button" data-question-bank-action="auto-assemble-pack">Auto Assemble</button>
                   <button class="btn primary small" type="button" data-question-bank-action="save-pack" ${state.savingPack ? "disabled" : ""}>${state.savingPack ? "Saving..." : "Save Pack"}</button>
                   <span class="meta">Current marks in pack: ${packMarks}</span>
                 </div>
+                <p class="meta">Eligible now: ${assembledPreview.eligibleCount} | Suggested selection: ${assembledPreview.selectedIds.length} | Target gaps: ${assembledPreview.shortfallCount} question${assembledPreview.shortfallCount === 1 ? "" : "s"}, ${assembledPreview.shortfallMarks} mark${assembledPreview.shortfallMarks === 1 ? "" : "s"}</p>
                 <div class="question-pack-list">
                   ${packQuestions.length ? packQuestions.map((question) => `<div class="question-pack-item"><strong>${escapeHtml(question.id)}</strong><span>${escapeHtml(question.prompt)}</span><span class="meta">${escapeHtml(String(question.marks || 0))} marks</span></div>`).join("") : '<div class="empty">No curated questions in this pack yet.</div>'}
                 </div>
@@ -938,3 +944,4 @@ export function createQuestionBankPanel({ root, onStatus, onLoadQuestions, onPub
     },
   };
 }
+
