@@ -127,8 +127,17 @@ function getSupabaseServiceKey() {
   );
 }
 
+function applyCors(req, res) {
+  const origin = (req?.headers?.origin || "").toString().trim();
+  res.setHeader("Access-Control-Allow-Origin", origin || "*");
+  res.setHeader("Vary", "Origin");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-student-token, x-lecturer-token");
+}
+
 function json(res, status, body) {
   res.statusCode = status;
+  try { applyCors(null, res); } catch { /* ignore */ }
   res.setHeader("Content-Type", "application/json");
   res.end(JSON.stringify(body));
 }
@@ -264,6 +273,7 @@ module.exports = {
   getEnv,
   getSupabaseUrl,
   getSupabaseServiceKey,
+  applyCors,
   json,
   readBody,
   readProjectJson,

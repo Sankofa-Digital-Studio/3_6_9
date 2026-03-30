@@ -181,6 +181,20 @@ function togglePasswordInputVisibility(inputId, btn) {
   btn.dataset.visible = nextVisible ? "true" : "false";
 }
 
+function getApiBase() {
+  const { protocol, hostname, port } = window.location;
+  if ((hostname === "127.0.0.1" || hostname === "localhost") && port === "8080") {
+    return `${protocol}//127.0.0.1:3000`;
+  }
+  return "";
+}
+
+function buildApiUrl(path) {
+  const normalizedPath = String(path || "").startsWith("/") ? String(path) : `/${String(path || "")}`;
+  const base = getApiBase();
+  return base ? `${base}${normalizedPath}` : normalizedPath;
+}
+
 async function api(path, { method = "GET", body, auth = "none" } = {}) {
   const headers = {};
   if (auth === "student" || auth === "either") {
@@ -195,7 +209,7 @@ async function api(path, { method = "GET", body, auth = "none" } = {}) {
     init.body = JSON.stringify(body);
   }
 
-  const resp = await fetch(path, init);
+  const resp = await fetch(buildApiUrl(path), init);
   const text = await resp.text();
   let parsed = null;
   try { parsed = text ? JSON.parse(text) : null; } catch { parsed = null; }

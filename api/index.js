@@ -1,3 +1,5 @@
+const { applyCors } = require("../server/_utils");
+
 const routes = {
   "analysis-ingest": () => require("../server/analysis-ingest"),
   "analysis-list": () => require("../server/analysis-list"),
@@ -46,6 +48,13 @@ function sendJson(res, statusCode, body) {
 }
 
 module.exports = async function handler(req, res) {
+  applyCors(req, res);
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    res.end();
+    return;
+  }
+
   const apiPath = extractApiPath(req.url);
   const resolver = routes[apiPath];
 
