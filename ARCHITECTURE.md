@@ -7,6 +7,14 @@
 - Single Vercel API entrypoint in `api/index.js` with route modules under `server/`
 - Static publish step: `scripts/build-public-output.js` -> `public/`
 
+## Primary app decision
+The active application is the portal runtime:
+- `src/main.js` is the entry bootstrap
+- `src/portal-app.js` is the primary orchestrator
+- `rollback-app.js` is archived rollback code and should not be treated as the live product surface
+
+This decision keeps future modularization centered on the runtime that currently powers the portal and the existing Cypress coverage.
+
 ## Lecturer coaching loop
 The premium lecturer workflow is now modeled explicitly in UI state:
 1. Context
@@ -50,6 +58,7 @@ Auth visuals are screenshot-diffed per target after the corresponding auth E2E r
 1. Split more orchestration out of `src/portal-app.js`.
 2. Persist critic-loop metrics in a deliberate analytics layer if they graduate from UI-only instrumentation.
 3. Add targeted E2E coverage for lecturer roadmap deep links and support handoff completion.
+4. Keep documentation and build notes aligned with the portal runtime so rollback code stays explicitly archived rather than accidentally revived.
 
 
 

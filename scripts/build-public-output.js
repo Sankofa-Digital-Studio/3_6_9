@@ -4,7 +4,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "public");
-const STATIC_ENTRIES = ["index.html", "favicon.ico", "app.js", "src", "assets", "data"];
+const STATIC_ENTRIES = ["index.html", "favicon.ico", "src", "assets", "data"];
 
 function ensureCleanOutput() {
   fs.rmSync(OUT_DIR, { recursive: true, force: true });

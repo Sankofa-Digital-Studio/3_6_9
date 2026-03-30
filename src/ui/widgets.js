@@ -17,6 +17,6 @@ export function setupWhatsApp(whatsappBtn, number){
     whatsappBtn.href = `https://wa.me/${digits}`;
   } else {
     whatsappBtn.href = "#";
-    whatsappBtn.title = "Set WHATSAPP_NUMBER in app.js";
+    whatsappBtn.title = "Set WHATSAPP_NUMBER in the active portal runtime";
   }
 }

@@ -1,4 +1,6 @@
 ﻿// NSC Wizard Local v0.7.3
+// Archived rollback shell for the pre-portal runtime.
+// This file is preserved for rollback review and is not part of the active portal build.
 // - Organogram tree (Algebra spine -> Paper 1/2)
 // - Topic packs (JSON)
 // - Cycle playlist (JSON)
