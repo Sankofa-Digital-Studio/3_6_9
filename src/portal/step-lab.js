@@ -74,6 +74,7 @@ export function ensureStepDefaults(ctx) {
     getStepLabTopics,
     getStepLabTopicById,
     getStepLabQuestionByIds,
+    getStepLabPackQuestions,
   } = ctx;
 
   const papers = getStepLabPapers();
@@ -86,7 +87,7 @@ export function ensureStepDefaults(ctx) {
   }
 
   const topic = getStepLabTopicById(state.stepConfig.topicId);
-  const topicQuestions = topic ? ctx.getStepLabQuestionsByTopic(state.stepConfig.topicId) : [];
+  const topicQuestions = topic ? getStepLabPackQuestions(state.stepConfig.topicId, state.stepConfig.taskType) : [];
   if (!topicQuestions.some((question) => question.id === state.stepConfig.questionId)) {
     state.stepConfig.questionId = topicQuestions[0]?.id || '';
   }
@@ -104,7 +105,7 @@ export function renderStepLabSelectors(ctx) {
     state,
     getStepLabPapers,
     getStepLabTopics,
-    getStepLabQuestionsByTopic,
+    getStepLabPackQuestions,
     escapeHtml,
     ensureStepDefaults,
   } = ctx;
@@ -127,7 +128,7 @@ export function renderStepLabSelectors(ctx) {
     .join('');
   topicSelect.value = state.stepConfig.topicId || paperTopics[0]?.id || '';
 
-  const questions = getStepLabQuestionsByTopic(state.stepConfig.topicId);
+  const questions = getStepLabPackQuestions(state.stepConfig.topicId, state.stepConfig.taskType);
   questionSelect.innerHTML = questions
     .map((question) => `<option value="${escapeHtml(question.id)}">${escapeHtml(question.prompt)}</option>`)
     .join('');
@@ -186,6 +187,7 @@ export function renderStepLabQuestion(ctx) {
     state,
     getStepLabTopicById,
     getStepLabQuestionByIds,
+    getStepLabPackRecord,
     escapeHtml,
     ensureStepDefaults,
     updateStepLabActionState,
@@ -195,6 +197,7 @@ export function renderStepLabQuestion(ctx) {
   ensureStepDefaults();
   const topic = getStepLabTopicById(state.stepConfig.topicId);
   const question = getStepLabQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
+  const packRecord = getStepLabPackRecord(state.stepConfig.topicId, state.stepConfig.taskType);
   const prompt = $('questionPrompt');
   const slots = $('stepSlots');
   if (!prompt || !slots) return;
@@ -202,7 +205,7 @@ export function renderStepLabQuestion(ctx) {
   if (!question || !topic) {
     prompt.textContent = 'Select topic/question.';
     slots.innerHTML = '<div class="empty">No question loaded.</div>';
-    setText('questionPackSummary', 'Library-first selection. Choose the anchor question for this pack.');
+    setText('questionPackSummary', 'Library-first selection. Choose a pack-supported anchor question.');
     setText('decoderBrief', buildDecoderBrief(null, null));
     setText('trapBrief', buildTrapBrief(null, null));
     setText('markBrief', buildMarkBrief(null));
@@ -214,7 +217,11 @@ export function renderStepLabQuestion(ctx) {
   }
 
   prompt.textContent = question.prompt || 'Question prompt unavailable.';
-  setText('questionPackSummary', `${topic.label || topic.title}: ${question.prompt || question.id || 'Question'}`);
+  const packPrefix = packRecord
+    ? `${packRecord.title || 'Pack'} | ${packRecord.questions?.length || packRecord.questionIds?.length || 0} question${(packRecord.questions?.length || packRecord.questionIds?.length || 0) === 1 ? '' : 's'} | ${packRecord.source === 'saved' ? 'saved pack' : 'suggested pack'}`
+    : `${topic.label || topic.title}`;
+  const assignmentReason = packRecord?.assignmentReason ? ` ${packRecord.assignmentReason}` : '';
+  setText('questionPackSummary', `${packPrefix}: ${question.prompt || question.id || 'Question'}.${assignmentReason}`);
   setText('decoderBrief', buildDecoderBrief(topic, question));
   setText('trapBrief', buildTrapBrief(topic, question));
   setText('markBrief', buildMarkBrief(question));
@@ -283,6 +290,9 @@ export function bindStepLabEvents(ctx) {
 
   $('taskTypeSelect')?.addEventListener('change', (event) => {
     state.stepConfig.taskType = event.target.value || 'baseline_pack';
+    ensureStepDefaults();
+    renderStepLabSelectors();
+    renderStepLabQuestion();
     renderStepLabShell?.();
   });
 

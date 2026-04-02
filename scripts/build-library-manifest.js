@@ -5,7 +5,7 @@
   Why:
   - You are importing lots of class HTML artifacts (labs, feedback, tools).
   - The app needs a stable JSON index to render a searchable library and allow
-    lecturer -> student assignment without hardcoding every filename in app.js.
+    lecturer -> student assignment without hardcoding every filename in the UI runtime.
 */
 
 const fs = require("fs");

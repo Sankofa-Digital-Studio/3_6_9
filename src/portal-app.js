@@ -10,7 +10,6 @@ import {
   createSignupSuffix,
   buildSignupCode,
 } from "./portal/utils.js";
-import { createAuthStorage } from "./portal/auth-storage.js";
 import { createAccordionController } from "./portal/accordion.js";
 import { createHealthMonitor, getHealthWarningMessages } from "./portal/health-monitor.js";
 import { createOverviewPanel } from "./portal/overview-panel.js";
@@ -20,6 +19,18 @@ import { createLibraryIntakePanel } from "./portal/library-intake-panel.js";
 import { createQuestionBankPanel } from "./portal/question-bank-panel.js";
 import { createStudentProvisionPanel } from "./portal/student-provision-panel.js";
 import { createQuestionBankProvider } from "./portal/question-bank-provider.js";
+import { mapTaskTypeToPackType, resolvePackRecord } from "./portal/question-pack-rules.js";
+import {
+  PASS_THRESHOLD,
+  WHATSAPP_NUMBER,
+  createPortalStorage,
+  createPortalState,
+  createDefaultStepConfig,
+  createDefaultCriticMetrics,
+} from "./portal/state.js";
+import { createPortalApi } from "./portal/api.js";
+import { createPortalSessionShell } from "./portal/session-shell.js";
+import { createPortalAuthShell } from "./portal/auth-shell.js";
 import {
   ensureStepDefaults as ensureStepDefaultsMod,
   renderStepLabSelectors as renderStepLabSelectorsMod,
@@ -32,17 +43,7 @@ import {
 } from "./portal/step-lab.js";
 const $ = (id) => document.getElementById(id);
 
-const PASS_THRESHOLD = 80;
-const WHATSAPP_NUMBER = "27680101289";
-const LS_STUDENT_PASSWORDS = "nsc_portal_saved_student_passwords";
-const LS_LECTURER_PASSWORD = "nsc_portal_saved_lecturer_password";
-const LS_STUDENT_CODE = "nsc_portal_student_code";
-
-const authStorage = createAuthStorage({
-  studentPasswordsKey: LS_STUDENT_PASSWORDS,
-  lecturerPasswordKey: LS_LECTURER_PASSWORD,
-  studentCodeKey: LS_STUDENT_CODE,
-});
+const authStorage = createPortalStorage();
 const {
   normalizeStudentCode,
   getSavedStudentPassword,
@@ -53,56 +54,7 @@ const {
   persistLockedStudentCode,
 } = authStorage;
 
-const state = {
-  mode: "student", // student | lecturer
-  activeTab: "overview",
-  expertMode: false,
-  studentToken: "",
-  lecturerToken: "",
-  healthPanelOpen: false,
-  signupEnabled: true,
-  signupExpanded: false,
-  signupCodeSuffix: "",
-  studentProfile: null,
-  students: [],
-  selectedStudentCode: "",
-  blueprint: null,
-  portalData: null,
-  comfortItems: [],
-  comfortDraft: new Map(),
-  roadmap: null,
-  attempts: [],
-  stepConfig: {
-    paperId: "",
-    topicId: "",
-    questionId: "",
-    mode: "practice",
-    testLevel: "level4",
-    taskType: "baseline_pack",
-    selections: [],
-  },
-  timerStartAt: null,
-  timerInterval: null,
-  latestFeedback: null,
-  resourceQuery: "",
-  resourceKind: "",
-  latestHealth: null,
-  lastHealthWarningKey: "",
-  lessonBank: [],
-  questionPacks: [],
-  questionBankReady: false,
-  criticMetrics: {
-    learnerCode: "",
-    sessionStartedAt: null,
-    firstInterventionAt: null,
-    handoffOffered: 0,
-    handoffCompleted: 0,
-    attemptToFeedbackMinutes: [],
-    baselinePassRate: null,
-    lastAttemptAt: null,
-    lastHandoffKey: "",
-  },
-};
+const state = createPortalState();
 
 const diagnosticsAccordion = createAccordionController();
 let questionBankLoadPromise = null;
@@ -114,12 +66,44 @@ const questionBankProvider = createQuestionBankProvider({
   },
 });
 
-function setStatus(message, kind = "info") {
-  const box = $("statusBar");
-  if (!box) return;
-  box.className = `status ${kind}`;
-  box.textContent = message;
-}
+const { api } = createPortalApi({ state });
+const {
+  setStatus,
+  currentAuthMode,
+  hasSession,
+  isLecturerSession,
+  syncSessionChrome,
+  switchTab,
+} = createPortalSessionShell({
+  $,
+  state,
+  noteCriticIntervention,
+  renderWorkflowRail,
+  renderActiveContextChecklist,
+});
+const {
+  togglePasswordInputVisibility,
+  setMode,
+  setSignupExpanded,
+  updateAutofillButtons,
+  renderSignupPasswordRules,
+  refreshGeneratedSignupCode,
+  hydrateSavedCredentials,
+  updateAuthSubmitButtons,
+} = createPortalAuthShell({
+  $,
+  state,
+  diagnosticsAccordion,
+  normalizeStudentCode,
+  getSavedStudentPassword,
+  getSavedLecturerPassword,
+  resolveLockedStudentCode,
+  evaluatePasswordPolicy,
+  isPasswordPolicyValid,
+  createSignupSuffix,
+  buildSignupCode,
+  isLecturerSession,
+});
 
 const healthMonitor = createHealthMonitor({
   state,
@@ -166,237 +150,6 @@ const studentProvisionPanel = createStudentProvisionPanel({
   onSelectStudent: (code) => loadLecturerContext(code, { startMessage: "Loading student context...", successMessage: "Student context loaded." }),
   onStatus: (message) => setStatus(message, "info"),
 });
-
-function currentAuthMode() {
-  return state.mode === "student" ? "student" : "lecturer";
-}
-
-function togglePasswordInputVisibility(inputId, btn) {
-  const input = $(inputId);
-  if (!input || !btn) return;
-  const nextVisible = input.type === "password";
-  input.type = nextVisible ? "text" : "password";
-  btn.setAttribute("aria-label", nextVisible ? "Hide password" : "Show password");
-  btn.dataset.visible = nextVisible ? "true" : "false";
-}
-
-async function api(path, { method = "GET", body, auth = "none" } = {}) {
-  const headers = {};
-  if (auth === "student" || auth === "either") {
-    if (state.studentToken) headers["x-student-token"] = state.studentToken;
-  }
-  if (auth === "lecturer" || auth === "either") {
-    if (state.lecturerToken) headers["x-lecturer-token"] = state.lecturerToken;
-  }
-  const init = { method, headers };
-  if (typeof body !== "undefined") {
-    init.headers["Content-Type"] = "application/json";
-    init.body = JSON.stringify(body);
-  }
-
-  const resp = await fetch(path, init);
-  const text = await resp.text();
-  let parsed = null;
-  try { parsed = text ? JSON.parse(text) : null; } catch { parsed = null; }
-  if (!resp.ok) {
-    const message = parsed?.error || parsed?.detail || text || `Request failed (${resp.status})`;
-    throw new Error(message);
-  }
-  return parsed || {};
-}
-
-function setMode(mode) {
-  state.mode = mode === "lecturer" ? "lecturer" : "student";
-  const isStudentMode = state.mode === "student";
-  const canUseSignup = isStudentMode && state.signupEnabled;
-  const lecturerToolsVisible = isLecturerSession();
-  const lecturerTabLocked = !!state.studentToken && !state.lecturerToken;
-  $("modeStudentBtn")?.classList.toggle("active", isStudentMode);
-  $("modeLecturerBtn")?.classList.toggle("active", !isStudentMode);
-  if ($("modeLecturerBtn")) $("modeLecturerBtn").disabled = lecturerTabLocked;
-  $("studentLoginForm")?.classList.toggle("hidden", !isStudentMode);
-  $("lecturerLoginForm")?.classList.toggle("hidden", isStudentMode);
-  $("signupToggleWrap")?.classList.toggle("hidden", !canUseSignup);
-  const diagnosticsAvailable = lecturerToolsVisible;
-  $("healthBtn")?.classList.toggle("hidden", !diagnosticsAvailable);
-  diagnosticsAccordion.setDisabled("dev-diagnostics", !diagnosticsAvailable);
-  if (diagnosticsAvailable && state.healthPanelOpen) diagnosticsAccordion.open("dev-diagnostics");
-  else diagnosticsAccordion.close("dev-diagnostics");
-  setSignupExpanded(canUseSignup && state.signupExpanded);
-
-  const modeHint = $("authModeHint");
-  if (modeHint) {
-    modeHint.textContent = isStudentMode
-      ? "Student mode: sign in with student code and password."
-      : "Lecturer mode: sign in with lecturer password to manage student context.";
-  }
-
-  const introEyebrow = $("authIntroEyebrow");
-  const introTitle = $("authIntroTitle");
-  const introBody = $("authIntroBody");
-  const introList = $("authIntroList");
-  if (introEyebrow && introTitle && introBody && introList) {
-    if (isStudentMode) {
-      introEyebrow.textContent = "Student Path";
-      introTitle.textContent = "Access";
-      introBody.textContent = "Sign in and continue your next focused practice step.";
-      introList.innerHTML = "<li>Build confidence through steady, corrected method.</li>";
-    } else {
-      introEyebrow.textContent = "Lecturer Desk";
-      introTitle.textContent = "Session Access";
-      introBody.textContent = "Sign in to guide student sessions and monitor progress patterns.";
-      introList.innerHTML = "<li>Support method recovery and confidence with guided review.</li>";
-    }
-  }
-
-  updateAuthSubmitButtons();
-
-}
-
-function setSignupExpanded(expanded) {
-  const allowed = state.mode === "student" && state.signupEnabled;
-  const next = allowed ? !!expanded : false;
-  state.signupExpanded = next;
-  $("studentLoginForm")?.classList.toggle("hidden", state.mode !== "student" || next);
-  $("studentSignupForm")?.classList.toggle("hidden", !(allowed && next));
-  if (next) refreshGeneratedSignupCode();
-  const btn = $("signupToggleBtn");
-  if (btn) {
-    btn.textContent = next ? "Back to sign in" : "Create student account";
-    btn.setAttribute("aria-expanded", String(next));
-  }
-}
-
-function updateAutofillButtons() {
-  const studentCode = normalizeStudentCode($("studentCodeInput")?.value);
-  const signupCode = normalizeStudentCode($("signupCodeInput")?.value) || studentCode;
-  const studentSaved = getSavedStudentPassword(studentCode);
-  const signupSaved = getSavedStudentPassword(signupCode);
-  const lecturerSaved = getSavedLecturerPassword();
-
-  const studentFillBtn = $("studentPasswordFillBtn");
-  if (studentFillBtn) studentFillBtn.disabled = !studentSaved;
-  const signupFillBtn = $("signupPasswordFillBtn");
-  if (signupFillBtn) signupFillBtn.disabled = !signupSaved;
-  const lecturerFillBtn = $("lecturerPasswordFillBtn");
-  if (lecturerFillBtn) lecturerFillBtn.disabled = !lecturerSaved;
-}
-
-function renderSignupPasswordRules(password) {
-  const list = $("signupPasswordRules");
-  const input = $("signupPasswordInput");
-  if (!list || !input) return true;
-  const policy = evaluatePasswordPolicy(password);
-  for (const li of list.querySelectorAll("[data-rule]")) {
-    const key = li.getAttribute("data-rule");
-    const pass = !!policy[key];
-    li.classList.toggle("good", pass);
-    li.classList.toggle("bad", !pass);
-  }
-  const valid = isPasswordPolicyValid(password);
-  const message = valid
-    ? ""
-    : "Password must be 8+ chars with uppercase, lowercase, number, and symbol.";
-  input.setCustomValidity(message);
-  return valid;
-}
-
-function refreshGeneratedSignupCode() {
-  if (!state.signupCodeSuffix) state.signupCodeSuffix = createSignupSuffix();
-  const name = $("signupNameInput")?.value || "";
-  const nextCode = buildSignupCode(name, state.signupCodeSuffix);
-  if ($("signupCodeInput")) $("signupCodeInput").value = nextCode;
-  updateAutofillButtons();
-  updateAuthSubmitButtons();
-}
-
-function hydrateSavedCredentials() {
-  const studentCodeInput = $("studentCodeInput");
-  const studentPasswordInput = $("studentPasswordInput");
-  const studentRemember = $("studentRememberPassword");
-  if (studentCodeInput && studentPasswordInput && studentRemember) {
-    const code = resolveLockedStudentCode();
-    if (code) {
-      studentCodeInput.value = code;
-      studentPasswordInput.value = getSavedStudentPassword(code);
-      studentRemember.checked = !!studentPasswordInput.value;
-    }
-  }
-
-  const lecturerPasswordInput = $("lecturerPasswordInput");
-  const lecturerRemember = $("lecturerRememberPassword");
-  if (lecturerPasswordInput && lecturerRemember) {
-    const saved = getSavedLecturerPassword();
-    if (saved) {
-      lecturerPasswordInput.value = saved;
-      lecturerRemember.checked = true;
-    }
-  }
-
-  updateAutofillButtons();
-  renderSignupPasswordRules($("signupPasswordInput")?.value || "");
-  updateAuthSubmitButtons();
-}
-
-function updateAuthSubmitButtons() {
-  const studentCode = normalizeStudentCode($("studentCodeInput")?.value || "");
-  const studentPw = String($("studentPasswordInput")?.value || "");
-  const lecturerPw = String($("lecturerPasswordInput")?.value || "");
-  const signupCode = normalizeStudentCode($("signupCodeInput")?.value || "");
-  const signupPw = String($("signupPasswordInput")?.value || "");
-
-  const studentReady = !!studentCode && studentPw.length > 0;
-  const lecturerReady = lecturerPw.length > 0;
-  const signupReady = state.signupEnabled && !!signupCode && isPasswordPolicyValid(signupPw);
-
-  const studentLoginSubmitBtn = $("studentLoginSubmitBtn");
-  if (studentLoginSubmitBtn) studentLoginSubmitBtn.disabled = !studentReady;
-  const lecturerLoginSubmitBtn = $("lecturerLoginSubmitBtn");
-  if (lecturerLoginSubmitBtn) lecturerLoginSubmitBtn.disabled = !lecturerReady;
-  const studentSignupSubmitBtn = $("studentSignupSubmitBtn");
-  if (studentSignupSubmitBtn) studentSignupSubmitBtn.disabled = !signupReady;
-}
-
-function hasSession() {
-  return !!(state.studentToken || state.lecturerToken);
-}
-
-function isLecturerSession() {
-  return state.mode === "lecturer" && !!state.lecturerToken;
-}
-
-function syncSessionChrome() {
-  const loggedIn = hasSession();
-  $("portalShell")?.classList.toggle("hidden", !loggedIn);
-  $("authCard")?.classList.toggle("collapsed", loggedIn);
-  $("sessionActions")?.classList.toggle("hidden", !loggedIn);
-  $("whatsappFab")?.classList.toggle("hidden", !loggedIn);
-}
-
-function switchTab(tab, { focusTop = false } = {}) {
-  state.activeTab = tab;
-  let activeSection = null;
-  for (const btn of document.querySelectorAll("[data-tab]")) {
-    const isActive = btn.getAttribute("data-tab") === tab;
-    btn.classList.toggle("active", isActive);
-    btn.setAttribute("aria-selected", isActive ? "true" : "false");
-  }
-  for (const section of document.querySelectorAll("[data-tab-section]")) {
-    const isActive = section.getAttribute("data-tab-section") === tab;
-    section.classList.toggle("hidden", !isActive);
-    if (isActive) activeSection = section;
-  }
-  if (focusTop && activeSection) {
-    try {
-      activeSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch {
-      activeSection.scrollIntoView();
-    }
-  }
-  noteCriticIntervention(tab);
-  renderWorkflowRail();
-  renderActiveContextChecklist();
-}
 function getBlueprintTopics() {
   return Array.isArray(state.blueprint?.topics) ? state.blueprint.topics : [];
 }
@@ -477,6 +230,35 @@ function getStepLabQuestionByIds(topicId, questionId) {
   return getQuestionByIds(topicId, questionId);
 }
 
+function getSavedQuestionPacks(topicId, taskType) {
+  const normalizedTopicId = String(topicId || "").trim();
+  const normalizedPackType = mapTaskTypeToPackType(taskType || state.stepConfig.taskType || "baseline_pack");
+  return (Array.isArray(state.questionPacks) ? state.questionPacks : []).filter((pack) => {
+    return String(pack?.topicId || "").trim() === normalizedTopicId
+      && String(pack?.packType || "").trim() === normalizedPackType;
+  });
+}
+
+function getStepLabPackRecord(topicId, taskType = state.stepConfig.taskType) {
+  const normalizedTopicId = String(topicId || "").trim();
+  if (!normalizedTopicId) return null;
+  const questions = getStepLabQuestionsByTopic(normalizedTopicId);
+  return resolvePackRecord({
+    topicId: normalizedTopicId,
+    taskType,
+    savedPacks: getSavedQuestionPacks(normalizedTopicId, taskType),
+    questions,
+    attempts: state.attempts,
+    comfortRecord: comfortRecordFor(normalizedTopicId),
+  });
+}
+
+function getStepLabPackQuestions(topicId, taskType = state.stepConfig.taskType) {
+  const pack = getStepLabPackRecord(topicId, taskType);
+  if (pack && Array.isArray(pack.questions) && pack.questions.length) return pack.questions;
+  return getStepLabQuestionsByTopic(topicId);
+}
+
 function studentCodeForContext() {
   if (state.mode === "student") return state.studentProfile?.student_code || "";
   return state.selectedStudentCode || "";
@@ -509,15 +291,10 @@ function timerSeconds() {
 
 function createCriticMetrics(learnerCode = "", baselinePassRate = null) {
   return {
+    ...createDefaultCriticMetrics(),
     learnerCode,
     sessionStartedAt: learnerCode ? Date.now() : null,
-    firstInterventionAt: null,
-    handoffOffered: 0,
-    handoffCompleted: 0,
-    attemptToFeedbackMinutes: [],
     baselinePassRate,
-    lastAttemptAt: null,
-    lastHandoffKey: "",
   };
 }
 
@@ -610,7 +387,7 @@ function ensureStepDefaults() {
     getStepLabPapers,
     getStepLabTopics,
     getStepLabTopicById,
-    getStepLabQuestionsByTopic,
+    getStepLabPackQuestions,
     getStepLabQuestionByIds,
   });
 }
@@ -1425,7 +1202,7 @@ function renderStepLabSelectors() {
     state,
     getStepLabPapers,
     getStepLabTopics,
-    getStepLabQuestionsByTopic,
+    getStepLabPackQuestions,
     escapeHtml,
     ensureStepDefaults,
   });
@@ -1461,6 +1238,7 @@ function renderStepLabQuestion() {
     state,
     getStepLabTopicById,
     getStepLabQuestionByIds,
+    getStepLabPackRecord,
     escapeHtml,
     ensureStepDefaults,
     updateStepLabActionState,
@@ -1524,6 +1302,7 @@ function buildStepLabModel() {
   const paper = papers.find((item) => item.id === state.stepConfig.paperId) || null;
   const topic = getStepLabTopicById(state.stepConfig.topicId);
   const question = getStepLabQuestionByIds(state.stepConfig.topicId, state.stepConfig.questionId);
+  const pack = getStepLabPackRecord(state.stepConfig.topicId, state.stepConfig.taskType);
   const summary = getStepLabSelectionSummary();
   const slotCount = Array.isArray(question?.correct_order) ? question.correct_order.length : 0;
   const taskTypeMap = {
@@ -1537,7 +1316,9 @@ function buildStepLabModel() {
 
   return {
     setupSummary: [paper?.title, topic?.title, taskTypeLabel].filter(Boolean).join(" | ") || "Select paper, topic, and pack type",
-    packSummary: question ? `Library anchor: ${question.prompt}` : "Choose the anchor question from the library",
+    packSummary: pack
+      ? `${pack.source === "saved" ? "Saved" : "Suggested"} ${pack.title || "pack"} | ${pack.questions?.length || pack.questionIds?.length || 0} question${(pack.questions?.length || pack.questionIds?.length || 0) === 1 ? "" : "s"}`
+      : (question ? `Library anchor: ${question.prompt}` : "Choose the anchor question from the library"),
     briefSummary: question ? `${slotCount} mark-bearing step${slotCount === 1 ? "" : "s"} expected` : "Question brief will appear after a question is selected",
     timerSummary: state.timerStartAt ? "Whole-pack timer running" : "Whole-pack timer idle",
     mappingSummary: summary.total ? `${summary.filled}/${summary.total} slots filled` : "Build the step order before submitting",
@@ -1756,6 +1537,7 @@ function openTopicInStepLab(topicId, { focusTop = true } = {}) {
 
   state.stepConfig.paperId = targetAttempt?.paper_id || topic.paper_id || topic.paperId || state.stepConfig.paperId;
   state.stepConfig.topicId = topic.topic_id || topic.id;
+  state.stepConfig.taskType = targetAttempt && Number(targetAttempt?.score || 0) < PASS_THRESHOLD ? "guided_recovery" : "baseline_pack";
   state.stepConfig.questionId = question.id;
   state.stepConfig.mode = targetAttempt?.mode || "practice";
   state.stepConfig.testLevel = targetAttempt?.test_level || state.stepConfig.testLevel || "level4";
@@ -2506,16 +2288,8 @@ function resetSession() {
   state.roadmap = null;
   state.attempts = [];
   state.latestFeedback = null;
-  state.stepConfig = {
-    paperId: "",
-    topicId: "",
-    questionId: "",
-    mode: "practice",
-    testLevel: "level4",
-    taskType: "baseline_pack",
-    selections: [],
-  };
-  state.criticMetrics = createCriticMetrics();
+  state.stepConfig = createDefaultStepConfig();
+  state.criticMetrics = createDefaultCriticMetrics();
   state.timerStartAt = null;
 }
 
@@ -2669,7 +2443,7 @@ function bindStepLabEvents() {
     onTopicChange: (topicId) => loadCurrentStepLabTopicData(topicId),
   });
 }
-function bindMainEvents() {
+function bindShellEvents() {
   diagnosticsAccordion.register($("healthBtn"), $("healthPanel"), {
     id: "dev-diagnostics",
     expanded: false,
@@ -2759,6 +2533,34 @@ function bindMainEvents() {
   $("logoutBtn")?.addEventListener("click", logout);
   $("refreshBtn")?.addEventListener("click", refreshCurrent);
   $("healthBtn")?.addEventListener("click", runHealthCheck);
+  $("workflowRail")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-workflow-tab]");
+    if (!target || target.disabled) return;
+    const tab = target.getAttribute("data-workflow-tab");
+    if (!tab) return;
+    switchTab(tab, { focusTop: true });
+  });
+
+  $("activeContextChecklist")?.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-workflow-tab]");
+    if (!target || target.disabled) return;
+    const tab = target.getAttribute("data-workflow-tab");
+    if (!tab) return;
+    switchTab(tab, { focusTop: true });
+  });
+
+  $("nextTaskChip")?.addEventListener("click", () => {
+    const targetTab = $("nextTaskChip")?.dataset.nextTab || "overview";
+    if ($("nextTaskChip")?.disabled) return;
+    switchTab(targetTab, { focusTop: true });
+  });
+
+  for (const btn of document.querySelectorAll("[data-tab]")) {
+    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"), { focusTop: true }));
+  }
+}
+
+function bindWorkflowEvents() {
   $("startTimerBtn")?.addEventListener("click", startTimer);
   $("resetStepSlotsBtn")?.addEventListener("click", () => resetStepSelections({ silent: false }));
   $("submitStepBtn")?.addEventListener("click", onSubmitStepAssessment);
@@ -2809,28 +2611,6 @@ function bindMainEvents() {
     updateStudentPickerActionState();
   });
 
-  $("workflowRail")?.addEventListener("click", (event) => {
-    const target = event.target.closest("[data-workflow-tab]");
-    if (!target || target.disabled) return;
-    const tab = target.getAttribute("data-workflow-tab");
-    if (!tab) return;
-    switchTab(tab, { focusTop: true });
-  });
-
-  $("activeContextChecklist")?.addEventListener("click", (event) => {
-    const target = event.target.closest("[data-workflow-tab]");
-    if (!target || target.disabled) return;
-    const tab = target.getAttribute("data-workflow-tab");
-    if (!tab) return;
-    switchTab(tab, { focusTop: true });
-  });
-
-  $("nextTaskChip")?.addEventListener("click", () => {
-    const targetTab = $("nextTaskChip")?.dataset.nextTab || "overview";
-    if ($("nextTaskChip")?.disabled) return;
-    switchTab(targetTab, { focusTop: true });
-  });
-
   $("expertModeToggle")?.addEventListener("click", () => {
     if (!isLecturerSession()) return;
     state.expertMode = !state.expertMode;
@@ -2847,11 +2627,11 @@ function bindMainEvents() {
       noteSupportHandoffCompleted();
     }
   });
+}
 
-  for (const btn of document.querySelectorAll("[data-tab]")) {
-    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"), { focusTop: true }));
-  }
-
+function bindMainEvents() {
+  bindShellEvents();
+  bindWorkflowEvents();
   bindStepLabEvents();
 }
 

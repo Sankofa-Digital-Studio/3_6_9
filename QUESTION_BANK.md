@@ -106,6 +106,11 @@ npm run test:questions
 - Moderation now supports `draft`, `reviewed`, `approved`, `published`, and `archived` states with review/source filters in the lecturer panel.
 - The lecturer panel now includes side-by-side generated-vs-curated diffs, quality signals, duplicate-prompt warnings, and local pack assembly for `baseline`, `recovery`, and `cycle_closure` packs.
 - Curated pack metadata is stored in `data/question_packs_curated.json` through `server/question-pack-save.js`.
+- Shared pack eligibility and assembly rules live in `src/portal/question-pack-rules.js`.
+- Step Lab now resolves saved lecturer packs first and falls back to rule-built suggested packs when no saved pack exists for the selected `topic + task type`.
+- The Step Lab question selector is therefore pack-scoped rather than topic-wide for generated/curated bank topics.
+- Suggested packs are now adaptive, not static: recent topic attempts, score trend, failure streak, missing-step evidence, leakage evidence, and comfort confidence all shape question ranking.
+- Step Lab now exposes a plain-language pack assignment reason so the pack does not feel arbitrarily chosen.
 
 ## Mobile and print pass
 - Recent Slice 1 to current-slice surfaces were simplified for mobile without removing behavior.
@@ -126,4 +131,4 @@ Remaining upgrade path:
 1. ingest more exam-paper questions and memos
 2. attach richer mark-bearing step metadata
 3. add question-family difficulty calibration from live student performance
-4. map questions directly into Step Lab pack suggestions
+4. calibrate adaptive pack assembly with live pilot evidence so ranking weights reflect real learner improvement, not only rule-based heuristics

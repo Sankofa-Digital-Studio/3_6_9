@@ -2,6 +2,11 @@
 
 Log production-shaping releases and verification here.
 
+## Runtime contract
+- Primary app: `src/main.js` -> `src/portal-app.js`
+- Archived rollback app: `rollback-app.js`
+- Build, test, and deploy notes below assume the portal runtime is the live target unless a rollback review explicitly says otherwise.
+
 ## 2026-03-09 - Lecturer Overview Pass B
 
 Changes:
@@ -40,6 +45,25 @@ Notes:
 
 Rollback:
 - Revert the Lecturer Overview Pass A/B UI changes in `index.html` and `src/portal-app.js`, rebuild `public/`, and redeploy the previous working artifact.
+
+## 2026-03-30 - Portal Runtime Primary Decision
+
+Changes:
+- Declared the portal runtime as the primary application path in the docs.
+- Marked `rollback-app.js` as archived rollback code for later review.
+- Aligned deployment notes to treat `src/main.js -> src/portal-app.js` as the live target.
+
+Why:
+- Remove ambiguity between the active portal and the legacy shell.
+- Keep rollback material available without treating it as the source of truth.
+- Reduce the risk of future docs or release notes reviving the wrong runtime.
+
+Verification:
+- Docs-only update; no build or runtime verification required.
+
+Result:
+- Portal runtime remains the active deployment target.
+- `rollback-app.js` is documented as rollback-only and deferred from the active product path.
 
 
 

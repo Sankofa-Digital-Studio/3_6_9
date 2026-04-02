@@ -7,6 +7,14 @@
 - Single Vercel API entrypoint in `api/index.js` with route modules under `server/`
 - Static publish step: `scripts/build-public-output.js` -> `public/`
 
+## Primary app decision
+The active application is the portal runtime:
+- `src/main.js` is the entry bootstrap
+- `src/portal-app.js` is the primary orchestrator
+- `rollback-app.js` is archived rollback code and should not be treated as the live product surface
+
+This decision keeps future modularization centered on the runtime that currently powers the portal and the existing Cypress coverage.
+
 ## Lecturer coaching loop
 The premium lecturer workflow is now modeled explicitly in UI state:
 1. Context
@@ -50,6 +58,7 @@ Auth visuals are screenshot-diffed per target after the corresponding auth E2E r
 1. Split more orchestration out of `src/portal-app.js`.
 2. Persist critic-loop metrics in a deliberate analytics layer if they graduate from UI-only instrumentation.
 3. Add targeted E2E coverage for lecturer roadmap deep links and support handoff completion.
+4. Keep documentation and build notes aligned with the portal runtime so rollback code stays explicitly archived rather than accidentally revived.
 
 
 
@@ -94,6 +103,10 @@ This bank is intentionally separate from the original Paper 1 manifest so additi
 - Curated moderation now supports `draft`, `reviewed`, `approved`, `published`, and `archived` states with source/review filters.
 - Generated-vs-curated diffing, duplicate-prompt warnings, and quality/readiness signals now live inside the lecturer moderation surface.
 - Curated pack assembly persists to `data/question_packs_curated.json` through `server/question-pack-repository.js` and `server/question-pack-save.js`.
+- Shared pack eligibility, scoring, and suggestion logic lives in `src/portal/question-pack-rules.js`.
+- `src/portal/step-lab.js` and `src/portal-app.js` now consume saved lecturer packs first, then suggested packs derived from the shared rules when no saved pack exists.
+- Suggested packs are ranked against live learner evidence already in the portal state: recent topic attempts, score trend, failure streak, missing-step signals, leakage signals, and comfort confidence.
+- `Step Lab` surfaces the current pack assignment reason so the lecturer and learner can see why the system chose a support-leaning, balanced, or stretch-oriented pack.
 
 ## Mobile and Print Layer
 - The recent command surfaces (`Overview`, `Diagnose`, `Step Lab`, and `Support / Question Bank`) use a mobile-density layer in `index.html` without changing application behavior.

@@ -306,8 +306,8 @@ describe("Portal UI scope", () => {
     cy.contains("#topicSelect option", "Inequalities [Expanded Bank]", { timeout: 15000 }).should("exist");
     cy.contains("#topicSelect option", "Inverses [Expanded Bank]", { timeout: 15000 }).should("exist");
     cy.get("#topicSelect").select("inequalities", { force: true });
-    cy.get("#questionPrompt").should("contain.text", "Solve: 2x - 6 > 0.");
-    cy.get("#decoderBrief").should("contain.text", "Solve as a linear equation");
+    cy.get("#questionPrompt", { timeout: 15000 }).should("contain.text", "Solve: 2x - 6 > 0.");
+    cy.get("#decoderBrief", { timeout: 15000 }).should("contain.text", "Solve as a linear equation");
     cy.get("#stepSlots select").should("have.length", 4);
   });
 
@@ -436,14 +436,70 @@ describe("Portal UI scope", () => {
   });
 
   it("reviews a generated question, creates a variant, and publishes it to the curated bank", () => {
-    cy.intercept("POST", "**/api/question-bank-publish", {
+    let curatedQuestions = { items: [] };
+    let savedPack = {
+      version: 1,
+      updated_at: "2026-03-22T00:00:00.000Z",
+      packs: [],
+    };
+
+    cy.intercept("GET", "**/data/question_bank_curated.json*", (req) => {
+      req.reply({
+        statusCode: 200,
+        body: curatedQuestions,
+      });
+    }).as("questionBankCurated");
+
+    cy.intercept("GET", "**/data/question_packs_curated.json*", (req) => {
+      req.reply({
+        statusCode: 200,
+        body: savedPack,
+      });
+    }).as("questionPacksCurated");
+
+    cy.intercept("POST", "**/api/question-bank-publish", (req) => {
+      curatedQuestions = {
+        items: req.body.questions || [],
+      };
+      req.reply({
+        statusCode: 200,
+        body: {
+          ok: true,
+          count: 1,
+          published_ids: ["inequalities_001_variant_123456"],
+        },
+      });
+    }).as("questionBankPublish");
+
+    cy.intercept("POST", "**/api/question-pack-save", (req) => {
+      savedPack = {
+        version: 1,
+        updated_at: "2026-03-22T00:00:00.000Z",
+        packs: [req.body.pack],
+      };
+      req.reply({
+        statusCode: 200,
+        body: {
+          ok: true,
+          count: 1,
+          saved_id: req.body.pack.id,
+        },
+      });
+    }).as("questionPackSave");
+
+    cy.intercept("GET", "**/api/mastery-blueprint*", {
       statusCode: 200,
       body: {
-        ok: true,
-        count: 1,
-        published_ids: ["inequalities_001_variant_123456"],
+        papers: [
+          { id: "paper1", title: "Paper 1", exam_focus: "Core methods" },
+          { id: "paper2", title: "Paper 2", exam_focus: "Advanced methods" },
+        ],
+        topics: blueprint.topics.map((topic) => ({
+          ...topic,
+          paper_id: "paper1",
+        })),
       },
-    }).as("questionBankPublish");
+    }).as("masteryBlueprint");
 
     loginLecturer();
     cy.get("[data-tab='support']").click();
@@ -457,13 +513,24 @@ describe("Portal UI scope", () => {
     cy.get("[data-question-bank-action='mark-reviewed']").click();
     cy.get("#statusBar").should("contain.text", "Approve it before publishing");
     cy.get("[data-question-bank-action='approve']").click();
+    cy.get("[data-question-bank-action='auto-assemble-pack']").click();
+    cy.get("[data-question-bank-action='save-pack']").click();
+    cy.wait("@questionPackSave").its("request.body.pack").then((pack) => {
+      expect(pack.topicId).to.eq("inequalities");
+      expect(pack.packType).to.eq("baseline");
+      expect(pack.questionIds).to.have.length.greaterThan(0);
+    });
     cy.get("[data-question-bank-action='publish-current']").should("not.be.disabled").click();
     cy.wait("@questionBankPublish").its("request.body.questions.0").then((question) => {
       expect(question.topicId).to.eq("inequalities");
       expect(question.reviewState).to.eq("approved");
       expect(question.prompt).to.contain("State the interval carefully.");
     });
-    cy.get("#statusBar").should("contain.text", "Published question");
+    cy.get("[data-tab='steplab']").click();
+    cy.get("#paperSelect").select("Paper 1", { force: true });
+    cy.contains("#topicSelect option", "Inequalities [Expanded Bank]", { timeout: 15000 }).should("exist");
+    cy.get("#topicSelect").select("inequalities", { force: true });
+    cy.get("#questionPackSummary").should("contain.text", "saved pack");
   });
 });
 

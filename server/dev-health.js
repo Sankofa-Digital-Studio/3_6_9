@@ -74,6 +74,7 @@ module.exports = async function handler(req, res) {
     const tables = [
       "feedback",
       "analysis",
+      "error_logs",
       "feedback_sources",
       "feedback_archive",
       "attendance_sessions",

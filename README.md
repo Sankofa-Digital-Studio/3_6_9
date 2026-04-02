@@ -2,6 +2,8 @@
 
 Live maths coaching portal with student and lecturer flows backed by the Vercel dev runtime and Supabase APIs.
 
+Primary runtime: `src/main.js` bootstraps `src/portal-app.js`. The legacy shell now lives in `rollback-app.js` as an archived rollback reference and is not the active portal entrypoint.
+
 ## Current scope
 - Student auth with local sign-up guardrails.
 - Lecturer auth with learner context switching.
@@ -64,6 +66,11 @@ Important: do not run prod auth E2E and prod auth visual in parallel. The visual
 - Step Lab module: `src/portal/step-lab.js`
 - Auth storage helpers: `src/portal/auth-storage.js`
 - Shared portal utils: `src/portal/utils.js`
+
+## Archived rollback
+- Legacy shell snapshot: `rollback-app.js`
+- Status: archived for later review and rollback reference only
+- Current implementation work should target the `src/portal/*` runtime and the `src/main.js -> src/portal-app.js` boot path
 
 
 
