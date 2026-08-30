@@ -1,8 +1,62 @@
 {
   "version": 1,
-  "generated_at": "2026-02-15T23:05:23.102Z",
-  "count": 80,
+  "generated_at": "2026-08-24T07:35:06.175Z",
+  "count": 220,
   "items": [
+    {
+      "id": "assets_library_war_room_math_nsc_section_1_and_section_2",
+      "title": ": The Mathematics Mastery File",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/section_1_and_section_2.html",
+      "bytes": 20133,
+      "updated_at": "2026-07-07T19:31:09.244Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_student_booklet_v4",
+      "title": "Algebra in Disguise — Student (Q1–Q15)",
+      "kind": "resource",
+      "tags": [
+        "cycle_closure",
+        "algebra_in_disguise"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_Student_Booklet_v4.html",
+      "bytes": 83045,
+      "updated_at": "2026-08-24T07:35:01.913Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_student_booklet_v4_plus",
+      "title": "Algebra in Disguise — Student (Q1–Q15)",
+      "kind": "resource",
+      "tags": [
+        "cycle_closure",
+        "algebra_in_disguise"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_Student_Booklet_v4_plus.html",
+      "bytes": 87277,
+      "updated_at": "2026-08-24T07:35:01.924Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_student_booklet_v4_plus_ui_fix",
+      "title": "Algebra in Disguise — Student (Q1–Q15)",
+      "kind": "resource",
+      "tags": [
+        "cycle_closure",
+        "algebra_in_disguise"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_Student_Booklet_v4_plus_ui_fix.html",
+      "bytes": 88204,
+      "updated_at": "2026-08-24T07:35:01.935Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_mega_task_algebra_foundation_v2",
+      "title": "Algebra Mega Task (Student) — Foundation Reset → NSC Readiness",
+      "kind": "task",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_mega_task_algebra_foundation_v2.html",
+      "bytes": 27900,
+      "updated_at": "2026-08-24T07:35:02.468Z"
+    },
     {
       "id": "assets_library_arsenal",
       "title": "Algebra-in-Disguise Marker + Reinforcement Engine",
@@ -12,7 +66,19 @@
       ],
       "path": "./assets/library/arsenal.html",
       "bytes": 59747,
-      "updated_at": "2026-02-15T22:50:02.263Z"
+      "updated_at": "2026-07-07T19:31:06.786Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_cycle_closure_algebra_in_disguise_mark_template",
+      "title": "Algebra-in-Disguise Marker + Reinforcement Engine",
+      "kind": "tool",
+      "tags": [
+        "cycle_closure",
+        "algebra_in_disguise"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_cycle_closure_algebra-in-disguise_mark_template.html",
+      "bytes": 59747,
+      "updated_at": "2026-08-24T07:35:02.526Z"
     },
     {
       "id": "assets_library_uploads_practice_k_method_diamond_league_set_b",
@@ -24,7 +90,7 @@
       ],
       "path": "./assets/library/uploads/practice/k-method-diamond-league-set-b.html",
       "bytes": 6930,
-      "updated_at": "2026-02-15T21:35:17.201Z"
+      "updated_at": "2026-07-07T19:31:07.316Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_k_method_vault_02",
@@ -36,7 +102,33 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/k-method--vault-02.html",
       "bytes": 6930,
-      "updated_at": "2026-02-15T21:35:17.254Z"
+      "updated_at": "2026-07-07T19:31:08.286Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_k_method_diamond_league_b",
+      "title": "B's Path to Mastery ✨",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/K-method_Diamond_League_B.html",
+      "bytes": 6930,
+      "updated_at": "2026-08-24T07:35:02.016Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_busi_full_feedback",
+      "title": "Busi — Feedback Pack + Log & Domain Mastery Micro-Pack (Standalone)",
+      "kind": "feedback",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/busi_full_feedback.html",
+      "bytes": 15832,
+      "updated_at": "2026-07-07T19:31:08.612Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_cycle_closure_cycle_closure_test_algebra_bluepill_student_paper",
@@ -46,8 +138,8 @@
         "cycle_closure"
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/cycle_closure/Cycle_Closure_Test_Algebra_BluePill_Student_Paper.html",
-      "bytes": 8663,
-      "updated_at": "2026-02-15T22:50:02.593Z"
+      "bytes": 8873,
+      "updated_at": "2026-07-07T19:31:08.169Z"
     },
     {
       "id": "assets_library_uploads_answers_cycle_closure_test_algebra_answer_booklet",
@@ -57,8 +149,8 @@
         "cycle_closure"
       ],
       "path": "./assets/library/uploads/answers/cycle-closure-test-algebra-answer-booklet.html",
-      "bytes": 70449,
-      "updated_at": "2026-02-11T08:44:00.310Z"
+      "bytes": 71828,
+      "updated_at": "2026-07-07T19:31:06.917Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_cycle_closure_cycle_closure_test_algebra_answer_booklet",
@@ -68,8 +160,19 @@
         "cycle_closure"
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/cycle_closure/Cycle_Closure_Test_Algebra_Answer_Booklet.html",
-      "bytes": 70449,
-      "updated_at": "2026-02-11T08:44:00.310Z"
+      "bytes": 71828,
+      "updated_at": "2026-07-07T19:31:08.145Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_answer_booklet",
+      "title": "Cycle Closure Test Algebra — Step-by-step Answer Booklet",
+      "kind": "answers",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_Answer_Booklet.html",
+      "bytes": 71828,
+      "updated_at": "2026-07-07T19:31:07.612Z"
     },
     {
       "id": "assets_library_uploads_support_evaluation",
@@ -78,7 +181,56 @@
       "tags": [],
       "path": "./assets/library/uploads/support/evaluation.html",
       "bytes": 2479,
-      "updated_at": "2026-02-04T21:40:12.658Z"
+      "updated_at": "2026-07-07T19:31:07.348Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mellow_evaluation",
+      "title": "Evaluation of Working",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/Mellow_Evaluation.html",
+      "bytes": 2479,
+      "updated_at": "2026-07-07T19:31:07.981Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_excel_exam_prep_matric_n_5",
+      "title": "Excel Exam Preparation – Matric & N5",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/excel_exam_prep_matric_n_5.html",
+      "bytes": 7187,
+      "updated_at": "2026-07-07T19:31:08.669Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_feedback_siya_algebra_sequences_pack",
+      "title": "Feedback Pack • Student (Sequences) / (Algebra) • NSC Lens",
+      "kind": "feedback",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/feedback_siya_algebra_sequences_pack.html",
+      "bytes": 28051,
+      "updated_at": "2026-08-24T07:35:01.981Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_feedback_siya_algebra_sequences_pack_a",
+      "title": "Feedback Pack • Student (Sequences) / (Algebra) • NSC Lens",
+      "kind": "feedback",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/feedback_siya_algebra_sequences_pack_a.html",
+      "bytes": 28456,
+      "updated_at": "2026-08-24T07:35:01.987Z"
+    },
+    {
+      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_financial_maths_probability_student_diagnostic",
+      "title": "Financial Mathematics and Probability Diagnostic - Student",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/Financial_Maths_Probability_Student_Diagnostic.html",
+      "bytes": 26748,
+      "updated_at": "2026-08-24T07:35:01.006Z"
     },
     {
       "id": "assets_library_uploads_support_fractions_decision_map_micro_support_v3",
@@ -89,8 +241,41 @@
         "fraction_lcm"
       ],
       "path": "./assets/library/uploads/support/fractions-decision-map-micro-support-v3.html",
-      "bytes": 16132,
-      "updated_at": "2026-02-15T21:35:17.208Z"
+      "bytes": 16588,
+      "updated_at": "2026-07-07T19:31:07.363Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_fractions_decision_map_micro_support_v3",
+      "title": "Fractions Decision Map + Micro Support Pack (Equations Focus)",
+      "kind": "resource",
+      "tags": [
+        "fractions",
+        "fraction_lcm"
+      ],
+      "path": "./assets/library/war_room_math_nsc/fractions_decision_map_micro_support_v3.html",
+      "bytes": 16699,
+      "updated_at": "2026-08-24T07:35:02.007Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_3_fraction_expressions",
+      "title": "Fractions Decision Map + Micro Support Pack (Equations Focus)",
+      "kind": "resource",
+      "tags": [
+        "fractions",
+        "fraction_lcm"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_3_fraction_expressions.html",
+      "bytes": 16699,
+      "updated_at": "2026-08-24T07:35:02.474Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_feedback_temp",
+      "title": "Golden Grace Honey — Student",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/feedback_temp.html",
+      "bytes": 6692,
+      "updated_at": "2026-08-24T07:35:01.999Z"
     },
     {
       "id": "assets_library_uploads_lessons_number_sequences_series_intro",
@@ -100,8 +285,19 @@
         "sequences"
       ],
       "path": "./assets/library/uploads/lessons/number-sequences-series-intro.html",
-      "bytes": 75325,
-      "updated_at": "2026-02-09T14:38:30.287Z"
+      "bytes": 77301,
+      "updated_at": "2026-07-07T19:31:07.143Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_number_sequences_series_intro",
+      "title": "Golden Grace Honey | Sequences V2 | Lecturer Notes (No Autopilot)",
+      "kind": "resource",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/number_sequences_series_intro.html",
+      "bytes": 77301,
+      "updated_at": "2026-07-07T19:31:09.153Z"
     },
     {
       "id": "assets_library_uploads_support_lcm_tools_xx",
@@ -114,7 +310,7 @@
       ],
       "path": "./assets/library/uploads/support/lcm-tools-xx.html",
       "bytes": 7723,
-      "updated_at": "2026-02-09T01:15:57.227Z"
+      "updated_at": "2026-07-07T19:31:07.380Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_fractions_lcm_tools",
@@ -127,7 +323,20 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/fractions-lcm--tools.html",
       "bytes": 7723,
-      "updated_at": "2026-02-09T01:15:57.227Z"
+      "updated_at": "2026-07-07T19:31:08.241Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_lcm_tools_xx",
+      "title": "Golden Grace Honey | Sequences V2 | Lecturer Rebuild",
+      "kind": "resource",
+      "tags": [
+        "fractions",
+        "sequences",
+        "fraction_lcm"
+      ],
+      "path": "./assets/library/war_room_math_nsc/lcm_tools_xx_.html",
+      "bytes": 7723,
+      "updated_at": "2026-07-07T19:31:08.811Z"
     },
     {
       "id": "assets_library_uploads_lessons_number_sequences_monday_reflection",
@@ -137,8 +346,19 @@
         "sequences"
       ],
       "path": "./assets/library/uploads/lessons/number-sequences-monday-reflection.html",
-      "bytes": 6988,
-      "updated_at": "2026-02-10T00:23:25.971Z"
+      "bytes": 7327,
+      "updated_at": "2026-07-07T19:31:07.128Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_number_sequences_monday_reflection",
+      "title": "Golden Grace Honey | Sequences V2 | Monday Feedback Protocol (Lecturer)",
+      "kind": "feedback",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/number_sequences_monday_reflection.html",
+      "bytes": 7327,
+      "updated_at": "2026-07-07T19:31:09.125Z"
     },
     {
       "id": "assets_library_uploads_lessons_k_method_masterclass",
@@ -149,8 +369,8 @@
         "kmethod_middle_term"
       ],
       "path": "./assets/library/uploads/lessons/k-method-masterclass.html",
-      "bytes": 41352,
-      "updated_at": "2026-01-30T06:20:34.173Z"
+      "bytes": 42205,
+      "updated_at": "2026-07-07T19:31:07.103Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_math_nsc_student_k_method_masterclass",
@@ -161,8 +381,29 @@
         "kmethod_middle_term"
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/math_nsc_student_k_method_masterclass.html",
-      "bytes": 41352,
-      "updated_at": "2026-01-30T06:20:34.173Z"
+      "bytes": 42205,
+      "updated_at": "2026-07-07T19:31:08.203Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_math_nsc_student_k_method_masterclass",
+      "title": "Grade 12 Maths | K‑Method Masterclass",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/math_nsc_student_k_method_masterclass.html",
+      "bytes": 42205,
+      "updated_at": "2026-07-07T19:31:08.833Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_kmethod",
+      "title": "Grade 12 Maths | K‑Method Masterclass",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_kmethod.html",
+      "bytes": 42205,
+      "updated_at": "2026-07-07T19:31:09.421Z"
     },
     {
       "id": "assets_library_uploads_lessons_week_1_lesson_1_solving_quadratics",
@@ -172,8 +413,55 @@
         "quadratics"
       ],
       "path": "./assets/library/uploads/lessons/week-1-lesson-1-solving-quadratics.html",
-      "bytes": 39905,
-      "updated_at": "2026-01-28T08:43:15.394Z"
+      "bytes": 40997,
+      "updated_at": "2026-07-07T19:31:07.195Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_math_nsc_student_week_1_lesson_1_solving_quadratics",
+      "title": "Grade 12: Solving for x — Methods, Examples, Practice",
+      "kind": "resource",
+      "tags": [
+        "quadratics"
+      ],
+      "path": "./assets/library/war_room_math_nsc/math_nsc_student_week_1_lesson_1_solving_quadratics.html",
+      "bytes": 40997,
+      "updated_at": "2026-07-07T19:31:08.877Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_studetn_lesson_algebra_methods",
+      "title": "Grade 12: Solving for x — Methods, Examples, Practice",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/studetn_lesson_algebra_methods.html",
+      "bytes": 40602,
+      "updated_at": "2026-07-07T19:31:09.876Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_in_class_group_task_algebra_roles_v2",
+      "title": "In-Class Group Task (Algebra) — Roles + Captain Board Protocol",
+      "kind": "task",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/in_class_group_task_algebra_roles_v2.html",
+      "bytes": 14680,
+      "updated_at": "2026-07-07T19:31:08.761Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_lecturer_notes_algebra_lesson_script_answers_v2",
+      "title": "Lecturer Notes — Algebra Foundation Reset (Script + Answers + Watch-fors)",
+      "kind": "answers",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/lecturer_notes_algebra_lesson_script_answers_v2.html",
+      "bytes": 13530,
+      "updated_at": "2026-07-07T19:31:08.816Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_asxas",
+      "title": "LECTURER ONLY — Lesson 1 Deep Dive (Progression → NSC Reveal)",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/asxas.html",
+      "bytes": 22130,
+      "updated_at": "2026-07-07T19:31:08.548Z"
     },
     {
       "id": "assets_library_uploads_lessons_week_1_lesson_1_confidence_builder",
@@ -182,7 +470,87 @@
       "tags": [],
       "path": "./assets/library/uploads/lessons/week-1-lesson-1-confidence-builder.html",
       "bytes": 6928,
-      "updated_at": "2026-01-29T07:42:21.958Z"
+      "updated_at": "2026-07-07T19:31:07.151Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_math_nsc_student_week_1_lesson_1_confidence_builder",
+      "title": "Lesson 1: Confidence Builder Pack",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/math_nsc_student_week_1_lesson_1_confidence_builder.html",
+      "bytes": 6928,
+      "updated_at": "2026-07-07T19:31:08.834Z"
+    },
+    {
+      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_finance_probability_level4_5_student_40q",
+      "title": "Level 4 and 5 Financial Mathematics and Probability - Student",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/Finance_Probability_Level4_5_Student_40Q.html",
+      "bytes": 46486,
+      "updated_at": "2026-08-24T07:35:00.994Z"
+    },
+    {
+      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_preview",
+      "title": "Level 4 and 5 Financial Mathematics and Probability - Student",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/preview.html",
+      "bytes": 46486,
+      "updated_at": "2026-08-24T07:35:01.012Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mrs_dini_feedback_extra_practice",
+      "title": "Log & Domain Mastery — Micro Pack (Student)",
+      "kind": "feedback",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/mrs_dini_feedback_extra practice.html",
+      "bytes": 15042,
+      "updated_at": "2026-07-07T19:31:08.987Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_log_rescue",
+      "title": "Log Laws Rescue + Solutions",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_log_rescue.html",
+      "bytes": 8255,
+      "updated_at": "2026-07-07T19:31:09.675Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_log_deconstructed",
+      "title": "Logs Support (Let’s Cook)",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_log_deconstructed.html",
+      "bytes": 7879,
+      "updated_at": "2026-07-07T19:31:09.665Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_mark_criteria",
+      "title": "Mark Criteria — Elite Drill (150 Marks)",
+      "kind": "resource",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_Mark_Criteria.html",
+      "bytes": 22985,
+      "updated_at": "2026-07-07T19:31:07.625Z"
     },
     {
       "id": "assets_library_uploads_guides_section_2_section_3",
@@ -195,8 +563,22 @@
         "exp_log_take"
       ],
       "path": "./assets/library/uploads/guides/section-2-section-3.html",
-      "bytes": 8932,
-      "updated_at": "2026-02-02T20:32:57.000Z"
+      "bytes": 9086,
+      "updated_at": "2026-07-07T19:31:07.026Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_2_section_3",
+      "title": "Master Key: Granular Logic | Sankofa Digital",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section_2_section_3.html",
+      "bytes": 9086,
+      "updated_at": "2026-07-07T19:31:09.301Z"
     },
     {
       "id": "assets_library_uploads_lessons_week_1_lesson_1_source_code",
@@ -205,7 +587,25 @@
       "tags": [],
       "path": "./assets/library/uploads/lessons/week-1-lesson-1-source-code.html",
       "bytes": 5083,
-      "updated_at": "2026-01-29T06:42:08.356Z"
+      "updated_at": "2026-07-07T19:31:07.200Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_math_nsc_student_week_1_lesson_1_source_code",
+      "title": "Maths V2.0 | Patch Notes 01",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/math_nsc_student_week_1_lesson_1_source_code.html",
+      "bytes": 5083,
+      "updated_at": "2026-07-07T19:31:08.884Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_algebra_foundation",
+      "title": "Maths V2.0 | Patch Notes 01",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_support_algebra_foundation'.html",
+      "bytes": 5083,
+      "updated_at": "2026-07-07T19:31:09.595Z"
     },
     {
       "id": "assets_library_uploads_lessons_week_1_lesson_1_rule_pack",
@@ -214,7 +614,97 @@
       "tags": [],
       "path": "./assets/library/uploads/lessons/week-1-lesson-1-rule-pack.html",
       "bytes": 11525,
-      "updated_at": "2026-01-29T07:20:43.198Z"
+      "updated_at": "2026-07-07T19:31:07.184Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_math_nsc_student_week_1_lesson_1_rule_pack",
+      "title": "Maths V2.0 | The Kernel",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/math_nsc_student_week_1_lesson_1_rule_pack.html",
+      "bytes": 11525,
+      "updated_at": "2026-07-07T19:31:08.846Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_algebra_3_rules",
+      "title": "Maths V2.0 | The Kernel",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_support_algebra_3_rules.html",
+      "bytes": 11525,
+      "updated_at": "2026-07-07T19:31:09.591Z"
+    },
+    {
+      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_financial_maths_probability_micro_lessons_student",
+      "title": "Micro Lessons - Financial Mathematics and Probability",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/Financial_Maths_Probability_Micro_Lessons_Student.html",
+      "bytes": 27841,
+      "updated_at": "2026-08-24T07:35:01.000Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_nsc_paper_1_question_2",
+      "title": "Ms K. Student • NSC P1 • Q2 Patterns & Series",
+      "kind": "resource",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_nsc_paper_1_question_2.html",
+      "bytes": 19576,
+      "updated_at": "2026-08-24T07:35:02.577Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_m_mokhele_cycle_closure_assesment_feedback",
+      "title": "Ms. M_Mokhele — Algebra Cycle Closure",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/M_Mokhele_Cycle_Closure_Assesment_Feedback.html",
+      "bytes": 53058,
+      "updated_at": "2026-08-24T07:35:02.195Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_ebm_6_overview",
+      "title": "N6 Entrepreneurship & Business Management Portal | Sankofa Digital",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/ebm_6_overview.html",
+      "bytes": 14829,
+      "updated_at": "2026-08-24T07:35:01.953Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_new_1",
+      "title": "N6 Entrepreneurship & Business Management Portal | Sankofa Digital",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/new 1.html",
+      "bytes": 14829,
+      "updated_at": "2026-08-24T07:35:02.199Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_nompumelo_sequences_series_feedback_script",
+      "title": "Nompumelo – Sequences and Series Feedback Script",
+      "kind": "feedback",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/nompumelo_sequences_series_feedback_script.html",
+      "bytes": 17414,
+      "updated_at": "2026-07-07T19:31:09.044Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_nompumelo_sequences_series_cycle_closure_no_images",
+      "title": "Nompumelo — Sequences & Series Cycle Closure",
+      "kind": "resource",
+      "tags": [
+        "sequences",
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/nompumelo_sequences_series_cycle_closure_no_images.html",
+      "bytes": 18363,
+      "updated_at": "2026-07-07T19:31:09.018Z"
     },
     {
       "id": "assets_library_uploads_practice_the_challenge",
@@ -223,7 +713,7 @@
       "tags": [],
       "path": "./assets/library/uploads/practice/the-challenge.html",
       "bytes": 4304,
-      "updated_at": "2026-02-04T22:24:04.091Z"
+      "updated_at": "2026-07-07T19:31:07.338Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_be_better_or_do_better",
@@ -232,7 +722,25 @@
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/be_better_or_do_better.html",
       "bytes": 4304,
-      "updated_at": "2026-02-04T22:24:04.091Z"
+      "updated_at": "2026-07-07T19:31:08.133Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_the_challenge",
+      "title": "NSC Final-Level Test (50 Marks)",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/The Challenge.html",
+      "bytes": 4304,
+      "updated_at": "2026-07-07T19:31:08.123Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_nsc_maths_group_2019_wrap_suggestions_2026_02_25",
+      "title": "NSC Maths Group — 2019 Wrap-Up Plan + 5 Expert Suggestions (No Autopilot)",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/NSC_Maths_Group_2019_Wrap_Suggestions_2026-02-25.html",
+      "bytes": 11117,
+      "updated_at": "2026-07-07T19:31:07.984Z"
     },
     {
       "id": "assets_library_uploads_practice_k_method_diamond_league_set_01",
@@ -245,7 +753,7 @@
       ],
       "path": "./assets/library/uploads/practice/k-method-diamond-league-set-01.html",
       "bytes": 12680,
-      "updated_at": "2026-02-15T21:35:17.186Z"
+      "updated_at": "2026-07-07T19:31:07.240Z"
     },
     {
       "id": "assets_library_uploads_practice_k_method_diamond_league_set_02",
@@ -258,7 +766,7 @@
       ],
       "path": "./assets/library/uploads/practice/k-method-diamond-league-set-02.html",
       "bytes": 12680,
-      "updated_at": "2026-02-15T21:35:17.190Z"
+      "updated_at": "2026-07-07T19:31:07.251Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_k_method_vault_01",
@@ -271,7 +779,7 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/k-method--vault-01.html",
       "bytes": 12680,
-      "updated_at": "2026-02-15T21:35:17.251Z"
+      "updated_at": "2026-07-07T19:31:08.277Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_k_method_vault_03",
@@ -284,7 +792,96 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/k-method--vault-03.html",
       "bytes": 12680,
-      "updated_at": "2026-02-15T21:35:17.267Z"
+      "updated_at": "2026-07-07T19:31:08.298Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_k_method_diamond_league_boitumelo",
+      "title": "NSC Maths Mastery: The k-method & Quadratic Protocol",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "quadratics",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/K-method_Diamond_League_Boitumelo.html",
+      "bytes": 12680,
+      "updated_at": "2026-08-24T07:35:02.020Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_k_method_diamond_league_mamello",
+      "title": "NSC Maths Mastery: The k-method & Quadratic Protocol",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "quadratics",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/K-method_Diamond_League_Mamello.html",
+      "bytes": 12680,
+      "updated_at": "2026-08-24T07:35:02.027Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_pp",
+      "title": "NSC Maths P1 • Mega Test (Prototype)",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/PP.html",
+      "bytes": 17196,
+      "updated_at": "2026-08-24T07:35:02.267Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mayjune24l",
+      "title": "NSC Maths P1 May/June 2024 • Lecturer Pack",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/mayjune24l.html",
+      "bytes": 8530,
+      "updated_at": "2026-07-07T19:31:08.937Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mayjune24",
+      "title": "NSC Maths P1 May/June 2024 • Student",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/mayjune24.html",
+      "bytes": 9854,
+      "updated_at": "2026-08-24T07:35:02.153Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_alg120_student",
+      "title": "NSC P1 Algebra120 • Student",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/ALG120_student.html",
+      "bytes": 16075,
+      "updated_at": "2026-08-24T07:35:01.329Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_alg120_studen4t",
+      "title": "NSC P1 Algebra120 • Student (Structured)",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/ALG120_studen4t.html",
+      "bytes": 40990,
+      "updated_at": "2026-08-24T07:35:01.323Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_alg120_student2",
+      "title": "NSC P1 Algebra120 • Student (Structured)",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/ALG120_student2.html",
+      "bytes": 21489,
+      "updated_at": "2026-08-24T07:35:01.337Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_alg120_student3",
+      "title": "NSC P1 Algebra120 • Student (Structured)",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/ALG120_student3.html",
+      "bytes": 21489,
+      "updated_at": "2026-08-24T07:35:01.349Z"
     },
     {
       "id": "assets_library_attendance_register",
@@ -292,8 +889,8 @@
       "kind": "tool",
       "tags": [],
       "path": "./assets/library/attendance_register.html",
-      "bytes": 17393,
-      "updated_at": "2026-02-15T23:03:25.562Z"
+      "bytes": 17469,
+      "updated_at": "2026-08-24T07:35:00.976Z"
     },
     {
       "id": "assets_library_uploads_admin_attendance_register_duplicate",
@@ -301,8 +898,8 @@
       "kind": "tool",
       "tags": [],
       "path": "./assets/library/uploads/admin/attendance-register-duplicate.html",
-      "bytes": 17393,
-      "updated_at": "2026-02-15T23:03:25.577Z"
+      "bytes": 17469,
+      "updated_at": "2026-08-24T07:35:01.020Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_nsc_nov_student_register",
@@ -310,8 +907,28 @@
       "kind": "tool",
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/nsc_nov_student_register.html",
-      "bytes": 17393,
-      "updated_at": "2026-02-15T23:03:25.757Z"
+      "bytes": 17469,
+      "updated_at": "2026-08-24T07:35:02.227Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_n_thoso_nsc_math_student_attendance_register",
+      "title": "NSC_Mathematics Attendance Register - Mutli-Tech Business School x Sanfoka Digital | Edu_Lab Collaboration",
+      "kind": "tool",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/N_Thoso_NSC_Math_Student_Attendance_Register.html",
+      "bytes": 15385,
+      "updated_at": "2026-08-24T07:35:02.263Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_number_patterns_x_sequences_series_2",
+      "title": "Number Patterns Feedback — Q1–Q3 (Student)",
+      "kind": "feedback",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_number_patterns_x_sequences_series (2).html",
+      "bytes": 6790,
+      "updated_at": "2026-08-24T07:35:02.583Z"
     },
     {
       "id": "assets_library_uploads_lessons_number_patterns_sequences_series_student_l01",
@@ -322,7 +939,29 @@
       ],
       "path": "./assets/library/uploads/lessons/number-patterns-sequences-series-student-l01.html",
       "bytes": 72364,
-      "updated_at": "2026-02-15T22:50:02.420Z"
+      "updated_at": "2026-07-07T19:31:07.121Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_nsc_math_number_patterns_sequences_series_student_l01",
+      "title": "Number Patterns, Sequences and Series",
+      "kind": "resource",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/nsc_math_number_patterns_sequences_series_student_l01.html",
+      "bytes": 72364,
+      "updated_at": "2026-08-24T07:35:02.219Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_number_patterns_x_sequences_series",
+      "title": "Number Patterns, Sequences and Series",
+      "kind": "resource",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_number_patterns_x_sequences_series.html",
+      "bytes": 72364,
+      "updated_at": "2026-08-24T07:35:02.591Z"
     },
     {
       "id": "assets_library_uploads_tasks_number_sequences_foundation_task",
@@ -333,8 +972,8 @@
         "cycle_closure"
       ],
       "path": "./assets/library/uploads/tasks/number-sequences-foundation-task.html",
-      "bytes": 57986,
-      "updated_at": "2026-02-15T22:50:02.550Z"
+      "bytes": 59181,
+      "updated_at": "2026-07-07T19:31:07.468Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_number_sequences_foundation_task",
@@ -345,8 +984,20 @@
         "cycle_closure"
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/number-sequences--foundation-task.html",
-      "bytes": 57986,
-      "updated_at": "2026-02-15T22:50:02.672Z"
+      "bytes": 59181,
+      "updated_at": "2026-07-07T19:31:08.312Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_number_sequences_foundation_task_ms_hlohlolo",
+      "title": "Number Sequences Foundation Task — Feedback (150 marks)",
+      "kind": "feedback",
+      "tags": [
+        "sequences",
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Number_Sequences_Foundation_Task_Ms_Hlohlolo.html",
+      "bytes": 59181,
+      "updated_at": "2026-08-24T07:35:02.245Z"
     },
     {
       "id": "assets_library_uploads_feedback_student_feedback_slow_walkthrough",
@@ -355,7 +1006,7 @@
       "tags": [],
       "path": "./assets/library/uploads/feedback/student-feedback--slow-walkthrough.html",
       "bytes": 16681,
-      "updated_at": "2026-02-15T22:50:02.359Z"
+      "updated_at": "2026-07-07T19:31:06.980Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_student_feedback_slow_walkthrough",
@@ -364,7 +1015,30 @@
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/student-feedback--slow-walkthrough.html",
       "bytes": 16681,
-      "updated_at": "2026-02-15T22:50:02.709Z"
+      "updated_at": "2026-07-07T19:31:08.445Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_katlego_dlamini_feedback",
+      "title": "Otto → Student | Feedback + Next Steps (GGH) — Slow Walkthrough",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/katlego_dlamini_feedback.html",
+      "bytes": 16681,
+      "updated_at": "2026-08-24T07:35:02.058Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_logs_x_exponentials_2",
+      "title": "Otto → Student | Feedback + Next Steps (GGH) — Slow Walkthrough",
+      "kind": "feedback",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_logs_x_exponentials (2).html",
+      "bytes": 16681,
+      "updated_at": "2026-08-24T07:35:02.543Z"
     },
     {
       "id": "assets_library_uploads_lessons_lesson_2_elite",
@@ -374,8 +1048,8 @@
         "quadratics"
       ],
       "path": "./assets/library/uploads/lessons/lesson-2-elite.html",
-      "bytes": 17113,
-      "updated_at": "2026-02-06T06:29:53.297Z"
+      "bytes": 17423,
+      "updated_at": "2026-07-07T19:31:07.113Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lesson2_elite",
@@ -385,8 +1059,41 @@
         "quadratics"
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lesson2_elite.html",
-      "bytes": 17113,
-      "updated_at": "2026-02-06T06:29:53.297Z"
+      "bytes": 17423,
+      "updated_at": "2026-07-07T19:31:08.191Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_lesson2_elite",
+      "title": "Quadratics _ Elite",
+      "kind": "resource",
+      "tags": [
+        "quadratics"
+      ],
+      "path": "./assets/library/war_room_math_nsc/lesson2_elite.html",
+      "bytes": 17423,
+      "updated_at": "2026-07-07T19:31:08.829Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_nsc_paper_1_functions_a",
+      "title": "Sankofa Digital | Functions Master Class (B-Edition)",
+      "kind": "resource",
+      "tags": [
+        "functions"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_nsc_paper_1_functions_a.html",
+      "bytes": 13030,
+      "updated_at": "2026-08-24T07:35:02.573Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_nsc_paper_1_functions",
+      "title": "Sankofa Digital | Nov 2022 Deep Dive Walkthrough",
+      "kind": "resource",
+      "tags": [
+        "functions"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_nsc_paper_1_functions.html",
+      "bytes": 15699,
+      "updated_at": "2026-08-24T07:35:02.567Z"
     },
     {
       "id": "assets_library_dash",
@@ -395,7 +1102,47 @@
       "tags": [],
       "path": "./assets/library/dash.html",
       "bytes": 7188,
-      "updated_at": "2026-02-15T23:03:25.564Z"
+      "updated_at": "2026-07-07T19:31:06.835Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_dash",
+      "title": "Sankofa Digital | Student Dashboard",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/dash.html",
+      "bytes": 7198,
+      "updated_at": "2026-08-24T07:35:01.940Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_b",
+      "title": "Sankofa Digital | The Algebra In Disguise Roadmap",
+      "kind": "resource",
+      "tags": [
+        "algebra_in_disguise"
+      ],
+      "path": "./assets/library/war_room_math_nsc/b.html",
+      "bytes": 7837,
+      "updated_at": "2026-08-24T07:35:01.706Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_why_algebra",
+      "title": "Sankofa Digital | The Algebra In Disguise Roadmap",
+      "kind": "resource",
+      "tags": [
+        "algebra_in_disguise"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_why_algebra.html",
+      "bytes": 7837,
+      "updated_at": "2026-08-24T07:35:02.599Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_report",
+      "title": "Sankofa Digital Library — Paper 1 Audit vs NSC Grade 12 Maths Syllabus (CRITIC_LOOP)",
+      "kind": "report",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/Report.html",
+      "bytes": 36672,
+      "updated_at": "2026-08-24T07:35:02.290Z"
     },
     {
       "id": "assets_library_uploads_guides_section_1_4_toolboxes_steps_x_order",
@@ -405,8 +1152,30 @@
         "toolbox"
       ],
       "path": "./assets/library/uploads/guides/section-1-4-toolboxes-steps-x-order.html",
-      "bytes": 15968,
-      "updated_at": "2026-02-03T07:02:59.193Z"
+      "bytes": 16258,
+      "updated_at": "2026-07-07T19:31:07.014Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_1_4_toolboxes_steps_x_order",
+      "title": "Sankofa Digital: The Mathematics Mastery File",
+      "kind": "resource",
+      "tags": [
+        "toolbox"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section_1_4_toolboxes_[steps_x_order].html",
+      "bytes": 16258,
+      "updated_at": "2026-07-07T19:31:09.241Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_toolboxes_steps_x_order",
+      "title": "Sankofa Digital: The Mathematics Mastery File",
+      "kind": "resource",
+      "tags": [
+        "toolbox"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_toolboxes_[steps_x_order].html",
+      "bytes": 16258,
+      "updated_at": "2026-07-07T19:31:09.514Z"
     },
     {
       "id": "assets_library_uploads_templates_file_review_selective_questions",
@@ -415,7 +1184,7 @@
       "tags": [],
       "path": "./assets/library/uploads/templates/file-review-selective-questions.html",
       "bytes": 28860,
-      "updated_at": "2026-02-05T11:10:36.453Z"
+      "updated_at": "2026-07-07T19:31:07.487Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_genesis_algebra_101_excerpts",
@@ -424,7 +1193,16 @@
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/genesis_algebra_101_excerpts.html",
       "bytes": 28860,
-      "updated_at": "2026-02-05T11:10:36.453Z"
+      "updated_at": "2026-07-07T19:31:08.183Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_file_review_selective_questions",
+      "title": "Sankofa Gold | Master Drill Audit & Justification",
+      "kind": "report",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/File Review_Selective Questions.html",
+      "bytes": 28860,
+      "updated_at": "2026-07-07T19:31:07.765Z"
     },
     {
       "id": "assets_library_uploads_lessons_algebra_over_everything",
@@ -433,7 +1211,7 @@
       "tags": [],
       "path": "./assets/library/uploads/lessons/algebra-over-everything.html",
       "bytes": 60291,
-      "updated_at": "2026-02-04T22:00:58.811Z"
+      "updated_at": "2026-07-07T19:31:07.096Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_genesis_algebra_101",
@@ -442,7 +1220,34 @@
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/genesis_algebra_101.html",
       "bytes": 60291,
-      "updated_at": "2026-02-04T22:00:58.811Z"
+      "updated_at": "2026-07-07T19:31:08.175Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_algebra_over_everything",
+      "title": "Sankofa Gold | Multi-Disciplinary Masterclass",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/algebra_over_everything.html",
+      "bytes": 60291,
+      "updated_at": "2026-07-07T19:31:08.127Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_proof_baba",
+      "title": "Sankofa Gold | Multi-Disciplinary Masterclass",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/proof_baba.html",
+      "bytes": 34042,
+      "updated_at": "2026-07-07T19:31:09.180Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_algebra_road_to_distinctions",
+      "title": "Sankofa Gold | Multi-Disciplinary Masterclass",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_support_algebra_road_to_distinctions.html",
+      "bytes": 60291,
+      "updated_at": "2026-07-07T19:31:09.609Z"
     },
     {
       "id": "assets_library_receipts",
@@ -451,7 +1256,7 @@
       "tags": [],
       "path": "./assets/library/receipts.html",
       "bytes": 13444,
-      "updated_at": "2026-02-04T22:04:54.796Z"
+      "updated_at": "2026-07-07T19:31:06.866Z"
     },
     {
       "id": "assets_library_uploads_admin_receipts_duplicate",
@@ -460,7 +1265,7 @@
       "tags": [],
       "path": "./assets/library/uploads/admin/receipts-duplicate.html",
       "bytes": 13444,
-      "updated_at": "2026-02-04T22:04:54.796Z"
+      "updated_at": "2026-07-07T19:31:06.899Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_nsc_nov_sba_exam_audit",
@@ -469,7 +1274,16 @@
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/nsc_nov_sba_exam_audit.html",
       "bytes": 13444,
-      "updated_at": "2026-02-04T22:04:54.796Z"
+      "updated_at": "2026-07-07T19:31:08.463Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_reciepts",
+      "title": "Sankofa Gold | SBA & Exam Audit",
+      "kind": "report",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/reciepts_.html",
+      "bytes": 13444,
+      "updated_at": "2026-07-07T19:31:09.192Z"
     },
     {
       "id": "assets_library_uploads_lessons_week_1_lesson_2_foundational_mastery",
@@ -477,8 +1291,26 @@
       "kind": "resource",
       "tags": [],
       "path": "./assets/library/uploads/lessons/week-1-lesson-2-foundational-mastery.html",
-      "bytes": 30500,
-      "updated_at": "2026-01-30T06:20:30.427Z"
+      "bytes": 31029,
+      "updated_at": "2026-07-07T19:31:07.212Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_math_nsc_student_week_1_lesson_2_foundational_mastery",
+      "title": "Sankofa Gold | The Algebra Protocol",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/math_nsc_student_week_1_lesson_2_foundational_mastery.html",
+      "bytes": 31029,
+      "updated_at": "2026-07-07T19:31:08.915Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_algebra_intro",
+      "title": "Sankofa Gold | The Algebra Protocol",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_algebra_intro.html",
+      "bytes": 31029,
+      "updated_at": "2026-07-07T19:31:09.393Z"
     },
     {
       "id": "assets_library_uploads_answers_section_1_quadratics",
@@ -488,8 +1320,30 @@
         "quadratics"
       ],
       "path": "./assets/library/uploads/answers/section-1-quadratics.html",
-      "bytes": 11719,
-      "updated_at": "2026-02-03T06:49:53.561Z"
+      "bytes": 11940,
+      "updated_at": "2026-07-07T19:31:06.918Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_1_quadratics_answers",
+      "title": "Section 1 Solutions | Sankofa Digital",
+      "kind": "answers",
+      "tags": [
+        "quadratics"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section_1_quadratics_answers.html",
+      "bytes": 11940,
+      "updated_at": "2026-07-07T19:31:09.246Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_quadratics_labs_answers",
+      "title": "Section 1 Solutions | Sankofa Digital",
+      "kind": "answers",
+      "tags": [
+        "quadratics"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_quadratics_labs_answers.html",
+      "bytes": 11940,
+      "updated_at": "2026-07-07T19:31:09.494Z"
     },
     {
       "id": "assets_library_uploads_labs_section_1_quadratics",
@@ -499,8 +1353,30 @@
         "quadratics"
       ],
       "path": "./assets/library/uploads/labs/section-1-quadratics.html",
-      "bytes": 12129,
-      "updated_at": "2026-02-02T18:42:54.000Z"
+      "bytes": 12300,
+      "updated_at": "2026-07-07T19:31:07.052Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_1_quadratics_lab",
+      "title": "Section 1: The Quadratic Architect | Sankofa Digital",
+      "kind": "lab",
+      "tags": [
+        "quadratics"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section_1_quadratics_lab.html",
+      "bytes": 12300,
+      "updated_at": "2026-07-07T19:31:09.260Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_quadratics_lab",
+      "title": "Section 1: The Quadratic Architect | Sankofa Digital",
+      "kind": "lab",
+      "tags": [
+        "quadratics"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_quadratics_lab.html",
+      "bytes": 12300,
+      "updated_at": "2026-07-07T19:31:09.479Z"
     },
     {
       "id": "assets_library_uploads_support_log_laws_rescue_q4_q8",
@@ -513,8 +1389,22 @@
         "exp_log_take"
       ],
       "path": "./assets/library/uploads/support/log-laws-rescue-q4-q8.html",
-      "bytes": 8021,
-      "updated_at": "2026-02-03T09:29:48.820Z"
+      "bytes": 8248,
+      "updated_at": "2026-07-07T19:31:07.391Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section2_log_laws_rescue_q4_q8",
+      "title": "Section 2 Log Laws Rescue + Solutions (Q4 & Q8)",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section2_log_laws_rescue_q4_q8.html",
+      "bytes": 8248,
+      "updated_at": "2026-07-07T19:31:09.240Z"
     },
     {
       "id": "assets_library_uploads_answers_section_2_logs",
@@ -527,8 +1417,36 @@
         "exp_log_take"
       ],
       "path": "./assets/library/uploads/answers/section-2-logs.html",
-      "bytes": 15732,
-      "updated_at": "2026-02-03T06:49:51.914Z"
+      "bytes": 16056,
+      "updated_at": "2026-07-07T19:31:06.928Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_2_logs_answers",
+      "title": "Section 2 Solutions | Sankofa Digital",
+      "kind": "answers",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section_2_logs_answers.html",
+      "bytes": 16056,
+      "updated_at": "2026-07-07T19:31:09.267Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_logs_lab_answers",
+      "title": "Section 2 Solutions | Sankofa Digital",
+      "kind": "answers",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_logs_lab_answers.html",
+      "bytes": 16056,
+      "updated_at": "2026-07-07T19:31:09.435Z"
     },
     {
       "id": "assets_library_uploads_labs_section_2_logs",
@@ -541,8 +1459,36 @@
         "exp_log_take"
       ],
       "path": "./assets/library/uploads/labs/section-2-logs.html",
-      "bytes": 15213,
-      "updated_at": "2026-02-02T17:49:09.000Z"
+      "bytes": 15445,
+      "updated_at": "2026-07-07T19:31:07.061Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_2_logs_lab",
+      "title": "Section 2: The Logarithmic Rescue |",
+      "kind": "lab",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Section_2_logs_lab.html",
+      "bytes": 15445,
+      "updated_at": "2026-07-07T19:31:08.108Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_logs_lab",
+      "title": "Section 2: The Logarithmic Rescue |",
+      "kind": "lab",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_logs_lab.html",
+      "bytes": 15445,
+      "updated_at": "2026-07-07T19:31:09.431Z"
     },
     {
       "id": "assets_library_uploads_answers_section_3_structure",
@@ -550,8 +1496,29 @@
       "kind": "answers",
       "tags": [],
       "path": "./assets/library/uploads/answers/section-3-structure.html",
-      "bytes": 20494,
-      "updated_at": "2026-02-03T06:49:44.421Z"
+      "bytes": 20910,
+      "updated_at": "2026-07-07T19:31:06.931Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_3_structure_answers",
+      "title": "Section 3: Full Solutions | Sankofa Digital",
+      "kind": "answers",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/section_3_structure_answers.html",
+      "bytes": 20910,
+      "updated_at": "2026-07-07T19:31:09.316Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_structure_lab_comp_sq_fractions_answers",
+      "title": "Section 3: Full Solutions | Sankofa Digital",
+      "kind": "answers",
+      "tags": [
+        "fractions",
+        "fraction_lcm"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_structure_lab_comp_sq_fractions_answers.html",
+      "bytes": 20910,
+      "updated_at": "2026-07-07T19:31:09.512Z"
     },
     {
       "id": "assets_library_uploads_guides_section_3_toolbox_only",
@@ -561,8 +1528,8 @@
         "toolbox"
       ],
       "path": "./assets/library/uploads/guides/section-3-toolbox-only.html",
-      "bytes": 9990,
-      "updated_at": "2026-02-03T06:56:24.373Z"
+      "bytes": 10145,
+      "updated_at": "2026-07-07T19:31:07.028Z"
     },
     {
       "id": "assets_library_uploads_labs_section_3_structure",
@@ -570,8 +1537,52 @@
       "kind": "lab",
       "tags": [],
       "path": "./assets/library/uploads/labs/section-3-structure.html",
-      "bytes": 13799,
-      "updated_at": "2026-02-02T17:10:20.000Z"
+      "bytes": 13990,
+      "updated_at": "2026-07-07T19:31:07.079Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_3_structure_lab",
+      "title": "Section 3: Structural Mastery | Sankofa Digital",
+      "kind": "lab",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/Section_3_structure_lab.html",
+      "bytes": 13990,
+      "updated_at": "2026-07-07T19:31:08.111Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_3_toolbox_only",
+      "title": "Section 3: Structural Mastery | Sankofa Digital",
+      "kind": "resource",
+      "tags": [
+        "toolbox"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section_3_toolbox_only.html",
+      "bytes": 10145,
+      "updated_at": "2026-07-07T19:31:09.326Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_comp_sq_fractions",
+      "title": "Section 3: Structural Mastery | Sankofa Digital",
+      "kind": "resource",
+      "tags": [
+        "fractions",
+        "fraction_lcm"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_comp_sq_fractions.html",
+      "bytes": 10145,
+      "updated_at": "2026-07-07T19:31:09.396Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_structure_lab_comp_sq_fractions",
+      "title": "Section 3: Structural Mastery | Sankofa Digital",
+      "kind": "lab",
+      "tags": [
+        "fractions",
+        "fraction_lcm"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_structure_lab_comp_sq_fractions.html",
+      "bytes": 13990,
+      "updated_at": "2026-07-07T19:31:09.496Z"
     },
     {
       "id": "assets_library_uploads_guides_section_4_graph_interpretation",
@@ -581,8 +1592,30 @@
         "graphs"
       ],
       "path": "./assets/library/uploads/guides/section-4-graph-interpretation.html",
-      "bytes": 7429,
-      "updated_at": "2026-02-03T06:49:55.013Z"
+      "bytes": 7580,
+      "updated_at": "2026-07-07T19:31:07.046Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_section_4_graph_interpretation",
+      "title": "Section 4 Mastery | Sankofa Digital",
+      "kind": "resource",
+      "tags": [
+        "graphs"
+      ],
+      "path": "./assets/library/war_room_math_nsc/section_4_graph_interpretation.html",
+      "bytes": 7580,
+      "updated_at": "2026-07-07T19:31:09.326Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_graph_interpretations",
+      "title": "Section 4 Mastery | Sankofa Digital",
+      "kind": "resource",
+      "tags": [
+        "graphs"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_graph_interpretations.html",
+      "bytes": 7580,
+      "updated_at": "2026-07-07T19:31:09.404Z"
     },
     {
       "id": "assets_library_uploads_lessons_number_patterns_sequences_series_learning_arc",
@@ -593,7 +1626,124 @@
       ],
       "path": "./assets/library/uploads/lessons/number-patterns-sequences-series-learning-arc.html",
       "bytes": 7142,
-      "updated_at": "2026-02-09T00:27:36.581Z"
+      "updated_at": "2026-07-07T19:31:07.115Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_nsc_math_number_patterns_sequences_series_student_learning_arc",
+      "title": "Sequences & Series — V2",
+      "kind": "resource",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/nsc_math_number_patterns_sequences_series_student_learning_arc.html",
+      "bytes": 7142,
+      "updated_at": "2026-07-07T19:31:09.068Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_lesson_num_patterns_sequences_series_arc",
+      "title": "Sequences & Series — V2",
+      "kind": "resource",
+      "tags": [
+        "sequences"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_lesson_num_patterns_sequences_series_arc.html",
+      "bytes": 7142,
+      "updated_at": "2026-07-07T19:31:09.435Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra",
+      "title": "Sink-or-Swim — Elite Algebra-Backbone Drill (150 Marks)",
+      "kind": "resource",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra.html",
+      "bytes": 50287,
+      "updated_at": "2026-07-07T19:31:07.603Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_red_blue_1",
+      "title": "Sink-or-Swim — Elite Algebra-Backbone Drill (150 Marks)",
+      "kind": "resource",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/red_blue_1.html",
+      "bytes": 50287,
+      "updated_at": "2026-07-07T19:31:09.233Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_advanced_logs_functions_patterns",
+      "title": "Stretch Track — Rules & Worked Examples (Logs • Functions • Number Patterns)",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "functions",
+        "sequences",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_advanced_logs_functions_patterns.html",
+      "bytes": 10734,
+      "updated_at": "2026-07-07T19:31:09.582Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_algebra_template",
+      "title": "Student – Algebra Closure Test Feedback + Reinforcement Pack",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Algebra_Template.html",
+      "bytes": 26225,
+      "updated_at": "2026-08-24T07:35:01.770Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_rorisang_chaka_cycle_closure_algebra_feedback",
+      "title": "Student – Algebra Closure Test Feedback + Reinforcement Pack",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Rorisang_Chaka_Cycle_Closure_Algebra_Feedback.html",
+      "bytes": 26225,
+      "updated_at": "2026-08-24T07:35:02.302Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_siya_algebra_logs_numberpatterns_mastery_pack",
+      "title": "Student – Algebra, Logs & Number Patterns Mastery Pack",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "sequences",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/siya_algebra_logs_numberpatterns_mastery_pack.html",
+      "bytes": 4483,
+      "updated_at": "2026-08-24T07:35:02.395Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_siya_cbt_confidence_feedback_pack",
+      "title": "Student – CBT Feedback & Confidence Rebuild Pack",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/siya_cbt_confidence_feedback_pack.html",
+      "bytes": 4282,
+      "updated_at": "2026-08-24T07:35:02.399Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mr_dandiso_feedback_b",
+      "title": "Student – Feedback Pack 2 (Quadratics, Rationals, Simultaneous)",
+      "kind": "feedback",
+      "tags": [
+        "quadratics"
+      ],
+      "path": "./assets/library/war_room_math_nsc/mr_dandiso_feedback_b.html",
+      "bytes": 4859,
+      "updated_at": "2026-08-24T07:35:02.187Z"
     },
     {
       "id": "assets_library_uploads_feedback_fractions_lcm_feedback_toolkit",
@@ -605,7 +1755,7 @@
       ],
       "path": "./assets/library/uploads/feedback/fractions-lcm--feedback-toolkit.html",
       "bytes": 7356,
-      "updated_at": "2026-02-15T22:50:02.350Z"
+      "updated_at": "2026-07-07T19:31:06.968Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_fractions_lcm_feedback_toolkit",
@@ -617,7 +1767,30 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/fractions-lcm--feedback-toolkit.html",
       "bytes": 7356,
-      "updated_at": "2026-02-15T22:50:02.616Z"
+      "updated_at": "2026-07-07T19:31:08.226Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_lcm_tools_x_feedback",
+      "title": "Student – Fractions + LCM Feedback Toolkit",
+      "kind": "feedback",
+      "tags": [
+        "fractions",
+        "fraction_lcm"
+      ],
+      "path": "./assets/library/war_room_math_nsc/lcm_tools_x_feedback.html",
+      "bytes": 7356,
+      "updated_at": "2026-08-24T07:35:02.082Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_functions_ms_siya",
+      "title": "Student – GGH Feedback Pack",
+      "kind": "feedback",
+      "tags": [
+        "functions"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_functions_ms_siya_=).html",
+      "bytes": 6971,
+      "updated_at": "2026-08-24T07:35:02.534Z"
     },
     {
       "id": "assets_library_uploads_support_q4_functions_support_v2",
@@ -631,8 +1804,8 @@
         "exp_log_take"
       ],
       "path": "./assets/library/uploads/support/q4-functions-support-v2.html",
-      "bytes": 9952,
-      "updated_at": "2026-02-15T21:35:17.213Z"
+      "bytes": 10240,
+      "updated_at": "2026-07-07T19:31:07.399Z"
     },
     {
       "id": "assets_library_uploads_support_q4_functions_support",
@@ -646,8 +1819,38 @@
         "exp_log_take"
       ],
       "path": "./assets/library/uploads/support/q4-functions-support.html",
-      "bytes": 8679,
-      "updated_at": "2026-02-15T21:35:17.217Z"
+      "bytes": 8935,
+      "updated_at": "2026-07-07T19:31:07.402Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_busisiwe_q4_functions_support",
+      "title": "Student – Q4 Functions + Logs Support (Composition)",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "functions",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/busisiwe_q4_functions_support.html",
+      "bytes": 8935,
+      "updated_at": "2026-08-24T07:35:01.732Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_busisiwe_q4_functions_support_v2",
+      "title": "Student – Q4 Functions + Logs Support (Composition)",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "functions",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/busisiwe_q4_functions_support_v2.html",
+      "bytes": 10240,
+      "updated_at": "2026-08-24T07:35:01.741Z"
     },
     {
       "id": "assets_library_uploads_support_q5_logs_support",
@@ -660,8 +1863,55 @@
         "exp_log_take"
       ],
       "path": "./assets/library/uploads/support/q5-logs-support.html",
-      "bytes": 7705,
-      "updated_at": "2026-02-15T21:35:17.220Z"
+      "bytes": 7923,
+      "updated_at": "2026-07-07T19:31:07.432Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_busisiwe_q5_logs_support",
+      "title": "Student – Q5 Logs Support (Let’s Cook)",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/busisiwe_q5_logs_support.html",
+      "bytes": 7923,
+      "updated_at": "2026-08-24T07:35:01.751Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise",
+      "title": "Student — 150 Mark Feedback",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise.html",
+      "bytes": 66986,
+      "updated_at": "2026-08-24T07:35:01.826Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v4",
+      "title": "Student — 150 Mark Feedback",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v4.html",
+      "bytes": 57677,
+      "updated_at": "2026-08-24T07:35:01.869Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v6",
+      "title": "Student — 150 Mark Feedback",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v6.html",
+      "bytes": 66986,
+      "updated_at": "2026-08-24T07:35:01.893Z"
     },
     {
       "id": "assets_library_uploads_tests_cycle_closure_test_algebra_fixed_v5",
@@ -671,8 +1921,112 @@
         "cycle_closure"
       ],
       "path": "./assets/library/uploads/tests/cycle-closure-test-algebra-fixed-v5.html",
-      "bytes": 54264,
-      "updated_at": "2026-02-15T22:50:02.576Z"
+      "bytes": 55429,
+      "updated_at": "2026-07-07T19:31:07.516Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v1",
+      "title": "Student — 150 Mark Feedback (GGH)",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v1.html",
+      "bytes": 51211,
+      "updated_at": "2026-08-24T07:35:01.840Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v2",
+      "title": "Student — 150 Mark Feedback (GGH)",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v2.html",
+      "bytes": 31767,
+      "updated_at": "2026-08-24T07:35:01.856Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v5",
+      "title": "Student — 150 Mark Feedback (GGH)",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v5.html",
+      "bytes": 55429,
+      "updated_at": "2026-08-24T07:35:01.884Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_r_hlohlolo",
+      "title": "Student — 150 Mark Feedback (GGH)",
+      "kind": "feedback",
+      "tags": [
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_R_Hlohlolo.html",
+      "bytes": 31767,
+      "updated_at": "2026-08-24T07:35:01.898Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mrs_dini_feedback",
+      "title": "Student — Feedback (Exponential Equations) + Correction Drill Pack",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/mrs_dini_feedback.html",
+      "bytes": 12612,
+      "updated_at": "2026-08-24T07:35:02.165Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_functions_mr_z_dandiso",
+      "title": "Student — Functions Feedback Pack (GGH)",
+      "kind": "feedback",
+      "tags": [
+        "functions"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_functions_mr_z_dandiso.html",
+      "bytes": 16350,
+      "updated_at": "2026-08-24T07:35:02.530Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_katleho_lebeko_functions_feedbackpack_ggh_1",
+      "title": "Student — Functions Feedback Pack (Questions + Step Lifelines)",
+      "kind": "feedback",
+      "tags": [
+        "functions"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Katleho_Lebeko_Functions_FeedbackPack_GGH (1).html",
+      "bytes": 30398,
+      "updated_at": "2026-08-24T07:35:02.064Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_katleho_lebeko_functions_feedbackpack_ggh",
+      "title": "Student — Functions Feedback Pack (Questions + Step Lifelines)",
+      "kind": "feedback",
+      "tags": [
+        "functions"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Katleho_Lebeko_Functions_FeedbackPack_GGH.html",
+      "bytes": 30398,
+      "updated_at": "2026-08-24T07:35:02.068Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_feedback_temp_2",
+      "title": "Student — Holistic Feedback (GGH)",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/feedback_temp (2).html",
+      "bytes": 51548,
+      "updated_at": "2026-08-24T07:35:01.995Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mamello_holistic_feedback_pack_v3_1",
+      "title": "Student — Holistic Feedback (GGH)",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/Mamello_Holistic_Feedback_Pack_v3 (1).html",
+      "bytes": 59894,
+      "updated_at": "2026-08-24T07:35:02.124Z"
     },
     {
       "id": "assets_library_uploads_tasks_minitasks_standard_pack_ggh",
@@ -680,8 +2034,8 @@
       "kind": "feedback",
       "tags": [],
       "path": "./assets/library/uploads/tasks/minitasks-standard-pack-ggh.html",
-      "bytes": 21304,
-      "updated_at": "2026-02-15T21:35:17.224Z"
+      "bytes": 21900,
+      "updated_at": "2026-07-07T19:31:07.451Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_minitasks_standard_pack_feedback",
@@ -689,8 +2043,31 @@
       "kind": "feedback",
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/minitasks--standard-pack--feedback.html",
-      "bytes": 21304,
-      "updated_at": "2026-02-15T21:35:17.275Z"
+      "bytes": 21900,
+      "updated_at": "2026-07-07T19:31:08.310Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_katleho_lebeko_minitasks_standardpack_ggh",
+      "title": "Student — Mini Tasks Feedback + Stress Test (GGH)",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/Katleho_Lebeko_MiniTasks_StandardPack_GGH.html",
+      "bytes": 21900,
+      "updated_at": "2026-08-24T07:35:02.076Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_logs_x_exponentials",
+      "title": "Student — Mini Tasks Feedback + Stress Test (GGH)",
+      "kind": "feedback",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_logs_x_exponentials.html",
+      "bytes": 21900,
+      "updated_at": "2026-08-24T07:35:02.550Z"
     },
     {
       "id": "assets_library_uploads_feedback_cycle_closure_sequences_series_feedback",
@@ -701,8 +2078,20 @@
         "cycle_closure"
       ],
       "path": "./assets/library/uploads/feedback/cycle-closure--sequences-series--feedback.html",
-      "bytes": 35105,
-      "updated_at": "2026-02-15T22:50:02.345Z"
+      "bytes": 35951,
+      "updated_at": "2026-07-07T19:31:06.944Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_cycle_closure_rea_sequences_series_feedback",
+      "title": "Student — Sequences & Series Feedback",
+      "kind": "feedback",
+      "tags": [
+        "sequences",
+        "cycle_closure"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Rea_Sequences_Series_Feedback.html",
+      "bytes": 35951,
+      "updated_at": "2026-08-24T07:35:01.783Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_number_patterns_sequences_series_cycle_closure_sequences_series_feedback",
@@ -713,8 +2102,26 @@
         "cycle_closure"
       ],
       "path": "./assets/library/war_room_math_nsc/number_patterns_sequences_series/cycle-closure--sequences-series--feedback.html",
-      "bytes": 35076,
-      "updated_at": "2026-02-15T22:50:02.755Z"
+      "bytes": 35922,
+      "updated_at": "2026-07-07T19:31:09.112Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_mr_dandiso_feedback",
+      "title": "Student — Structured Feedback + Targeted Drills + Discipline Worksheet",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/mr_dandiso_feedback.html",
+      "bytes": 17556,
+      "updated_at": "2026-08-24T07:35:02.173Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_zd",
+      "title": "Student — Structured Feedback + Targeted Drills + Discipline Worksheet",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_support_zd.html",
+      "bytes": 17556,
+      "updated_at": "2026-08-24T07:35:02.605Z"
     },
     {
       "id": "assets_library_uploads_feedback_student_feedback_logs_exponentials_quadratics",
@@ -729,7 +2136,7 @@
       ],
       "path": "./assets/library/uploads/feedback/student-feedback--logs-exponentials-quadratics.html",
       "bytes": 18222,
-      "updated_at": "2026-02-15T22:50:02.355Z"
+      "updated_at": "2026-07-07T19:31:06.977Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_student_feedback_logs_exponentials_quadratics",
@@ -744,7 +2151,31 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/student-feedback--logs-exponentials-quadratics.html",
       "bytes": 18222,
-      "updated_at": "2026-02-15T22:50:02.679Z"
+      "updated_at": "2026-07-07T19:31:08.361Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_siya_feedback",
+      "title": "Student → Student | Feedback + Next Moves (Logs • Exponentials • Quadratics)",
+      "kind": "feedback",
+      "tags": [
+        "logs",
+        "quadratics",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/siya_feedback.html",
+      "bytes": 18222,
+      "updated_at": "2026-08-24T07:35:02.403Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_boitumelo_feedback_mini_drill_pack",
+      "title": "Student + Mini-Drill Pack (NSC Build-up)",
+      "kind": "feedback",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/boitumelo_feedback_mini_drill_pack.html",
+      "bytes": 22039,
+      "updated_at": "2026-08-24T07:35:01.717Z"
     },
     {
       "id": "assets_library_uploads_practice_k_method_diamond_league_set_04",
@@ -756,7 +2187,7 @@
       ],
       "path": "./assets/library/uploads/practice/k-method-diamond-league-set-04.html",
       "bytes": 9811,
-      "updated_at": "2026-02-15T22:50:02.491Z"
+      "updated_at": "2026-07-07T19:31:07.293Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_k_method_diamond_league_02",
@@ -768,7 +2199,19 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/k-method--diamond-league-02.html",
       "bytes": 9811,
-      "updated_at": "2026-02-15T22:50:02.643Z"
+      "updated_at": "2026-07-07T19:31:08.260Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_k_method_diamond_league_rea",
+      "title": "Student's Path to Mastery: The Dual-Vision Architect ✨",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/K-method_Diamond_League_Rea.html",
+      "bytes": 9811,
+      "updated_at": "2026-08-24T07:35:02.048Z"
     },
     {
       "id": "assets_library_uploads_practice_k_method_diamond_league_set_03",
@@ -780,7 +2223,7 @@
       ],
       "path": "./assets/library/uploads/practice/k-method-diamond-league-set-03.html",
       "bytes": 8842,
-      "updated_at": "2026-02-15T21:35:17.193Z"
+      "updated_at": "2026-07-07T19:31:07.285Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_k_method_diamond_league_01",
@@ -792,7 +2235,19 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/k-method--diamond-league-01.html",
       "bytes": 8842,
-      "updated_at": "2026-02-15T21:35:17.257Z"
+      "updated_at": "2026-07-07T19:31:08.249Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_k_method_diamond_league_neo",
+      "title": "Student's Path to Mastery: The Master's Compass ✨",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/K-method_Diamond_League_Neo.html",
+      "bytes": 8842,
+      "updated_at": "2026-08-24T07:35:02.044Z"
     },
     {
       "id": "assets_library_uploads_practice_k_method_diamond_league_set_05",
@@ -804,7 +2259,7 @@
       ],
       "path": "./assets/library/uploads/practice/k-method-diamond-league-set-05.html",
       "bytes": 8988,
-      "updated_at": "2026-02-15T21:35:17.198Z"
+      "updated_at": "2026-07-07T19:31:07.316Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_k_method_diamond_league_03",
@@ -816,7 +2271,19 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/k-method--diamond-league-03.html",
       "bytes": 8988,
-      "updated_at": "2026-02-15T21:35:17.263Z"
+      "updated_at": "2026-07-07T19:31:08.267Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_k_method_diamond_league_siya",
+      "title": "Student's Path to Mastery: The Tidy Mind ✨",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/K-method_Diamond_League_Siya.html",
+      "bytes": 8988,
+      "updated_at": "2026-08-24T07:35:02.052Z"
     },
     {
       "id": "assets_library_exercise_review_template",
@@ -824,8 +2291,8 @@
       "kind": "template",
       "tags": [],
       "path": "./assets/library/exercise_review_template.html",
-      "bytes": 51929,
-      "updated_at": "2026-02-15T22:50:02.302Z"
+      "bytes": 53643,
+      "updated_at": "2026-07-07T19:31:06.853Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_templates_x_standards_exercise_review_template",
@@ -833,8 +2300,8 @@
       "kind": "template",
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/templates_x_standards/exercise_review_template.html",
-      "bytes": 51929,
-      "updated_at": "2026-02-15T22:50:02.726Z"
+      "bytes": 53643,
+      "updated_at": "2026-07-07T19:31:08.538Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_templates_x_standards_template_v2_exercise_review",
@@ -842,8 +2309,17 @@
       "kind": "template",
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/templates_x_standards/Template_v2_Exercise_Review.html",
-      "bytes": 51929,
-      "updated_at": "2026-02-15T22:50:02.738Z"
+      "bytes": 53643,
+      "updated_at": "2026-07-07T19:31:08.479Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_template_v2_exercise_review",
+      "title": "Template v2.0 — Exercise Review",
+      "kind": "template",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/Template_v2_Exercise_Review.html",
+      "bytes": 53643,
+      "updated_at": "2026-08-24T07:35:02.621Z"
     },
     {
       "id": "assets_library_uploads_practice_diamond_league_first_class_set_01",
@@ -855,7 +2331,7 @@
       ],
       "path": "./assets/library/uploads/practice/diamond-league-first-class-set-01.html",
       "bytes": 16104,
-      "updated_at": "2026-02-15T21:35:17.179Z"
+      "updated_at": "2026-07-07T19:31:07.230Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_simultaneous_equations_vault",
@@ -864,7 +2340,28 @@
       "tags": [],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/simultaneous-equations--vault.html",
       "bytes": 16104,
-      "updated_at": "2026-02-15T21:35:17.292Z"
+      "updated_at": "2026-07-07T19:31:08.359Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_diamond_league_boitumelo_firstclass",
+      "title": "The Master’s Vault: Algebra & Systems ✨",
+      "kind": "resource",
+      "tags": [
+        "kmethod",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Diamond_League_Boitumelo_FirstClass.html",
+      "bytes": 16104,
+      "updated_at": "2026-08-24T07:35:01.944Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_simultaenous_equations",
+      "title": "The Master’s Vault: Algebra & Systems ✨",
+      "kind": "resource",
+      "tags": [],
+      "path": "./assets/library/war_room_math_nsc/student_support_simultaenous_equations.html",
+      "bytes": 16104,
+      "updated_at": "2026-08-24T07:35:02.595Z"
     },
     {
       "id": "assets_library_uploads_practice_diamond_league_first_class_set_02",
@@ -880,7 +2377,7 @@
       ],
       "path": "./assets/library/uploads/practice/diamond-league-first-class-set-02.html",
       "bytes": 18492,
-      "updated_at": "2026-02-15T21:35:17.183Z"
+      "updated_at": "2026-07-07T19:31:07.232Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_algebraic_mastery_lessons_student_feedback_x_mastery_logarithms_vault",
@@ -894,7 +2391,37 @@
       ],
       "path": "./assets/library/war_room_math_nsc/algebraic_mastery/lessons/student_feedback_x_mastery/logarithms--vault.html",
       "bytes": 18492,
-      "updated_at": "2026-02-15T21:35:17.282Z"
+      "updated_at": "2026-07-07T19:31:08.301Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_diamond_league_mamello_first_class",
+      "title": "The Master’s Vault: Logs & Inequalities ✨",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "kmethod",
+        "log_domain",
+        "log_laws",
+        "exp_log_take",
+        "kmethod_middle_term"
+      ],
+      "path": "./assets/library/war_room_math_nsc/Diamond_League_Mamello_First_Class.html",
+      "bytes": 18492,
+      "updated_at": "2026-08-24T07:35:01.950Z"
+    },
+    {
+      "id": "assets_library_war_room_math_nsc_student_support_logs_masterclass",
+      "title": "The Master’s Vault: Logs & Inequalities ✨",
+      "kind": "resource",
+      "tags": [
+        "logs",
+        "log_domain",
+        "log_laws",
+        "exp_log_take"
+      ],
+      "path": "./assets/library/war_room_math_nsc/student_support_logs_masterclass.html",
+      "bytes": 18492,
+      "updated_at": "2026-08-24T07:35:02.539Z"
     }
   ]
 }

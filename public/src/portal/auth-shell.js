@@ -102,9 +102,11 @@ export function createPortalAuthShell({
     const studentPasswordInput = $("studentPasswordInput");
     const studentRemember = $("studentRememberPassword");
     if (studentCodeInput && studentPasswordInput && studentRemember) {
-      const code = resolveLockedStudentCode();
+      const isLocal = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+      const code = resolveLockedStudentCode() || (isLocal ? "01ab" : "");
       if (code) {
         studentCodeInput.value = code;
+        studentCodeInput.readOnly = false;
         studentPasswordInput.value = getSavedStudentPassword(code);
         studentRemember.checked = !!studentPasswordInput.value;
       }
@@ -125,6 +127,17 @@ export function createPortalAuthShell({
     updateAuthSubmitButtons();
   }
 
+  function unlockStudentCode() {
+    const input = $("studentCodeInput");
+    if (!input) return;
+    input.readOnly = false;
+    input.value = "";
+    input.placeholder = "Enter another student code";
+    $("studentCodeHint")?.classList.add("hidden");
+    input.focus();
+    updateAutofillButtons();
+    updateAuthSubmitButtons();
+  }
   function setMode(mode) {
     state.mode = mode === "lecturer" ? "lecturer" : "student";
     const isStudentMode = state.mode === "student";
@@ -133,6 +146,9 @@ export function createPortalAuthShell({
     const lecturerTabLocked = !!state.studentToken && !state.lecturerToken;
     $("modeStudentBtn")?.classList.toggle("active", isStudentMode);
     $("modeLecturerBtn")?.classList.toggle("active", !isStudentMode);
+    $("authCard")?.classList.toggle("student-entry", isStudentMode);
+    if ($("modeStudentBtn")) $("modeStudentBtn").textContent = "Back to student login";
+    if ($("modeLecturerBtn")) $("modeLecturerBtn").textContent = isStudentMode ? "Lecturer access" : "Lecturer";
     if ($("modeLecturerBtn")) $("modeLecturerBtn").disabled = lecturerTabLocked;
     $("studentLoginForm")?.classList.toggle("hidden", !isStudentMode);
     $("lecturerLoginForm")?.classList.toggle("hidden", isStudentMode);
@@ -147,7 +163,7 @@ export function createPortalAuthShell({
     const modeHint = $("authModeHint");
     if (modeHint) {
       modeHint.textContent = isStudentMode
-        ? "Student mode: sign in with student code and password."
+        ? "Sign in to continue your next maths task."
         : "Lecturer mode: sign in with lecturer password to manage student context.";
     }
 
@@ -180,6 +196,7 @@ export function createPortalAuthShell({
     renderSignupPasswordRules,
     refreshGeneratedSignupCode,
     hydrateSavedCredentials,
+    unlockStudentCode,
     updateAuthSubmitButtons,
   };
 }

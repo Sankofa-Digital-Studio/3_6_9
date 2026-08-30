@@ -6,8 +6,8 @@
 const assert = require("assert");
 const { EventEmitter } = require("events");
 
-const { signJwt } = require("../api/_utils");
-const handler = require("../api/feedback-get");
+const { signJwt } = require("../server/_utils");
+const handler = require("../server/feedback-get");
 
 function makeReq({ headers = {}, query = {} } = {}) {
   const req = new EventEmitter();

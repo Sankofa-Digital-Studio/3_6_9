@@ -89,6 +89,7 @@ const {
   renderSignupPasswordRules,
   refreshGeneratedSignupCode,
   hydrateSavedCredentials,
+  unlockStudentCode,
   updateAuthSubmitButtons,
 } = createPortalAuthShell({
   $,
@@ -676,6 +677,11 @@ function buildWorkflowSteps() {
 function renderWorkflowRail() {
   const rail = $("workflowRail");
   if (!rail) return;
+  rail.classList.toggle("hidden", state.mode === "student");
+  if (state.mode === "student") {
+    rail.innerHTML = "";
+    return;
+  }
   const steps = buildWorkflowSteps();
   rail.innerHTML = steps
     .map((step, index) => `
@@ -1257,18 +1263,9 @@ function renderStepFeedback() {
   }
 
   const badgeClass = f.passed ? "pill ok" : "pill err";
-  box.className = "card";
-  box.innerHTML = `
-    <div class="section-head">
-      <h3>Score: ${escapeHtml(f.score)}% (Pass target ${escapeHtml(f.pass_threshold)}%)</h3>
-      <span class="${badgeClass}">${f.passed ? "passed" : "repeat required"}</span>
-    </div>
-    <p>${escapeHtml(f.encouragement || "")}</p>
+  const perfectScore = Number(f.score) === 100;
+  const recoveryFeedback = perfectScore ? "" : `
     <div class="grid two" style="margin-top:8px;">
-      <section>
-        <h3>What You Did Right</h3>
-        <ul>${(f.what_you_did_right || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None yet</li>"}</ul>
-      </section>
       <section>
         <h3>Where Doubt Crept In</h3>
         <ul>${(f.where_doubt_crept_in || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>No ordering leaks detected</li>"}</ul>
@@ -1295,8 +1292,21 @@ function renderStepFeedback() {
       <ul>${(f.leakage_impact || []).map((l) => `<li>${escapeHtml(l.topic_id)}: ${escapeHtml(l.impact)}</li>`).join("") || "<li>No cross-topic leak noted.</li>"}</ul>
     </div>
   `;
-}
-function buildStepLabModel() {
+  box.className = "card";
+  box.innerHTML = `
+    <div class="section-head">
+      <h3>Score: ${escapeHtml(f.score)}% (Pass target ${escapeHtml(f.pass_threshold)}%)</h3>
+      <span class="${badgeClass}">${f.passed ? "passed" : "repeat required"}</span>
+    </div>
+    <p>${escapeHtml(f.encouragement || "")}</p>
+    <div class="card" style="margin-top:8px;">
+      <h3>${perfectScore ? "Excellent — method mastered" : "What You Did Right"}</h3>
+      <ul>${(f.what_you_did_right || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>Correct method and step order.</li>"}</ul>
+      ${perfectScore ? `<p><strong>Next:</strong> ${escapeHtml(f.cbt_frame?.next_action || "Continue to the next question when you are ready.")}</p>` : ""}
+    </div>
+    ${recoveryFeedback}
+  `;
+}function buildStepLabModel() {
   ensureStepDefaults();
   const papers = getStepLabPapers();
   const paper = papers.find((item) => item.id === state.stepConfig.paperId) || null;
@@ -1840,7 +1850,7 @@ function renderLecturerDesk() {
 function renderActiveContextChecklist() {
   const box = $("activeContextChecklist");
   if (!box) return;
-  const visible = hasSession();
+  const visible = hasSession() && state.mode === "lecturer";
   box.classList.toggle("hidden", !visible);
   if (!visible) {
     box.innerHTML = "";
@@ -1852,6 +1862,22 @@ function renderActiveContextChecklist() {
     .join("");
 }
 
+function renderRoleNavigation() {
+  const studentMode = state.mode === "student";
+  document.body.classList.toggle("student-session", studentMode && hasSession());
+  const studentTabs = new Set(["steplab", "overview", "support"]);
+  for (const btn of document.querySelectorAll("[data-tab]")) {
+    const tab = btn.getAttribute("data-tab") || "";
+    const studentLabel = btn.getAttribute("data-student-label");
+    const lecturerLabel = btn.getAttribute("data-lecturer-label");
+    btn.dataset.studentHidden = studentMode && !studentTabs.has(tab) ? "true" : "false";
+    btn.textContent = studentMode ? (studentLabel || lecturerLabel || tab) : (lecturerLabel || tab);
+    if (studentMode && tab === "steplab") btn.style.order = "1";
+    else if (studentMode && tab === "overview") btn.style.order = "2";
+    else if (studentMode && tab === "support") btn.style.order = "3";
+    else btn.style.removeProperty("order");
+  }
+}
 function renderIdentity() {
   const roleBadge = $("roleBadge");
   const currentUserLabel = $("currentUserLabel");
@@ -1862,7 +1888,7 @@ function renderIdentity() {
     const learnerName = state.studentProfile?.display_name || state.studentProfile?.student_code || "Student";
     if (currentUserLabel) currentUserLabel.textContent = learnerName;
     if (activeContextMeta) {
-      activeContextMeta.textContent = "Student workspace active. Use Diagnose, Baseline, and Roadmap in sequence.";
+      activeContextMeta.textContent = "Your next maths task is ready.";
     }
     return;
   }
@@ -1902,6 +1928,7 @@ function renderBaselineHelper() {
 
 function renderAll() {
   syncSessionChrome();
+  renderRoleNavigation();
   renderIdentity();
   renderExpertControls();
   renderStudentPicker();
@@ -1964,7 +1991,7 @@ async function onStudentLogin(e) {
     state.lecturerToken = "";
     setMode("student");
     setSignupExpanded(false);
-    switchTab("overview");
+    switchTab("steplab");
 
     const [bundleResult, healthResult] = await Promise.allSettled([
       loadStudentBundle(),
@@ -1977,6 +2004,7 @@ async function onStudentLogin(e) {
     if (healthResult.status === "fulfilled") healthMonitor.applyHealthState(healthResult.value);
 
     renderAll();
+    switchTab("steplab", { focusTop: true });
     if (healthResult.status === "fulfilled" && healthResult.value && healthResult.value.ok === false) {
       setStatus("Student portal loaded. Some services are limited right now.", "warn");
     } else {
@@ -2437,6 +2465,7 @@ function bindStepLabEvents() {
     ensureStepDefaults,
     renderStepLabSelectors,
     renderStepLabQuestion,
+    getStepLabPackQuestions,
     updateStepLabActionState,
     renderStepLabShell,
     onPaperChange: () => loadCurrentStepLabTopicData(),
@@ -2483,6 +2512,7 @@ function bindShellEvents() {
 
   $("modeStudentBtn")?.addEventListener("click", () => setMode("student"));
   $("modeLecturerBtn")?.addEventListener("click", () => setMode("lecturer"));
+  $("changeStudentCodeBtn")?.addEventListener("click", unlockStudentCode);
   $("signupToggleBtn")?.addEventListener("click", () => setSignupExpanded(!state.signupExpanded));
 
   $("studentPasswordFillBtn")?.addEventListener("click", () => {
@@ -2651,33 +2681,3 @@ function boot() {
 }
 
 boot();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

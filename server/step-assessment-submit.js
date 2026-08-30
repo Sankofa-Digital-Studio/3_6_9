@@ -1,4 +1,13 @@
-const { json, readBody, getEnv, verifyJwt, supabaseFetch, readProjectJson } = require("./_utils");
+const {
+  json,
+  readBody,
+  getEnv,
+  verifyJwt,
+  supabaseFetch,
+  readProjectJson,
+  readDevStudentsRegistry,
+  writeDevStudentsRegistry,
+} = require("./_utils");
 const { locateQuestion } = require("./question-bank");
 
 function toNumber(val, fallback = 0) {
@@ -48,6 +57,17 @@ function scoreAttempt(correctOrder, selectedSteps) {
   return { score, exactMatches, misplaced, missing };
 }
 
+function saveLocalAttempt(studentCode, payload) {
+  const registry = readDevStudentsRegistry();
+  const existing = registry.students[studentCode] || { display_name: studentCode };
+  const attempts = Array.isArray(existing.attempts) ? existing.attempts : [];
+  registry.students[studentCode] = {
+    ...existing,
+    attempts: [payload, ...attempts].slice(0, 400),
+  };
+  writeDevStudentsRegistry(registry);
+  return payload;
+}
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "Method not allowed" });
 
@@ -181,7 +201,13 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify(payload),
     });
   } catch {
-    return json(res, 500, { error: "Server not configured" });
+    const attempt = saveLocalAttempt(student_code, payload);
+    return json(res, 200, {
+      ok: true,
+      attempt,
+      feedback,
+      warnings: ["Saved to the local development registry because Supabase is not configured."],
+    });
   }
 
   if (!resp.ok) {

@@ -92,6 +92,8 @@ module.exports = async function handler(req, res) {
   const progress = await safeGet(
     `/rest/v1/learning_progress?student_code=eq.${encodeURIComponent(student_code)}&order=updated_at.desc&limit=80`
   );
+  const registry = readDevStudentsRegistry();
+  const localProgress = registry.students?.[student_code]?.progress || [];
 
   return json(res, 200, {
     ok: true,
@@ -106,7 +108,7 @@ module.exports = async function handler(req, res) {
     })),
     feedback_latest: Array.isArray(feedback) ? feedback[0] || null : null,
     analysis: Array.isArray(analysis) ? analysis : [],
-    progress: Array.isArray(progress) ? progress : [],
+    progress: Array.isArray(progress) && progress.length ? progress : localProgress,
     warnings,
   });
 };

@@ -1,4 +1,4 @@
-const { json, getEnv, verifyJwt, supabaseFetch } = require("./_utils");
+const { json, getEnv, verifyJwt, supabaseFetch, readDevStudentsRegistry } = require("./_utils");
 
 function toLimit(raw, fallback = 30, max = 400) {
   const n = Number(raw);
@@ -42,7 +42,9 @@ module.exports = async function handler(req, res) {
   try {
     resp = await supabaseFetch(`/rest/v1/step_attempts?${params.toString()}`, { method: "GET" });
   } catch {
-    return json(res, 500, { error: "Server not configured" });
+    const registry = readDevStudentsRegistry();
+    const items = registry.students?.[student_code]?.attempts || [];
+    return json(res, 200, { ok: true, items, warnings: ["Using local demo attempt data."] });
   }
 
   if (!resp.ok) {

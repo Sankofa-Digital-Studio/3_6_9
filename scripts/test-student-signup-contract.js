@@ -10,7 +10,7 @@ const fs = require("fs");
 const path = require("path");
 const { EventEmitter } = require("events");
 
-const handler = require("../api/student-signup");
+const handler = require("../server/student-signup");
 
 function makeReqJson(body) {
   const req = new EventEmitter();

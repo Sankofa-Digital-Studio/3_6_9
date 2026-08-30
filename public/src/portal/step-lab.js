@@ -134,6 +134,26 @@ export function renderStepLabSelectors(ctx) {
     .join('');
   questionSelect.value = state.stepConfig.questionId || questions[0]?.id || '';
 
+  const studentPaperButtons = $('studentPaperButtons');
+  if (studentPaperButtons) {
+    studentPaperButtons.innerHTML = papers
+      .map((paper) => `<button class="btn small" type="button" data-student-paper="${escapeHtml(paper.id)}" aria-pressed="${paper.id === state.stepConfig.paperId}">${escapeHtml(paper.title)}</button>`)
+      .join('');
+  }
+  const studentTopicSelect = $('studentTopicSelect');
+  if (studentTopicSelect) {
+    studentTopicSelect.innerHTML = paperTopics
+      .map((topic) => `<option value="${escapeHtml(topic.id)}">${escapeHtml(topic.title || topic.label)}</option>`)
+      .join('');
+    studentTopicSelect.value = state.stepConfig.topicId || paperTopics[0]?.id || '';
+  }
+  const activeQuestionIndex = questions.findIndex((question) => question.id === state.stepConfig.questionId);
+  setText('studentQuestionPosition', questions.length
+    ? `Question ${Math.max(activeQuestionIndex, 0) + 1} of ${questions.length} in ${paperTopics.find((topic) => topic.id === state.stepConfig.topicId)?.title || 'this topic'}`
+    : 'No student question is available for this topic yet.');
+  const nextQuestionButton = $('studentNextQuestionBtn');
+  if (nextQuestionButton) nextQuestionButton.disabled = questions.length < 2;
+
   $('attemptMode').value = state.stepConfig.mode;
   $('testLevel').value = state.stepConfig.testLevel;
   if ($('taskTypeSelect')) $('taskTypeSelect').value = state.stepConfig.taskType || 'baseline_pack';
@@ -259,6 +279,48 @@ export function selectedStepsFromUi() {
 
 export function bindStepLabEvents(ctx) {
   const { $, state, ensureStepDefaults, renderStepLabSelectors, renderStepLabQuestion, updateStepLabActionState, renderStepLabShell } = ctx;
+
+  const selectPaper = (paperId) => {
+    if (!paperId || paperId === state.stepConfig.paperId) return;
+    state.stepConfig.paperId = paperId;
+    state.stepConfig.topicId = '';
+    state.stepConfig.questionId = '';
+    state.stepConfig.selections = [];
+    ensureStepDefaults();
+    renderStepLabSelectors();
+    renderStepLabQuestion();
+    renderStepLabShell?.();
+    ctx.onPaperChange?.(state.stepConfig.paperId);
+  };
+
+  $('studentPaperButtons')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-student-paper]');
+    if (!button) return;
+    selectPaper(button.getAttribute('data-student-paper') || '');
+  });
+
+  $('studentTopicSelect')?.addEventListener('change', (event) => {
+    state.stepConfig.topicId = event.target.value || '';
+    state.stepConfig.questionId = '';
+    state.stepConfig.selections = [];
+    ensureStepDefaults();
+    renderStepLabSelectors();
+    renderStepLabQuestion();
+    renderStepLabShell?.();
+    ctx.onTopicChange?.(state.stepConfig.topicId);
+  });
+
+  $('studentNextQuestionBtn')?.addEventListener('click', () => {
+    const questions = ctx.getStepLabPackQuestions(state.stepConfig.topicId, state.stepConfig.taskType);
+    if (questions.length < 2) return;
+    const currentIndex = questions.findIndex((question) => question.id === state.stepConfig.questionId);
+    state.stepConfig.questionId = questions[(currentIndex + 1) % questions.length].id;
+    state.stepConfig.selections = [];
+    ensureStepDefaults();
+    renderStepLabSelectors();
+    renderStepLabQuestion();
+    renderStepLabShell?.();
+  });
 
   $('paperSelect')?.addEventListener('change', (event) => {
     state.stepConfig.paperId = event.target.value || '';

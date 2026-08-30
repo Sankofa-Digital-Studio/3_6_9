@@ -9,8 +9,8 @@
 const assert = require("assert");
 const { EventEmitter } = require("events");
 
-const { signJwt } = require("../api/_utils");
-const handler = require("../api/analysis-ingest");
+const { signJwt } = require("../server/_utils");
+const handler = require("../server/analysis-ingest");
 
 function makeReqJson(body, headers = {}) {
   const req = new EventEmitter();

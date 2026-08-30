@@ -1,4 +1,4 @@
-const { json, getEnv, verifyJwt, supabaseFetch, readProjectJson } = require("./_utils");
+const { json, getEnv, verifyJwt, supabaseFetch, readProjectJson, readDevStudentsRegistry } = require("./_utils");
 
 function toLimit(raw, fallback = 200, max = 500) {
   const n = Number(raw);
@@ -78,15 +78,20 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const attempts = await safeGet(
+  let attempts = await safeGet(
     `/rest/v1/step_attempts?student_code=eq.${encodeURIComponent(student_code)}&order=created_at.desc&limit=${limit}`
   );
-  const comfort = await safeGet(
+  let comfort = await safeGet(
     `/rest/v1/student_comfort?student_code=eq.${encodeURIComponent(student_code)}&order=updated_at.desc&limit=${limit}`
   );
-  const progress = await safeGet(
+  let progress = await safeGet(
     `/rest/v1/learning_progress?student_code=eq.${encodeURIComponent(student_code)}&order=updated_at.desc&limit=${limit}`
   );
+
+  const localStudent = readDevStudentsRegistry().students?.[student_code] || {};
+  if (!attempts.length) attempts = localStudent.attempts || [];
+  if (!comfort.length) comfort = localStudent.comfort || [];
+  if (!progress.length) progress = localStudent.progress || [];
 
   const comfortMap = new Map();
   for (const c of comfort) {

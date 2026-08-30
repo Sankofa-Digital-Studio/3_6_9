@@ -334,6 +334,111 @@
       scroll-snap-align: start;
     }
 
+    body.student-session .hero > .row p,
+    body.student-session #statusBar,
+    body.student-session #activeContextStrip,
+    body.student-session #workflowRail { display: none; }
+    body.student-session .hero { padding-bottom: 12px; }
+    body.student-session .tabs { justify-content: center; }
+    body.student-session .tabs .btn[data-student-hidden="true"] { display: none; }
+    .student-only { display: none; }
+    body.student-session .lecturer-only { display: none !important; }
+    body.student-session .student-only { display: block; }
+    body.student-session .student-task-chooser {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      background: rgba(8, 9, 14, 0.82);
+    }
+    .student-paper-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .student-paper-buttons .btn[aria-pressed="true"] {
+      border-color: #f59e0b;
+      background: #d88a00;
+      color: #130d02;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18);
+    }
+    .student-task-chooser-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: end;
+    }
+    .student-question-position {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    @media (max-width: 520px) {
+      .student-task-chooser-grid { grid-template-columns: 1fr; }
+      #studentNextQuestionBtn { width: 100%; }
+    }
+
+    body.student-session .student-quick-guide {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: student-guide;
+    }
+    body.student-session .student-quick-guide li {
+      counter-increment: student-guide;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 10px;
+      background: rgba(8, 9, 14, 0.74);
+      padding: 10px;
+      color: #eadfca;
+      line-height: 1.4;
+    }
+    body.student-session .student-quick-guide li::before {
+      content: counter(student-guide);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      margin-right: 7px;
+      border-radius: 999px;
+      background: #d88a00;
+      color: #130d02;
+      font-weight: 800;
+    }
+    body.student-session .steplab-shell-card { padding: 16px; }
+    body.student-session .steplab-progress .pill.ok,
+    body.student-session #baselineHelperCopy { display: none; }
+    body.student-session [data-student-section="setup"],
+    body.student-session [data-student-section="pack"],
+    body.student-session [data-student-section="timer"] { display: none; }
+    body.student-session [data-student-section="brief"] .steplab-accordion-trigger,
+    body.student-session [data-student-section="mapping"] .steplab-accordion-trigger { display: none; }
+    body.student-session [data-student-section="brief"] .steplab-accordion-panel,
+    body.student-session [data-student-section="mapping"] .steplab-accordion-panel {
+      display: block !important;
+      padding: 0;
+    }
+    body.student-session [data-student-section="brief"] .steplab-accordion-card,
+    body.student-session [data-student-section="mapping"] .steplab-accordion-card { margin: 0; }
+    body.student-session [data-student-section="brief"] .grid.three { display: none; }
+    body.student-session [data-student-section="brief"] h3 { color: var(--gold); }
+    @media (max-width: 720px) {
+      body.student-session .student-quick-guide { grid-template-columns: 1fr; }
+      body.student-session .steplab-progress { margin-top: 4px; }
+    }
+    #authCard.student-entry .auth-intro,
+    #authCard.student-entry #modeStudentBtn,
+    #authCard.student-entry #studentPasswordFillBtn,
+    #authCard.student-entry .remember-row,
+    #authCard.student-entry #signupToggleWrap { display: none; }
+    #authCard.student-entry .auth-grid { grid-template-columns: minmax(0, 480px); justify-content: center; }
+    #authCard.student-entry .mode-switch { justify-content: flex-end; margin-bottom: 4px; }
+    #authCard.student-entry #modeLecturerBtn { border: 0; background: transparent; box-shadow: none; color: var(--muted); font-size: 0.82rem; padding: 4px 0; }
     .workflow-rail {
       margin-top: 10px;
       display: grid;
@@ -1927,6 +2032,18 @@
       #stepSlots { grid-template-columns: 1fr 1fr; }
     }
 
+    @media (max-width: 779px) {
+      body.student-session [data-student-section="mapping"] .steplab-accordion-card {
+        display: flex;
+        flex-direction: column;
+      }
+      body.student-session [data-student-section="mapping"] #stepSlots { order: 1; }
+      body.student-session [data-student-section="mapping"] .steplab-mapping-toolbar {
+        order: 2;
+        margin-top: 12px;
+      }
+    }
+
     @media (min-width: 981px) {
       .tabs {
         display: grid;
@@ -1944,7 +2061,7 @@
       .roadmap-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    
+
     /* Login/Auth tokenized responsive refinements */
     :root {
       --radius-sm: 10px;
@@ -2055,7 +2172,7 @@
         grid-template-columns: minmax(250px, 0.95fr) minmax(440px, 1.2fr);
       }
     }
-    
+
     /* Auth critic pass: desktop balance + readability */
     .status {
       overflow-wrap: anywhere;
@@ -2146,16 +2263,20 @@
           <div id="startupWarnings" class="hidden"></div>
 
           <form id="studentLoginForm" class="grid auth-form" autocomplete="on">
-            <h2>Student Login</h2>
-            <div>
-              <label for="studentCodeInput">Student code</label>
-              <input id="studentCodeInput" name="student_code" type="text" autocomplete="username" readonly required />
+            <h2>Continue learning</h2>
+            <div id="studentCodeField">
+              <label for="studentCodeInput">Student</label>
+              <div class="password-row">
+                <input id="studentCodeInput" name="student_code" type="text" autocomplete="username" placeholder="Student code" required />
+                <button class="btn ghost small" id="changeStudentCodeBtn" type="button">Use another</button>
+              </div>
+              <p class="auth-mode-hint" id="studentCodeHint">Local test learner: 01ab</p>
             </div>
             <div>
               <label for="studentPasswordInput">Password</label>
               <div class="password-row">
                 <div class="password-input-wrap">
-                  <input id="studentPasswordInput" name="student_password" type="password" autocomplete="current-password" required />
+                  <input id="studentPasswordInput" name="student_password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
                   <button class="password-reveal-btn" data-toggle-password="studentPasswordInput" type="button" aria-label="Show password">&#128065;</button>
                 </div>
                 <button class="icon-btn" id="studentPasswordFillBtn" type="button" aria-label="Use remembered student password">Auto</button>
@@ -2165,7 +2286,7 @@
               <input id="studentRememberPassword" name="student_remember_password" type="checkbox" />
               Remember password on this device
             </label>
-            <button class="btn primary" id="studentLoginSubmitBtn" type="submit" disabled>Open Student Portal</button>
+            <button class="btn primary" id="studentLoginSubmitBtn" type="submit" disabled>Continue to today's task</button>
           </form>
 
           <div class="signup-toggle" id="signupToggleWrap">
@@ -2252,11 +2373,11 @@
       </div>
 
       <div class="tabs" style="margin-top:8px;" role="tablist" aria-label="Portal sections">
-        <button class="btn active" data-tab="overview" type="button" role="tab" aria-selected="true">Overview</button>
-        <button class="btn" data-tab="diagnose" type="button" role="tab" aria-selected="false">Diagnose</button>
-        <button class="btn" data-tab="steplab" type="button" role="tab" aria-selected="false">Step Lab</button>
-        <button class="btn" data-tab="roadmap" type="button" role="tab" aria-selected="false">Roadmap</button>
-        <button class="btn" data-tab="support" type="button" role="tab" aria-selected="false">Support</button>
+        <button class="btn active" data-tab="overview" data-lecturer-label="Overview" data-student-label="Progress" type="button" role="tab" aria-selected="true">Overview</button>
+        <button class="btn" data-tab="diagnose" data-lecturer-label="Diagnose" type="button" role="tab" aria-selected="false">Diagnose</button>
+        <button class="btn" data-tab="steplab" data-lecturer-label="Step Lab" data-student-label="Learn" type="button" role="tab" aria-selected="false">Step Lab</button>
+        <button class="btn" data-tab="roadmap" data-lecturer-label="Roadmap" type="button" role="tab" aria-selected="false">Roadmap</button>
+        <button class="btn" data-tab="support" data-lecturer-label="Support" data-student-label="Help" type="button" role="tab" aria-selected="false">Support</button>
       </div>
 
       <div class="workflow-rail" id="workflowRail" aria-live="polite"></div>
@@ -2274,8 +2395,27 @@
           <div class="card steplab-shell-card">
             <div class="section-head">
               <div>
-                <h2>Step Lab Full Pack Builder</h2>
-                <p class="steplab-helper">Build one guided pack, run one whole-session timer, then review the outcome.</p>
+                <h2><span class="lecturer-only">Step Lab Full Pack Builder</span><span class="student-only">Today's Maths Task</span></h2>
+                <p class="steplab-helper lecturer-only">Build one guided pack, run one whole-session timer, then review the outcome.</p>
+                <p class="steplab-helper student-only">Focus on one question. Work calmly on paper, then show the order of your method.</p>
+                <div class="student-task-chooser student-only" aria-label="Choose your maths paper and topic">
+                  <label>1. Choose a paper</label>
+                  <div class="student-paper-buttons" id="studentPaperButtons"></div>
+                  <div class="student-task-chooser-grid">
+                    <div>
+                      <label for="studentTopicSelect">2. Choose a topic</label>
+                      <select id="studentTopicSelect"></select>
+                    </div>
+                    <button class="btn small" id="studentNextQuestionBtn" type="button">Next question</button>
+                  </div>
+                  <p class="student-question-position" id="studentQuestionPosition" aria-live="polite">Loading your question...</p>
+                </div>
+                <ol class="student-quick-guide student-only" aria-label="How this task works">
+                  <li>Choose Paper 1 or Paper 2 and a topic.</li>
+                  <li>Read the question and solve it calmly on paper.</li>
+                  <li>Build your method in the correct order.</li>
+                  <li>Select <strong>Check my answer</strong> for feedback.</li>
+                </ol>
               </div>
               <div class="steplab-progress">
                 <span class="pill warn" id="stepCompletionLabel">0/0 slots filled</span>
@@ -2287,7 +2427,7 @@
 
           <section id="stepLabPrintPack" class="step-print-pack" aria-label="Step Lab print pack"></section>
 
-          <section class="steplab-accordion-item">
+          <section class="steplab-accordion-item" data-student-section="setup">
             <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-setup" aria-expanded="true">
               <span class="steplab-accordion-copy">
                 <span class="steplab-accordion-title">Task Setup</span>
@@ -2335,7 +2475,7 @@
             </div>
           </section>
 
-          <section class="steplab-accordion-item">
+          <section class="steplab-accordion-item" data-student-section="pack">
             <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-pack" aria-expanded="false">
               <span class="steplab-accordion-copy">
                 <span class="steplab-accordion-title">Question Pack</span>
@@ -2352,7 +2492,7 @@
             </div>
           </section>
 
-          <section class="steplab-accordion-item">
+          <section class="steplab-accordion-item" data-student-section="brief">
             <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-brief" aria-expanded="false">
               <span class="steplab-accordion-copy">
                 <span class="steplab-accordion-title">Pack Brief</span>
@@ -2384,7 +2524,7 @@
             </div>
           </section>
 
-          <section class="steplab-accordion-item">
+          <section class="steplab-accordion-item" data-student-section="timer">
             <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-timer" aria-expanded="false">
               <span class="steplab-accordion-copy">
                 <span class="steplab-accordion-title">Session Timer</span>
@@ -2408,7 +2548,7 @@
             </div>
           </section>
 
-          <section class="steplab-accordion-item">
+          <section class="steplab-accordion-item" data-student-section="mapping">
             <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-mapping" aria-expanded="false">
               <span class="steplab-accordion-copy">
                 <span class="steplab-accordion-title">Step Mapping</span>
@@ -2418,11 +2558,11 @@
             </button>
             <div class="steplab-accordion-panel hidden" data-accordion-panel="steplab-mapping">
               <div class="card steplab-accordion-card">
-                <div class="row steplab-actions" style="justify-content:space-between;">
-                  <p class="helper-copy">Write the method on paper first, then map the mark-bearing order here.</p>
+                <div class="row steplab-actions steplab-mapping-toolbar" style="justify-content:space-between;">
+                  <p class="helper-copy">Choose each step in the order you used it.</p>
                   <div class="row steplab-actions">
-                    <button class="btn small" id="resetStepSlotsBtn" type="button">Reset Slots</button>
-                    <button class="btn small" id="submitStepBtn" type="button" disabled>Submit Pack</button>
+                    <button class="btn small" id="resetStepSlotsBtn" type="button">Start again</button>
+                    <button class="btn small" id="submitStepBtn" type="button" disabled>Check my answer</button>
                   </div>
                 </div>
                 <div class="grid" id="stepSlots"></div>
@@ -2430,10 +2570,10 @@
             </div>
           </section>
 
-          <section class="steplab-accordion-item">
+          <section class="steplab-accordion-item" data-student-section="review">
             <button class="steplab-accordion-trigger" type="button" data-accordion-trigger="steplab-review" aria-expanded="false">
               <span class="steplab-accordion-copy">
-                <span class="steplab-accordion-title">Review Outcome</span>
+                <span class="steplab-accordion-title"><span class="lecturer-only">Review Outcome</span><span class="student-only">Your result</span></span>
                 <span class="steplab-accordion-summary" id="stepLabReviewSummary">Awaiting submission</span>
               </span>
               <span class="steplab-accordion-chevron" aria-hidden="true">+</span>
@@ -2543,14 +2683,3 @@
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-

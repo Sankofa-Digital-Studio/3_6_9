@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sankofa Mathematics P1 Learner Diagnostic Memo</title>
+<style>
+:root{--gold:#C79A2B;--char:#252525;--cream:#F7F1E3;--green:#2F6B4F;--red:#9C3B3B;--blue:#365E7D;--bg:#f6f6f4}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--char);line-height:1.45}
+header{background:linear-gradient(120deg,#1f1f1f,#333);color:white;padding:28px 18px;border-bottom:5px solid var(--gold)}
+.wrap{max-width:1120px;margin:auto} .brand{color:var(--gold);font-weight:800;letter-spacing:.12em} h1{margin:.25rem 0 .4rem;font-size:clamp(1.7rem,4vw,2.8rem)} .sub{opacity:.86}
+.notice{background:#fff4d6;border-left:5px solid var(--gold);padding:14px 16px;margin:18px 0;border-radius:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0} .kpi{background:white;padding:16px;border-radius:10px;box-shadow:0 1px 5px #0001} .kpi b{display:block;font-size:1.5rem;color:var(--blue)}
+section{background:white;margin:18px 0;padding:20px;border-radius:12px;box-shadow:0 1px 6px #0001} h2{margin-top:0} h3{color:var(--gold)} table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top} th{background:var(--char);color:white;position:sticky;top:0}
+.bar{height:9px;background:#eee;border-radius:99px;overflow:hidden;min-width:100px} .bar span{display:block;height:100%} .good{background:var(--green)!important} .mid{background:var(--gold)!important} .low{background:var(--red)!important}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px} button{border:1px solid #ccc;background:white;padding:8px 11px;border-radius:999px;cursor:pointer} button:hover{border-color:var(--gold)}
+.qcard{border:1px solid #ddd;border-radius:10px;margin:10px 0;overflow:hidden} .qcard summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:13px 15px;background:#fafafa;align-items:center} .qcard[open] summary{border-bottom:1px solid #ddd;background:var(--cream)}
+.score{color:white;padding:4px 9px;border-radius:99px;font-weight:800;min-width:55px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0} .grid>div{padding:12px 15px;border-bottom:1px solid #eee} .grid>div:nth-child(odd){border-right:1px solid #eee} .grid .wide{grid-column:1/-1;border-right:0} h4{margin:0 0 4px;color:var(--blue)} p{margin:.2rem 0}
+.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f2f2f2;padding:2px 5px;border-radius:4px}
+footer{text-align:center;color:#666;padding:25px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr} .grid{grid-template-columns:1fr} .grid>div:nth-child(odd){border-right:0} table{font-size:.9rem}}
+@media print{body{background:white} header{color:black;background:white;border-bottom:3px solid var(--gold)} section,.kpi{box-shadow:none;border:1px solid #ddd} .controls{display:none} details{break-inside:avoid} details:not([open])>div{display:block}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand">SANKOFA</div><h1>Paper 1 Learner Diagnostic Memo</h1><div class="sub">Identification → Command → Expected Result → Mark → Diagnosis → Mental Remediation</div><div class="sub">Learner: Mamello Mokhele · Original Level 4–5 Paper 1 · Provisional photo-based marking</div></div></header>
+<main class="wrap">
+<div class="notice"><b>Version match check.</b> The handwritten responses match the earlier <i>Original Level 4–5 Assessment</i>, not the later V2 paper. This report marks the actual questions attempted.</div>
+<div class="kpis"><div class="kpi">Score<b>105/150</b></div><div class="kpi">Percentage<b>70%</b></div><div class="kpi">Strongest<b>Patterns 87.5%</b></div><div class="kpi">Priority<b>Calculus 58.8%</b></div></div>
+
+<section><h2>What the score is telling us</h2><p>The learner is generally competent once the correct mathematical model has been selected. The largest losses occur <b>before</b> or <b>after</b> routine algebra: choosing the wrong rule, failing to reinterpret a command, or not applying a validity gate.</p>
+<p><span class="code">R1</span> recall/command · <span class="code">R2</span> representation · <span class="code">R3</span> rule selection · <span class="code">R4</span> execution · <span class="code">R5</span> verification · <span class="code">R6</span> transfer/proof.</p></section>
+
+<section><h2>Topic metrics</h2><table><thead><tr><th>Area</th><th>Mark</th><th>%</th><th>Visual</th></tr></thead><tbody><tr><td>Algebra</td><td>21/27</td><td>77.8%</td><td><div class='bar'><span class='mid' style='width:77.8%'></span></div></td></tr><tr><td>Patterns &amp; Series</td><td>21/24</td><td>87.5%</td><td><div class='bar'><span class='good' style='width:87.5%'></span></div></td></tr><tr><td>Functions</td><td>28/39</td><td>71.8%</td><td><div class='bar'><span class='mid' style='width:71.8%'></span></div></td></tr><tr><td>Finance</td><td>8/15</td><td>53.3%</td><td><div class='bar'><span class='low' style='width:53.3%'></span></div></td></tr><tr><td>Calculus</td><td>20/34</td><td>58.8%</td><td><div class='bar'><span class='low' style='width:58.8%'></span></div></td></tr><tr><td>Probability</td><td>7/11</td><td>63.6%</td><td><div class='bar'><span class='low' style='width:63.6%'></span></div></td></tr></tbody></table></section>
+<section><h2>Cognitive metrics</h2><table><thead><tr><th>Metric</th><th>Score</th><th>Visual</th><th>Evidence</th></tr></thead><tbody><tr><td>Command / keyword identification</td><td>67%</td><td><div class='bar'><span class='mid' style='width:67%'></span></div></td><td>Several high-cost misses came from reading the surface object instead of the command: gradient → derivative; minimise → derivative of objective; first below → inequality + integer.</td></tr><tr><td>Representation</td><td>73%</td><td><div class='bar'><span class='mid' style='width:73%'></span></div></td><td>Generally good movement between equations and graphs, but weaker when a sample space or transformed geometry must be rebuilt.</td></tr><tr><td>Rule selection</td><td>61%</td><td><div class='bar'><span class='low' style='width:61%'></span></div></td><td>Main limiter. Wrong model selected in finance decay, rational inequalities, gradient problem and optimisation.</td></tr><tr><td>Execution accuracy</td><td>78%</td><td><div class='bar'><span class='mid' style='width:78%'></span></div></td><td>Once the right model is chosen, algebra is mostly competent. Sign/copying/calculator errors still cost marks.</td></tr><tr><td>Verification / validity</td><td>66%</td><td><div class='bar'><span class='mid' style='width:66%'></span></div></td><td>Good instinct in radicals and independence; inconsistent on domains, infinity notation, inequality direction and classification.</td></tr><tr><td>Transfer / proof</td><td>59%</td><td><div class='bar'><span class='low' style='width:59%'></span></div></td><td>The learner can see patterns, but explanation/proof is often not completed into a rigorous statement.</td></tr></tbody></table></section>
+
+<section><h2>Question-by-question diagnostic</h2>
+<div class="controls"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="filterStatus('all')">All</button><button onclick="filterStatus('low')">Priority only</button><button onclick="filterStatus('mid')">Partial</button><button onclick="filterStatus('good')">Secure</button></div>
+
+<details class="qcard" data-area="Algebra" data-status="good">
+<summary><span><b>1.1.1</b> · Algebra</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>quadratic; solve; = 0</p></div>
+<div><h4>Command / instruction</h4><p>Solve for x</p></div>
+<div><h4>Expected result</h4><p>Two real roots: x = -1/3 or x = 4</p></div>
+<div><h4>Learner evidence</h4><p>Correct factorisation and roots.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Factor, multiply back mentally, then read each factor = 0.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Factorisation ↔ roots ↔ x-intercepts.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Algebra" data-status="good">
+<summary><span><b>1.1.2</b> · Algebra</span><span class="score good">4/5</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>square root; solve; validity test</p></div>
+<div><h4>Command / instruction</h4><p>Solve and verify</p></div>
+<div><h4>Expected result</h4><p>Candidates x = 2 ± √10; only x = 2 + √10 is valid</p></div>
+<div><h4>Learner evidence</h4><p>Correct candidate generation and numerical checking; final rejection/acceptance is not stated cleanly.</p></div>
+<div><h4>Diagnostic code</h4><p>R5</p></div>
+<div><h4>Mental remedial task</h4><p>Before squaring write: RHS must be ≥ 0. After solving, substitute each candidate into the ORIGINAL equation.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Equivalent transformed equation does not guarantee equivalent solution set.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Algebra" data-status="good">
+<summary><span><b>1.1.3</b> · Algebra</span><span class="score good">6/6</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>simultaneously; line; circle</p></div>
+<div><h4>Command / instruction</h4><p>Solve simultaneously</p></div>
+<div><h4>Expected result</h4><p>x = (2 ± 2√31)/5 with matching y = 2x − 1</p></div>
+<div><h4>Learner evidence</h4><p>Substitution into circle and both coordinate pairs are correct to approximation.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Practise substitution followed by a final ordered-pair check in both original equations.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Algebraic intersections ↔ graph intersections.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Algebra" data-status="low">
+<summary><span><b>1.2</b> · Algebra</span><span class="score low">2/6</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>inequality; rational; ≤; interval notation</p></div>
+<div><h4>Command / instruction</h4><p>Solve inequality</p></div>
+<div><h4>Expected result</h4><p>x ∈ (-∞,-1/2] ∪ (2,4]</p></div>
+<div><h4>Learner evidence</h4><p>Critical values are partly identified, but the expression is treated like an equation; no sign-interval analysis and denominator exclusion is not handled.</p></div>
+<div><h4>Diagnostic code</h4><p>R3,R5</p></div>
+<div><h4>Mental remedial task</h4><p>Write the three critical values on a number line: -1/2, 2, 4. Test ONE value in each interval; circle zeros, cross out denominator zeros.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Rational inequalities = zeros + restrictions + sign analysis.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Algebra" data-status="good">
+<summary><span><b>1.3</b> · Algebra</span><span class="score good">4/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>p+q=7; minimum; justify algebraically</p></div>
+<div><h4>Command / instruction</h4><p>Determine minimum</p></div>
+<div><h4>Expected result</h4><p>Minimum p²+q² = 49/2 at p=q=7/2</p></div>
+<div><h4>Learner evidence</h4><p>Correct substitution and vertex/minimum reasoning.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>When sum is fixed, test the symmetry point p=q before calculating.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Quadratic minimum ↔ completing square ↔ calculus optimisation.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Algebra" data-status="mid">
+<summary><span><b>1.4</b> · Algebra</span><span class="score mid">2/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>integer values; distinct integer roots; discriminant</p></div>
+<div><h4>Command / instruction</h4><p>Determine integer k</p></div>
+<div><h4>Expected result</h4><p>k = 2 or k = 6</p></div>
+<div><h4>Learner evidence</h4><p>Strong discriminant setup and difference-of-squares structure, but the integer factor pairs are not completed to final k-values.</p></div>
+<div><h4>Diagnostic code</h4><p>R6</p></div>
+<div><h4>Mental remedial task</h4><p>Once you reach a product equal to 24, list factor pairs systematically and convert each pair back to k.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Discriminant ↔ number theory factor pairs ↔ integer roots.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Patterns &amp; Series" data-status="good">
+<summary><span><b>2.1.1</b> · Patterns &amp; Series</span><span class="score good">4/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>quadratic sequence; nth term; second difference</p></div>
+<div><h4>Command / instruction</h4><p>Determine Tn</p></div>
+<div><h4>Expected result</h4><p>Tn = 2n² + 3n + 2</p></div>
+<div><h4>Learner evidence</h4><p>Correct second-difference method and coefficients.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Keep the three anchors: 2a=second difference; a+b+c=T1; 4a+2b+c=T2.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Sequence ↔ quadratic function sampled at integer n.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Patterns &amp; Series" data-status="good">
+<summary><span><b>2.1.2</b> · Patterns &amp; Series</span><span class="score good">4/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>is 2026 a term; support conclusion</p></div>
+<div><h4>Command / instruction</h4><p>Determine and justify</p></div>
+<div><h4>Expected result</h4><p>No. Solving Tn=2026 gives non-integer n-values.</p></div>
+<div><h4>Learner evidence</h4><p>Correct equation, roots and domain conclusion.</p></div>
+<div><h4>Diagnostic code</h4><p>R5</p></div>
+<div><h4>Mental remedial task</h4><p>Always ask: is n a positive integer? A real algebraic root is not automatically a term number.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Algebraic solution ↔ discrete domain.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Patterns &amp; Series" data-status="good">
+<summary><span><b>2.2</b> · Patterns &amp; Series</span><span class="score good">5/5</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>T5; S12; arithmetic sequence</p></div>
+<div><h4>Command / instruction</h4><p>Determine a and d</p></div>
+<div><h4>Expected result</h4><p>a = 34/3, d = 5/3</p></div>
+<div><h4>Learner evidence</h4><p>Correct simultaneous equations and solution.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Translate each statement into one equation before solving.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Term formula ↔ sum formula ↔ simultaneous equations.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Patterns &amp; Series" data-status="good">
+<summary><span><b>2.3.1</b> · Patterns &amp; Series</span><span class="score good">2/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>geometric series; indefinitely; sum to infinity</p></div>
+<div><h4>Command / instruction</h4><p>Determine S∞</p></div>
+<div><h4>Expected result</h4><p>243</p></div>
+<div><h4>Learner evidence</h4><p>Correct ratio and infinite-sum formula.</p></div>
+<div><h4>Diagnostic code</h4><p>R3</p></div>
+<div><h4>Mental remedial task</h4><p>Before S∞, say |r|&lt;1.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Infinite series exists only under a convergence condition.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Patterns &amp; Series" data-status="good">
+<summary><span><b>2.3.2</b> · Patterns &amp; Series</span><span class="score good">4/5</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>least n; tail; &lt;0.01</p></div>
+<div><h4>Command / instruction</h4><p>Determine least n</p></div>
+<div><h4>Expected result</h4><p>n = 25</p></div>
+<div><h4>Learner evidence</h4><p>Correct tail setup and numerical threshold, but inequality direction after taking logs with base &lt;1 is written incorrectly; final n is correct.</p></div>
+<div><h4>Diagnostic code</h4><p>R5</p></div>
+<div><h4>Mental remedial task</h4><p>Whenever 0&lt;r&lt;1, remind yourself: r^n decreases as n increases. Check inequality direction against that behaviour.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Logs ↔ monotonicity ↔ integer decision.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Patterns &amp; Series" data-status="mid">
+<summary><span><b>2.4</b> · Patterns &amp; Series</span><span class="score mid">2/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>prove; every term; divisible by 6; consecutive integers</p></div>
+<div><h4>Command / instruction</h4><p>Prove</p></div>
+<div><h4>Expected result</h4><p>Among n,n+1,n+2 one is divisible by 3 and at least one is even; therefore product divisible by 6.</p></div>
+<div><h4>Learner evidence</h4><p>The key observation appears in a side note, but the written algebra does not form a complete proof.</p></div>
+<div><h4>Diagnostic code</h4><p>R6</p></div>
+<div><h4>Mental remedial task</h4><p>Use a two-sentence proof: one factor supplies 3; one factor supplies 2; 2×3 divides the product.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Algebraic form ↔ divisibility ↔ modular reasoning.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="good">
+<summary><span><b>3.1.1</b> · Functions</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>intersect; x-coordinate A=-1; line mx+3</p></div>
+<div><h4>Command / instruction</h4><p>Determine m</p></div>
+<div><h4>Expected result</h4><p>m = 3</p></div>
+<div><h4>Learner evidence</h4><p>Correct use of shared point.</p></div>
+<div><h4>Diagnostic code</h4><p>R2</p></div>
+<div><h4>Mental remedial task</h4><p>At an intersection: same x, same y. Substitute into BOTH functions.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Coordinates ↔ equations of graphs.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="good">
+<summary><span><b>3.1.2</b> · Functions</span><span class="score good">4/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>coordinates of B; intersections</p></div>
+<div><h4>Command / instruction</h4><p>Determine coordinates</p></div>
+<div><h4>Expected result</h4><p>B = (4,15)</p></div>
+<div><h4>Learner evidence</h4><p>Correct equation and second intersection.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Factor after equating functions; then match each x with y.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Function equality ↔ intersection coordinates.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="good">
+<summary><span><b>3.1.3</b> · Functions</span><span class="score good">5/5</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>maximum vertical distance; between A and B</p></div>
+<div><h4>Command / instruction</h4><p>Determine maximum</p></div>
+<div><h4>Expected result</h4><p>25/4 units at x=3/2</p></div>
+<div><h4>Learner evidence</h4><p>Correct difference function and vertex maximum.</p></div>
+<div><h4>Diagnostic code</h4><p>R2</p></div>
+<div><h4>Mental remedial task</h4><p>Vertical distance means y_top − y_bottom. Build D(x) first, then optimise D.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Graph distance ↔ difference function ↔ quadratic optimisation.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="low">
+<summary><span><b>3.2</b> · Functions</span><span class="score low">2/5</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>translate right 2; k down; turning point lies on line</p></div>
+<div><h4>Command / instruction</h4><p>Determine k</p></div>
+<div><h4>Expected result</h4><p>k = 15</p></div>
+<div><h4>Learner evidence</h4><p>Original turning point and horizontal translation are recognised, but the line is copied with the wrong sign, producing k=35.</p></div>
+<div><h4>Diagnostic code</h4><p>R1,R4</p></div>
+<div><h4>Mental remedial task</h4><p>Copy the target equation before substituting. Then track transformation as (3,16) → (5,16−k).</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Transformation geometry ↔ coordinate substitution.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="good">
+<summary><span><b>3.3</b> · Functions</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>f(x) ≥ g(x); values of x</p></div>
+<div><h4>Command / instruction</h4><p>Solve inequality</p></div>
+<div><h4>Expected result</h4><p>−1 ≤ x ≤ 4</p></div>
+<div><h4>Learner evidence</h4><p>Correct interval between intersections.</p></div>
+<div><h4>Diagnostic code</h4><p>R2</p></div>
+<div><h4>Mental remedial task</h4><p>Use D(x)=f−g and ask where D≥0.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Function comparison ↔ inequality signs.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="mid">
+<summary><span><b>3.4</b> · Functions</span><span class="score mid">1/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>range; downward parabola</p></div>
+<div><h4>Command / instruction</h4><p>State range</p></div>
+<div><h4>Expected result</h4><p>y ∈ (−∞,16]</p></div>
+<div><h4>Learner evidence</h4><p>Correct upper bound 16, but interval notation incorrectly uses a closed bracket at −∞.</p></div>
+<div><h4>Diagnostic code</h4><p>R5</p></div>
+<div><h4>Mental remedial task</h4><p>Infinity never gets a square bracket. Write y≤16 if unsure.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Turning point ↔ range.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="good">
+<summary><span><b>4.1.1</b> · Functions</span><span class="score good">2/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>hyperbola; asymptotes</p></div>
+<div><h4>Command / instruction</h4><p>State equations</p></div>
+<div><h4>Expected result</h4><p>x=2 and y=−1</p></div>
+<div><h4>Learner evidence</h4><p>Correct.</p></div>
+<div><h4>Diagnostic code</h4><p>R1</p></div>
+<div><h4>Mental remedial task</h4><p>Read shifts directly from a/(x−p)+q.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Transformation ↔ asymptotes.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="good">
+<summary><span><b>4.1.2</b> · Functions</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>intercepts; axes</p></div>
+<div><h4>Command / instruction</h4><p>Determine intercepts</p></div>
+<div><h4>Expected result</h4><p>(0,−4) and (8,0)</p></div>
+<div><h4>Learner evidence</h4><p>Correct.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>For y-intercept set x=0; for x-intercept set y=0.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Intercepts ↔ solving equations.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="good">
+<summary><span><b>4.1.3</b> · Functions</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>inverse; y=...</p></div>
+<div><h4>Command / instruction</h4><p>Determine inverse</p></div>
+<div><h4>Expected result</h4><p>f⁻¹(x)=6/(x+1)+2</p></div>
+<div><h4>Learner evidence</h4><p>Correct.</p></div>
+<div><h4>Diagnostic code</h4><p>R2</p></div>
+<div><h4>Mental remedial task</h4><p>Swap x and y, then solve for y.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Inverse ↔ reflection in y=x.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="mid">
+<summary><span><b>4.1.4</b> · Functions</span><span class="score mid">1/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>explain; same asymptotes; roles interchanged</p></div>
+<div><h4>Command / instruction</h4><p>Explain</p></div>
+<div><h4>Expected result</h4><p>Reflection in y=x swaps vertical/horizontal directions, so x=2 ↔ y=2 and y=−1 ↔ x=−1</p></div>
+<div><h4>Learner evidence</h4><p>The swap is recognised, but explanation is incomplete.</p></div>
+<div><h4>Diagnostic code</h4><p>R6</p></div>
+<div><h4>Mental remedial task</h4><p>Say the invariant explicitly: inverse = reflection in y=x, so x- and y-roles exchange.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Inverse functions ↔ coordinate symmetry.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="low">
+<summary><span><b>4.2</b> · Functions</span><span class="score low">1/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>passes through; exponential; determine a and q</p></div>
+<div><h4>Command / instruction</h4><p>Determine parameters</p></div>
+<div><h4>Expected result</h4><p>a=4, q=1</p></div>
+<div><h4>Learner evidence</h4><p>Two point equations are started but solved incorrectly.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Write a+q=5 and 4a+q=17 underneath each other; subtract before substituting.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Parameter fitting ↔ simultaneous equations.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Functions" data-status="low">
+<summary><span><b>4.3</b> · Functions</span><span class="score low">0/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>solve numerically; two decimals; interval</p></div>
+<div><h4>Command / instruction</h4><p>Approximate root</p></div>
+<div><h4>Expected result</h4><p>x≈2.70; identify a bracketing interval and respect x≠2</p></div>
+<div><h4>Learner evidence</h4><p>No visible response in submitted images.</p></div>
+<div><h4>Diagnostic code</h4><p>R1</p></div>
+<div><h4>Mental remedial task</h4><p>Practise table/graph bracketing: choose x-values on one side of 2 and track sign changes.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Numerical root ↔ continuity ↔ domain restriction.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Finance" data-status="good">
+<summary><span><b>5.1.1</b> · Finance</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>depreciates; reducing balance; after 5 years</p></div>
+<div><h4>Command / instruction</h4><p>Calculate value</p></div>
+<div><h4>Expected result</h4><p>R177 955.12</p></div>
+<div><h4>Learner evidence</h4><p>Correct.</p></div>
+<div><h4>Diagnostic code</h4><p>R3</p></div>
+<div><h4>Mental remedial task</h4><p>Decay factor = 1−i, not i.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Exponential decay ↔ geometric sequence.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Finance" data-status="low">
+<summary><span><b>5.1.2</b> · Finance</span><span class="score low">0/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>first fall below; end of which year</p></div>
+<div><h4>Command / instruction</h4><p>Determine least integer year</p></div>
+<div><h4>Expected result</h4><p>Year 5</p></div>
+<div><h4>Learner evidence</h4><p>Uses 0.18^n instead of 0.82^n and therefore models the wrong quantity.</p></div>
+<div><h4>Diagnostic code</h4><p>R3,R5</p></div>
+<div><h4>Mental remedial task</h4><p>Say aloud: &#x27;18% lost means 82% remains.&#x27; Solve 480000(0.82)^n&lt;180000, then take the next integer.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Decay factor ↔ inequality ↔ discrete time.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Finance" data-status="mid">
+<summary><span><b>5.2.1</b> · Finance</span><span class="score mid">3/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>loan; monthly; 10.2%; 15 years; month-end</p></div>
+<div><h4>Command / instruction</h4><p>Calculate payment</p></div>
+<div><h4>Expected result</h4><p>≈R9 238.43</p></div>
+<div><h4>Learner evidence</h4><p>Correct annuity structure, rate and period count; arithmetic produces ≈R9 262.82.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>After calculator entry, estimate: monthly interest alone is about R7 225, so repayment just above R9k is plausible; re-key once.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Finance formula ↔ reasonableness check.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Finance" data-status="mid">
+<summary><span><b>5.2.2</b> · Finance</span><span class="score mid">2/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>after 60th payment; extra R120000; remaining term unchanged</p></div>
+<div><h4>Command / instruction</h4><p>Calculate new payment</p></div>
+<div><h4>Expected result</h4><p>≈R7 639.30</p></div>
+<div><h4>Learner evidence</h4><p>Outstanding balance for 120 remaining payments is set up and extra deposit is subtracted, but the new instalment is not completed.</p></div>
+<div><h4>Diagnostic code</h4><p>R2,R4</p></div>
+<div><h4>Mental remedial task</h4><p>Three-step mantra: balance after 60 → subtract extra deposit → re-amortise over 120 months.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Present value ↔ timeline ↔ model reset.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="good">
+<summary><span><b>6.1</b> · Calculus</span><span class="score good">4/5</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>first principles; derivative</p></div>
+<div><h4>Command / instruction</h4><p>Determine derivative</p></div>
+<div><h4>Expected result</h4><p>f′(x)=6x−4</p></div>
+<div><h4>Learner evidence</h4><p>Correct first-principles structure, but −4(x+h) is expanded with the wrong sign, leading to 6x+4.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Before cancelling, isolate linear term: −4(x+h)=−4x−4h. Circle the sign.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Limits ↔ algebraic expansion.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="good">
+<summary><span><b>6.2.1</b> · Calculus</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>differentiate; 7/x</p></div>
+<div><h4>Command / instruction</h4><p>Differentiate</p></div>
+<div><h4>Expected result</h4><p>12x²−10x−7/x²</p></div>
+<div><h4>Learner evidence</h4><p>Final derivative is correct.</p></div>
+<div><h4>Diagnostic code</h4><p>R4</p></div>
+<div><h4>Mental remedial task</h4><p>Rewrite 7/x as 7x⁻¹ before applying power rule.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Fractions ↔ negative exponents.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="low">
+<summary><span><b>6.2.2</b> · Calculus</span><span class="score low">1/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>differentiate; product</p></div>
+<div><h4>Command / instruction</h4><p>Differentiate</p></div>
+<div><h4>Expected result</h4><p>6x²−2x+6</p></div>
+<div><h4>Learner evidence</h4><p>Expression is expanded correctly, but differentiation is not completed.</p></div>
+<div><h4>Diagnostic code</h4><p>R1</p></div>
+<div><h4>Mental remedial task</h4><p>When command is &#x27;differentiate&#x27;, put a final dy/dx line even if you first expand.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Product ↔ expansion ↔ derivative.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="low">
+<summary><span><b>6.3</b> · Calculus</span><span class="score low">0/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>gradient of tangent is 9</p></div>
+<div><h4>Command / instruction</h4><p>Determine x-coordinates</p></div>
+<div><h4>Expected result</h4><p>x=0 or x=4</p></div>
+<div><h4>Learner evidence</h4><p>The function itself is set equal to 9 instead of the derivative.</p></div>
+<div><h4>Diagnostic code</h4><p>R3</p></div>
+<div><h4>Mental remedial task</h4><p>Keyword trigger: gradient/tangent/slope ⇒ derivative. Write g′(x)=9 before anything else.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Derivative ↔ tangent gradient.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="mid">
+<summary><span><b>6.4</b> · Calculus</span><span class="score mid">1/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>normal; at x=2</p></div>
+<div><h4>Command / instruction</h4><p>Determine equation</p></div>
+<div><h4>Expected result</h4><p>y−2=−(1/5)(x−2)</p></div>
+<div><h4>Learner evidence</h4><p>Point (2,2) is found, but tangent gradient, negative reciprocal and normal equation are missing.</p></div>
+<div><h4>Diagnostic code</h4><p>R3</p></div>
+<div><h4>Mental remedial task</h4><p>Normal chain: point → derivative slope → negative reciprocal → point-slope equation.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Derivative ↔ perpendicular gradients ↔ line equation.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="good">
+<summary><span><b>7.1.1</b> · Calculus</span><span class="score good">5/6</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>stationary points; classify</p></div>
+<div><h4>Command / instruction</h4><p>Determine and classify</p></div>
+<div><h4>Expected result</h4><p>(-1,16) local maximum; (3,-16) local minimum</p></div>
+<div><h4>Learner evidence</h4><p>Both stationary points are correct; classification is not explicitly stated.</p></div>
+<div><h4>Diagnostic code</h4><p>R5</p></div>
+<div><h4>Mental remedial task</h4><p>After solving F′=0, always add one classification test: F″ sign or derivative sign change.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Stationary points ↔ second derivative ↔ graph shape.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="good">
+<summary><span><b>7.1.2</b> · Calculus</span><span class="score good">2/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>point of inflection; x-coordinate</p></div>
+<div><h4>Command / instruction</h4><p>Determine x</p></div>
+<div><h4>Expected result</h4><p>x=1</p></div>
+<div><h4>Learner evidence</h4><p>Correct.</p></div>
+<div><h4>Diagnostic code</h4><p>R3</p></div>
+<div><h4>Mental remedial task</h4><p>Inflection trigger ⇒ F″(x)=0, then confirm concavity changes if asked.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Second derivative ↔ concavity.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="mid">
+<summary><span><b>7.1.3</b> · Calculus</span><span class="score mid">2/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>sketch; intercept behaviour; stationary points</p></div>
+<div><h4>Command / instruction</h4><p>Sketch</p></div>
+<div><h4>Expected result</h4><p>Cubic with max (-1,16), min (3,-16), y-intercept 11 and correct end behaviour</p></div>
+<div><h4>Learner evidence</h4><p>Overall cubic shape and major stationary behaviour are shown; intercept labelling/precision is incomplete.</p></div>
+<div><h4>Diagnostic code</h4><p>R2</p></div>
+<div><h4>Mental remedial task</h4><p>Sketch in order: end behaviour → y-intercept → stationary points → approximate x-crossings.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Algebraic features ↔ graph geometry.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="good">
+<summary><span><b>7.2.1</b> · Calculus</span><span class="score good">2/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>closed box; square base; show surface area</p></div>
+<div><h4>Command / instruction</h4><p>Show model</p></div>
+<div><h4>Expected result</h4><p>A(x)=2x²+6912/x</p></div>
+<div><h4>Learner evidence</h4><p>Correct model.</p></div>
+<div><h4>Diagnostic code</h4><p>R2</p></div>
+<div><h4>Mental remedial task</h4><p>Constraint first: x²h=1728, then substitute h into area.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Geometry ↔ algebraic modelling.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Calculus" data-status="low">
+<summary><span><b>7.2.2</b> · Calculus</span><span class="score low">0/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>minimise; dimensions</p></div>
+<div><h4>Command / instruction</h4><p>Determine dimensions</p></div>
+<div><h4>Expected result</h4><p>12 cm × 12 cm × 12 cm</p></div>
+<div><h4>Learner evidence</h4><p>Sets A(x)=0 instead of A′(x)=0; obtains x=15, so optimisation principle is not applied.</p></div>
+<div><h4>Diagnostic code</h4><p>R3</p></div>
+<div><h4>Mental remedial task</h4><p>Optimization trigger: objective A(x), derivative A′(x), stationary condition A′=0, then recover h.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Modelling ↔ derivative ↔ physical interpretation.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Probability" data-status="good">
+<summary><span><b>8.1.1</b> · Probability</span><span class="score good">2/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>P(A∪B); P(A∩B)</p></div>
+<div><h4>Command / instruction</h4><p>Determine intersection</p></div>
+<div><h4>Expected result</h4><p>0.25</p></div>
+<div><h4>Learner evidence</h4><p>Correct inclusion-exclusion.</p></div>
+<div><h4>Diagnostic code</h4><p>R3</p></div>
+<div><h4>Mental remedial task</h4><p>OR formula: add singles, subtract overlap.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Sets ↔ probability.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Probability" data-status="good">
+<summary><span><b>8.1.2</b> · Probability</span><span class="score good">3/3</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>independent; justify numerically</p></div>
+<div><h4>Command / instruction</h4><p>Test independence</p></div>
+<div><h4>Expected result</h4><p>Not independent because 0.25 ≠ 0.58×0.46=0.2668</p></div>
+<div><h4>Learner evidence</h4><p>Correct test and conclusion.</p></div>
+<div><h4>Diagnostic code</h4><p>R5</p></div>
+<div><h4>Mental remedial task</h4><p>Independence is tested, never assumed.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Intersection ↔ multiplication rule.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Probability" data-status="mid">
+<summary><span><b>8.2.1</b> · Probability</span><span class="score mid">2/4</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>three distinct letters; may not begin A; digits repeat; not both even</p></div>
+<div><h4>Command / instruction</h4><p>Count valid codes</p></div>
+<div><h4>Expected result</h4><p>48 letter arrangements ×75 digit pairs = 3600</p></div>
+<div><h4>Learner evidence</h4><p>Letter-stage count 4×4×3=48 is correct. Digit restriction uses forbidden count rather than complement, so final code count is wrong.</p></div>
+<div><h4>Diagnostic code</h4><p>R2,R3</p></div>
+<div><h4>Mental remedial task</h4><p>Count allowed digits as total 100 minus both-even 25 =75. Multiply independent stages only after each stage is valid.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Fundamental counting principle ↔ complement counting.</p></div>
+</div>
+</details>
+<details class="qcard" data-area="Probability" data-status="low">
+<summary><span><b>8.2.2</b> · Probability</span><span class="score low">0/2</span></summary>
+<div class="grid">
+<div><h4>Identification keywords</h4><p>valid code selected; ends in 5</p></div>
+<div><h4>Command / instruction</h4><p>Determine conditional probability</p></div>
+<div><h4>Expected result</h4><p>10/75=2/15≈0.1333</p></div>
+<div><h4>Learner evidence</h4><p>Uses an incorrect total and mixes letter count into a condition that cancels.</p></div>
+<div><h4>Diagnostic code</h4><p>R2</p></div>
+<div><h4>Mental remedial task</h4><p>Condition on the valid digit pairs only: ending in 5 automatically satisfies &#x27;not both even&#x27;. Count 10 favourable out of 75.</p></div>
+<div class="wide"><h4>Math-web connection</h4><p>Conditional sample space ↔ cancellation of common stages.</p></div>
+</div>
+</details>
+</section>
+
+<section><h2>Priority mental remediation</h2>
+<ol>
+<li><b>Command-trigger reset:</b> gradient → derivative; minimum/maximum → objective then derivative; first below/least n → inequality then integer; normal → negative reciprocal.</li>
+<li><b>Validity gate:</b> DOMAIN? DENOMINATOR? DISCRETE COUNT? ORIGINAL EQUATION?</li>
+<li><b>Model before arithmetic:</b> “18% lost means 82% remains”; “minimise means A′=0, not A=0”; “not both even means total minus forbidden”.</li>
+<li><b>Complete the sentence:</b> after the right idea, always state the mathematical conclusion with “therefore…”.</li>
+<li><b>Mixed retrieval:</b> daily mix one restriction, one finance model, one gradient/optimisation item, and one complement-counting item.</li>
+</ol></section>
+
+<section><h2>Bottom-line diagnosis</h2><p>The learner’s main weakness is <b>not raw algebra</b>. It is recognising when a familiar object has changed role. An equation becomes an inequality; a function becomes a slope problem; a physical box becomes an objective function; a percentage becomes a remaining-value factor; a code count becomes a restricted sample space. The next improvement comes from rule-selection and verification.</p><p><b>Provisional mark:</b> 105/150 = 70% based on the visible submitted pages.</p></section>
+</main>
+<footer>Sankofa · Fetch the principle, then move forward.</footer>
+<script>
+function setAll(v){document.querySelectorAll('details.qcard').forEach(d=>d.open=v)}
+function filterStatus(s){document.querySelectorAll('.qcard').forEach(d=>{d.style.display=(s==='all'||d.dataset.status===s)?'block':'none'})}
+</script>
+</body></html>

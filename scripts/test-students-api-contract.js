@@ -6,9 +6,9 @@
 const assert = require("assert");
 const { EventEmitter } = require("events");
 
-const { signJwt } = require("../api/_utils");
-const listHandler = require("../api/students-list");
-const meHandler = require("../api/students-me");
+const { signJwt } = require("../server/_utils");
+const listHandler = require("../server/students-list");
+const meHandler = require("../server/students-me");
 
 function makeReq({ headers = {} } = {}) {
   const req = new EventEmitter();

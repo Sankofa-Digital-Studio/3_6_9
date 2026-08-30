@@ -6,10 +6,10 @@
 const assert = require("assert");
 const { EventEmitter } = require("events");
 
-const utils = require("../api/_utils");
-const lecturerAuth = require("../api/lecturer-auth");
-const lecturerVerify = require("../api/lecturer-verify");
-const studentAuth = require("../api/student-auth");
+const utils = require("../server/_utils");
+const lecturerAuth = require("../server/lecturer-auth");
+const lecturerVerify = require("../server/lecturer-verify");
+const studentAuth = require("../server/student-auth");
 
 function makeReqJson({ method, url = "/", headers = {}, body = {} }) {
   const req = new EventEmitter();

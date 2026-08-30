@@ -261,18 +261,111 @@ describe("Portal UI scope", () => {
 
   it("renders the auth shell and current access controls", () => {
     visitPortal();
-    cy.get("#modeStudentBtn").should("be.visible");
-    cy.get("#modeLecturerBtn").should("be.visible");
+    cy.get("#modeStudentBtn").should("not.be.visible");
+    cy.get("#modeLecturerBtn").should("be.visible").and("contain.text", "Lecturer access");
+    cy.get("#studentCodeInput").should("have.value", authBase.studentCode);
+    cy.get("#studentCodeInput").should("not.have.attr", "readonly");
+    cy.get("#changeStudentCodeBtn").click();
+    cy.get("#studentCodeInput").should("not.have.attr", "readonly");
+    cy.get("#studentCodeInput").should("have.value", "");
     cy.get("#studentLoginSubmitBtn").should("be.disabled");
-    cy.get("#signupToggleBtn").should("be.visible");
+    cy.get("#signupToggleBtn").should("not.be.visible");
   });
 
-  it("opens the student overview loop after login", () => {
+  it("opens the student directly in a simplified learning workspace", () => {
     loginStudent();
     cy.get("#roleBadge").should("contain.text", "STUDENT");
-    cy.get("#workflowRail button").should("have.length", 5);
-    cy.get("#overviewCommandCenter").should("be.visible");
-    cy.contains("button", "Tier and Support Rule").should("be.visible");
+    cy.get("#workflowRail").should("not.be.visible");
+    cy.get("[data-tab-section='steplab']").should("be.visible");
+    cy.get(".tabs [data-student-hidden='false']").should("have.length", 3);
+    cy.contains(".tabs button", "Learn").should("be.visible");
+    cy.contains(".tabs button", "Progress").should("be.visible");
+    cy.contains(".tabs button", "Help").should("be.visible");
+    cy.contains("h2", "Today's Maths Task").should("be.visible");
+    cy.get(".student-quick-guide").should("be.visible");
+    cy.get(".student-quick-guide li").should("have.length", 4);
+    cy.get("[data-student-section='setup']").should("not.be.visible");
+    cy.get("[data-student-section='pack']").should("not.be.visible");
+    cy.get("[data-student-section='timer']").should("not.be.visible");
+    cy.get("[data-student-section='brief'] #questionPrompt").should("be.visible");
+    cy.get("[data-student-section='mapping'] #stepSlots").should("be.visible");
+    cy.get("#submitStepBtn").should("contain.text", "Check my answer");
+    cy.get("#activeContextStrip").should("not.be.visible");
+  });
+
+  it("lets a student move directly into Paper 2 and change questions", () => {
+    cy.intercept("GET", "**/api/mastery-blueprint*", {
+      statusCode: 200,
+      body: {
+        papers: [
+          { id: "paper1", title: "Paper 1: Algebra, Functions, Patterns", exam_focus: "Core methods" },
+          { id: "paper2", title: "Paper 2: Trig, Geometry, Data", exam_focus: "Geometry and trig" },
+        ],
+        topics: blueprint.topics.map((topic) => ({ ...topic, paper_id: "paper1" })),
+      },
+    }).as("masteryBlueprint");
+    loginStudent();
+    cy.get("#studentPaperButtons button").should("have.length", 2);
+    cy.contains("#studentPaperButtons button", "Paper 2").click();
+    cy.contains("#studentTopicSelect option", "Trigonometry", { timeout: 15000 }).should("exist");
+    cy.get("#studentTopicSelect").select("trigonometry");
+    cy.get("#questionPrompt", { timeout: 15000 }).invoke("text").should("have.length.greaterThan", 20);
+    cy.get("#studentQuestionPosition").should("contain.text", "Question 1 of").and("contain.text", "Trigonometry");
+    cy.get("#studentNextQuestionBtn").should("be.enabled");
+    cy.get("#questionPrompt").invoke("text").then((firstPrompt) => {
+      cy.get("#studentNextQuestionBtn").click();
+      cy.get("#questionPrompt").should(($prompt) => {
+        expect($prompt.text()).not.to.equal(firstPrompt);
+      });
+    });
+    cy.get("#studentQuestionPosition").should("contain.text", "Question 2 of");
+  });
+
+  it("places mobile student actions after the step selectors", () => {
+    cy.viewport(390, 844);
+    loginStudent();
+    cy.get("#stepSlots").then(($slots) => {
+      const slotsBottom = $slots[0].getBoundingClientRect().bottom;
+      cy.get("#resetStepSlotsBtn").then(($reset) => {
+        expect($reset[0].getBoundingClientRect().top).to.be.gte(slotsBottom);
+      });
+      cy.get("#submitStepBtn").then(($submit) => {
+        expect($submit[0].getBoundingClientRect().top).to.be.gte(slotsBottom);
+      });
+    });
+  });
+
+  it("shows concise success feedback without recovery leakage at 100 percent", () => {
+    cy.intercept("POST", "**/api/step-assessment-submit", {
+      statusCode: 200,
+      body: {
+        ok: true,
+        feedback: {
+          score: 100,
+          pass_threshold: 80,
+          passed: true,
+          encouragement: "Excellent work.",
+          what_you_did_right: ["Every step is in the correct order"],
+          where_doubt_crept_in: [],
+          corrective_order: ["Not required"],
+          toolbox: ["Not required"],
+          mini_drills: ["Not required"],
+          cbt_frame: { next_action: "Continue to the next question." },
+          leakage_impact: [{ topic_id: "hidden", impact: "Must not render" }],
+        },
+      },
+    }).as("perfectStepSubmit");
+    loginStudent();
+    cy.get("#stepSlots select").each(($select, index) => {
+      cy.wrap($select).select(index + 1);
+    });
+    cy.get("#submitStepBtn").click();
+    cy.wait("@perfectStepSubmit");
+    cy.get("#stepFeedbackBox").should("contain.text", "Score: 100%");
+    cy.get("#stepFeedbackBox").should("contain.text", "Excellent — method mastered");
+    cy.get("#stepFeedbackBox").should("not.contain.text", "Leakage Impact");
+    cy.get("#stepFeedbackBox").should("not.contain.text", "Where Doubt Crept In");
+    cy.get("#stepFeedbackBox").should("not.contain.text", "Toolbox + Mini Drills");
   });
 
   it("shows lecturer premium overview controls after login", () => {
@@ -533,5 +626,3 @@ describe("Portal UI scope", () => {
     cy.get("#questionPackSummary").should("contain.text", "saved pack");
   });
 });
-
-

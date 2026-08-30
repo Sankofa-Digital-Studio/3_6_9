@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "generated_at": "2026-08-24T07:34:03.555Z",
+  "count": 14,
+  "items": [
+    {
+      "id": "85e66aaa11edaaf5",
+      "title": "Sankofa NSC Mathematics Paper 1 V1 Baseline",
+      "source_path": "Exam Readiness Papers and Baseline/Version_1/Paper_1/Sankofa_NSC_Mathematics_Paper_1_V1_Baseline.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 42439,
+      "sha256": "3b0dd5208a4b8ac6af49ec1efbf089685098645716e127d5760928deda39071f",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_1/Paper_1/Sankofa_NSC_Mathematics_Paper_1_V1_Baseline.docx"
+    },
+    {
+      "id": "5343a8984653b609",
+      "title": "Sankofa NSC Mathematics Paper 1 V2 Cognition Reasoning",
+      "source_path": "Exam Readiness Papers and Baseline/Version_1/Paper_1/Sankofa_NSC_Mathematics_Paper_1_V2_Cognition_Reasoning.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 43340,
+      "sha256": "875c14cef80cc363e1342fc7c524f718b82679538e95b0dbb4bc2a129b424611",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_1/Paper_1/Sankofa_NSC_Mathematics_Paper_1_V2_Cognition_Reasoning.docx"
+    },
+    {
+      "id": "340e6bd2fe1b7bbd",
+      "title": "Sankofa NSC Mathematics Paper 1 V2 Diagnostic Reasoning",
+      "source_path": "Exam Readiness Papers and Baseline/Version_1/Paper_1/Sankofa_NSC_Mathematics_Paper_1_V2_Diagnostic_Reasoning.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 44129,
+      "sha256": "ccefbfcc6b57f81ce4d699a423255ebfed3cceb213bc89fdf7a554153b50dde5",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_1/Paper_1/Sankofa_NSC_Mathematics_Paper_1_V2_Diagnostic_Reasoning.docx"
+    },
+    {
+      "id": "135df6e3914f20d9",
+      "title": "Sankofa NSC Mathematics Paper 2 V2 Diagnostic Reasoning",
+      "source_path": "Exam Readiness Papers and Baseline/Version_1/Paper_2/Sankofa_NSC_Mathematics_Paper_2_V2_Diagnostic_Reasoning.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 202621,
+      "sha256": "a9fcb8485fa3941b7bf4fc4633ee5e6117315de25ff71192269b38314b2aa2e0",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_1/Paper_2/Sankofa_NSC_Mathematics_Paper_2_V2_Diagnostic_Reasoning.docx"
+    },
+    {
+      "id": "51680e8be3542fd4",
+      "title": "Sankofa NSC Mathematics Paper1 Set A Precision Validity",
+      "source_path": "Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_1/Set A/Sankofa_NSC_Mathematics_Paper1_Set_A_Precision_Validity.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 40325,
+      "sha256": "81f0788bcbc44440ebb48a8f923a0dd2680c1ba2ab94543ed6664c54290dc47a",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_1/Set A/Sankofa_NSC_Mathematics_Paper1_Set_A_Precision_Validity.docx"
+    },
+    {
+      "id": "4aa869c01491737d",
+      "title": "Sankofa NSC Mathematics Paper1 Set B Transfer Hidden Structure",
+      "source_path": "Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_1/Set B/Sankofa_NSC_Mathematics_Paper1_Set_B_Transfer_Hidden_Structure.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 40353,
+      "sha256": "e322c7560e1b1d0b4816a33d54357220b87eaeef73489d9beb48175645d8b186",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_1/Set B/Sankofa_NSC_Mathematics_Paper1_Set_B_Transfer_Hidden_Structure.docx"
+    },
+    {
+      "id": "9647c460dbb217d1",
+      "title": "Sankofa NSC Mathematics Paper1 Set C Adversarial Reasoning",
+      "source_path": "Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_1/Set C/Sankofa_NSC_Mathematics_Paper1_Set_C_Adversarial_Reasoning.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 40289,
+      "sha256": "05ee4b095016e39e6fc8821e04ae5f1ae394bebdddcc3988319c8ca18f07b595",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_1/Set C/Sankofa_NSC_Mathematics_Paper1_Set_C_Adversarial_Reasoning.docx"
+    },
+    {
+      "id": "83d536093d82945b",
+      "title": "Sankofa NSC Mathematics Paper2 Set A Precision Validity",
+      "source_path": "Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_2/Set A/Sankofa_NSC_Mathematics_Paper2_Set_A_Precision_Validity.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 162879,
+      "sha256": "d05db49ea6cadf6d6f28a887d166add02ac721c020e898fb06f2f980fca294cc",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_2/Set A/Sankofa_NSC_Mathematics_Paper2_Set_A_Precision_Validity.docx"
+    },
+    {
+      "id": "a60bfee4d7aeb47d",
+      "title": "Sankofa NSC Mathematics Paper2 Set B Transfer Hidden Structure",
+      "source_path": "Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_2/Set B/Sankofa_NSC_Mathematics_Paper2_Set_B_Transfer_Hidden_Structure.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 72740,
+      "sha256": "b0338c2e903189b36748f82b10346d980853e306af93735ce4d945a3ce289756",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_2/Set B/Sankofa_NSC_Mathematics_Paper2_Set_B_Transfer_Hidden_Structure.docx"
+    },
+    {
+      "id": "ab4edb950208d23b",
+      "title": "Sankofa NSC Mathematics Paper2 Set C Adversarial Reasoning",
+      "source_path": "Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_2/Set C/Sankofa_NSC_Mathematics_Paper2_Set_C_Adversarial_Reasoning.docx",
+      "extension": ".docx",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 112180,
+      "sha256": "e1b43ba1fb125ce45c5c26c840b8659366ad43c3847cb041a700834ed4ef6f76",
+      "ingested_path": "assets/library/nsc_mathematics_august/Exam Readiness Papers and Baseline/Version_2_Baseline/Paper_2/Set C/Sankofa_NSC_Mathematics_Paper2_Set_C_Adversarial_Reasoning.docx"
+    },
+    {
+      "id": "cfc7f306fbe5bbf1",
+      "title": "Finance Probability Level4 5 Student 40Q",
+      "source_path": "nsc finance x probability/Finance_Probability_Level4_5_Student_40Q.html",
+      "extension": ".html",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 46485,
+      "sha256": "ce0b27c3ae255c0b77415c560a9cbefb31661a7d68bd6bb07b19acde36714448",
+      "ingested_path": "assets/library/nsc_mathematics_august/nsc finance x probability/Finance_Probability_Level4_5_Student_40Q.html"
+    },
+    {
+      "id": "3bf8bba93fd1fb3b",
+      "title": "Financial Maths Probability Micro Lessons Student",
+      "source_path": "nsc finance x probability/Financial_Maths_Probability_Micro_Lessons_Student.html",
+      "extension": ".html",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 27847,
+      "sha256": "9b83a8cbe3253c5692f43d4a90321f3b7af7f104f2d4296d417a4f89165b1e62",
+      "ingested_path": "assets/library/nsc_mathematics_august/nsc finance x probability/Financial_Maths_Probability_Micro_Lessons_Student.html"
+    },
+    {
+      "id": "f9ac487ef307ec98",
+      "title": "Financial Maths Probability Student Diagnostic",
+      "source_path": "nsc finance x probability/Financial_Maths_Probability_Student_Diagnostic.html",
+      "extension": ".html",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 26759,
+      "sha256": "ea3cc54b86ad95a02f4b0b6ef447b9a49d5f5139c20febbb1ba718ed78b359a6",
+      "ingested_path": "assets/library/nsc_mathematics_august/nsc finance x probability/Financial_Maths_Probability_Student_Diagnostic.html"
+    },
+    {
+      "id": "181fc280828cf1f2",
+      "title": "preview",
+      "source_path": "nsc finance x probability/preview.html",
+      "extension": ".html",
+      "audience": "student",
+      "classification_reason": "student-facing paper or learning resource",
+      "bytes": 46485,
+      "sha256": "ce0b27c3ae255c0b77415c560a9cbefb31661a7d68bd6bb07b19acde36714448",
+      "ingested_path": "assets/library/nsc_mathematics_august/nsc finance x probability/preview.html"
+    }
+  ]
+}

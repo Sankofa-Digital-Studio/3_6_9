@@ -253,9 +253,10 @@ describe("Auth UX + Flow", () => {
   it("completes student login and logout", () => {
     visitAuth();
 
-    cy.get("#modeStudentBtn").click();
     cy.get("#studentLoginForm").should("be.visible");
     cy.get("#studentCodeInput").should("have.value", authBase.studentCode);
+    cy.get("#studentCodeInput").should("not.have.attr", "readonly");
+    cy.get("#changeStudentCodeBtn").should("be.visible");
     cy.get("#studentLoginSubmitBtn").should("be.disabled");
     cy.get("#studentPasswordInput").type("Strong@123");
     cy.get("#studentLoginSubmitBtn").should("not.be.disabled").click();
@@ -268,6 +269,8 @@ describe("Auth UX + Flow", () => {
 
     cy.get("#portalShell").should("be.visible");
     cy.get("#roleBadge").should("contain.text", "STUDENT");
+    cy.get("[data-tab-section='steplab']").should("be.visible");
+    cy.contains(".tabs button", "Learn").should("be.visible");
     cy.get("#statusBar").should("contain.text", "Student portal loaded");
 
     cy.get("#logoutBtn").click();
@@ -278,31 +281,11 @@ describe("Auth UX + Flow", () => {
   it("respects student signup capability for the current target", () => {
     visitAuth();
 
-    cy.get("#modeStudentBtn").click();
     cy.get("#studentLoginForm").should("be.visible");
 
-    if ((Cypress.env("TARGET") || "live") === "live") {
-      cy.get("#studentLoginForm").should("be.visible");
-      cy.get("#signupToggleWrap").should("have.class", "hidden");
-      cy.get("#studentSignupForm").should("have.class", "hidden");
-      cy.get("#authModeHint").should("contain.text", "Student mode");
-      return;
-    }
-
-    cy.get("#signupToggleWrap").should("not.have.class", "hidden");
-    cy.get("#signupToggleBtn").click();
-    cy.get("#studentSignupForm").should("be.visible");
-
-    cy.get("#signupNameInput").type("Learner QA");
-    cy.get("#signupPasswordInput").type("Strong@123");
-    cy.get("#studentSignupSubmitBtn").should("not.be.disabled").click();
-
-    cy.wait("@studentSignup");
-    cy.wait("@studentAuth");
-    cy.wait("@studentsMe");
-
-    cy.get("#portalShell").should("be.visible");
-    cy.get("#roleBadge").should("contain.text", "STUDENT");
+    cy.get("#signupToggleBtn").should("not.be.visible");
+    cy.get("#studentSignupForm").should("not.be.visible");
+    cy.get("#authModeHint").should("contain.text", "Sign in to continue");
   });
 
   it("completes lecturer login and student context load", () => {

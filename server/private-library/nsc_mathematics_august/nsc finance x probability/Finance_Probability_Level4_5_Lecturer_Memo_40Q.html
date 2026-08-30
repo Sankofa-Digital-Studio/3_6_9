@@ -1,0 +1,792 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 4 and 5 Financial Mathematics and Probability - Lecturer Memo</title>
+<style>
+:root{--bg:#07111f;--card:#102238;--ink:#f4f7fb;--muted:#b8c5d6;--gold:#f2b84b;--blue:#67b7ff;--red:#ff7b7b;--green:#72d6a0;--line:#29415c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#06101d,#0c1a2c);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.6rem)}h2{color:var(--gold);margin-top:2.4rem}h3{color:var(--blue)}
+.hero,.card,.question{background:rgba(16,34,56,.95);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#1b3858;margin-right:6px;font-size:.84rem}
+.l4{border-left:5px solid var(--blue)}.l5{border-left:5px solid var(--gold)}.marks{float:right;color:var(--gold);font-weight:bold}
+.prompt{font-size:1.05rem}.stepbox{background:#0a1828;border-radius:12px;padding:12px;margin-top:12px}textarea,input{width:100%;background:#07111f;color:white;border:1px solid #3d5875;border-radius:10px;padding:10px;margin-top:6px}
+details{background:#091827;border-radius:12px;padding:10px;margin:8px 0}summary{cursor:pointer;font-weight:bold;color:var(--gold)}table{width:100%;border-collapse:collapse}th,td{padding:9px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.warn{border-left:4px solid var(--red);padding-left:12px}.good{border-left:4px solid var(--green);padding-left:12px}
+.toolbar{position:sticky;top:0;background:#07111fee;padding:10px;border-bottom:1px solid var(--line);z-index:3}button{background:var(--gold);border:0;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer;margin:4px}
+small,.muted{color:var(--muted)}ol li,ul li{margin:.35rem 0}@media(max-width:620px){main{padding:12px}.marks{float:none;display:block;margin-top:6px}}
+@media print{body{background:white;color:black}.toolbar{display:none}.hero,.card,.question,details{background:white;color:black;box-shadow:none;border:1px solid #bbb}h2,h3,summary{color:black}textarea{min-height:90px;background:white;color:black}}
+</style></head><body><div class="toolbar"><button onclick="window.print()">Print memo</button></div><main>
+<section class="hero"><h1>Lecturer Memo, Script and Diagnostic Fault Map</h1>
+<p><b>40 NSC-style Level 4 and Level 5 questions</b></p>
+<p>I, Mr Otto, mark the earliest invalid step rather than merely the final answer. The memo shows the route, wording trigger, likely mark leak and targeted remediation.</p>
+<div class="grid"><div class="card"><b>20 Finance</b><p>10 Level 4 + 10 Level 5</p></div><div class="card"><b>20 Probability</b><p>10 Level 4 + 10 Level 5</p></div></div>
+<p class="warn"><b>Marking discipline:</b> Do not award full method credit for a memorised formula if the learner cannot identify the valuation date, conditioned group, overlap, or restriction that makes the formula valid.</p></section>
+<section class="card"><h2>How I identify the failed step</h2><ol>
+<li><b>Interpretation:</b> Can the learner state the target without numbers?</li><li><b>Model:</b> Can the learner draw the structure?</li>
+<li><b>Rule:</b> Can the learner justify the formula or counting rule?</li><li><b>Execution:</b> Are periods, denominators, cases and brackets correct?</li>
+<li><b>Interpretation:</b> Does the final sentence answer the actual command?</li><li><b>Verification:</b> Is the result plausible?</li></ol></section><h2>Section A Memo: Financial Mathematics</h2><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[6]</span></div>
+<h3>F1. Mixed time units</h3><p>R 128 000 is invested at 9,4% p.a. compounded monthly. Find its value after 5 years 6 months.</p>
+<p><b>Question costume:</b> Mixed year-month wording.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Convert 5 years 6 months to 66 months.</li><li><b>2.</b> Use one-lump compound growth.</li><li><b>3.</b> Substitute A = 128 000(1+0,094/12)^66.</li><li><b>4.</b> Calculate and state accumulated value.</li></ol><p class="good"><b>Final answer:</b> R 214 222,64</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>n=5,5 with monthly rate</li><li>annuity formula</li><li>early rounding</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[6]</span></div>
+<h3>F2. Reverse the rate</h3><p>R 125 000 grows to R 184 500 in 4 years, compounded half-yearly. Find the nominal annual rate.</p>
+<p><b>Question costume:</b> Unknown nominal rate.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> There are 8 half-year periods.</li><li><b>2.</b> Set 184 500 = 125 000(1+r/2)^8.</li><li><b>3.</b> Take the eighth root.</li><li><b>4.</b> Subtract 1 and multiply by 2.</li></ol><p class="good"><b>Final answer:</b> 9,97%</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>reporting periodic rate</li><li>wrong root</li><li>not converting to nominal</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[6]</span></div>
+<h3>F3. Compare nominal offers</h3><p>Bank A: 10,3% p.a. monthly. Bank B: 10,1% p.a. quarterly. Which is better?</p>
+<p><b>Question costume:</b> Effective-rate comparison.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Do not compare nominal rates directly.</li><li><b>2.</b> Convert each to effective annual rate.</li><li><b>3.</b> Compare like with like.</li><li><b>4.</b> State the decision and reason.</li></ol><p class="good"><b>Final answer:</b> Bank A 10,80% effective; Bank B 10,49% effective. Bank A.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>choosing largest printed rate</li><li>same m for both</li><li>no written conclusion</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[7]</span></div>
+<h3>F4. Depreciation model comparison</h3><p>A machine costs R 420 000. Compare its value after 3 years under straight-line and reducing-balance depreciation, both at 18% p.a.</p>
+<p><b>Question costume:</b> Same rate, different decay model.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Identify two different models.</li><li><b>2.</b> Straight-line: P(1-in).</li><li><b>3.</b> Reducing balance: P(1-i)^n.</li><li><b>4.</b> Compare resulting values.</li></ol><p class="good"><b>Final answer:</b> Straight-line R 193 200,00; reducing balance R 231 574,56. Straight-line is lower.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>same formula twice</li><li>confusing value with depreciation</li><li>wrong sign</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[7]</span></div>
+<h3>F5. Future-value annuity</h3><p>Lerato deposits R 1 850 at each month-end into an account earning 8,7% p.a. compounded monthly. Find the balance immediately after deposit 72.</p>
+<p><b>Question costume:</b> Immediately after final deposit.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Month-end deposits mean ordinary annuity.</li><li><b>2.</b> Use i=0,087/12 and n=72.</li><li><b>3.</b> Substitute in future-value annuity.</li><li><b>4.</b> Check answer exceeds R 133 200 total deposits.</li></ol><p class="good"><b>Final answer:</b> R 174 084,80</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>present-value formula</li><li>71 or 73 deposits</li><li>extra growth after final deposit</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[7]</span></div>
+<h3>F6. Loan instalment</h3><p>A R 680 000 home loan is repaid monthly over 20 years at 11,2% p.a. compounded monthly. Find the instalment.</p>
+<p><b>Question costume:</b> Find x from present-value annuity.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Loan is present value of future repayments.</li><li><b>2.</b> n=240, i=0,112/12.</li><li><b>3.</b> Rearrange present-value annuity for x.</li><li><b>4.</b> State monthly repayment.</li></ol><p class="good"><b>Final answer:</b> R 7 111,67</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>n=20</li><li>future-value annuity</li><li>bad rearrangement</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[8]</span></div>
+<h3>F7. Outstanding balance</h3><p>A borrower pays R 5 300 monthly on a 15-year loan at 10,5% p.a. compounded monthly. Find the balance immediately after payment 48.</p>
+<p><b>Question costume:</b> Immediately after nth payment.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Total payments 180.</li><li><b>2.</b> Remaining payments 132.</li><li><b>3.</b> At month 48, balance equals PV of remaining payments.</li><li><b>4.</b> Use n=132 and current periodic rate.</li></ol><p class="good"><b>Final answer:</b> R 413 918,30</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>using n=48</li><li>subtracting instalments from capital</li><li>valuing at wrong date</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[9]</span></div>
+<h3>F8. Inflation plus sinking fund</h3><p>Equipment costs R 950 000 today and rises 5,4% yearly. It must be replaced in 8 years. R 180 000 is deposited now into a fund earning 6,1% p.a. monthly, followed by equal month-end deposits. Find the monthly deposit.</p>
+<p><b>Question costume:</b> Two models meeting at one future date.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Calculate future equipment cost.</li><li><b>2.</b> Grow immediate deposit for 96 months.</li><li><b>3.</b> Find funding shortfall at month 96.</li><li><b>4.</b> Use future-value annuity to solve for monthly deposit.</li></ol><p class="good"><b>Final answer:</b> R 9 355,83</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>ignoring inflation</li><li>including immediate deposit in annuity</li><li>mixed annual/monthly periods</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[7]</span></div>
+<h3>F9. Changing interest rate</h3><p>R 85 000 earns 7,8% p.a. quarterly for 3 years, then 9,2% p.a. monthly for 2 years. Find the final value.</p>
+<p><b>Question costume:</b> Rate change across phases.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Split timeline into two phases.</li><li><b>2.</b> Grow for 12 quarterly periods.</li><li><b>3.</b> Use that balance as principal for 24 monthly periods.</li><li><b>4.</b> Multiply growth factors.</li></ol><p class="good"><b>Final answer:</b> R 128 727,43</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>averaging rates</li><li>applying both for five years</li><li>adding interest amounts</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Finance</span><span class="marks">[8]</span></div>
+<h3>F10. Affordability judgement</h3><p>A borrower can afford R 11 500 monthly. A bank offers R 1 250 000 over 25 years at 9,8% p.a. monthly. Decide affordability and find total interest.</p>
+<p><b>Question costume:</b> Calculation plus financial decision.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Calculate monthly instalment.</li><li><b>2.</b> Compare with affordability limit.</li><li><b>3.</b> Find total repaid over 300 months.</li><li><b>4.</b> Subtract principal to obtain interest.</li></ol><p class="good"><b>Final answer:</b> Payment R 11 183,00; affordable: yes; interest R 2 104 901,46.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>calling total paid interest</li><li>no affordability sentence</li><li>premature rounding</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[10]</span></div>
+<h3>F11. Grace period loan</h3><p>A R 420 000 loan runs for 15 years at 10,8% p.a. monthly. No payments are made for 9 months, but interest accrues. Payments then continue to month 180. Find the instalment.</p>
+<p><b>Question costume:</b> Capitalise then amortise.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Grow the loan through 9 payment-free months.</li><li><b>2.</b> Count remaining payments: 171.</li><li><b>3.</b> Value repayments at month 9.</li><li><b>4.</b> Solve present-value annuity for x.</li></ol><p class="good"><b>Final answer:</b> Balance after grace period R 455 270,79; instalment R 5 226,84.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>180 repayments after grace period</li><li>no accrued interest</li><li>10-month growth</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[10]</span></div>
+<h3>F12. Withdrawal after annuity</h3><p>R 2 400 is deposited monthly for 7 years at 8,4% p.a. monthly. Immediately after deposit 84, R 60 000 is withdrawn. No more deposits. Find balance 3 years later.</p>
+<p><b>Question costume:</b> Annuity, transaction, then dormant growth.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Calculate annuity value at month 84.</li><li><b>2.</b> Subtract withdrawal at same date.</li><li><b>3.</b> Switch to lump-sum growth.</li><li><b>4.</b> Grow remaining balance for 36 months.</li></ol><p class="good"><b>Final answer:</b> At month 84 R 273 154,23; final R 274 002,73.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>withdrawal before annuity</li><li>continuing annuity after deposits stop</li><li>wrong valuation date</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[10]</span></div>
+<h3>F13. Catch-up after missed deposits</h3><p>Thandi deposits R 3 100 monthly at 9,6% p.a. monthly. She makes 48 deposits, misses 4, then at month 52 pays one amount to match the balance she would have had after 52 deposits. Find that amount.</p>
+<p><b>Question costume:</b> Counterfactual balance reconstruction.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Value actual account at month 52.</li><li><b>2.</b> Value intended 52-deposit account at month 52.</li><li><b>3.</b> Subtract actual from target.</li><li><b>4.</b> Explain why amount exceeds four deposits.</li></ol><p class="good"><b>Final answer:</b> R 12 549,60</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>4×3100 only</li><li>different comparison dates</li><li>double counting four months</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[12]</span></div>
+<h3>F14. Refinancing decision</h3><p>A R 900 000 loan over 20 years at 11,4% p.a. monthly is refinanced after 60 payments. New rate is 9,6% over remaining 15 years and a R 15 000 fee is financed. Does refinancing reduce remaining payments?</p>
+<p><b>Question costume:</b> Build and compare two loan paths.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Calculate old instalment.</li><li><b>2.</b> Find balance after 60 payments as PV of remaining 180.</li><li><b>3.</b> Add fee to new principal.</li><li><b>4.</b> Calculate new instalment.</li><li><b>5.</b> Compare remaining cash outflows.</li></ol><p class="good"><b>Final answer:</b> Old payment R 9 535,93; balance R 820 760,83; new payment R 8 777,72; old remaining total R 1 716 467,12; new total R 1 579 990,04; saving R 136 477,08.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>comparing rates only</li><li>refinancing original capital</li><li>subtracting fee twice</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[10]</span></div>
+<h3>F15. Unknown duration after withdrawal</h3><p>R 150 000 earns 8,9% p.a. monthly. After 30 months, R 40 000 is withdrawn. How many additional complete months are needed to reach R 200 000?</p>
+<p><b>Question costume:</b> Logarithmic time after intervention.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Grow initial investment for 30 months.</li><li><b>2.</b> Subtract withdrawal at month 30.</li><li><b>3.</b> Set new balance(1+i)^n = 200 000.</li><li><b>4.</b> Use logarithms.</li><li><b>5.</b> Round up because target must be reached.</li></ol><p class="good"><b>Final answer:</b> Balance after withdrawal R 147 225,59; n≈41.46, so 42 complete months.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>subtracting withdrawal at time 0</li><li>rounding to nearest month</li><li>using total months as additional months</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[11]</span></div>
+<h3>F16. Escalating annual contributions</h3><p>A saver deposits R 2 000 monthly in year 1. The monthly deposit increases by 10% at the start of each following year. The account earns 7,5% p.a. monthly. Find the balance after 3 years.</p>
+<p><b>Question costume:</b> Piecewise annuity with escalating payments.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Find yearly monthly deposits: 2 000; 2 200; 2 420.</li><li><b>2.</b> Value each 12-payment annuity at the end of its own year.</li><li><b>3.</b> Move year-1 block forward 24 months and year-2 block forward 12.</li><li><b>4.</b> Add all values at month 36.</li></ol><p class="good"><b>Final answer:</b> R 88 356,78</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>one annuity with average payment</li><li>not moving blocks to same date</li><li>increase every month instead of yearly</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[10]</span></div>
+<h3>F17. Same deposits, different timing</h3><p>Sipho deposits R 1 800 monthly for the first 5 years of a 10-year period, then stops. Zanele waits 5 years, then deposits R 1 800 monthly for the final 5 years. Both earn 8,2% p.a. monthly. Compare balances at year 10.</p>
+<p><b>Question costume:</b> Timing, not amount, creates difference.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Both make 60 deposits.</li><li><b>2.</b> Sipho’s annuity grows for another 60 months.</li><li><b>3.</b> Zanele’s annuity ends at year 10.</li><li><b>4.</b> Compare at the same date and explain time value.</li></ol><p class="good"><b>Final answer:</b> Sipho R 200 052,43; Zanele R 132 950,11; Sipho has R 67 102,32 more.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>assuming equal totals imply equal balances</li><li>growing Zanele after year 10</li><li>counting 120 deposits</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[11]</span></div>
+<h3>F18. Loan with balloon payment</h3><p>A R 780 000 vehicle loan runs 15 years at 10,4% p.a. monthly. A balloon payment of R 150 000 is due with the final instalment. Find the equal monthly instalment excluding the balloon.</p>
+<p><b>Question costume:</b> Present value split between annuity and lump sum.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Discount balloon to present value.</li><li><b>2.</b> Subtract its present value from the loan principal.</li><li><b>3.</b> Finance remaining present value by 180 equal payments.</li><li><b>4.</b> Solve annuity formula for x.</li></ol><p class="good"><b>Final answer:</b> R 8 225,01</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>subtracting R150 000 directly</li><li>adding balloon after solving normal loan</li><li>discounting balloon for 179 months</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[10]</span></div>
+<h3>F19. Maximum refinance fee</h3><p>A R 600 000 loan has 15 years remaining at 10,5% p.a. monthly. A new bank offers 9,4% for the same term. What is the maximum once-off refinancing fee that can be paid now before the lower-rate option ceases to reduce total nominal cash paid?</p>
+<p><b>Question costume:</b> Break-even decision under explicit assumptions.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Calculate old monthly payment.</li><li><b>2.</b> Calculate new monthly payment on same principal and term.</li><li><b>3.</b> Find monthly saving.</li><li><b>4.</b> Multiply by 180 to obtain break-even nominal fee.</li><li><b>5.</b> State assumption: no interest is charged on the fee.</li></ol><p class="good"><b>Final answer:</b> R 72 575,92</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>using interest difference only</li><li>not stating fee assumption</li><li>comparing first-month interest</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Finance</span><span class="marks">[12]</span></div>
+<h3>F20. Education target with inflation and mixed funding</h3><p>University costs R 260 000 today and rises 5% yearly. A parent has R 85 000 invested now and adds R 1 450 monthly for 6 years in a fund earning 6,9% p.a. monthly. Determine the shortfall or surplus at the start of university.</p>
+<p><b>Question costume:</b> Three-component future-date comparison.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Inflate education cost for 6 years.</li><li><b>2.</b> Grow current lump sum for 72 months.</li><li><b>3.</b> Calculate 72-deposit annuity value.</li><li><b>4.</b> Add fund components.</li><li><b>5.</b> Compare with future cost and label shortfall/surplus.</li></ol><p class="good"><b>Final answer:</b> Future cost R 348 424,87; fund R 257 317,58; shortfall R 91 107,29.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>comparing with today’s cost</li><li>forgetting one fund component</li><li>not labelling sign</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><h2>Section B Memo: Probability</h2><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[6]</span></div>
+<h3>P1. Two-set reconstruction</h3><p>In a group of 120 learners, 68 take Accounting, 54 take Business Studies and 31 take both. Determine the number taking neither.</p>
+<p><b>Question costume:</b> Two-set Venn count.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Find union: 68+54-31=91.</li><li><b>2.</b> Neither = 120-91.</li><li><b>3.</b> State people count, not probability.</li></ol><p class="good"><b>Final answer:</b> 29</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>adding overlap twice</li><li>subtracting overlap twice</li><li>answering 29/120</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[6]</span></div>
+<h3>P2. Conditional probability from table</h3><p>A survey records 80 commuters: 46 use taxis, 34 use buses; 18 taxi users and 9 bus users arrive late. Find P(late | taxi) and P(taxi | late).</p>
+<p><b>Question costume:</b> Directional conditional probability.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Build or read two-way table.</li><li><b>2.</b> For P(late|taxi), denominator is taxi users.</li><li><b>3.</b> For P(taxi|late), denominator is late commuters.</li><li><b>4.</b> Keep direction of condition visible.</li></ol><p class="good"><b>Final answer:</b> P(late|taxi)=18/46=9/23; P(taxi|late)=18/27=2/3.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>same denominator for both</li><li>reversing condition</li><li>using total 80</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[6]</span></div>
+<h3>P3. Independence test</h3><p>Events A and B satisfy P(A)=0,45, P(B)=0,60 and P(A∩B)=0,27. Determine whether they are independent.</p>
+<p><b>Question costume:</b> Independence through product test.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> State independence test.</li><li><b>2.</b> Calculate P(A)P(B).</li><li><b>3.</b> Compare with given intersection.</li><li><b>4.</b> Conclude in words.</li></ol><p class="good"><b>Final answer:</b> Independent because 0,45×0,60=0,27.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>testing union</li><li>saying independent without calculation</li><li>rounding mismatch</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[7]</span></div>
+<h3>P4. Missing intersection from union</h3><p>P(A)=0,62, P(B)=0,47 and P(A∪B)=0,81. Find P(A∩B), P(A only), and P(neither).</p>
+<p><b>Question costume:</b> Union/intersection decomposition.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Use inclusion-exclusion for intersection.</li><li><b>2.</b> A only = P(A)-intersection.</li><li><b>3.</b> Neither = 1-union.</li></ol><p class="good"><b>Final answer:</b> Intersection 0,28; A only 0,34; neither 0,19.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>adding instead of subtracting overlap</li><li>A only=0,62</li><li>neither=intersection</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[7]</span></div>
+<h3>P5. Tree without replacement</h3><p>A bag contains 5 red and 3 blue balls. Two are drawn without replacement. Find the probability of one of each colour.</p>
+<p><b>Question costume:</b> Order paths in a tree.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Two valid orders: RB or BR.</li><li><b>2.</b> Multiply along each branch.</li><li><b>3.</b> Add mutually exclusive paths.</li><li><b>4.</b> Simplify.</li></ol><p class="good"><b>Final answer:</b> 5/8×3/7 + 3/8×5/7 = 15/28.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>replacement denominators</li><li>one order only</li><li>multiplying the two paths</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[7]</span></div>
+<h3>P6. At least one success</h3><p>A machine component has probability 0,08 of being defective. Four independent components are selected. Find probability at least one is defective.</p>
+<p><b>Question costume:</b> Complement of zero successes.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Use complement: none defective.</li><li><b>2.</b> P(none)=0,92^4.</li><li><b>3.</b> Subtract from 1.</li><li><b>4.</b> Interpret “at least one”.</li></ol><p class="good"><b>Final answer:</b> 0.2836</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>4×0,08</li><li>0,08^4</li><li>no independence assumption</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[7]</span></div>
+<h3>P7. Mutually exclusive parameter</h3><p>Events A and B are mutually exclusive. P(A)=2x+0,1, P(B)=x+0,2 and P(A∪B)=0,75. Find x and both probabilities.</p>
+<p><b>Question costume:</b> Algebra inside probability.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Mutually exclusive means intersection 0.</li><li><b>2.</b> Union equals sum.</li><li><b>3.</b> Solve 3x+0,3=0,75.</li><li><b>4.</b> Substitute and verify total.</li></ol><p class="good"><b>Final answer:</b> x=0,15; P(A)=0,40; P(B)=0,35.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>subtracting an overlap</li><li>not checking probabilities</li><li>solving only x</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[8]</span></div>
+<h3>P8. Restricted arrangement</h3><p>Seven different books include two Mathematics books. In how many arrangements on a shelf are the Mathematics books not adjacent?</p>
+<p><b>Question costume:</b> Complement counting.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Count all arrangements 7!.</li><li><b>2.</b> Count adjacent cases by treating two Maths books as one block.</li><li><b>3.</b> Internal block order 2!.</li><li><b>4.</b> Subtract bad from total.</li></ol><p class="good"><b>Final answer:</b> 7! - 2!×6! = 3 600.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>6! only</li><li>forgetting internal order</li><li>adding bad cases</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[8]</span></div>
+<h3>P9. Committee selection</h3><p>A committee of 4 is chosen from 6 women and 5 men. Find the number of committees with at least 2 women.</p>
+<p><b>Question costume:</b> At least through case split.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Break into 2W2M, 3W1M, 4W0M.</li><li><b>2.</b> Use combinations because order does not matter.</li><li><b>3.</b> Add disjoint cases.</li></ol><p class="good"><b>Final answer:</b> 265</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>permutations</li><li>only exactly 2 women</li><li>missing 4W case</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l4">
+<div><span class="badge">Level 4</span><span class="badge">Probability</span><span class="marks">[8]</span></div>
+<h3>P10. Diagnostic accuracy</h3><p>A test is positive for 92% of infected people and 6% of uninfected people. In a group where 10% are infected, find P(positive).</p>
+<p><b>Question costume:</b> Total probability through a tree.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Draw disease/no-disease first branches.</li><li><b>2.</b> Multiply to positive leaves.</li><li><b>3.</b> Add positive pathways.</li><li><b>4.</b> Do not confuse with P(infected|positive).</li></ol><p class="good"><b>Final answer:</b> 0.146</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>adding 0,92+0,06</li><li>ignoring prevalence</li><li>answering posterior</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[10]</span></div>
+<h3>P11. Posterior probability</h3><p>Using the test data in P10, find the probability that a person is infected given a positive result.</p>
+<p><b>Question costume:</b> Bayes-style reversal.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Find joint infected-and-positive.</li><li><b>2.</b> Find total positive probability.</li><li><b>3.</b> Divide joint by total positive.</li><li><b>4.</b> Interpret why result is below 92%.</li></ol><p class="good"><b>Final answer:</b> 0.6301</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>using sensitivity directly</li><li>denominator=0,10</li><li>reversing condition</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[10]</span></div>
+<h3>P12. Three-set inclusion-exclusion</h3><p>In 200 applications, 112 know Excel, 96 know SQL, 74 know Python; 51 know Excel and SQL, 38 Excel and Python, 33 SQL and Python, and 21 know all three. Find the number who know none.</p>
+<p><b>Question costume:</b> Three-set overlap accounting.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Use three-set inclusion-exclusion.</li><li><b>2.</b> 112+96+74-51-38-33+21=181.</li><li><b>3.</b> None=200-181.</li><li><b>4.</b> Explain why triple overlap is added back.</li></ol><p class="good"><b>Final answer:</b> 19</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>forgetting triple add-back</li><li>subtracting pair overlaps as exclusive</li><li>answering union</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[10]</span></div>
+<h3>P13. Dependent-event inference</h3><p>P(A)=0,55, P(B)=0,40 and P(A|B)=0,70. Find P(A∩B), P(A∪B), and determine dependence.</p>
+<p><b>Question costume:</b> Conditional information drives full event map.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Intersection=P(A|B)P(B).</li><li><b>2.</b> Use inclusion-exclusion for union.</li><li><b>3.</b> Compare intersection with P(A)P(B)=0,22.</li><li><b>4.</b> Conclude dependent.</li></ol><p class="good"><b>Final answer:</b> Intersection 0,28; union 0,67; dependent.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>P(A|B)=intersection</li><li>independence assumed</li><li>no test statement</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[11]</span></div>
+<h3>P14. Code counting with restrictions</h3><p>A 6-character code uses 3 distinct letters followed by 3 distinct digits. The first letter cannot be A or E; the final digit must be even. No repetition is allowed. Find the number of codes.</p>
+<p><b>Question costume:</b> Sequential counting with interacting restrictions.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> First letter: 24 choices.</li><li><b>2.</b> Next letters: 25 then 24.</li><li><b>3.</b> Choose first two digits considering no repetition and final even carefully.</li><li><b>4.</b> Choose final even digit first: 5 choices; remaining first digit 9, second digit 8.</li></ol><p class="good"><b>Final answer:</b> 5184000</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>using 26 for first letter</li><li>allowing repetition</li><li>digit count 10×9×5 without excluding final digit from earlier positions</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[10]</span></div>
+<h3>P15. Exactly two successes</h3><p>A biased coin has P(H)=0,65. It is tossed 5 times. Find the probability of exactly 2 heads and explain the combinatorial factor.</p>
+<p><b>Question costume:</b> Binomial reasoning without formula sheet dependence.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Choose the 2 head positions: C(5,2).</li><li><b>2.</b> Probability of one specified pattern: 0,65^2×0,35^3.</li><li><b>3.</b> Multiply arrangement count by pattern probability.</li><li><b>4.</b> Explain why order matters to patterns but not to the count selection.</li></ol><p class="good"><b>Final answer:</b> 0.1811</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>omitting C(5,2)</li><li>using 0,65^5</li><li>permutation 5P2</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[12]</span></div>
+<h3>P16. Expected-loss decision</h3><p>A device has a 3% chance of a R 18 000 failure and a 12% chance of a R 2 500 repair; otherwise there is no cost. A warranty costs R 900 and covers all failures. Based only on expected monetary cost, should it be bought?</p>
+<p><b>Question costume:</b> Probability translated into a decision.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Compute weighted failure cost: 0,03×18 000.</li><li><b>2.</b> Compute weighted repair cost: 0,12×2 500.</li><li><b>3.</b> Add expected costs.</li><li><b>4.</b> Compare with warranty price.</li><li><b>5.</b> State limitation: expected value ignores risk tolerance.</li></ol><p class="good"><b>Final answer:</b> Expected uncovered cost = R 840; warranty costs R 900, so no under this narrow criterion.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>adding probabilities to costs</li><li>choosing warranty because worst case is high</li><li>no criterion statement</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[12]</span></div>
+<h3>P17. Selection probability with conditions</h3><p>From 7 women and 6 men, a team of 5 is selected at random. Find the probability that the team has more women than men and includes a particular woman, Naledi.</p>
+<p><b>Question costume:</b> Conditional structure embedded in random selection.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Total teams C(13,5).</li><li><b>2.</b> Naledi is fixed, leaving 4 places.</li><li><b>3.</b> More women than men means total women 3,4,5.</li><li><b>4.</b> Count remaining cases: 2W2M, 3W1M, 4W0M from remaining 6 women and 6 men.</li><li><b>5.</b> Divide favourable by total.</li></ol><p class="good"><b>Final answer:</b> 0.2797</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>denominator excluding Naledi</li><li>exactly 3 women only</li><li>counting order</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[11]</span></div>
+<h3>P18. Repeated test and false alarms</h3><p>A security scanner flags a harmless item with probability 0,04 and misses a prohibited item with probability 0,07. Only 2% of items are prohibited. For 10 000 items, estimate the numbers correctly flagged, falsely flagged, and missed.</p>
+<p><b>Question costume:</b> Base-rate model in frequency form.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Expected prohibited items: 200; harmless: 9 800.</li><li><b>2.</b> Correct flags: 0,93×200.</li><li><b>3.</b> False flags: 0,04×9 800.</li><li><b>4.</b> Misses: 0,07×200.</li><li><b>5.</b> Check category totals.</li></ol><p class="good"><b>Final answer:</b> Correctly flagged 186; falsely flagged 392; missed 14.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>applying rates to all 10 000</li><li>confusing miss with false positive</li><li>not separating base groups</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[12]</span></div>
+<h3>P19. Circular-style restriction in a row</h3><p>Eight learners line up for a photograph. A and B may not stand together, and C must stand somewhere to the left of D. How many line-ups are possible?</p>
+<p><b>Question costume:</b> Two restrictions with symmetry.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Half of all line-ups have C left of D: 8!/2.</li><li><b>2.</b> Count A and B together as a block: 2×7!.</li><li><b>3.</b> Within adjacent cases, half have C left of D.</li><li><b>4.</b> Subtract adjacent-and-valid from all C-left-of-D cases.</li></ol><p class="good"><b>Final answer:</b> 8!/2 - (2×7!)/2 = 15 120.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>subtracting 2×7! without C/D condition</li><li>dividing by 2 twice everywhere</li><li>treating left as immediately left</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><article class="question l5">
+<div><span class="badge">Level 5</span><span class="badge">Probability</span><span class="marks">[12]</span></div>
+<h3>P20. Infer missing model from evidence</h3><p>A factory uses machines X and Y. X makes 60% of items and Y makes 40%. Overall, 5,2% are defective. Machine X has a 4% defect rate. Find Y’s defect rate and P(Y|defective).</p>
+<p><b>Question costume:</b> Unknown branch probability plus reverse conditioning.</p>
+<details open><summary>Worded breakdown and memo</summary>
+<ol><li><b>1.</b> Use total probability: 0,052=0,60(0,04)+0,40p.</li><li><b>2.</b> Solve p=0,07.</li><li><b>3.</b> Joint Y and defective=0,40×0,07=0,028.</li><li><b>4.</b> Divide by overall defective 0,052.</li><li><b>5.</b> Interpret posterior.</li></ol><p class="good"><b>Final answer:</b> Y defect rate = 7%; P(Y|defective)=7/13≈0,5385.</p></details>
+<details><summary>Mark allocation and observable evidence</summary>
+<table><tr><th>Evidence</th><th>Typical marks</th></tr>
+<tr><td>Correct interpretation/model or diagram</td><td>1-2</td></tr>
+<tr><td>Correct formula/rule and period structure</td><td>1-2</td></tr>
+<tr><td>Substitution and algebra/counting execution</td><td>2-5</td></tr>
+<tr><td>Final contextual answer/decision/verification</td><td>1-2</td></tr></table>
+<p class="muted">Award marks according to the actual route and question total. Preserve consistent accuracy where a valid later method follows an earlier numerical slip.</p></details>
+<details><summary>Step-identification fault map</summary><ul><li>subtracting percentages without weights</li><li>P(Y|D)=0,07</li><li>no posterior denominator</li></ul>
+<p><b>Diagnostic code:</b> I = interpretation, M = model, P = periods/probability denominator, A = algebra/arithmetic, C = calculator/counting, V = verification.</p></details>
+<details><summary>Lecturer script</summary>
+<p><b>I say:</b> “Do not tell me the formula yet. Tell me the date, group, or sample space at which every quantity is being compared.”</p>
+<p><b>I ask:</b> “Which single phrase changes the structure? What would a weaker learner incorrectly assume? How can we reject an impossible answer before checking the memo?”</p>
+<p><b>I reteach only the earliest failed step.</b> I do not restart the entire chapter when the learner’s model is correct but the denominator, period count, or final interpretation is wrong.</p></details>
+</article><section class="card"><h2>Whole-pack remediation decision</h2>
+<table><tr><th>Pattern</th><th>Diagnosis</th><th>Next micro-lesson</th></tr>
+<tr><td>Correct formula, wrong n or denominator</td><td>Structure almost stable</td><td>Period and conditioned-group drills</td></tr>
+<tr><td>Correct arithmetic after wrong diagram</td><td>Model failure</td><td>Diagram-first reconstruction</td></tr>
+<tr><td>Strong Level 4, collapse on Level 5</td><td>Transfer weakness</td><td>Compare two valid models and justify choice</td></tr>
+<tr><td>Correct number, no conclusion</td><td>Exam-finishing leak</td><td>One-sentence decision and plausibility routine</td></tr>
+<tr><td>Random formula selection</td><td>Costume-recognition failure</td><td>Sort questions by hidden structure before solving</td></tr></table></section>
+<p class="muted">Source basis: Grade 12 learner and teacher guides, Mind the Gap cognitive-level descriptions, and recurring Finance/Probability structures in supplied 2019-2025 Paper 1 papers and marking guidelines.</p></main></body></html>
