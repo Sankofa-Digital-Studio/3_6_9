@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-08-24T07:35:06.175Z",
-  "count": 220,
+  "generated_at": "2026-08-31T03:32:32.022Z",
+  "count": 230,
   "items": [
     {
       "id": "assets_library_war_room_math_nsc_section_1_and_section_2",
@@ -114,7 +114,7 @@
       ],
       "path": "./assets/library/war_room_math_nsc/K-method_Diamond_League_B.html",
       "bytes": 6930,
-      "updated_at": "2026-08-24T07:35:02.016Z"
+      "updated_at": "2026-08-30T05:28:39.838Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_busi_full_feedback",
@@ -224,13 +224,16 @@
       "updated_at": "2026-08-24T07:35:01.987Z"
     },
     {
-      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_financial_maths_probability_student_diagnostic",
+      "id": "assets_library_nsc_latest_learning_sources_financial_maths_probability_student_diagnostic",
       "title": "Financial Mathematics and Probability Diagnostic - Student",
-      "kind": "resource",
-      "tags": [],
-      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/Financial_Maths_Probability_Student_Diagnostic.html",
-      "bytes": 26748,
-      "updated_at": "2026-08-24T07:35:01.006Z"
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/financial-maths-probability-student-diagnostic.html",
+      "bytes": 27163,
+      "updated_at": "2026-08-31T03:28:06.774Z"
     },
     {
       "id": "assets_library_uploads_support_fractions_decision_map_micro_support_v3",
@@ -482,22 +485,28 @@
       "updated_at": "2026-07-07T19:31:08.834Z"
     },
     {
-      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_finance_probability_level4_5_student_40q",
+      "id": "assets_library_nsc_latest_learning_sources_finance_probability_level4_5_student_40q",
       "title": "Level 4 and 5 Financial Mathematics and Probability - Student",
-      "kind": "resource",
-      "tags": [],
-      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/Finance_Probability_Level4_5_Student_40Q.html",
-      "bytes": 46486,
-      "updated_at": "2026-08-24T07:35:00.994Z"
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/finance-probability-level4-5-student-40q.html",
+      "bytes": 46889,
+      "updated_at": "2026-08-31T03:28:06.378Z"
     },
     {
-      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_preview",
+      "id": "assets_library_nsc_latest_learning_sources_preview",
       "title": "Level 4 and 5 Financial Mathematics and Probability - Student",
-      "kind": "resource",
-      "tags": [],
-      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/preview.html",
-      "bytes": 46486,
-      "updated_at": "2026-08-24T07:35:01.012Z"
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/preview.html",
+      "bytes": 46889,
+      "updated_at": "2026-08-31T03:28:06.864Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_mrs_dini_feedback_extra_practice",
@@ -635,13 +644,16 @@
       "updated_at": "2026-07-07T19:31:09.591Z"
     },
     {
-      "id": "assets_library_nsc_mathematics_august_nsc_finance_x_probability_financial_maths_probability_micro_lessons_student",
+      "id": "assets_library_nsc_latest_learning_sources_financial_maths_probability_micro_lessons_student",
       "title": "Micro Lessons - Financial Mathematics and Probability",
-      "kind": "resource",
-      "tags": [],
-      "path": "./assets/library/nsc_mathematics_august/nsc finance x probability/Financial_Maths_Probability_Micro_Lessons_Student.html",
-      "bytes": 27841,
-      "updated_at": "2026-08-24T07:35:01.000Z"
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/financial-maths-probability-micro-lessons-student.html",
+      "bytes": 28251,
+      "updated_at": "2026-08-31T03:28:06.596Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_student_support_nsc_paper_1_question_2",
@@ -1311,6 +1323,126 @@
       "path": "./assets/library/war_room_math_nsc/student_lesson_algebra_intro.html",
       "bytes": 31029,
       "updated_at": "2026-07-07T19:31:09.393Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper_1_v1_baseline",
+      "title": "Sankofa NSC Mathematics Paper 1 V1 Baseline",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper-1-v1-baseline.html",
+      "bytes": 9278,
+      "updated_at": "2026-08-31T03:28:02.624Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper_1_v2_cognition_reasoning",
+      "title": "Sankofa NSC Mathematics Paper 1 V2 Cognition Reasoning",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper-1-v2-cognition-reasoning.html",
+      "bytes": 11606,
+      "updated_at": "2026-08-31T03:28:03.176Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper_1_v2_diagnostic_reasoning",
+      "title": "Sankofa NSC Mathematics Paper 1 V2 Diagnostic Reasoning",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper-1-v2-diagnostic-reasoning.html",
+      "bytes": 11883,
+      "updated_at": "2026-08-31T03:28:03.525Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper_2_v2_diagnostic_reasoning",
+      "title": "Sankofa NSC Mathematics Paper 2 V2 Diagnostic Reasoning",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper-2-v2-diagnostic-reasoning.html",
+      "bytes": 12775,
+      "updated_at": "2026-08-31T03:28:03.964Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper1_set_a_precision_validity",
+      "title": "Sankofa NSC Mathematics Paper1 Set A Precision Validity",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper1-set-a-precision-validity.html",
+      "bytes": 6953,
+      "updated_at": "2026-08-31T03:28:04.171Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper1_set_b_transfer_hidden_structure",
+      "title": "Sankofa NSC Mathematics Paper1 Set B Transfer Hidden Structure",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper1-set-b-transfer-hidden-structure.html",
+      "bytes": 6649,
+      "updated_at": "2026-08-31T03:28:04.409Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper1_set_c_adversarial_reasoning",
+      "title": "Sankofa NSC Mathematics Paper1 Set C Adversarial Reasoning",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper1-set-c-adversarial-reasoning.html",
+      "bytes": 6487,
+      "updated_at": "2026-08-31T03:28:04.694Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper2_set_a_precision_validity",
+      "title": "Sankofa NSC Mathematics Paper2 Set A Precision Validity",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper2-set-a-precision-validity.html",
+      "bytes": 13141,
+      "updated_at": "2026-08-31T03:28:05.123Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper2_set_b_transfer_hidden_structure",
+      "title": "Sankofa NSC Mathematics Paper2 Set B Transfer Hidden Structure",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper2-set-b-transfer-hidden-structure.html",
+      "bytes": 13348,
+      "updated_at": "2026-08-31T03:28:05.739Z"
+    },
+    {
+      "id": "assets_library_nsc_latest_learning_sources_sankofa_nsc_mathematics_paper2_set_c_adversarial_reasoning",
+      "title": "Sankofa NSC Mathematics Paper2 Set C Adversarial Reasoning",
+      "kind": "learning_source",
+      "tags": [
+        "nsc_latest",
+        "drive_source"
+      ],
+      "path": "./assets/library/nsc_latest_learning_sources/sankofa-nsc-mathematics-paper2-set-c-adversarial-reasoning.html",
+      "bytes": 13333,
+      "updated_at": "2026-08-31T03:28:06.191Z"
     },
     {
       "id": "assets_library_uploads_answers_section_1_quadratics",

@@ -70,3 +70,8 @@ data/students/*.json
 # Cypress visual diff reports (generated) 
 cypress/visual-report/
 
+
+# External NSC source files live in Google Drive; app keeps content only
+assets/library/nsc_mathematics_august/
+server/private-library/
+

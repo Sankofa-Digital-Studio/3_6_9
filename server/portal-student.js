@@ -58,7 +58,9 @@ module.exports = async function handler(req, res) {
   try {
     lessons = (readProjectJson("data/lesson_bank.json") || []).slice(0, lessonLimit);
     tasks = (readProjectJson("data/tasks_bank.json") || []).slice(0, taskLimit);
-    resources = ((readProjectJson("data/library_manifest.json") || {}).items || []).slice(0, resourceLimit);
+    resources = ((readProjectJson("data/library_manifest.json") || {}).items || [])
+      .sort((a, b) => Number(b?.kind === "learning_source") - Number(a?.kind === "learning_source"))
+      .slice(0, resourceLimit);
   } catch {
     return json(res, 500, { error: "Failed to load content files" });
   }
@@ -112,4 +114,3 @@ module.exports = async function handler(req, res) {
     warnings,
   });
 };
-

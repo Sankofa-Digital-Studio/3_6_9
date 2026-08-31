@@ -42,6 +42,7 @@ function extractTitle(html) {
 
 function inferKind(haystack) {
   const s = String(haystack).toLowerCase();
+  if (s.includes("nsc_latest_learning_sources")) return "learning_source";
   if (s.includes("attendance")) return "tool";
   if (s.includes("register")) return "tool";
   if (s.includes("marking") || s.includes("engine")) return "tool";
@@ -57,6 +58,11 @@ function inferKind(haystack) {
 function inferTags(haystack) {
   const s = String(haystack).toLowerCase();
   const tags = new Set();
+
+  if (s.includes("nsc_latest_learning_sources")) {
+    tags.add("nsc_latest");
+    tags.add("drive_source");
+  }
 
   // Topic tags
   if (s.includes("log")) tags.add("logs");
