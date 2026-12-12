@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadratic equations pilot</title>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #172334; margin: 0; }
+    main { max-width: 38rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    form { display: grid; gap: .75rem; }
+    input, button { font: inherit; padding: .65rem; }
+    input { display: block; box-sizing: border-box; width: 100%; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">Return to 369</a></p>
+    <h1>Quadratic equations</h1>
+    <p>Practice finding both roots. Your answers stay on this page.</p>
+    <form id="attempt">
+      <h2 id="stage"></h2>
+      <p id="question"></p>
+      <label>First root <input name="first" required autocomplete="off"></label>
+      <label>Second root <input name="second" required autocomplete="off"></label>
+      <button id="check">Check my answers</button>
+      <p id="feedback" role="status"></p>
+      <button id="next" type="button" hidden>Try a different quadratic</button>
+    </form>
+    <details>
+      <summary>Feeling stuck?</summary>
+      <p>Notice what you told yourself when you got stuck. Try replacing it with one action you can test, such as “I can check the signs by expanding the factors.”</p>
+    </details>
+    <noscript>Enable JavaScript to check your practice answers.</noscript>
+  </main>
+  <script type="module">
+    import { items, markRoots } from "./quadratics.mjs";
+    const form = document.querySelector("#attempt");
+    const stage = document.querySelector("#stage");
+    const question = document.querySelector("#question");
+    const feedback = document.querySelector("#feedback");
+    const next = document.querySelector("#next");
+    let current = 0;
+
+    function render() {
+      form.reset();
+      stage.textContent = items[current].stage;
+      question.textContent = items[current].prompt;
+      feedback.textContent = "";
+      next.hidden = true;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const result = markRoots(items[current], [values.get("first"), values.get("second")]);
+      const complete = result.score === items[current].roots.length;
+      next.hidden = !(complete && current + 1 < items.length);
+      feedback.textContent = complete && next.hidden
+        ? result.message + " You completed the transfer item."
+        : result.message;
+    });
+
+    next.addEventListener("click", () => {
+      current += 1;
+      render();
+      form.elements.first.focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>
