@@ -1,22 +1,17 @@
 const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 
-const tailwindBin = process.platform === "win32"
-  ? path.join(process.cwd(), "node_modules", ".bin", "tailwindcss.cmd")
-  : path.join(process.cwd(), "node_modules", ".bin", "tailwindcss");
-
+const packagePath = require.resolve("tailwindcss/package.json");
+const { bin } = require(packagePath);
+const tailwindCli = path.resolve(path.dirname(packagePath), bin.tailwindcss);
 const result = spawnSync(
-  tailwindBin,
-  ["-i", "./src/tailwind.css", "-o", "./assets/tailwind.css", "--minify"],
+  process.execPath,
+  [tailwindCli, "-i", "./src/tailwind.css", "-o", "./assets/tailwind.css", "--minify"],
   {
     stdio: "inherit",
-    shell: process.platform === "win32",
-    env: {
-      ...process.env,
-      BROWSERSLIST_IGNORE_OLD_DATA: "1",
-    },
+    env: { ...process.env, BROWSERSLIST_IGNORE_OLD_DATA: "1" },
   }
 );
 
-process.exit(result.status ?? 1);
-
+if (result.error) console.error(result.error.message);
+process.exitCode = result.status ?? 1;
