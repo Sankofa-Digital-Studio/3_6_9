@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated_at": "2026-08-31T03:32:32.022Z",
-  "count": 230,
+  "count": 220,
   "items": [
     {
       "id": "assets_library_war_room_math_nsc_section_1_and_section_2",
@@ -2013,94 +2013,6 @@
       "updated_at": "2026-08-24T07:35:01.751Z"
     },
     {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise",
-      "title": "Student — 150 Mark Feedback",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise.html",
-      "bytes": 66986,
-      "updated_at": "2026-08-24T07:35:01.826Z"
-    },
-    {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v4",
-      "title": "Student — 150 Mark Feedback",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v4.html",
-      "bytes": 57677,
-      "updated_at": "2026-08-24T07:35:01.869Z"
-    },
-    {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v6",
-      "title": "Student — 150 Mark Feedback",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v6.html",
-      "bytes": 66986,
-      "updated_at": "2026-08-24T07:35:01.893Z"
-    },
-    {
-      "id": "assets_library_uploads_tests_cycle_closure_test_algebra_fixed_v5",
-      "title": "Student — 150 Mark Feedback (GGH)",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/uploads/tests/cycle-closure-test-algebra-fixed-v5.html",
-      "bytes": 55429,
-      "updated_at": "2026-07-07T19:31:07.516Z"
-    },
-    {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v1",
-      "title": "Student — 150 Mark Feedback (GGH)",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v1.html",
-      "bytes": 51211,
-      "updated_at": "2026-08-24T07:35:01.840Z"
-    },
-    {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v2",
-      "title": "Student — 150 Mark Feedback (GGH)",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v2.html",
-      "bytes": 31767,
-      "updated_at": "2026-08-24T07:35:01.856Z"
-    },
-    {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_n_modise_fixed_v5",
-      "title": "Student — 150 Mark Feedback (GGH)",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_N_Modise_fixed_v5.html",
-      "bytes": 55429,
-      "updated_at": "2026-08-24T07:35:01.884Z"
-    },
-    {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_test_algebra_r_hlohlolo",
-      "title": "Student — 150 Mark Feedback (GGH)",
-      "kind": "feedback",
-      "tags": [
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Test_Algebra_R_Hlohlolo.html",
-      "bytes": 31767,
-      "updated_at": "2026-08-24T07:35:01.898Z"
-    },
-    {
       "id": "assets_library_war_room_math_nsc_mrs_dini_feedback",
       "title": "Student — Feedback (Exponential Equations) + Correction Drill Pack",
       "kind": "feedback",
@@ -2200,30 +2112,6 @@
       "path": "./assets/library/war_room_math_nsc/student_support_logs_x_exponentials.html",
       "bytes": 21900,
       "updated_at": "2026-08-24T07:35:02.550Z"
-    },
-    {
-      "id": "assets_library_uploads_feedback_cycle_closure_sequences_series_feedback",
-      "title": "Student — Sequences & Series Feedback",
-      "kind": "feedback",
-      "tags": [
-        "sequences",
-        "cycle_closure"
-      ],
-      "path": "./assets/library/uploads/feedback/cycle-closure--sequences-series--feedback.html",
-      "bytes": 35951,
-      "updated_at": "2026-07-07T19:31:06.944Z"
-    },
-    {
-      "id": "assets_library_war_room_math_nsc_cycle_closure_rea_sequences_series_feedback",
-      "title": "Student — Sequences & Series Feedback",
-      "kind": "feedback",
-      "tags": [
-        "sequences",
-        "cycle_closure"
-      ],
-      "path": "./assets/library/war_room_math_nsc/Cycle_Closure_Rea_Sequences_Series_Feedback.html",
-      "bytes": 35951,
-      "updated_at": "2026-08-24T07:35:01.783Z"
     },
     {
       "id": "assets_library_war_room_math_nsc_number_patterns_sequences_series_cycle_closure_sequences_series_feedback",
