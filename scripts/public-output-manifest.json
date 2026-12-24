@@ -24,7 +24,7 @@
   "data/question_packs_curated.json": "60c2f3137e39fb40f471c7fb28f9234952c95b034c842a3015f17050506ae577",
   "favicon.ico": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "index.html": "59b9fe16efc192592a675b745a3bce3c658067f38496694a22dd404b1e332689",
-  "pilot/quadratic-equations.html": "50abffd803cf48b6e0adb1e3e22f867193bfdef39f43918b802b04aafef838a1",
+  "pilot/quadratic-equations.html": "41dcdf025ee68b0546201fac6ea0317b51328dbf0a4413700c8b277a8d5d450c",
   "pilot/quadratics.mjs": "2afce2ebd2efc6eeb81266af5d292626b42cde038ad67c55cdff716faef9c5dd",
   "src/features/analysis/analysis.js": "4d7f329f48278666933b9386ced3d20a0dc2f40036595c906acfda71fef90f6a",
   "src/features/cycle/cycle.js": "9e6e68fe5af8783902dc1d8344a18d8a198b0de8183f75e2b7bb22b78ccafb6a",
@@ -62,5 +62,10 @@
   "src/ui/splash.js": "fbcd4576373746b26d4477ac6c360bee46e8fb180fc83e832a83efd3b61029e2",
   "src/ui/teacher-desk.js": "76c14a887e74561daf2508fd37a638130519e9b1afa221387f2f08adc3fa57b0",
   "src/ui/tutorial.js": "1c91cd71bd6d0d0547ed51d28d40c06d3fbe6ff6259c26eb66537dce975e0ce1",
-  "src/ui/widgets.js": "2fa2c9806c45fd1272b07acbd06eed1a2d804ed7d5c3bcdf03d91aa1428d19d9"
+  "src/ui/widgets.js": "2fa2c9806c45fd1272b07acbd06eed1a2d804ed7d5c3bcdf03d91aa1428d19d9",
+  "pilot/assessment-evidence.mjs": "219ca3fe03caa6fa3e3247a77408057a5d6cbf31df0a9b6025ef45ea6859d0b5",
+  "pilot/sw.js": "152a6dee54fe352d60ce411a00e9f62442399ed5732d8e34f809c72fd84edf1f",
+  "pilot/icon-192.png": "cdffd101cc4e7dd6ec096525cb7c6e33454931a64dd357c8b9dfc2bd6cb7740b",
+  "pilot/icon-512.png": "64883c3b7c94159fe315ac7d1d5d04458d1c47798229be6fc7c5ad159e6674ae",
+  "pilot/manifest.webmanifest": "7218dec27da1576eacd99ea3dad94cb6651e7f000aaffeed89438aae8f3dc7d6"
 }

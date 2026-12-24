@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="theme-color" content="#12394a">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quadratic equations pilot</title>
@@ -37,6 +40,7 @@
     </details>
     <p id="notice" aria-live="polite">Practice is temporary unless you save it.</p>
     <button id="lock" hidden type="button">Lock and clear screen</button>
+    <small id="offline" role="status"></small>
     <p id="progress" aria-live="polite"></p>
     <form id="attempt">
       <h2 id="stage"></h2>
@@ -48,6 +52,10 @@
       <button id="next" type="button" hidden>Try a different quadratic</button>
       <button id="retry" type="button" hidden>Clear both roots and try again</button>
     </form>
+    <details><summary>Review first attempts</summary>
+      <p>This summary includes the ELIM 15 warm-up. Only fresh ELIM 18 questions count towards independent solutions. A retry helps you practise without replacing your first answer.</p>
+      <div id="evidence"></div>
+    </details>
     <aside id="support" hidden aria-live="polite"></aside>
     <details>
       <summary>Feeling stuck?</summary>
@@ -56,6 +64,12 @@
     <noscript>Enable JavaScript to check your practice answers.</noscript>
   </main>
   <script type="module">
+    import { renderAssessmentEvidence } from "./assessment-evidence.mjs";
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready)
+        .then(() => document.querySelector("#offline").textContent = "Practice available offline")
+        .catch(() => document.querySelector("#offline").textContent = "Offline setup unavailable");
+    }
     import { createPractice, rubric, openPracticeStore } from "./quadratics.mjs";
     const form = document.querySelector("#attempt");
     const stage = document.querySelector("#stage");
@@ -145,6 +159,14 @@
     }
     el("erase").onclick = () => { if (confirm("Permanently delete this saved practice?")) persist(true); };
     function updateProgress() {
+      const scores = new Map();
+      for (const e of practice.snapshot().events) {
+        if (!scores.has(e.itemId)) scores.set(e.itemId, e.score);
+      }
+      const count = score => [...scores.values()].filter(value => value === score).length;
+      renderAssessmentEvidence(el("evidence"), {
+        correct: count(2), partial: count(1), revise: count(0), hold: 0
+      });
       const { independent, ready, exhausted } = practice.status();
       const tips = practice.status().support;
       el("support").hidden = !tips.length;
