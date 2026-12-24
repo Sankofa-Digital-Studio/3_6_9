@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as tmp:
  intake.scan(r);assert evidence()==original
  (r/'Drop'/'conflict.csv').write_text(h+'ID100,Secret Name,April,Q1,Algebra,1,4,1,2026-04-01\n')
  assert not intake.scan(r)[1] and evidence()=='[]'
- assert len(intake.parse(Path('Synthetic.xlsx').read_bytes(),'.xlsx',lambda k,v:k+v))==6
+ assert len(intake.parse(Path(__file__).with_name('Synthetic.xlsx').read_bytes(),'.xlsx',lambda k,v:k+v))==6
  d=docx.Document();t=d.add_table(rows=2,cols=3)
  for c,v in zip(t._cells,['Name','Test','Score','Private','A','5/8']):c.text=v
  d.save(r/'fake.docx')

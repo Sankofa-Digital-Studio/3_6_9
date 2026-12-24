@@ -22,7 +22,7 @@ function readApprovedSource(root, name) {
   }
 
   const contents = fs.readFileSync(filename);
-  return /\.(?:html|m?js|css|json)$/.test(name)
+  return /\.(?:html|m?js|css|json|webmanifest)$/.test(name)
     ? Buffer.from(contents.toString("utf8").replace(/\r\n/g, "\n"))
     : contents;
 }
