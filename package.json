@@ -39,5 +39,9 @@
   "dependencies": {
     "pdf-parse": "^1.1.1",
     "supabase": "^2.76.8"
+  },
+  "allowScripts": {
+    "cypress@13.17.0": true,
+    "supabase@2.76.14": true
   }
 }
