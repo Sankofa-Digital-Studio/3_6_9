@@ -1,0 +1,868 @@
+{
+  "schema": "nsc-cognitive-error-taxonomy/v1",
+  "version": "1.0.0",
+  "hierarchy_levels": [
+    "domain",
+    "topic",
+    "subskill",
+    "observed_action",
+    "mathematical_error",
+    "cognitive_failure",
+    "likely_mental_model"
+  ],
+  "diagnostic_kinds": [
+    "mathematical_error",
+    "procedural_failure",
+    "cognitive_pattern",
+    "metacognitive_failure",
+    "exam_trap"
+  ],
+  "severity_levels": [
+    "minor",
+    "moderate",
+    "major",
+    "fatal"
+  ],
+  "confidence_bands": {
+    "low": { "min": 0.0, "max": 0.49 },
+    "medium": { "min": 0.5, "max": 0.79 },
+    "high": { "min": 0.8, "max": 1.0 }
+  },
+  "domains": [
+    {
+      "id": "DOM-XT",
+      "label": "Cross-Topic Reasoning & Exam Craft",
+      "papers": ["P1", "P2"]
+    },
+    {
+      "id": "DOM-P1",
+      "label": "NSC Mathematics Paper 1",
+      "papers": ["P1"]
+    },
+    {
+      "id": "DOM-P2",
+      "label": "NSC Mathematics Paper 2",
+      "papers": ["P2"]
+    }
+  ],
+  "legacy_tag_aliases": {
+    "algebra_simplify": "ERR-P1-ALG-CANCEL-TERMS",
+    "factor_cancel": "ERR-P1-ALG-CANCEL-TERMS",
+    "log_domain": "ERR-P1-LOG-DOMAIN-INVALID",
+    "log_laws": "ERR-P1-LOG-LAW-MISAPPLIED",
+    "log_product_quotient": "ERR-P1-LOG-LAW-MISAPPLIED",
+    "log_def_swap": "ERR-P1-LOG-LAW-MISAPPLIED",
+    "exp_same_base": "ERR-P1-EXP-BASE-MISMATCH",
+    "same_base": "ERR-P1-EXP-BASE-MISMATCH",
+    "exp_log_take": "ERR-P1-EXP-BASE-MISMATCH",
+    "kmethod_middle_term": "ERR-P1-ALG-KMETHOD-SPLIT",
+    "kmethod_split": "ERR-P1-ALG-KMETHOD-SPLIT",
+    "function_composition_order": "ERR-P1-FUNC-COMPOSITION-ORDER",
+    "composition_inside_first": "ERR-P1-FUNC-COMPOSITION-ORDER",
+    "fraction_lcm": "ERR-P1-ALG-FRACTION-LCM",
+    "domain_check": "ERR-XT-DOMAIN-RESTRICTION-OMISSION",
+    "sign_error": "ERR-XT-SIGN-PROPAGATION",
+    "sign_slip": "ERR-XT-SIGN-PROPAGATION",
+    "operator_neglect": "ERR-XT-OPERATOR-NEGLECT",
+    "premature_closure": "ERR-XT-PREMATURE-CLOSURE",
+    "partial_distribution": "ERR-XT-PARTIAL-DISTRIBUTION",
+    "theorem_condition": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+    "calculator_dependence": "ERR-XT-CALCULATOR-DEPENDENCE",
+    "confidence_mismatch": "ERR-XT-CONFIDENCE-MISMATCH",
+    "time_pressure": "ERR-XT-TIME-PRESSURE-SLIP",
+    "notation_error": "ERR-XT-NOTATION-MISMATCH",
+    "sequence_formula": "ERR-P1-SEQ-FORMULA-CONFUSION",
+    "calculus_rule": "ERR-P1-CALC-RULE-OMISSION",
+    "trig_quadrant": "ERR-P2-TRIG-QUADRANT-SIGN",
+    "trig_identity": "ERR-P2-TRIG-IDENTITY-MISUSE",
+    "geometry_reason": "ERR-P2-GEO-REASON-MISSING",
+    "analytical_gradient": "ERR-P2-ANAL-GRADIENT-SWAP",
+    "statistics_measure": "ERR-P2-STAT-MEASURE-CONFUSION"
+  },
+  "categories": [
+    {
+      "id": "ERR-XT-OPERATOR-NEGLECT",
+      "label": "Operator Neglect",
+      "kind": "cognitive_pattern",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "cross_topic_algebra",
+      "subskill": "operator_tracking",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "cross_topic_algebra",
+        "subskill": "operator_tracking",
+        "observed_action": "Drops, ignores, or silently swaps a required operator (+, -, *, /, ^, sqrt, log, d/dx) between lines.",
+        "mathematical_error": "Non-equivalent symbolic transformation caused by an omitted or altered operation.",
+        "cognitive_failure": "Perceptual saliences override structural operator parsing.",
+        "likely_mental_model": "Treats symbols as adjacent labels to rearrange visually rather than active operations with rules."
+      },
+      "description": "Learner drops, ignores, or silently changes an operator when rewriting an expression or moving across an equals sign.",
+      "default_severity": "major",
+      "default_confidence_band": "medium",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["operator_neglect", "dropped_operator"] },
+        { "type": "keyword_any", "values": ["dropped operator", "ignored minus", "missing operator", "dropped square root", "omitted operator"] }
+      ],
+      "exclusions": [
+        "Do not use when the learner keeps the operator but flips only its sign across terms (use ERR-XT-SIGN-PROPAGATION).",
+        "Do not use when the error is exclusively failing to apply an operation to all terms inside brackets (use ERR-XT-PARTIAL-DISTRIBUTION)."
+      ],
+      "intervention_class": "INT-OPERATOR-HIGHLIGHT-DRILL",
+      "transfer_check_class": "TRN-MIXED-OPERATOR-EQUIVALENCE",
+      "legacy_tags": ["operator_neglect"]
+    },
+    {
+      "id": "ERR-XT-SIGN-PROPAGATION",
+      "label": "Sign Propagation Error",
+      "kind": "procedural_failure",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "cross_topic_algebra",
+      "subskill": "negative_sign_tracking",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "cross_topic_algebra",
+        "subskill": "negative_sign_tracking",
+        "observed_action": "Fails to carry or flip a negative sign consistently when transposing, substituting, or multiplying by a negative.",
+        "mathematical_error": "Incorrect sign on one or more subsequent terms after a valid structural step.",
+        "cognitive_failure": "Working-memory overload during multi-step sign tracking.",
+        "likely_mental_model": "Treats negative signs as loose decorations rather than bound to the coefficient or factor."
+      },
+      "description": "A negative sign is lost, double-applied, or inconsistently inverted across consecutive solution lines.",
+      "default_severity": "moderate",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["sign_error", "sign_slip", "sign_propagation"] },
+        { "type": "keyword_any", "values": ["sign flip", "lost negative", "minus sign error", "sign propagation", "forgot negative"] }
+      ],
+      "exclusions": [
+        "Do not use for quadrant-specific trigonometric sign errors where ASTC/CAST was misapplied (use ERR-P2-TRIG-QUADRANT-SIGN).",
+        "Do not use when an isolated arithmetic slip occurs only on the last line under documented time pressure (use ERR-XT-TIME-PRESSURE-SLIP)."
+      ],
+      "intervention_class": "INT-SIGN-AUDIT-CHECKLIST",
+      "transfer_check_class": "TRN-SIGN-CHAIN-VERIFY",
+      "legacy_tags": ["sign_error", "sign_slip"]
+    },
+    {
+      "id": "ERR-XT-PREMATURE-CLOSURE",
+      "label": "Premature Closure",
+      "kind": "metacognitive_failure",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "problem_solving_control",
+      "subskill": "goal_state_verification",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "problem_solving_control",
+        "subskill": "goal_state_verification",
+        "observed_action": "Stops solving after finding an intermediate quantity (e.g., k, x, or gradient) without answering the actual prompt.",
+        "mathematical_error": "Incomplete solution that fails to reach the requested output form or missing second solution/root.",
+        "cognitive_failure": "Monitoring failure; conflates local completion with task completion.",
+        "likely_mental_model": "Assumes obtaining any clean numeric value signals the end of the question."
+      },
+      "description": "Learner stops early after an intermediate result without substituting back, solving for the target variable, or listing all required outputs.",
+      "default_severity": "moderate",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["premature_closure", "stopped_early"] },
+        { "type": "keyword_any", "values": ["stopped at k", "forgot to substitute back", "did not answer question", "premature closure", "incomplete final step"] }
+      ],
+      "exclusions": [
+        "Do not use when the learner finishes the equation cleanly but forgets to state or check a domain restriction (use ERR-XT-DOMAIN-RESTRICTION-OMISSION)."
+      ],
+      "intervention_class": "INT-PROMPT-TARGET-LOCK",
+      "transfer_check_class": "TRN-MULTI-STAGE-COMPLETION",
+      "legacy_tags": ["premature_closure"]
+    },
+    {
+      "id": "ERR-XT-PARTIAL-DISTRIBUTION",
+      "label": "Partial Distribution",
+      "kind": "mathematical_error",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "cross_topic_algebra",
+      "subskill": "distributive_law",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "cross_topic_algebra",
+        "subskill": "distributive_law",
+        "observed_action": "Applies a multiplier, negative sign, or LCM only to the first term of a bracket or one side of an equation.",
+        "mathematical_error": "Violates the distributive property or balance of equality across additive terms.",
+        "cognitive_failure": "Left-to-right anchoring stops distribution after the first term.",
+        "likely_mental_model": "Treats a bracketed sum as modified by touching only its leading element."
+      },
+      "description": "Multiplies, negates, or distributes an outside factor onto some but not all terms inside a group or equation.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["partial_distribution", "incomplete_expansion"] },
+        { "type": "keyword_any", "values": ["partial distribution", "only distributed to first term", "only multiplied first term", "bracket expansion missed term"] }
+      ],
+      "exclusions": [
+        "Do not use when the error is specifically failing to identify the LCM of algebraic denominators (use ERR-P1-ALG-FRACTION-LCM)."
+      ],
+      "intervention_class": "INT-DISTRIBUTIVE-ARCS",
+      "transfer_check_class": "TRN-NEGATIVE-BRACKET-EXPAND",
+      "legacy_tags": ["partial_distribution"]
+    },
+    {
+      "id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+      "label": "Theorem-Condition Neglect",
+      "kind": "exam_trap",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "deductive_conditions",
+      "subskill": "precondition_checking",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "deductive_conditions",
+        "subskill": "precondition_checking",
+        "observed_action": "Applies a rule, formula, or theorem without checking whether its required hypotheses hold (e.g., |r|<1, base>0, parallel lines).",
+        "mathematical_error": "Invalid invocation of a theorem outside its domain of validity.",
+        "cognitive_failure": "Pattern-triggered retrieval without precondition gating.",
+        "likely_mental_model": "Remembers formulas as universal recipes that always apply whenever familiar symbols appear."
+      },
+      "description": "Applies a theorem, identity, or convergence condition without verifying that the problem satisfies its prerequisites.",
+      "default_severity": "fatal",
+      "default_confidence_band": "medium",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["theorem_condition", "precondition_neglect"] },
+        { "type": "keyword_any", "values": ["theorem condition", "did not check |r|<1", "condition not met", "unverified precondition", "invalid theorem assumption"] }
+      ],
+      "exclusions": [
+        "Do not use when the condition is specifically the positivity of a logarithm argument (use ERR-P1-LOG-DOMAIN-INVALID).",
+        "Do not use when a valid Euclidean theorem is applied accurately but the written reason is omitted (use ERR-P2-GEO-REASON-MISSING)."
+      ],
+      "intervention_class": "INT-CONDITION-GATE-TEMPLATE",
+      "transfer_check_class": "TRN-COUNTEREXAMPLE-SCREEN",
+      "legacy_tags": ["theorem_condition"]
+    },
+    {
+      "id": "ERR-XT-CALCULATOR-DEPENDENCE",
+      "label": "Calculator Dependence",
+      "kind": "exam_trap",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "numeric_estimation",
+      "subskill": "exact_form_and_sanitization",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "numeric_estimation",
+        "subskill": "exact_form_and_sanitization",
+        "observed_action": "Accepts an unreasonable decimal or prematurely rounds intermediate values, or fails when exact/non-calculator form is required.",
+        "mathematical_error": "Rounding-induced accuracy loss or uncritical acceptance of a syntax-error/miskeyed calculator output.",
+        "cognitive_failure": "Offloads magnitude and reasonableness checking to the calculator.",
+        "likely_mental_model": "Treats calculator output as infallible truth regardless of brackets, modes (DEG/RAD), or exact-form prompts."
+      },
+      "description": "Relies blindly on calculator decimals or mode-sensitive output without exact manipulation, intermediate precision, or sanity checks.",
+      "default_severity": "moderate",
+      "default_confidence_band": "medium",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["calculator_dependence", "premature_rounding"] },
+        { "type": "keyword_any", "values": ["premature rounding", "calculator error", "degree radian mode", "blind decimal", "calculator dependence", "unrounded exact form"] }
+      ],
+      "exclusions": [
+        "Do not use when exact symbolic reasoning was performed properly and only a final transcription slip occurred under time pressure (use ERR-XT-TIME-PRESSURE-SLIP)."
+      ],
+      "intervention_class": "INT-EXACT-FIRST-ESTIMATE",
+      "transfer_check_class": "TRN-REASONABLENESS-CHECK",
+      "legacy_tags": ["calculator_dependence"]
+    },
+    {
+      "id": "ERR-XT-CONFIDENCE-MISMATCH",
+      "label": "Confidence Mismatch (Over/Under-Confidence)",
+      "kind": "metacognitive_failure",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "metacognition",
+      "subskill": "calibration",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "metacognition",
+        "subskill": "calibration",
+        "observed_action": "Reports high confidence on an incorrect solution (or very low confidence on a valid mastery solution).",
+        "mathematical_error": "No single algebraic slip is required; the core defect is inaccurate self-assessment of correctness.",
+        "cognitive_failure": "Illusion of competence or fragile self-efficacy during calibration.",
+        "likely_mental_model": "Judges correctness by familiarity or speed rather than by independent verification."
+      },
+      "description": "Large discrepancy between the learner's stated confidence and actual rubric-verified correctness.",
+      "default_severity": "minor",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["confidence_mismatch", "overconfident", "underconfident"] },
+        { "type": "keyword_any", "values": ["high confidence wrong", "confidence mismatch", "illusion of competence", "low confidence correct"] },
+        { "type": "signal", "values": ["confidence_gap_high"] }
+      ],
+      "exclusions": [
+        "Use alongside, not instead of, a specific mathematical error category when both a mathematical mistake and calibration gap are evidenced."
+      ],
+      "intervention_class": "INT-CALIBRATION-REFLECTION",
+      "transfer_check_class": "TRN-PREDICT-THEN-VERIFY",
+      "legacy_tags": ["confidence_mismatch"]
+    },
+    {
+      "id": "ERR-XT-TIME-PRESSURE-SLIP",
+      "label": "Time-Pressure Slip",
+      "kind": "cognitive_pattern",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "exam_execution",
+      "subskill": "pacing_and_copying",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "exam_execution",
+        "subskill": "pacing_and_copying",
+        "observed_action": "Correct method is demonstrated, followed by a transcription typo or trivial arithmetic slip under low remaining time.",
+        "mathematical_error": "Isolated arithmetic or copying error inconsistent with demonstrated conceptual mastery.",
+        "cognitive_failure": "Attentional narrowing caused by time stress and rushed checking.",
+        "likely_mental_model": "Prioritizes speed of writing the next line over line-to-line verification."
+      },
+      "description": "Isolated arithmetic, copying, or transcription slip occurring despite a valid, correctly structured solution method.",
+      "default_severity": "minor",
+      "default_confidence_band": "low",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["time_pressure", "careless_slip", "transcription_error"] },
+        { "type": "keyword_any", "values": ["time pressure", "transcription slip", "copied wrong number", "rushed arithmetic"] },
+        { "type": "signal", "values": ["time_pressure_high"] }
+      ],
+      "exclusions": [
+        "Do not use when the same error repeats across multiple attempts without time pressure (diagnose the underlying mathematical or procedural category)."
+      ],
+      "intervention_class": "INT-TWO-PASS-PACING",
+      "transfer_check_class": "TRN-TIMED-ACCURACY-CHECK",
+      "legacy_tags": ["time_pressure"]
+    },
+    {
+      "id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION",
+      "label": "Domain Restriction Omission",
+      "kind": "procedural_failure",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "constraints_and_validity",
+      "subskill": "domain_checking",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "constraints_and_validity",
+        "subskill": "domain_checking",
+        "observed_action": "Solves or simplifies without stating or enforcing denominator != 0, radicand >= 0, or valid angle/variable intervals.",
+        "mathematical_error": "Includes extraneous solutions or drops required validity restrictions.",
+        "cognitive_failure": "Treats equations as context-free symbol manipulations without boundary constraints.",
+        "likely_mental_model": "Believes algebraic transformations preserve all valid solutions automatically."
+      },
+      "description": "Omits required domain restrictions or fails to reject extraneous solutions against original constraints.",
+      "default_severity": "moderate",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["domain_check", "domain_omission", "extraneous_root"] },
+        { "type": "keyword_any", "values": ["missing domain", "division by zero", "did not reject extraneous", "forgot restriction"] }
+      ],
+      "exclusions": [
+        "Do not use specifically for logarithm positivity/base restrictions where a log-domain drill is required (use ERR-P1-LOG-DOMAIN-INVALID)."
+      ],
+      "intervention_class": "INT-DOMAIN-FIRST-BOOKEND",
+      "transfer_check_class": "TRN-EXTRANEOUS-FILTER",
+      "legacy_tags": ["domain_check"]
+    },
+    {
+      "id": "ERR-XT-NOTATION-MISMATCH",
+      "label": "Notation & Symbolic Translation Mismatch",
+      "kind": "mathematical_error",
+      "papers": ["P1", "P2"],
+      "domain": "DOM-XT",
+      "topic": "mathematical_communication",
+      "subskill": "symbolic_translation",
+      "hierarchy": {
+        "domain": "DOM-XT",
+        "topic": "mathematical_communication",
+        "subskill": "symbolic_translation",
+        "observed_action": "Uses ambiguous or invalid notation (e.g., missing '=' chain misuse, f'(x) vs f(x), sin x^2 vs sin^2 x, missing units/brackets).",
+        "mathematical_error": "Written expression does not denote the intended mathematical object.",
+        "cognitive_failure": "Weak separation between spoken intuition and formal symbolic grammar.",
+        "likely_mental_model": "Uses mathematical symbols as informal shorthand notes for the reader to infer."
+      },
+      "description": "Improper or ambiguous mathematical notation that obscures meaning or introduces false equality statements.",
+      "default_severity": "minor",
+      "default_confidence_band": "medium",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["notation_error", "notation_mismatch"] },
+        { "type": "keyword_any", "values": ["notation error", "wrong notation", "ambiguous brackets", "false equality chain", "missing derivative prime"] }
+      ],
+      "exclusions": [
+        "Do not use when the learner writes valid notation but applies the wrong mathematical rule (use the rule-specific error category)."
+      ],
+      "intervention_class": "INT-NOTATION-PRECISION-REWRITE",
+      "transfer_check_class": "TRN-SYMBOL-TO-VERBAL",
+      "legacy_tags": ["notation_error"]
+    },
+    {
+      "id": "ERR-P1-ALG-CANCEL-TERMS",
+      "label": "Cancelling Terms Instead of Factors",
+      "kind": "mathematical_error",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "algebraic_equations",
+      "subskill": "rational_simplification",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "algebraic_equations",
+        "subskill": "rational_simplification",
+        "observed_action": "Cancels matching addends across a fraction bar without factoring numerator and denominator first.",
+        "mathematical_error": "Illegal cancellation of additive terms in a rational expression.",
+        "cognitive_failure": "Visual symmetry matching overrides multiplicative structure.",
+        "likely_mental_model": "Thinks identical symbols above and below a fraction bar always cancel regardless of + or -."
+      },
+      "description": "Cancels additive terms rather than common multiplicative factors when simplifying rational expressions.",
+      "default_severity": "fatal",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["algebra_simplify", "factor_cancel", "cancel_terms"] },
+        { "type": "keyword_any", "values": ["cancelled terms", "cancel terms", "did not factor before cancelling", "crossed out x in sum"] }
+      ],
+      "exclusions": [
+        "Do not use when the fraction was factored and cancelled correctly but the domain restriction was omitted (use ERR-XT-DOMAIN-RESTRICTION-OMISSION)."
+      ],
+      "intervention_class": "INT-FACTOR-THEN-CANCEL",
+      "transfer_check_class": "TRN-NUMERIC-COUNTEREXAMPLE-CANCEL",
+      "legacy_tags": ["algebra_simplify", "factor_cancel"]
+    },
+    {
+      "id": "ERR-P1-ALG-FRACTION-LCM",
+      "label": "Fraction LCM / Denominator Clearing Failure",
+      "kind": "procedural_failure",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "algebraic_equations",
+      "subskill": "rational_equations",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "algebraic_equations",
+        "subskill": "rational_equations",
+        "observed_action": "Drops denominators without multiplying non-fraction terms by the LCM, or selects an incomplete LCM.",
+        "mathematical_error": "Produces an inequivalent equation after attempting to clear fractions.",
+        "cognitive_failure": "Focuses on eliminating visible denominators rather than scaling the entire equation equally.",
+        "likely_mental_model": "Treats denominators as obstacles that can be deleted rather than division operations."
+      },
+      "description": "Fails to find the correct LCM or fails to multiply every term on both sides when clearing denominators.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["fraction_lcm", "clear_denominators"] },
+        { "type": "keyword_any", "values": ["wrong lcm", "dropped denominator", "did not multiply by lcm", "clearing fractions error"] }
+      ],
+      "exclusions": [
+        "Do not use for non-fraction bracket expansion errors (use ERR-XT-PARTIAL-DISTRIBUTION)."
+      ],
+      "intervention_class": "INT-LCM-ALL-TERMS-LOCK",
+      "transfer_check_class": "TRN-RATIONAL-EQUATION-CLEAR",
+      "legacy_tags": ["fraction_lcm"]
+    },
+    {
+      "id": "ERR-P1-ALG-KMETHOD-SPLIT",
+      "label": "K-Method / Quadratic Factoring Failure",
+      "kind": "procedural_failure",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "algebraic_equations",
+      "subskill": "quadratic_factoring_and_substitution",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "algebraic_equations",
+        "subskill": "quadratic_factoring_and_substitution",
+        "observed_action": "Miscomputes ac, selects a pair that does not add to b, or fails to define/back-substitute k cleanly.",
+        "mathematical_error": "Incorrect factorization or invalid quadratic substitution.",
+        "cognitive_failure": "Incomplete structural recognition of disguised quadratics.",
+        "likely_mental_model": "Guesses factor pairs by local pattern matching without checking product and sum simultaneously."
+      },
+      "description": "Errors in identifying a disguised quadratic, choosing valid middle-term split pairs, or factoring via the k-method.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["kmethod_middle_term", "kmethod_split", "quadratic_factoring"] },
+        { "type": "keyword_any", "values": ["k-method", "middle term split", "wrong ac pair", "factoring quadratic error"] }
+      ],
+      "exclusions": [
+        "Do not use when k is solved properly and the learner simply stops before substituting back to x (use ERR-XT-PREMATURE-CLOSURE)."
+      ],
+      "intervention_class": "INT-KMETHOD-STRUCTURE-MAP",
+      "transfer_check_class": "TRN-DISGUISED-QUADRATIC-SOLVE",
+      "legacy_tags": ["kmethod_middle_term", "kmethod_split"]
+    },
+    {
+      "id": "ERR-P1-EXP-BASE-MISMATCH",
+      "label": "Exponential Base Mismatch / Invalid Log Take",
+      "kind": "mathematical_error",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "exponentials",
+      "subskill": "exponential_equations",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "exponentials",
+        "subskill": "exponential_equations",
+        "observed_action": "Equates exponents before bases are identical, or fails to isolate the exponential term before taking logs.",
+        "mathematical_error": "Invalid deduction a^x = b^y => x = y when a != b, or incorrect rewrite of powers.",
+        "cognitive_failure": "Surface similarity triggers the equate-exponents shortcut prematurely.",
+        "likely_mental_model": "Treats exponents as independent linear terms detachable from their base."
+      },
+      "description": "Equates exponents without matching bases or applies logarithms improperly when bases cannot match.",
+      "default_severity": "fatal",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["exp_same_base", "same_base", "exp_log_take"] },
+        { "type": "keyword_any", "values": ["different bases", "equated exponents", "same base error", "take log both sides"] }
+      ],
+      "exclusions": [
+        "Do not use for pure arithmetic sign slips when solving the resulting linear exponent equation (use ERR-XT-SIGN-PROPAGATION)."
+      ],
+      "intervention_class": "INT-PRIME-BASE-REWRITE",
+      "transfer_check_class": "TRN-BASE-MATCH-VS-LOG-CHOICE",
+      "legacy_tags": ["exp_same_base", "same_base", "exp_log_take"]
+    },
+    {
+      "id": "ERR-P1-LOG-DOMAIN-INVALID",
+      "label": "Logarithm Domain Violation",
+      "kind": "exam_trap",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "logarithms",
+      "subskill": "log_domain_restrictions",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "logarithms",
+        "subskill": "log_domain_restrictions",
+        "observed_action": "Retains a solution that makes a logarithm argument <= 0 or accepts base <= 0 / base = 1.",
+        "mathematical_error": "Accepts undefined logarithmic expressions as valid roots.",
+        "cognitive_failure": "Omits initial domain framing and treats solved algebraic roots as automatically valid.",
+        "likely_mental_model": "Views log(x) as defined for all real numbers like a linear function."
+      },
+      "description": "Fails to enforce log argument > 0 and valid base (> 0, != 1), accepting extraneous logarithmic solutions.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["log_domain", "log_domain_invalid"] },
+        { "type": "keyword_any", "values": ["negative log argument", "log of zero", "log domain", "invalid log base"] }
+      ],
+      "exclusions": [
+        "Do not use for general non-log denominator restrictions (use ERR-XT-DOMAIN-RESTRICTION-OMISSION)."
+      ],
+      "intervention_class": "INT-LOG-DOMAIN-FIRST-BOOKEND",
+      "transfer_check_class": "TRN-LOG-ROOT-VERIFICATION",
+      "legacy_tags": ["log_domain"]
+    },
+    {
+      "id": "ERR-P1-LOG-LAW-MISAPPLIED",
+      "label": "Logarithm Law Misapplication",
+      "kind": "mathematical_error",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "logarithms",
+      "subskill": "log_laws_and_definition",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "logarithms",
+        "subskill": "log_laws_and_definition",
+        "observed_action": "Splits log(a+b) into log(a)+log(b), combines logs with different bases, or swaps to exponential form incorrectly.",
+        "mathematical_error": "Applies an invalid logarithmic identity or wrong base-exponent mapping.",
+        "cognitive_failure": "Over-generalizes linearity onto logarithmic functions.",
+        "likely_mental_model": "Treats log as a distributive multiplier rather than an inverse exponential function."
+      },
+      "description": "Misapplies product, quotient, power, or definition-swap laws of logarithms, or ignores differing bases.",
+      "default_severity": "fatal",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["log_laws", "log_product_quotient", "log_def_swap"] },
+        { "type": "keyword_any", "values": ["log(a+b)", "log law error", "different log bases", "wrong exponential swap", "log quotient error"] }
+      ],
+      "exclusions": [
+        "Do not use when the log laws are applied accurately and only the positivity restriction is skipped (use ERR-P1-LOG-DOMAIN-INVALID)."
+      ],
+      "intervention_class": "INT-LOG-LAW-CONTRAST-DRILL",
+      "transfer_check_class": "TRN-LOG-COMBINE-AND-SWAP",
+      "legacy_tags": ["log_laws", "log_product_quotient", "log_def_swap"]
+    },
+    {
+      "id": "ERR-P1-FUNC-COMPOSITION-ORDER",
+      "label": "Function Composition Order Reversal",
+      "kind": "mathematical_error",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "functions",
+      "subskill": "function_composition",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "functions",
+        "subskill": "function_composition",
+        "observed_action": "Evaluates g(f(x)) when asked for f(g(x)), or multiplies f(x) * g(x) instead of substituting.",
+        "mathematical_error": "Non-commutative order error in composite function evaluation.",
+        "cognitive_failure": "Left-to-right reading bias overrides nested bracket semantics.",
+        "likely_mental_model": "Assumes function composition acts left-to-right or like commutative multiplication."
+      },
+      "description": "Applies the outer function before the inner function when evaluating or simplifying composite functions.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["function_composition_order", "composition_inside_first"] },
+        { "type": "keyword_any", "values": ["reversed composition", "f(g(x)) order", "outside first", "multiplied functions instead of composing"] }
+      ],
+      "exclusions": [
+        "Do not use for inverse function reflection or domain swaps unless composition order itself is reversed."
+      ],
+      "intervention_class": "INT-INSIDE-FIRST-PIPELINE",
+      "transfer_check_class": "TRN-NON-COMMUTATIVE-COMPOSITION",
+      "legacy_tags": ["function_composition_order", "composition_inside_first"]
+    },
+    {
+      "id": "ERR-P1-SEQ-FORMULA-CONFUSION",
+      "label": "Sequence & Series Formula Confusion",
+      "kind": "procedural_failure",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "sequences_and_series",
+      "subskill": "formula_selection",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "sequences_and_series",
+        "subskill": "formula_selection",
+        "observed_action": "Uses arithmetic formula on a geometric sequence, or substitutes into T_n when S_n is requested.",
+        "mathematical_error": "Mismatch between pattern type or target quantity (term vs sum) and chosen formula.",
+        "cognitive_failure": "Skips explicit constant-difference vs constant-ratio classification before picking a formula.",
+        "likely_mental_model": "Picks the most recently practiced formula sheet entry by cue word rather than sequence structure."
+      },
+      "description": "Selects the wrong formula between arithmetic, geometric, quadratic, term value (T_n), and partial/infinite sum (S_n / S_inf).",
+      "default_severity": "fatal",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["sequence_formula", "tn_vs_sn", "arith_vs_geom"] },
+        { "type": "keyword_any", "values": ["used tn instead of sn", "arithmetic vs geometric", "wrong sequence formula", "confused d and r"] }
+      ],
+      "exclusions": [
+        "Do not use when the geometric sum-to-infinity formula is correctly chosen but |r| < 1 was never verified (use ERR-XT-THEOREM-CONDITION-NEGLECT)."
+      ],
+      "intervention_class": "INT-SEQUENCE-CLASSIFIER-GATE",
+      "transfer_check_class": "TRN-PATTERN-TO-FORMULA-MATCH",
+      "legacy_tags": ["sequence_formula"]
+    },
+    {
+      "id": "ERR-P1-CALC-RULE-OMISSION",
+      "label": "Calculus Differentiation / Turning-Point Error",
+      "kind": "mathematical_error",
+      "papers": ["P1"],
+      "domain": "DOM-P1",
+      "topic": "calculus",
+      "subskill": "differentiation_rules",
+      "hierarchy": {
+        "domain": "DOM-P1",
+        "topic": "calculus",
+        "subskill": "differentiation_rules",
+        "observed_action": "Differentiates only part of an expression, omits constant->0 or power-rule decrement, or fails to rewrite surds/fractions before differentiating.",
+        "mathematical_error": "Incorrect derivative or stationary-point condition.",
+        "cognitive_failure": "Prematurely executes differentiation before converting to standard index form.",
+        "likely_mental_model": "Treats differentiation as term-by-term symbol shaving rather than rate-of-change rules."
+      },
+      "description": "Applies power/differentiation rules improperly or fails to prepare expressions into ax^n form before differentiating.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["calculus_rule", "power_rule_error", "stationary_point_error"] },
+        { "type": "keyword_any", "values": ["power rule error", "derivative error", "did not rewrite index form", "forgot constant derivative zero"] }
+      ],
+      "exclusions": [
+        "Do not use when the derivative is valid and the error is only forgetting to substitute x back into f(x) for the y-coordinate (use ERR-XT-PREMATURE-CLOSURE)."
+      ],
+      "intervention_class": "INT-PREP-DIFFERENTIATE-CHECK",
+      "transfer_check_class": "TRN-INDEX-FORM-DERIVATIVE",
+      "legacy_tags": ["calculus_rule"]
+    },
+    {
+      "id": "ERR-P2-TRIG-QUADRANT-SIGN",
+      "label": "Trigonometric Quadrant / CAST Sign Error",
+      "kind": "procedural_failure",
+      "papers": ["P2"],
+      "domain": "DOM-P2",
+      "topic": "trigonometry",
+      "subskill": "reduction_and_quadrants",
+      "hierarchy": {
+        "domain": "DOM-P2",
+        "topic": "trigonometry",
+        "subskill": "reduction_and_quadrants",
+        "observed_action": "Assigns the wrong sign or co-function when reducing an angle (e.g., 180+x, 360-x, 90-x) or drops a valid quadrant in general solution.",
+        "mathematical_error": "Incorrect sign or missing quadrant solution family on the unit circle / CAST diagram.",
+        "cognitive_failure": "Memorizes reduction rules without anchoring to the reference triangle on the Cartesian plane.",
+        "likely_mental_model": "Treats trig reduction expressions as algebraic sign toggling independent of quadrant."
+      },
+      "description": "Applies an incorrect quadrant sign or omits a valid quadrant branch during trig reduction or general solution solving.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["trig_quadrant", "cast_error", "reduction_sign"] },
+        { "type": "keyword_any", "values": ["cast diagram", "wrong quadrant sign", "reduction formula sign", "missing second quadrant"] }
+      ],
+      "exclusions": [
+        "Do not use for non-trigonometric sign propagation across algebraic terms (use ERR-XT-SIGN-PROPAGATION)."
+      ],
+      "intervention_class": "INT-CAST-PLANE-ANCHOR",
+      "transfer_check_class": "TRN-FOUR-QUADRANT-REDUCTION",
+      "legacy_tags": ["trig_quadrant"]
+    },
+    {
+      "id": "ERR-P2-TRIG-IDENTITY-MISUSE",
+      "label": "Trigonometric Identity Misuse",
+      "kind": "mathematical_error",
+      "papers": ["P2"],
+      "domain": "DOM-P2",
+      "topic": "trigonometry",
+      "subskill": "identities_and_proofs",
+      "hierarchy": {
+        "domain": "DOM-P2",
+        "topic": "trigonometry",
+        "subskill": "identities_and_proofs",
+        "observed_action": "Invents invalid identity (e.g., sin(A+B)=sin A + sin B), works across both sides of a proof, or divides by sin(x) losing roots.",
+        "mathematical_error": "Invalid trigonometric identity substitution or loss of solutions from dividing by a variable factor.",
+        "cognitive_failure": "Applies linear/distributive intuition to transcendental trig functions.",
+        "likely_mental_model": "Treats sin, cos, tan as linear multipliers over angle sums."
+      },
+      "description": "Uses an invalid trig identity, conflates identity proofs with equations, or divides out a trig factor that can equal zero.",
+      "default_severity": "fatal",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["trig_identity", "trig_division_root_loss"] },
+        { "type": "keyword_any", "values": ["sin(a+b)=sina+sinb", "trig identity error", "divided by sinx", "divided by cosx", "proof crossed equals"] }
+      ],
+      "exclusions": [
+        "Do not use when the identity is correct and only the quadrant sign is wrong (use ERR-P2-TRIG-QUADRANT-SIGN)."
+      ],
+      "intervention_class": "INT-TRIG-LHS-RHS-SEPARATION",
+      "transfer_check_class": "TRN-IDENTITY-PROOF-AUDIT",
+      "legacy_tags": ["trig_identity"]
+    },
+    {
+      "id": "ERR-P2-GEO-REASON-MISSING",
+      "label": "Euclidean Geometry Statement-Reason Gap",
+      "kind": "procedural_failure",
+      "papers": ["P2"],
+      "domain": "DOM-P2",
+      "topic": "euclidean_geometry",
+      "subskill": "deductive_justification",
+      "hierarchy": {
+        "domain": "DOM-P2",
+        "topic": "euclidean_geometry",
+        "subskill": "deductive_justification",
+        "observed_action": "States a correct geometric equality or conclusion without citing the corresponding valid theorem reason (or cites a mismatched reason).",
+        "mathematical_error": "Unjustified deductive step ineligible for NSC statement-reason marks.",
+        "cognitive_failure": "Relies on visual plausibility rather than formal deductive warrant.",
+        "likely_mental_model": "Believes stating what 'looks true' in the diagram is sufficient without naming the geometric law."
+      },
+      "description": "Missing, vague, or mismatched geometric reason accompanying a Euclidean geometry statement.",
+      "default_severity": "moderate",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["geometry_reason", "missing_reason"] },
+        { "type": "keyword_any", "values": ["missing geometry reason", "no reason given", "wrong theorem reason", "statement without reason"] }
+      ],
+      "exclusions": [
+        "Do not use when the theorem's own preconditions (like parallel lines or cyclic quad) are false (use ERR-XT-THEOREM-CONDITION-NEGLECT)."
+      ],
+      "intervention_class": "INT-STATEMENT-REASON-PAIRING",
+      "transfer_check_class": "TRN-EUCLIDEAN-PROOF-JUSTIFY",
+      "legacy_tags": ["geometry_reason"]
+    },
+    {
+      "id": "ERR-P2-ANAL-GRADIENT-SWAP",
+      "label": "Analytical Geometry Gradient / Perpendicular Error",
+      "kind": "procedural_failure",
+      "papers": ["P2"],
+      "domain": "DOM-P2",
+      "topic": "analytical_geometry",
+      "subskill": "gradient_and_lines",
+      "hierarchy": {
+        "domain": "DOM-P2",
+        "topic": "analytical_geometry",
+        "subskill": "gradient_and_lines",
+        "observed_action": "Computes run/rise instead of rise/run, mismatches point order in numerator/denominator, or uses +1/m or -m for perpendicular lines.",
+        "mathematical_error": "Incorrect slope value propagating into line equations and intersections.",
+        "cognitive_failure": "Weak procedural pairing of coordinate deltas and perpendicular reciprocal rule.",
+        "likely_mental_model": "Confuses horizontal and vertical change roles when plugging into the gradient formula."
+      },
+      "description": "Swaps numerator/denominator or point order in the gradient formula, or misapplies the perpendicular gradient condition m1*m2 = -1.",
+      "default_severity": "major",
+      "default_confidence_band": "high",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["analytical_gradient", "perpendicular_gradient"] },
+        { "type": "keyword_any", "values": ["run over rise", "swapped gradient", "perpendicular gradient sign", "m1*m2"] }
+      ],
+      "exclusions": [
+        "Do not use when the gradient is computed correctly and an isolated sign flip occurs while rearranging y=mx+c (use ERR-XT-SIGN-PROPAGATION)."
+      ],
+      "intervention_class": "INT-LABELLED-COORDINATE-SLOPE",
+      "transfer_check_class": "TRN-ORTHOGONAL-LINE-CHECK",
+      "legacy_tags": ["analytical_gradient"]
+    },
+    {
+      "id": "ERR-P2-STAT-MEASURE-CONFUSION",
+      "label": "Statistics Measure / Interpretation Confusion",
+      "kind": "mathematical_error",
+      "papers": ["P2"],
+      "domain": "DOM-P2",
+      "topic": "statistics",
+      "subskill": "summary_and_regression",
+      "hierarchy": {
+        "domain": "DOM-P2",
+        "topic": "statistics",
+        "subskill": "summary_and_regression",
+        "observed_action": "Confuses mean/median, IQR/range, variance/standard deviation, or extrapolates/reverses correlation vs causation.",
+        "mathematical_error": "Uses the wrong statistical summary measure or invalid regression interpretation.",
+        "cognitive_failure": "Verbal similarity between statistical terms blurs their exact definitions.",
+        "likely_mental_model": "Treats all measures of center or spread as interchangeable summaries."
+      },
+      "description": "Confuses statistical definitions (mean vs median, SD vs variance, IQR vs range) or misinterprets regression/skewness.",
+      "default_severity": "moderate",
+      "default_confidence_band": "medium",
+      "evidence_rules": [
+        { "type": "tag_match", "values": ["statistics_measure", "regression_error"] },
+        { "type": "keyword_any", "values": ["confused mean and median", "standard deviation vs variance", "iqr vs range", "correlation vs causation", "extrapolation error"] }
+      ],
+      "exclusions": [
+        "Do not use when the learner picks the right measure but enters a single miskeyed calculator value (use ERR-XT-CALCULATOR-DEPENDENCE)."
+      ],
+      "intervention_class": "INT-STATS-CONTRAST-TABLE",
+      "transfer_check_class": "TRN-DATA-INTERPRETATION-AUDIT",
+      "legacy_tags": ["statistics_measure"]
+    }
+  ],
+  "examples": [
+    { "id": "EX-01", "paper": "P1", "topic": "cross_topic_algebra", "observed_action": "Dropped square root sign when squaring only one side of equation.", "tags": ["operator_neglect"], "expected_category_id": "ERR-XT-OPERATOR-NEGLECT" },
+    { "id": "EX-02", "paper": "P2", "topic": "cross_topic_algebra", "observed_action": "Ignored minus operator before fraction bar on line 3.", "tags": [], "expected_category_id": "ERR-XT-OPERATOR-NEGLECT" },
+    { "id": "EX-03", "paper": "P1", "topic": "cross_topic_algebra", "observed_action": "Lost negative sign when transposing -3x across equals sign.", "tags": ["sign_error"], "expected_category_id": "ERR-XT-SIGN-PROPAGATION" },
+    { "id": "EX-04", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Forgot negative sign when substituting x = -2 into quadratic.", "tags": ["sign_slip"], "expected_category_id": "ERR-XT-SIGN-PROPAGATION" },
+    { "id": "EX-05", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Stopped at k = 4 and k = 1 without solving for x.", "tags": ["premature_closure"], "expected_category_id": "ERR-XT-PREMATURE-CLOSURE" },
+    { "id": "EX-06", "paper": "P1", "topic": "calculus", "observed_action": "Found x = 2 at turning point and stopped; forgot to substitute back for y.", "tags": [], "expected_category_id": "ERR-XT-PREMATURE-CLOSURE" },
+    { "id": "EX-07", "paper": "P1", "topic": "cross_topic_algebra", "observed_action": "Expanded -2(x - 5) as -2x - 5; only distributed to first term.", "tags": ["partial_distribution"], "expected_category_id": "ERR-XT-PARTIAL-DISTRIBUTION" },
+    { "id": "EX-08", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Expanded 3(2x + 4) as 6x + 4; bracket expansion missed term.", "tags": [], "expected_category_id": "ERR-XT-PARTIAL-DISTRIBUTION" },
+    { "id": "EX-09", "paper": "P1", "topic": "sequences_and_series", "observed_action": "Applied sum to infinity formula; did not check |r|<1.", "tags": ["theorem_condition"], "expected_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT" },
+    { "id": "EX-10", "paper": "P2", "topic": "euclidean_geometry", "observed_action": "Used alternating angles theorem when condition not met (lines not proven parallel).", "tags": [], "expected_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT" },
+    { "id": "EX-11", "paper": "P2", "topic": "trigonometry", "observed_action": "Calculator left in radian mode; degree radian mode caused wrong sin value.", "tags": ["calculator_dependence"], "expected_category_id": "ERR-XT-CALCULATOR-DEPENDENCE" },
+    { "id": "EX-12", "paper": "P1", "topic": "exponentials", "observed_action": "Premature rounding of intermediate exponent led to 0.4 mark error.", "tags": [], "expected_category_id": "ERR-XT-CALCULATOR-DEPENDENCE" },
+    { "id": "EX-13", "paper": "P1", "topic": "metacognition", "observed_action": "Rated 5/5 confidence on wrong algebraic solution (high confidence wrong).", "tags": ["confidence_mismatch"], "signals": ["confidence_gap_high"], "expected_category_id": "ERR-XT-CONFIDENCE-MISMATCH" },
+    { "id": "EX-14", "paper": "P2", "topic": "metacognition", "observed_action": "Rated 1/5 confidence despite fully correct proof (low confidence correct).", "tags": [], "signals": ["confidence_gap_high"], "expected_category_id": "ERR-XT-CONFIDENCE-MISMATCH" },
+    { "id": "EX-15", "paper": "P1", "topic": "exam_execution", "observed_action": "Correct method throughout, but copied wrong number under time pressure on last line.", "tags": ["time_pressure"], "signals": ["time_pressure_high"], "expected_category_id": "ERR-XT-TIME-PRESSURE-SLIP" },
+    { "id": "EX-16", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Simplified rational expression cleanly but missing domain restriction x != 3.", "tags": ["domain_check"], "expected_category_id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION" },
+    { "id": "EX-17", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Did not reject extraneous root causing division by zero.", "tags": [], "expected_category_id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION" },
+    { "id": "EX-18", "paper": "P1", "topic": "calculus", "observed_action": "Wrote f(x) = 3x^2 when giving the derivative (missing derivative prime).", "tags": ["notation_error"], "expected_category_id": "ERR-XT-NOTATION-MISMATCH" },
+    { "id": "EX-19", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Cancelled terms in (x+2)/(x+5) to get 2/5.", "tags": ["algebra_simplify"], "expected_category_id": "ERR-P1-ALG-CANCEL-TERMS" },
+    { "id": "EX-20", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Crossed out x in sum instead of factoring numerator first.", "tags": [], "expected_category_id": "ERR-P1-ALG-CANCEL-TERMS" },
+    { "id": "EX-21", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Dropped denominator on left without scaling constant term on right.", "tags": ["fraction_lcm"], "expected_category_id": "ERR-P1-ALG-FRACTION-LCM" },
+    { "id": "EX-22", "paper": "P1", "topic": "algebraic_equations", "observed_action": "Chose wrong ac pair during middle term split in quadratic.", "tags": ["kmethod_middle_term"], "expected_category_id": "ERR-P1-ALG-KMETHOD-SPLIT" },
+    { "id": "EX-23", "paper": "P1", "topic": "exponentials", "observed_action": "Equated exponents directly for 2^(x+1) = 4^x with different bases.", "tags": ["exp_same_base"], "expected_category_id": "ERR-P1-EXP-BASE-MISMATCH" },
+    { "id": "EX-24", "paper": "P1", "topic": "logarithms", "observed_action": "Kept x = -3 giving negative log argument in log_2(x).", "tags": ["log_domain"], "expected_category_id": "ERR-P1-LOG-DOMAIN-INVALID" },
+    { "id": "EX-25", "paper": "P1", "topic": "logarithms", "observed_action": "Rewrote log(x+3) as log(x) + log(3); classic log(a+b) error.", "tags": ["log_laws"], "expected_category_id": "ERR-P1-LOG-LAW-MISAPPLIED" },
+    { "id": "EX-26", "paper": "P1", "topic": "functions", "observed_action": "Evaluated g(f(2)) instead of f(g(2)); reversed composition order.", "tags": ["function_composition_order"], "expected_category_id": "ERR-P1-FUNC-COMPOSITION-ORDER" },
+    { "id": "EX-27", "paper": "P1", "topic": "sequences_and_series", "observed_action": "Used Tn instead of Sn when asked for sum of first 12 terms.", "tags": ["sequence_formula"], "expected_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION" },
+    { "id": "EX-28", "paper": "P1", "topic": "calculus", "observed_action": "Applied power rule error to 1/x without rewriting as x^(-1).", "tags": ["calculus_rule"], "expected_category_id": "ERR-P1-CALC-RULE-OMISSION" },
+    { "id": "EX-29", "paper": "P2", "topic": "trigonometry", "observed_action": "Used positive sign for cos(180 + x) due to wrong quadrant sign on CAST diagram.", "tags": ["trig_quadrant"], "expected_category_id": "ERR-P2-TRIG-QUADRANT-SIGN" },
+    { "id": "EX-30", "paper": "P2", "topic": "trigonometry", "observed_action": "Divided by sinx in trig equation and lost sin(x)=0 solutions.", "tags": ["trig_identity"], "expected_category_id": "ERR-P2-TRIG-IDENTITY-MISUSE" },
+    { "id": "EX-31", "paper": "P2", "topic": "euclidean_geometry", "observed_action": "Stated angle A = angle B with no reason given in circle geometry proof.", "tags": ["geometry_reason"], "expected_category_id": "ERR-P2-GEO-REASON-MISSING" },
+    { "id": "EX-32", "paper": "P2", "topic": "analytical_geometry", "observed_action": "Computed run over rise when calculating slope between two coordinates.", "tags": ["analytical_gradient"], "expected_category_id": "ERR-P2-ANAL-GRADIENT-SWAP" },
+    { "id": "EX-33", "paper": "P2", "topic": "statistics", "observed_action": "Confused mean and median for skewed learner mark distribution.", "tags": ["statistics_measure"], "expected_category_id": "ERR-P2-STAT-MEASURE-CONFUSION" }
+  ]
+}
