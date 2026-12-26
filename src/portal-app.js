@@ -714,6 +714,23 @@ function buildOverviewModel() {
   const attemptCount = Array.isArray(state.attempts) ? state.attempts.length : 0;
   const hasAttempts = attemptCount > 0;
   const attemptsBelowPass = (state.attempts || []).filter((attempt) => Number(attempt.score || 0) < PASS_THRESHOLD).length;
+  // Drive active risk status from the most recent valid attempt per topic (matches roadmap.js & Diagnose riskScore),
+  // keeping full historical attemptsBelowPass visible as a secondary reference without deleting evidence.
+  const latestByTopic = new Map();
+  for (const attempt of (state.attempts || [])) {
+    const key = String(attempt?.topic_id || attempt?.question_id || "");
+    if (!key) continue;
+    const prev = latestByTopic.get(key);
+    if (!prev) {
+      latestByTopic.set(key, attempt);
+      continue;
+    }
+    const curTs = Date.parse(attempt?.created_at || 0) || 0;
+    const prevTs = Date.parse(prev?.created_at || 0) || 0;
+    if (curTs > prevTs) latestByTopic.set(key, attempt);
+  }
+  const attemptedTopicCount = latestByTopic.size;
+  const activeTopicsBelowPass = Array.from(latestByTopic.values()).filter((attempt) => Number(attempt.score || 0) < PASS_THRESHOLD).length;
   const latestAttempt = (state.attempts || [])[0] || null;
   const feedbackHistory = state.mode === "lecturer"
     ? (Array.isArray(state.portalData?.feedback) ? state.portalData.feedback : [])
@@ -735,7 +752,9 @@ function buildOverviewModel() {
       : "Tier tells you how much support you need right now and what to practice next.");
   const priorityStatus = !hasAttempts
     ? "Baseline attempt needed"
-    : (attemptsBelowPass > 0 ? `${attemptsBelowPass} below pass threshold` : "No urgent repeats");
+    : (activeTopicsBelowPass > 0
+      ? `${activeTopicsBelowPass} topic${activeTopicsBelowPass === 1 ? "" : "s"} below pass threshold`
+      : "No urgent repeats");
   const nextTask = resolveNextTask();
   const guidedActionTab = nextTask.tab || "overview";
   const guidedActionLabel = nextTask.label;
@@ -755,7 +774,7 @@ function buildOverviewModel() {
     : "No attempts yet";
   const confidenceGap = computeConfidenceGap(overall);
   const feedbackLatencyHours = computeFeedbackLatencyHours(state.attempts || [], feedbackHistory || []);
-  const repeatBurden = attemptCount ? Math.round((attemptsBelowPass / attemptCount) * 100) : null;
+  const repeatBurden = attemptedTopicCount ? Math.round((activeTopicsBelowPass / attemptedTopicCount) * 100) : null;
   const criticMetrics = getCriticMetricsSummary();
   const workflowDone = buildWorkflowSteps().filter((step) => step.status === "done").length;
   const warningSet = Array.from(new Set([
@@ -776,7 +795,7 @@ function buildOverviewModel() {
           label: "Step Attempts Logged",
           value: String(attemptCount),
           deltaHtml: renderDeltaBadge(attemptDelta, { flatLabel: "0" }),
-          detail: `7-day delta vs prior week | Below 80%: ${attemptsBelowPass}`,
+          detail: `7-day delta vs prior week | Active topics < 80%: ${activeTopicsBelowPass} (hist. attempts: ${attemptsBelowPass})`,
         },
         {
           label: "Feedback Touchpoints",
@@ -837,7 +856,7 @@ function buildOverviewModel() {
       {
         label: "Repeat Burden",
         value: Number.isFinite(repeatBurden) ? `${repeatBurden}%` : "--",
-        detail: "Share of attempts still below the 80% pass rule.",
+        detail: "Share of attempted topics whose latest check is below the 80% pass rule.",
       }
     );
   }
@@ -908,9 +927,11 @@ function buildOverviewModel() {
       detail: hasAttempts ? "Gap to the 80% rule on current overall mastery." : "No baseline yet. Gap starts after first scored pack.",
     },
     {
-      label: "Below Pass Threshold",
-      value: String(attemptsBelowPass),
-      detail: hasAttempts ? "Attempts still under the 80% pass rule." : "No attempts logged yet.",
+      label: "Topics Below Pass Threshold",
+      value: String(activeTopicsBelowPass),
+      detail: hasAttempts
+        ? `Based on latest attempt per topic. Historical attempts below 80%: ${attemptsBelowPass}.`
+        : "No attempts logged yet.",
     },
     {
       label: "Confidence Gap",
@@ -920,7 +941,7 @@ function buildOverviewModel() {
     {
       label: "Repeat Burden",
       value: Number.isFinite(repeatBurden) ? `${repeatBurden}%` : "--",
-      detail: "Share of attempts below the current pass rule.",
+      detail: "Share of attempted topics whose latest check is below the 80% pass rule.",
     },
   ];
 
@@ -1025,7 +1046,7 @@ function buildOverviewModel() {
         id: "overview-risks",
         title: "Current Risks",
         summary: priorityStatus,
-        badge: { label: attemptsBelowPass > 0 || !hasAttempts ? "Needs attention" : "Stable", tone: attemptsBelowPass > 0 || !hasAttempts ? "warn" : "ok" },
+        badge: { label: activeTopicsBelowPass > 0 || !hasAttempts ? "Needs attention" : "Stable", tone: activeTopicsBelowPass > 0 || !hasAttempts ? "warn" : "ok" },
         intro: "These are the pressure points most likely to delay topic mastery if left unattended.",
         cards: riskCards,
       },
@@ -1515,14 +1536,11 @@ function openLatestAttemptInStepLab(options) {
 function findTargetAttemptForTopic(topicId) {
   const attemptsForTopic = (state.attempts || []).filter((attempt) => attempt.topic_id === topicId);
   if (!attemptsForTopic.length) return null;
+  // Prefer the newest attempt for the topic so learners who already recovered past 80%
+  // are not pulled back onto superseded historical failures.
   return attemptsForTopic
     .slice()
-    .sort((a, b) => {
-      const scoreA = Number.isFinite(Number(a?.score)) ? Number(a.score) : Number.POSITIVE_INFINITY;
-      const scoreB = Number.isFinite(Number(b?.score)) ? Number(b.score) : Number.POSITIVE_INFINITY;
-      if (scoreA !== scoreB) return scoreA - scoreB;
-      return (Date.parse(b?.created_at || 0) || 0) - (Date.parse(a?.created_at || 0) || 0);
-    })[0];
+    .sort((a, b) => (Date.parse(b?.created_at || 0) || 0) - (Date.parse(a?.created_at || 0) || 0))[0];
 }
 
 function getStepLabTargetForTopic(topicId) {

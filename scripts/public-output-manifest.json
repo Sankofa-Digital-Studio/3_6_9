@@ -1,6 +1,6 @@
 {
   "data/lesson_bank.json": "bdf01229ba3aedd3ac3a5c094b4b33b4d977572e7469b80c53dce53cd6b6257d",
-  "data/question_bank/algebra.json": "91d2842eddd427e1f0ba72580020be051680d85cd2768ed07a5e9752ddabb903",
+  "data/question_bank/algebra.json": "b1bc6fdd895f61b576a74b160788ce859df526ada81ba24d9599cc4ace6d2618",
   "data/question_bank/exponentials.json": "993e50c6561ff715520eefba7f44298df1a96afa379242a312d0e5058252b717",
   "data/question_bank/finance.json": "a3cfe094a8ed8a2f061f34478d8a41caac8ff9c3c7d57d6d39b18d613034088d",
   "data/question_bank/functions.json": "de34e34b375ccb327d1d1feb313f8c9d3ce5e077b7199b7d0bdb22f5e279ce23",
@@ -37,7 +37,7 @@
   "src/modules/api.js": "edffe123b69f9faab4741ae82c44e259317fe7ca988b5fbcb6e92065fc41a924",
   "src/modules/core.js": "168c501cba5d007f27cb201f2401ff15c28c6273cab2f6898b2b948b96f095fd",
   "src/modules/storage.js": "da449dc9d1d022c7d9768d7a3ff27d854c55c7ba1cc9cb8a45b9e1053cfdfa95",
-  "src/portal-app.js": "e5b0f716f2bae3a77d1a6ac624d0b83402a73a7dd5a23c1372bba03b258049db",
+  "src/portal-app.js": "fcfea0b36eb9410b5abf27a30f0472a5922d6b3a1e8ecb5bab5a3ada6e5e68b7",
   "src/portal/accordion.js": "2675cf62cadaf2d34ce63e51ea33d1746953985d35f3edaff66a6d93cdd6d6de",
   "src/portal/api.js": "88832e136dee4d35e7e3e88a70468d5791eb43396e1d162dbd269dada8b6d73e",
   "src/portal/auth-shell.js": "4b52731900dd9feac04cb4015fd37068330ef976cc67b592f26c268d6dc75b99",

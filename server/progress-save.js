@@ -23,8 +23,10 @@ module.exports = async function handler(req, res) {
   const studentSecret = getEnv("STUDENT_JWT_SECRET");
   if (!lecturerSecret || !studentSecret) return json(res, 500, { error: "Server not configured" });
 
-  const lecturer = verifyJwt(lecturerToken, lecturerSecret);
-  const student = verifyJwt(studentToken, studentSecret);
+  const rawLecturer = verifyJwt(lecturerToken, lecturerSecret);
+  const rawStudent = verifyJwt(studentToken, studentSecret);
+  const lecturer = rawLecturer && rawLecturer.role === "lecturer" ? rawLecturer : null;
+  const student = rawStudent && rawStudent.role === "student" ? rawStudent : null;
   if (!lecturer && !student) return json(res, 401, { error: "Unauthorized" });
 
   let body;
@@ -35,11 +37,12 @@ module.exports = async function handler(req, res) {
   }
 
   const requestedStudentCode = String(body.student_code || "").trim();
-  const student_code = lecturer ? requestedStudentCode : String(student?.student_code || "").trim();
-  if (!student_code) return json(res, 400, { error: "student_code required" });
-  if (!lecturer && student_code !== String(student?.student_code || "")) {
-    return json(res, 401, { error: "Unauthorized" });
+  const tokenStudentCode = String(student?.student_code || "").trim();
+  if (!lecturer && requestedStudentCode && requestedStudentCode !== tokenStudentCode) {
+    return json(res, 403, { error: "Forbidden" });
   }
+  const student_code = lecturer ? requestedStudentCode : tokenStudentCode;
+  if (!student_code) return json(res, 400, { error: "student_code required" });
 
   const task_id = String(body.task_id || "").trim();
   if (!task_id) return json(res, 400, { error: "task_id required" });
