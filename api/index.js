@@ -17,6 +17,7 @@ const routes = {
   "library-publish": () => require("../server/library-publish"),
   "lecturer-auth": () => require("../server/lecturer-auth"),
   "lecturer-verify": () => require("../server/lecturer-verify"),
+  "marking-rubrics": () => require("../server/marking-rubrics-api"),
   "mastery-blueprint": () => require("../server/mastery-blueprint"),
   "portal-lecturer": () => require("../server/portal-lecturer"),
   "portal-student": () => require("../server/portal-student"),
