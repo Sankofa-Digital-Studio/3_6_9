@@ -57,7 +57,7 @@ Release V1 to 4 students for 3 weeks, observe real use, maintain actively, and r
 2. average scroll depth by tab
 3. full-pack completion rate
 4. suggested pack adoption rate
-5. topic pass progression toward 4 successful passes at 85%
+5. topic pass progression toward 4 successful passes at 85% *(note: current code `PASS_THRESHOLD` is `80%`; align explicitly before pilot start)*
 6. intervention trigger rate after 3 failures
 7. cycle closure readiness rate
 8. defect rate and recovery time

@@ -185,8 +185,10 @@ module.exports = async function handler(req, res) {
 
   const lecturerToken = (req.headers["x-lecturer-token"] || "").toString();
   const studentToken = (req.headers["x-student-token"] || "").toString();
-  const lecturer = lecturerSecret ? verifyJwt(lecturerToken, lecturerSecret) : null;
-  const student = studentSecret ? verifyJwt(studentToken, studentSecret) : null;
+  const rawLecturer = lecturerSecret ? verifyJwt(lecturerToken, lecturerSecret) : null;
+  const rawStudent = studentSecret ? verifyJwt(studentToken, studentSecret) : null;
+  const lecturer = rawLecturer && rawLecturer.role === "lecturer" ? rawLecturer : null;
+  const student = rawStudent && rawStudent.role === "student" ? rawStudent : null;
 
   if (!lecturer && !student) {
     return json(res, 401, { error: "Unauthorized" });
@@ -219,6 +221,50 @@ module.exports = async function handler(req, res) {
         return json(res, result.status || 400, { error: result.error });
       }
       payload.push(result.record);
+    }
+
+    // Verify ownership & context for every referenced attempt_id before writing via service role.
+    const uniqueAttemptIds = Array.from(new Set(payload.map((ev) => ev.attempt_id).filter(Boolean)));
+    const attemptMap = new Map();
+    for (const attemptId of uniqueAttemptIds) {
+      const q = new URLSearchParams({
+        id: `eq.${attemptId}`,
+        select: "id,student_code,paper_id,topic_id,question_id",
+        limit: "1",
+      });
+      let lookupResp;
+      try {
+        lookupResp = await supabaseFetch(`/rest/v1/step_attempts?${q.toString()}`, { method: "GET" });
+      } catch {
+        return json(res, 500, { error: "Server not configured" });
+      }
+      if (!lookupResp.ok) {
+        const detail = await lookupResp.text();
+        return json(res, 500, { error: "Supabase error", detail });
+      }
+      const found = await lookupResp.json();
+      if (!Array.isArray(found) || !found.length) {
+        return json(res, 400, { error: `Unknown attempt_id: ${attemptId}` });
+      }
+      attemptMap.set(attemptId, found[0]);
+    }
+
+    for (let idx = 0; idx < payload.length; idx++) {
+      const ev = payload[idx];
+      if (!ev.attempt_id) continue;
+      const attempt = attemptMap.get(ev.attempt_id);
+      if (String(attempt.student_code || "") !== ev.student_code) {
+        return json(res, 403, { error: `events[${idx}].attempt_id forbidden` });
+      }
+      if (attempt.paper_id && String(attempt.paper_id) !== ev.paper_id) {
+        return json(res, 400, { error: `events[${idx}].paper_id does not match attempt_id` });
+      }
+      if (attempt.topic_id && String(attempt.topic_id) !== ev.topic_id) {
+        return json(res, 400, { error: `events[${idx}].topic_id does not match attempt_id` });
+      }
+      if (attempt.question_id && String(attempt.question_id) !== ev.question_id) {
+        return json(res, 400, { error: `events[${idx}].question_id does not match attempt_id` });
+      }
     }
 
     let resp;

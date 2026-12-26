@@ -15,21 +15,24 @@ module.exports = async function handler(req, res) {
   const studentSecret = getEnv("STUDENT_JWT_SECRET");
   if (!lecturerSecret || !studentSecret) return json(res, 500, { error: "Server not configured" });
 
-  const lecturer = verifyJwt(lecturerToken, lecturerSecret);
-  const student = verifyJwt(studentToken, studentSecret);
+  const rawLecturer = verifyJwt(lecturerToken, lecturerSecret);
+  const rawStudent = verifyJwt(studentToken, studentSecret);
+  const lecturer = rawLecturer && rawLecturer.role === "lecturer" ? rawLecturer : null;
+  const student = rawStudent && rawStudent.role === "student" ? rawStudent : null;
   if (!lecturer && !student) return json(res, 401, { error: "Unauthorized" });
 
   const url = new URL(req.url, "http://localhost");
   const requestedStudentCode = (url.searchParams.get("student_code") || "").trim();
-  const student_code = lecturer ? requestedStudentCode : String(student?.student_code || "").trim();
+  const tokenStudentCode = String(student?.student_code || "").trim();
+  if (!lecturer && requestedStudentCode && requestedStudentCode !== tokenStudentCode) {
+    return json(res, 403, { error: "Forbidden" });
+  }
+  const student_code = lecturer ? requestedStudentCode : tokenStudentCode;
   const status = (url.searchParams.get("status") || "").trim().toLowerCase();
   const topic_id = (url.searchParams.get("topic_id") || "").trim();
   const limit = toLimit(url.searchParams.get("limit"));
 
   if (!student_code) return json(res, 400, { error: "student_code required" });
-  if (!lecturer && student_code !== String(student?.student_code || "")) {
-    return json(res, 401, { error: "Unauthorized" });
-  }
 
   const params = new URLSearchParams();
   params.set("student_code", `eq.${student_code}`);

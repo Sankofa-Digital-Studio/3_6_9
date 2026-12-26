@@ -38,17 +38,20 @@ module.exports = async function handler(req, res) {
 
   const lecturerToken = (req.headers["x-lecturer-token"] || "").toString();
   const studentToken = (req.headers["x-student-token"] || "").toString();
-  const lecturer = verifyJwt(lecturerToken, lecturerSecret);
-  const student = verifyJwt(studentToken, studentSecret);
+  const rawLecturer = verifyJwt(lecturerToken, lecturerSecret);
+  const rawStudent = verifyJwt(studentToken, studentSecret);
+  const lecturer = rawLecturer && rawLecturer.role === "lecturer" ? rawLecturer : null;
+  const student = rawStudent && rawStudent.role === "student" ? rawStudent : null;
   if (!lecturer && !student) return json(res, 401, { error: "Unauthorized" });
 
   const url = new URL(req.url, "http://localhost");
   const requestedStudentCode = (url.searchParams.get("student_code") || "").trim();
-  const student_code = lecturer ? requestedStudentCode : String(student?.student_code || "").trim();
-  if (!student_code) return json(res, 400, { error: "student_code required" });
-  if (!lecturer && student_code !== String(student?.student_code || "")) {
-    return json(res, 401, { error: "Unauthorized" });
+  const tokenStudentCode = String(student?.student_code || "").trim();
+  if (!lecturer && requestedStudentCode && requestedStudentCode !== tokenStudentCode) {
+    return json(res, 403, { error: "Forbidden" });
   }
+  const student_code = lecturer ? requestedStudentCode : tokenStudentCode;
+  if (!student_code) return json(res, 400, { error: "student_code required" });
 
   let blueprint;
   try {

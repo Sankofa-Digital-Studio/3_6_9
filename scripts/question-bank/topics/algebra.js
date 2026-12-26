@@ -32,7 +32,7 @@ function buildFactorQuestion(makeQuestion, index) {
       'Write the bracket pair and set each bracket equal to zero.',
       'State both roots and do a quick substitution check.'
     ],
-    successChecks: ['Both roots multiply to the constant.', 'The root pair adds to the middle coefficient.', 'Each root satisfies the original equation.'],
+    successChecks: ['Both roots multiply to the constant.', 'The two roots add to the negative of the coefficient of x.', 'Each root satisfies the original equation.'],
     patternKeys: ['kmethod_middle_term'],
     taskIds: ['task_kmethod'],
     expectedOutcome: { kind: 'roots', value: [r1, r2].sort((a, b) => a - b).join(', ') }

@@ -64,9 +64,27 @@ async function run() {
   const studentToken = signJwt({ role: "student", student_code: "STU-101" }, "ssec", 3600);
 
   const calls = [];
+  const attemptFixtures = {
+    "att-1": { id: "att-1", student_code: "STU-101", paper_id: "P1", topic_id: "logarithms", question_id: "q-log-1" },
+    "att-999": { id: "att-999", student_code: "STU-999", paper_id: "P1", topic_id: "logarithms", question_id: "q-log-1" },
+  };
   const realFetch = global.fetch;
   global.fetch = async (url, opts = {}) => {
     calls.push({ url, opts });
+    if (String(url).includes("/rest/v1/step_attempts") && String(url).includes("id=eq.")) {
+      const parsed = new URL(url);
+      const idParam = String(parsed.searchParams.get("id") || "").replace(/^eq\./, "");
+      const row = attemptFixtures[idParam];
+      return {
+        ok: true,
+        async json() {
+          return row ? [row] : [];
+        },
+        async text() {
+          return "";
+        },
+      };
+    }
     if (opts.method === "POST") {
       const sent = JSON.parse(opts.body || "[]");
       return {
@@ -293,7 +311,66 @@ async function run() {
       assert.equal(res.statusCode, 403);
     }
 
-    // 8) Backward compatibility: existing step-attempts-list still works.
+    // 8) Attempt ownership & context integrity checks.
+    {
+      // Foreign student's attempt_id rejected (403)
+      const req = makePostReq(
+        "/api/reasoning-events-ingest",
+        {
+          attempt_id: "att-999",
+          paper_id: "P1",
+          topic_id: "logarithms",
+          question_id: "q-log-1",
+          step_index: 0,
+          observed_action: "attempted foreign link",
+        },
+        { "x-student-token": studentToken }
+      );
+      const res = makeRes();
+      await ingestHandler(req, res);
+      await res.done;
+      assert.equal(res.statusCode, 403);
+    }
+    {
+      // Unknown attempt_id rejected (400)
+      const req = makePostReq(
+        "/api/reasoning-events-ingest",
+        {
+          attempt_id: "att-missing",
+          paper_id: "P1",
+          topic_id: "logarithms",
+          question_id: "q-log-1",
+          step_index: 0,
+          observed_action: "attempted unknown link",
+        },
+        { "x-student-token": studentToken }
+      );
+      const res = makeRes();
+      await ingestHandler(req, res);
+      await res.done;
+      assert.equal(res.statusCode, 400);
+    }
+    {
+      // Mismatched question/topic context for owned attempt_id rejected (400)
+      const req = makePostReq(
+        "/api/reasoning-events-ingest",
+        {
+          attempt_id: "att-1",
+          paper_id: "P1",
+          topic_id: "algebra",
+          question_id: "q-log-1",
+          step_index: 0,
+          observed_action: "mismatched topic",
+        },
+        { "x-student-token": studentToken }
+      );
+      const res = makeRes();
+      await ingestHandler(req, res);
+      await res.done;
+      assert.equal(res.statusCode, 400);
+    }
+
+    // 9) Backward compatibility: existing step-attempts-list still works.
     {
       const req = makeGetReq("/api/step-attempts-list?student_code=STU-101", {
         "x-lecturer-token": lecturerToken,

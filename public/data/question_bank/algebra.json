@@ -116,7 +116,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -187,7 +187,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -258,7 +258,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -329,7 +329,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -400,7 +400,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -471,7 +471,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -542,7 +542,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -613,7 +613,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -684,7 +684,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -755,7 +755,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -826,7 +826,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -897,7 +897,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -968,7 +968,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1039,7 +1039,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1110,7 +1110,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1181,7 +1181,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1252,7 +1252,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1323,7 +1323,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1394,7 +1394,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1465,7 +1465,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1536,7 +1536,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1607,7 +1607,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1678,7 +1678,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1749,7 +1749,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [
@@ -1820,7 +1820,7 @@
       ],
       "successChecks": [
         "Both roots multiply to the constant.",
-        "The root pair adds to the middle coefficient.",
+        "The two roots add to the negative of the coefficient of x.",
         "Each root satisfies the original equation."
       ],
       "commonTraps": [

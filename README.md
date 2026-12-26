@@ -1,6 +1,8 @@
-# NSC Maths Sankofa Portal
+# NSC Maths Sankofa Portal (`3_6_9`)
 
-Live maths coaching portal with student and lecturer flows backed by the Vercel dev runtime and Supabase APIs.
+Engine behind **Sankofa NSC** (formerly `Sankofa_Edu_Labs_Nsc_Mathematics`), providing student and lecturer coaching flows backed by the Vercel dev runtime and Supabase APIs.
+
+> **Branch note:** `origin/dev` contains separate installable offline-quadratics and shared first-attempt evidence commits (`ff17535`) preserved untouched pending workflow reconciliation. Active `main` fixes target `src/portal-app.js`, `server/*`, and the generated question banks.
 
 Primary runtime: `src/main.js` bootstraps `src/portal-app.js`. The legacy shell now lives in `rollback-app.js` as an archived rollback reference and is not the active portal entrypoint.
 
@@ -83,16 +85,15 @@ Important: do not run prod auth E2E and prod auth visual in parallel. The visual
 - Diagnostics and provisioning monitor: `src/portal/health-monitor.js`
 - Accordion controller: `src/portal/accordion.js`
 
-## Question Bank
-- Generated Paper 1 bank: `data/question_bank/`
-- Topic generators: `scripts/question-bank/topics/*.js`
-- Build question bank: `npm run build:questions`
-- Validate question bank: `npm run test:questions`
-- Contract and review notes: `QUESTION_BANK.md`
-
-## Expanded Question Bank
-- Generated expanded bank: `data/question_bank_expanded/`
-- Expanded topic generators: `scripts/question-bank/expanded-topics/*.js`
-- Build expanded bank: `cmd /c npm run build:questions:expanded`
-- Validate expanded bank: `cmd /c npm run test:questions:expanded`
-- Contract and review notes: `QUESTION_BANK_EXPANDED.md`
+## Question Bank (2,550 Total Across 2 Separate Validators)
+- **Paper 1 core bank (8 topics / 1,200 questions):** `data/question_bank/` (`paper1_manifest.json`)
+  - Topic generators: `scripts/question-bank/topics/*.js`
+  - Build: `npm run build:questions`
+  - Validate: `npm run test:questions`
+  - Contract and review notes: `QUESTION_BANK.md`
+- **Expanded bank (9 topics / 1,350 questions):** `data/question_bank_expanded/` (`expanded_manifest.json`)
+  - Expanded topic generators: `scripts/question-bank/expanded-topics/*.js`
+  - Build: `cmd /c npm run build:questions:expanded`
+  - Validate: `cmd /c npm run test:questions:expanded`
+  - Contract and review notes: `QUESTION_BANK_EXPANDED.md`
+- **Topic-pair clarity:** `finance` / `finance_growth_decay`, `functions` / `functions_graphs`, and `probability` (`paper1`) / `probability_counting_principle` (`paper2`) have **zero exact ID or prompt overlap**; they cover distinct subskills across separate manifests.
