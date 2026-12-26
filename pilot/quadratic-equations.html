@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="theme-color" content="#12394a">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quadratic equations pilot</title>
   <style>
     body { font: 1rem/1.6 system-ui, sans-serif; color: #172334; margin: 0; }
     main { max-width: 38rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
-    form { display: grid; gap: .75rem; }
+    form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; overflow-wrap: anywhere; }
+    form h2, form p { margin: 0; }
+    :focus-visible { outline: 3px solid #195eae; outline-offset: 3px; }
+    summary { padding-block: .75rem; cursor: pointer; }
     input, button { font: inherit; padding: .65rem; }
     input { display: block; box-sizing: border-box; width: 100%; }
     button { cursor: pointer; }
@@ -17,16 +23,40 @@
   <main>
     <p><a href="/">Return to 369</a></p>
     <h1>Quadratic equations</h1>
-    <p>Practice finding both roots. Your answers stay on this page.</p>
+    <p>Find both roots. After ELIM 15, solve two different questions correctly on your first scored try. Retries help you practise.</p>
+    <details id="storage">
+      <summary>Save or resume on this browser</summary>
+      <p>Optional. Save this session’s scores, question steps and error patterns in encrypted browser storage. Keep your code private. Anyone with the code on this browser can open your work. Clearing site data or losing the code prevents recovery.</p>
+      <div id="start">
+        <button id="save" type="button">Save this practice</button>
+        <label>Recovery code <input id="code" type="password" autocomplete="off"></label>
+        <button id="resume" type="button">Resume saved practice</button>
+      </div>
+      <div id="active" hidden>
+        <button id="reveal" type="button">Show recovery code</button>
+        <p id="secret" style="overflow-wrap:anywhere" hidden></p>
+        <button id="erase" type="button">Delete saved practice</button>
+      </div>
+    </details>
+    <p id="notice" aria-live="polite">Practice is temporary unless you save it.</p>
+    <button id="lock" hidden type="button">Lock and clear screen</button>
+    <small id="offline" role="status"></small>
+    <p id="progress" aria-live="polite"></p>
     <form id="attempt">
       <h2 id="stage"></h2>
       <p id="question"></p>
-      <label>First root <input name="first" required autocomplete="off"></label>
+      <label>First root <input name="first" required autocomplete="off" aria-describedby="stage question"></label>
       <label>Second root <input name="second" required autocomplete="off"></label>
       <button id="check">Check my answers</button>
       <p id="feedback" role="status"></p>
       <button id="next" type="button" hidden>Try a different quadratic</button>
+      <button id="retry" type="button" hidden>Clear both roots and try again</button>
     </form>
+    <details><summary>Review first attempts</summary>
+      <p>This summary includes the ELIM 15 warm-up. Only fresh ELIM 18 questions count towards independent solutions. A retry helps you practise without replacing your first answer.</p>
+      <div id="evidence"></div>
+    </details>
+    <aside id="support" hidden aria-live="polite"></aside>
     <details>
       <summary>Feeling stuck?</summary>
       <p>Notice what you told yourself when you got stuck. Try replacing it with one action you can test, such as “I can check the signs by expanding the factors.”</p>
@@ -34,37 +64,168 @@
     <noscript>Enable JavaScript to check your practice answers.</noscript>
   </main>
   <script type="module">
-    import { items, markRoots } from "./quadratics.mjs";
+    import { renderAssessmentEvidence } from "./assessment-evidence.mjs";
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready)
+        .then(() => document.querySelector("#offline").textContent = "Practice available offline")
+        .catch(() => document.querySelector("#offline").textContent = "Offline setup unavailable");
+    }
+    import { createPractice, rubric, openPracticeStore } from "./quadratics.mjs";
     const form = document.querySelector("#attempt");
     const stage = document.querySelector("#stage");
     const question = document.querySelector("#question");
     const feedback = document.querySelector("#feedback");
     const next = document.querySelector("#next");
-    let current = 0;
+    const retry = document.querySelector("#retry");
+    let practice = createPractice();
+    let store;
+    let generation = 0;
+    const el = id => document.getElementById(id);
+    const notice = text => { el("notice").textContent = text; };
+    function hideCode() {
+      el("secret").textContent = "";
+      el("secret").hidden = true;
+      el("reveal").textContent = "Show recovery code";
+    }
+    let previousFocus;
+    function busy(value) {
+      if (value) previousFocus = document.activeElement;
+      for (const node of document.querySelectorAll("button,input")) node.disabled = value;
+      if (!value) previousFocus?.focus();
+    }
+    function lock() {
+      generation++;
+      store = undefined;
+      practice = createPractice();
+      hideCode();
+      el("code").value = "";
+      el("active").hidden = el("lock").hidden = true;
+      el("start").hidden = false;
+      el("storage").open = false;
+      busy(false);
+      render();
+      notice("Practice is temporary unless you save it.");
+    }
+    el("lock").onclick = lock;
+    window.addEventListener("pagehide", lock);
+    window.addEventListener("pageshow", event => { if (event.persisted) lock(); });
+    el("storage").ontoggle = () => { if (!el("storage").open) hideCode(); };
+    el("reveal").onclick = () => {
+      if (!el("secret").hidden) return hideCode();
+      el("secret").textContent = store.code;
+      el("secret").hidden = false;
+      el("reveal").textContent = "Hide recovery code";
+    };
+    async function connect(resume) {
+      if (resume && practice.snapshot().events.length && !confirm("Replace the current unsaved practice?")) return;
+      const token = generation;
+      busy(true);
+      const code = el("code").value.trim().toLowerCase();
+      el("code").value = "";
+      try {
+        const candidate = await openPracticeStore(resume ? code : undefined);
+        if (token !== generation) return;
+        if (!resume) await candidate.save(practice.snapshot());
+        if (token !== generation) return;
+        store = candidate;
+        if (resume) {
+          practice = createPractice(store.saved);
+          render();
+          next.hidden = !practice.status().canAdvance;
+        }
+        el("start").hidden = true;
+        el("active").hidden = el("lock").hidden = false;
+        notice(resume ? "Restored. Lock before leaving this browser." : "Saved. Show and copy your private code before leaving.");
+      } catch {
+        if (token === generation) notice("Could not open saved practice. Check the code, browser and secure storage. Current work is unchanged.");
+      } finally { if (token === generation) busy(false); }
+    }
+    el("save").onclick = () => connect(false);
+    el("resume").onclick = () => connect(true);
+    async function persist(erase = false) {
+      if (!store) return;
+      const token = generation;
+      busy(true);
+      notice("Saving…");
+      try {
+        if (erase) await store.erase();
+        else await store.save(practice.snapshot());
+        if (token !== generation) return;
+        if (erase) { lock(); notice("Saved practice deleted."); }
+        else notice("Saved on this browser. Lock before leaving.");
+      } catch {
+        if (token === generation) notice("Change not saved. Storage may be full or another tab changed this record. Lock and resume with your code to recover the last save.");
+      } finally { if (token === generation) busy(false); }
+    }
+    el("erase").onclick = () => { if (confirm("Permanently delete this saved practice?")) persist(true); };
+    function updateProgress() {
+      const scores = new Map();
+      for (const e of practice.snapshot().events) {
+        if (!scores.has(e.itemId)) scores.set(e.itemId, e.score);
+      }
+      const count = score => [...scores.values()].filter(value => value === score).length;
+      renderAssessmentEvidence(el("evidence"), {
+        correct: count(2), partial: count(1), revise: count(0), hold: 0
+      });
+      const { independent, ready, exhausted } = practice.status();
+      const tips = practice.status().support;
+      el("support").hidden = !tips.length;
+      el("support").textContent = tips.length ? "Your practice plan · " + tips.join(" ") : "";
+      const text = ready ? "Ready for lecturer review. Show your factorisation before Level 4." :
+        exhausted ? "Ask your lecturer for fresh questions. Keep practising before Level 4." :
+        "Keep working towards two independent solutions.";
+      document.querySelector("#progress").textContent =
+        "Independent solutions " + independent + "/" + rubric.requiredIndependent + ". " + text;
+    }
+    document.querySelector("main").append("Marking guide · " + rubric.version + " · " + rubric.rule);
+
+    function clearResult() {
+      feedback.textContent = "";
+      next.hidden = true;
+      retry.hidden = true;
+    }
 
     function render() {
       form.reset();
-      stage.textContent = items[current].stage;
-      question.textContent = items[current].prompt;
-      feedback.textContent = "";
-      next.hidden = true;
+      const { item } = practice.status();
+      stage.textContent = item.stage;
+      question.textContent = item.prompt;
+      updateProgress();
+      clearResult();
     }
+
+    form.addEventListener("input", clearResult);
+    retry.addEventListener("click", () => {
+      render();
+      form.elements.first.focus();
+    });
 
     form.addEventListener("submit", event => {
       event.preventDefault();
       const values = new FormData(form);
-      const result = markRoots(items[current], [values.get("first"), values.get("second")]);
-      const complete = result.score === items[current].roots.length;
-      next.hidden = !(complete && current + 1 < items.length);
-      feedback.textContent = complete && next.hidden
-        ? result.message + " You completed the transfer item."
-        : result.message;
+      const result = practice.submit([values.get("first"), values.get("second")]);
+      const complete = result.score === result.maxScore;
+      next.hidden = !result.canAdvance;
+      retry.hidden = complete || result.item.stage === "ELIM 15";
+      updateProgress();
+      let message = result.message;
+      const item = result.item;
+      if (complete && item.worked) {
+        message = item.worked;
+      } else if (!complete && result.score !== null && item.retry) {
+        message += " " + item.retry;
+      }
+      if (result.guided) message += " This was a guided retry and adds no independent credit.";
+      if (result.repeated) message += " This pattern appeared on two different questions. Show both factor equations to your lecturer.";
+      feedback.textContent = message;
+      if (result.score !== null && store) persist();
     });
 
     next.addEventListener("click", () => {
-      current += 1;
+      if (!practice.advance()) return;
       render();
       form.elements.first.focus();
+      persist();
     });
 
     render();
