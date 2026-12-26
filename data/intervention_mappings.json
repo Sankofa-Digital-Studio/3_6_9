@@ -1,0 +1,958 @@
+{
+  "schema_version": "nsc-intervention-mappings/v1",
+  "version": "1.0.0",
+  "valid_intervention_classes": [
+    "conceptual_repair",
+    "procedural_fluency",
+    "exam_language_decoding",
+    "trap_resistance",
+    "confidence_calibration",
+    "lecturer_required"
+  ],
+  "sequence_stages": [
+    "explanation",
+    "contrast_example",
+    "guided_drill",
+    "independent_drill",
+    "transfer_challenge",
+    "confidence_check"
+  ],
+  "mappings": [
+    {
+      "category_id": "ERR-XT-OPERATOR-NEGLECT",
+      "taxonomy_intervention_class": "INT-OPERATOR-HIGHLIGHT-DRILL",
+      "intervention_class": "procedural_fluency",
+      "transfer_check_class": "TRN-MIXED-OPERATOR-EQUIVALENCE",
+      "transfer_structural_shift": "Moves from a single-equation symbolic line rewrite to a multi-operator equivalence audit combining roots, fractions, and leading negatives in a new topic context.",
+      "strategy_id": "STR-ERR-XT-OPERATOR-NEGLECT-01",
+      "label": "Operator Highlight Tracking",
+      "explanation_template": "A required operator was dropped, ignored, or altered between lines. Every symbol (+, -, *, /, ^, sqrt, log, d/dx) encodes an active operation that must be carried verbatim or replaced by its exact inverse.",
+      "contrast_example_hint": "Place the learner line beside a corrected twin with every operator circled in color to expose where an operation vanished between lines.",
+      "guided_drill_focus": "Trace and box every operator before rewriting each line on a 3-step radical or fractional equation.",
+      "independent_drill_focus": "Complete two mixed-operator rearrangements independently while annotating the inverse operation used on each line.",
+      "transfer_challenge_prompt": "Audit a multi-step derivation from a different topic containing a radical, a leading minus, and a fractional coefficient; identify the hidden operator change and produce the valid final expression.",
+      "confidence_check_prompt": "Rate your confidence (0-100%) after verifying that every operator on each line matches or validly inverts the line above.",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-OPERATOR-NEGLECT-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Reverse-Operation Justification",
+          "explanation_template": "Operators are actions on quantities, not decorative spacers. State the exact undo-action before crossing the equals sign.",
+          "contrast_example_hint": "Compare squaring one term vs squaring both entire sides using a concrete numerical check (e.g., 3 + 4 = 7).",
+          "guided_drill_focus": "Write the verbal undo-command beside each symbolic transition (e.g., 'undo sqrt by squaring both full sides').",
+          "independent_drill_focus": "Solve two unfamiliar literal equations for a specified variable using verbal undo-commands.",
+          "transfer_challenge_prompt": "Given a physics or finance formula with a root and division, make an inner variable the subject and verify by substituting test numbers back in.",
+          "confidence_check_prompt": "Before submitting, confirm your confidence (0-100%) only after checking one numerical test value."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-OPERATOR-NEGLECT-03",
+          "intervention_class": "exam_language_decoding",
+          "label": "Symbolic Parsing Read-Aloud",
+          "explanation_template": "Translating each symbolic expression into plain words forces the parser to catch silent or dropped operators.",
+          "contrast_example_hint": "Contrast reading '-x^2' ('the negative of x squared') against '(-x)^2' ('negative x, all squared').",
+          "guided_drill_focus": "Read each line of a worked solution aloud in operation order before applying the next step.",
+          "independent_drill_focus": "Convert two verbal mathematical descriptions into exact symbolic expressions and simplify.",
+          "transfer_challenge_prompt": "Translate a word statement involving composite operations into an equation in a new topic, then verify equivalence with a boundary value.",
+          "confidence_check_prompt": "Rate confidence (0-100%) on whether another reader could unambiguously reconstruct your operation order."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-SIGN-PROPAGATION",
+      "taxonomy_intervention_class": "INT-SIGN-AUDIT-CHECKLIST",
+      "intervention_class": "procedural_fluency",
+      "transfer_check_class": "TRN-SIGN-CHAIN-VERIFY",
+      "transfer_structural_shift": "Shifts from isolated negative substitution/transposition to verifying a multi-line sign chain inside a system or quadratic context with embedded negative coefficients.",
+      "strategy_id": "STR-ERR-XT-SIGN-PROPAGATION-01",
+      "label": "Sign-Binding Audit Checklist",
+      "explanation_template": "A negative sign was lost, double-applied, or inconsistently inverted across lines. A sign is permanently bound to the term or factor immediately following it.",
+      "contrast_example_hint": "Side-by-side comparison showing '-3x' moved across '=' turning into '+3x' versus staying '-3x' and corrupting every later line.",
+      "guided_drill_focus": "Wrap every negative term in parentheses before substituting or transposing across a 4-line chain.",
+      "independent_drill_focus": "Solve two equations containing nested negatives and verify final roots by back-substitution.",
+      "transfer_challenge_prompt": "In a simultaneous-equation or gradient-intercept problem with negative coordinates and subtraction, track the sign chain line-by-line and prove the final pair satisfies both original equations.",
+      "confidence_check_prompt": "Rate confidence (0-100%) after re-running a sign-only scan on every minus symbol from line 1 to the final answer.",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-SIGN-PROPAGATION-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Directed Number Line Anchoring",
+          "explanation_template": "Treat subtraction as adding a negative term so terms remain commutative and signs never detach when rearranged.",
+          "contrast_example_hint": "Rewrite '5 - 2x - 3' as '5 + (-2x) + (-3)' beside the incorrect grouping '5 - (2x - 3)'.",
+          "guided_drill_focus": "Convert all subtractions to plus-negative form before collecting like terms in two expressions.",
+          "independent_drill_focus": "Rearrange and evaluate two multi-term expressions with negative substitutions using plus-negative grouping.",
+          "transfer_challenge_prompt": "Simplify a polynomial difference f(x) - g(x) where g(x) has negative leading and constant terms, then verify at x = -1.",
+          "confidence_check_prompt": "After substituting x = -1 to check both original and simplified forms, state your confidence (0-100%)."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-SIGN-PROPAGATION-03",
+          "intervention_class": "trap_resistance",
+          "label": "Negative-Sign Checkpoint Gate",
+          "explanation_template": "Multi-step sign errors peak when multiplying or dividing both sides by a negative; install an explicit pause gate at every negative operation.",
+          "contrast_example_hint": "Contrast a correct inequality reversal when dividing by -2 against a dropped sign flip.",
+          "guided_drill_focus": "Mark a star next to every line involving subtraction of a bracket or division by a negative before computing.",
+          "independent_drill_focus": "Execute two inequality or quadratic-substitution problems using the starred pause gate.",
+          "transfer_challenge_prompt": "Solve a quadratic inequality with a negative leading coefficient and verify the accepted interval using one interior and one exterior test value.",
+          "confidence_check_prompt": "State your confidence (0-100%) only after confirming your test values agree with the sign table."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-PREMATURE-CLOSURE",
+      "taxonomy_intervention_class": "INT-PROMPT-TARGET-LOCK",
+      "intervention_class": "exam_language_decoding",
+      "transfer_check_class": "TRN-MULTI-STAGE-COMPLETION",
+      "transfer_structural_shift": "Changes from a single intermediate-value slip to a multi-part prompt requiring an explicit final target transformation (e.g., coordinate pair, original variable, or full set of solutions).",
+      "strategy_id": "STR-ERR-XT-PREMATURE-CLOSURE-01",
+      "label": "Prompt Target Locking",
+      "explanation_template": "The solution stopped at an intermediate quantity instead of answering the actual question asked. Always lock onto the exact output variable or form required before closing.",
+      "contrast_example_hint": "Contrast stopping at 'k = 4, k = 1' or 'x = 2' against underlining the prompt phrase 'determine the coordinates of the turning point' or 'solve for x'.",
+      "guided_drill_focus": "Box the exact question target at the top and write an explicit blank answer template (e.g., 'Coordinates: ( __ , __ )') before starting algebra.",
+      "independent_drill_focus": "Attempt two multi-stage problems using the pre-built answer template and tick off every requested sub-output.",
+      "transfer_challenge_prompt": "Solve a two-stage problem in a different paper section (e.g., find a parameter first, then use it to compute a requested coordinate, angle, or total sum) and label the final required output explicitly.",
+      "confidence_check_prompt": "Re-read only the final sentence of the prompt; rate confidence (0-100%) that your boxed line answers that exact sentence.",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-PREMATURE-CLOSURE-02",
+          "intervention_class": "procedural_fluency",
+          "label": "Back-Substitution Closing Habit",
+          "explanation_template": "Whenever a substitution or derivative introduces an auxiliary value (k, x_TP, u, r), reserve a mandatory final 'Back-Sub' line.",
+          "contrast_example_hint": "Show a complete turning-point solution beside one that stopped at f'(x) = 0.",
+          "guided_drill_focus": "Label steps 'Stage 1: Auxiliary' and 'Stage 2: Return to Original Prompt' on two worked tasks.",
+          "independent_drill_focus": "Complete two problems that require back-substitution without losing the secondary solution branch.",
+          "transfer_challenge_prompt": "Determine all intersection points (both x and y) of a curve and a line where an algebraic substitution is used mid-solution.",
+          "confidence_check_prompt": "Count the requested outputs vs your boxed outputs, then rate confidence (0-100%)."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-PREMATURE-CLOSURE-03",
+          "intervention_class": "trap_resistance",
+          "label": "Missing-Second-Output Sweep",
+          "explanation_template": "Clean first numbers trigger early stopping; resist stopping until every requested unit, coordinate, or second root is accounted for.",
+          "contrast_example_hint": "Show how a 'satisfactory' numeric value like x = 3 hides missing x = -3 or missing y-value marks in NSC memos.",
+          "guided_drill_focus": "Audit two learner scripts specifically to find the missing final mark step.",
+          "independent_drill_focus": "Complete two exam-style questions and append a one-line 'Prompt answered check'.",
+          "transfer_challenge_prompt": "Given a series or geometry context problem with a hidden second condition, solve completely and verify every requested quantity is stated with correct format/units.",
+          "confidence_check_prompt": "Rate confidence (0-100%) that no trailing sub-question mark was left on the table."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-PARTIAL-DISTRIBUTION",
+      "taxonomy_intervention_class": "INT-DISTRIBUTIVE-ARCS",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-NEGATIVE-BRACKET-EXPAND",
+      "transfer_structural_shift": "Shifts from a single leading multiplier bracket to nested negative brackets and rational numerator subtraction across a different algebraic structure.",
+      "strategy_id": "STR-ERR-XT-PARTIAL-DISTRIBUTION-01",
+      "label": "Distributive Arc Mapping",
+      "explanation_template": "An outside multiplier, negative sign, or factor was applied only to the first term inside a bracket. Distribution must reach every additive term inside the group.",
+      "contrast_example_hint": "Compare '-2(x - 5) = -2x - 5' with curved arcs drawn from '-2' to BOTH 'x' and '-5' giving '-2x + 10'.",
+      "guided_drill_focus": "Draw explicit arcs from the outside factor (including its sign) to every term inside each bracket before writing the expansion.",
+      "independent_drill_focus": "Expand and simplify two expressions with negative coefficients before brackets.",
+      "transfer_challenge_prompt": "Subtract two rational expressions sharing a common denominator where the second numerator is a binomial (e.g., (2x+1)/(x-3) - (x-4)/(x-3)) and prove equivalence at x = 5.",
+      "confidence_check_prompt": "Count terms inside each bracket and confirm every single one was scaled; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-PARTIAL-DISTRIBUTION-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Area-Model Equivalence",
+          "explanation_template": "Visualizing a product a(b + c) as a partitioned rectangle proves the multiplier touches every sub-box, never just the first.",
+          "contrast_example_hint": "Display a 1x2 rectangle for 3(2x + 4) showing why leaving '+ 4' unmultiplied omits half the rectangle's area.",
+          "guided_drill_focus": "Build area-model boxes for two bracket expansions including negative terms.",
+          "independent_drill_focus": "Expand two binomial products and check each term count using a mental box grid.",
+          "transfer_challenge_prompt": "Given a compound algebraic surface-area or perimeter expression with subtracted brackets, expand accurately and verify with positive integer dimensions.",
+          "confidence_check_prompt": "Rate confidence (0-100%) after verifying the expanded form matches the original at x = 2."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-PARTIAL-DISTRIBUTION-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Invisible-One Bracket Rewrite",
+          "explanation_template": "Rewriting '-(a - b)' explicitly as '+ (-1)(a - b)' prevents the minus sign from attaching only to the leading term.",
+          "contrast_example_hint": "Contrast '5 - (x - 3) = 5 - x - 3' against '5 + (-1)(x - 3) = 5 - x + 3'.",
+          "guided_drill_focus": "Insert explicit '(-1)' multipliers in front of bare negative brackets across two problems.",
+          "independent_drill_focus": "Simplify two expressions combining a scalar bracket and a bare minus bracket.",
+          "transfer_challenge_prompt": "In a calculus difference quotient or trig identity simplification involving a negated binomial, expand cleanly and test numerically.",
+          "confidence_check_prompt": "Verify with one substitution check, then report your confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+      "taxonomy_intervention_class": "INT-CONDITION-GATE-TEMPLATE",
+      "intervention_class": "trap_resistance",
+      "transfer_check_class": "TRN-COUNTEREXAMPLE-SCREEN",
+      "transfer_structural_shift": "Shifts from applying a formula forward to actively classifying borderline valid vs invalid cases using counterexamples before selecting any theorem.",
+      "strategy_id": "STR-ERR-XT-THEOREM-CONDITION-NEGLECT-01",
+      "label": "Precondition Gate Template",
+      "explanation_template": "A theorem, convergence rule, or identity was invoked without verifying its required hypotheses. Every theorem is conditional: 'IF hypothesis holds, THEN conclusion follows.'",
+      "contrast_example_hint": "Pair a convergent geometric series (r = 1/2) beside a divergent trap (r = 3/2) where applying S_inf yields a nonsensical negative sum.",
+      "guided_drill_focus": "Write a mandatory 'Condition Check: [hypothesis] => TRUE/FALSE' line before substituting into any theorem.",
+      "independent_drill_focus": "Evaluate two problems—one valid and one trap—explicitly deciding whether the formula is permitted.",
+      "transfer_challenge_prompt": "Screen three candidate scenarios from a different topic (e.g., geometric convergence vs Euclidean parallel/cyclic preconditions) and reject the invalid application with a specific counterexample.",
+      "confidence_check_prompt": "Rate confidence (0-100%) on whether you proved the theorem's prerequisite before computing.",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-THEOREM-CONDITION-NEGLECT-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Counterexample Breakdown Lab",
+          "explanation_template": "Seeing a theorem fail dramatically when its hypothesis is broken replaces blind recipe recall with structural understanding.",
+          "contrast_example_hint": "Show alternate angles appearing equal on slightly non-parallel lines or a geometric series growing past any finite sum.",
+          "guided_drill_focus": "Construct one counterexample that violates a given theorem's precondition.",
+          "independent_drill_focus": "Match two theorems to their exact prerequisite clauses and state what breaks when each clause fails.",
+          "transfer_challenge_prompt": "Inspect a faulty proof snippet in a new topic, pinpoint the first unjustified hypothesis, and explain why the conclusion fails using a counterexample.",
+          "confidence_check_prompt": "State your confidence (0-100%) in distinguishing necessary vs visual assumptions."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-THEOREM-CONDITION-NEGLECT-03",
+          "intervention_class": "exam_language_decoding",
+          "label": "Given-vs-Assumed Separation",
+          "explanation_template": "Exam traps place facts that look true beside facts that are actually given; separating 'GIVEN' from 'MUST PROVE' blocks invalid leaps.",
+          "contrast_example_hint": "Annotate a diagram or series stem highlighting explicit givens in green and unverified assumptions in red.",
+          "guided_drill_focus": "Create a two-column 'Explicitly Given / Not Given' list before solving two exam stems.",
+          "independent_drill_focus": "Solve two unfamiliar stems keeping assumptions strictly gated behind justification.",
+          "transfer_challenge_prompt": "Given an unfamiliar exam prompt with a tempting visual or wording cue, list the exact conditions needed before choosing a formula and justify your path.",
+          "confidence_check_prompt": "Rate confidence (0-100%) that every premise used appeared verbatim in the stem or was proved."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-CALCULATOR-DEPENDENCE",
+      "taxonomy_intervention_class": "INT-EXACT-FIRST-ESTIMATE",
+      "intervention_class": "trap_resistance",
+      "transfer_check_class": "TRN-REASONABLENESS-CHECK",
+      "transfer_structural_shift": "Shifts from routine decimal evaluation to estimating magnitude/exact-form manipulation first and diagnosing calculator-mode or premature-rounding errors.",
+      "strategy_id": "STR-ERR-XT-CALCULATOR-DEPENDENCE-01",
+      "label": "Exact-First & Magnitude Estimate",
+      "explanation_template": "Unverified calculator output or premature intermediate rounding corrupted precision. Preserve exact symbolic form until the final line and sanity-check the magnitude first.",
+      "contrast_example_hint": "Compare rounding 1.005^12 mid-step vs retaining full calculator precision until the final cent/two-decimal answer.",
+      "guided_drill_focus": "Write an order-of-magnitude estimate and keep fractions/surds/logs exact until the final evaluation step.",
+      "independent_drill_focus": "Complete two multi-step compound/trig calculations rounding only once at the end.",
+      "transfer_challenge_prompt": "A solution script produces a surprising decimal answer using an intermediate rounded value or wrong angle mode; predict a reasonable range mentally, locate the precision/mode fault, and compute the exact final value.",
+      "confidence_check_prompt": "Confirm calculator mode (DEG) and rounding instruction (exact vs 2 dp), then rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-CALCULATOR-DEPENDENCE-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Exact-Form Symbolic Preservation",
+          "explanation_template": "Symbolic objects (sqrt(3), pi, ln(2), fractions) carry zero rounding error; decimals are only final approximations when requested.",
+          "contrast_example_hint": "Compare exact algebraic cancellation of sqrt(2)/sqrt(2) = 1 against rounded 1.41/1.41 rounding drift.",
+          "guided_drill_focus": "Simplify two expressions completely in exact form before touching a calculator.",
+          "independent_drill_focus": "Evaluate two finance or exponent problems storing intermediate values in calculator memory.",
+          "transfer_challenge_prompt": "Solve an exact-value trig or logarithm problem without decimals and justify why your exact expression matches a numeric sanity check.",
+          "confidence_check_prompt": "Rate confidence (0-100%) that no intermediate rounding occurred before the final line."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-CALCULATOR-DEPENDENCE-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Pre-Keystroke Bracket & Mode Check",
+          "explanation_template": "Calculators parse literal keystrokes, not visual intent; verifying DEG mode and explicit fraction/power brackets eliminates miskeying.",
+          "contrast_example_hint": "Contrast typing '-3^2' (-9) against '(-3)^2' (+9) and '1/2x' vs '1/(2x)'.",
+          "guided_drill_focus": "Write out explicit calculator entry parentheses before keying two compound expressions.",
+          "independent_drill_focus": "Spot and correct bracket/mode bugs in two sample calculator inputs.",
+          "transfer_challenge_prompt": "Given a compound financial annuity or trig height-and-distance formula, verify mode and bracket grouping before stating the rounded final value with bounds check.",
+          "confidence_check_prompt": "State your confidence (0-100%) after verifying sign, bounds, and rounding place."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-CONFIDENCE-MISMATCH",
+      "taxonomy_intervention_class": "INT-CALIBRATION-REFLECTION",
+      "intervention_class": "confidence_calibration",
+      "transfer_check_class": "TRN-PREDICT-THEN-VERIFY",
+      "transfer_structural_shift": "Shifts from post-hoc guessing of correctness to structured pre-submission verification paired with explicit confidence scoring across a novel item.",
+      "strategy_id": "STR-ERR-XT-CONFIDENCE-MISMATCH-01",
+      "label": "Calibration Reflection Protocol",
+      "explanation_template": "Stated confidence diverged sharply from rubric-verified correctness. Familiarity or speed is not proof; tie confidence to an independent verification check.",
+      "contrast_example_hint": "Compare 'felt easy so 95%' (no verification) against 'substituted back and verified domain so 90%'.",
+      "guided_drill_focus": "Before viewing feedback, list one concrete check that could falsify your solution and adjust your confidence accordingly.",
+      "independent_drill_focus": "Score two practice items with both initial confidence and post-verification confidence.",
+      "transfer_challenge_prompt": "Attempt a novel unfamiliar-surface problem, record a pre-check confidence rating, run an independent verification test (substitution, estimation, or condition check), and revise your confidence with one sentence explaining any shift.",
+      "confidence_check_prompt": "Compare your predicted score with actual verification evidence; state calibrated confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-CONFIDENCE-MISMATCH-02",
+          "intervention_class": "exam_language_decoding",
+          "label": "Evidence-Backed Confidence Rubric",
+          "explanation_template": "Anchor numeric confidence bands to observable proof criteria: <50% no check, 50-75% method check, 80%+ independent verification passed.",
+          "contrast_example_hint": "Show an overconfident wrong attempt alongside an underconfident valid proof, tagging what evidence was missing in both judgments.",
+          "guided_drill_focus": "Map two completed attempts onto the evidence-backed confidence rubric before checking memo.",
+          "independent_drill_focus": "Justify your confidence score in one line citing a verified rule or test value.",
+          "transfer_challenge_prompt": "Evaluate two peer-style worked solutions (one subtly flawed, one valid but unusual), assign calibrated confidence probabilities, and cite the exact verifying evidence for each.",
+          "confidence_check_prompt": "Does your confidence band match the actual level of verification you completed (0-100%)?"
+        },
+        {
+          "strategy_id": "STR-ERR-XT-CONFIDENCE-MISMATCH-03",
+          "intervention_class": "trap_resistance",
+          "label": "Pre-Mortem Error Prediction",
+          "explanation_template": "Asking 'where would a strong student most likely lose a mark here?' exposes blind spots that inflate overconfidence and builds clarity for underconfident solvers.",
+          "contrast_example_hint": "Contrast a clean intuition check against identifying the top 1 memo trap (domain, sign, or missing reason).",
+          "guided_drill_focus": "Name the single highest-risk step before rating confidence on two items.",
+          "independent_drill_focus": "Complete two items with pre-mortem trap naming and post-check calibration.",
+          "transfer_challenge_prompt": "Solve an unfamiliar multi-step exam question, identify the likeliest trap step before submitting, verify you cleared it, and state your final calibrated confidence.",
+          "confidence_check_prompt": "Rate final confidence (0-100%) after checking your predicted trap step."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-TIME-PRESSURE-SLIP",
+      "taxonomy_intervention_class": "INT-TWO-PASS-PACING",
+      "intervention_class": "trap_resistance",
+      "transfer_check_class": "TRN-TIMED-ACCURACY-CHECK",
+      "transfer_structural_shift": "Shifts from untimed error review to a structured two-pass pacing and line-copy audit under mild time constraints on a different question family.",
+      "strategy_id": "STR-ERR-XT-TIME-PRESSURE-SLIP-01",
+      "label": "Two-Pass Pacing & Copy Audit",
+      "explanation_template": "The underlying method was valid, but rushing caused an isolated transcription or arithmetic slip. Separate fast solving (Pass 1) from calm line-to-line verification (Pass 2).",
+      "contrast_example_hint": "Highlight how 15 seconds of Pass-2 copying check rescues full A-marks when the M-marks are already secured.",
+      "guided_drill_focus": "Complete a valid solution and reserve the final 20 seconds solely to compare copied numbers and final line arithmetic against the stem.",
+      "independent_drill_focus": "Run two short timed items using explicit Pass-1 solve / Pass-2 verify separation.",
+      "transfer_challenge_prompt": "Under a modest timed window on a different topic, finish the method cleanly, run a 20-second transcription and arithmetic audit, and flag the exact line you verified.",
+      "confidence_check_prompt": "Confirm every number copied from the question stem matches line 1; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-TIME-PRESSURE-SLIP-02",
+          "intervention_class": "procedural_fluency",
+          "label": "Final-Line Reverse Scan",
+          "explanation_template": "Under time stress, eye tracking jumps past typos; scanning only the final line backward to the previous line catches dropped digits and sign swaps fast.",
+          "contrast_example_hint": "Show a 4-line valid derivation with one transcription error on line 4 highlighted via reverse scan.",
+          "guided_drill_focus": "Practice reverse-checking the last two transitions on two completed solutions.",
+          "independent_drill_focus": "Detect and repair two deliberate last-line transcription slips within 30 seconds each.",
+          "transfer_challenge_prompt": "Audit a fresh multi-step calculation in a new topic strictly from bottom line upward to verify arithmetic consistency and final copied values.",
+          "confidence_check_prompt": "Rate confidence (0-100%) after finishing your bottom-up final-line scan."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-TIME-PRESSURE-SLIP-03",
+          "intervention_class": "confidence_calibration",
+          "label": "Mark-Per-Minute Triage",
+          "explanation_template": "Time panics come from spending too long on one stuck mark; disciplined minute budgeting keeps calm attention for accurate finishing.",
+          "contrast_example_hint": "Compare spending 9 minutes on a 3-mark sub-item versus moving on and returning with fresh eyes.",
+          "guided_drill_focus": "Assign a target minute budget (1.2 min per mark) on a two-question mini-set.",
+          "independent_drill_focus": "Complete a short mixed mini-set noting elapsed time vs accuracy check completion.",
+          "transfer_challenge_prompt": "Triage a 3-item mini-set from different topics, allocating time per mark and preserving a verification window for the final accuracy check.",
+          "confidence_check_prompt": "State confidence (0-100%) balancing speed and verified accuracy."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION",
+      "taxonomy_intervention_class": "INT-DOMAIN-FIRST-BOOKEND",
+      "intervention_class": "procedural_fluency",
+      "transfer_check_class": "TRN-EXTRANEOUS-FILTER",
+      "transfer_structural_shift": "Shifts from simplifying a single rational expression to solving an equation where at least one algebraic candidate root violates an initial domain constraint and must be explicitly rejected.",
+      "strategy_id": "STR-ERR-XT-DOMAIN-RESTRICTION-OMISSION-01",
+      "label": "Domain-First Bookend Habit",
+      "explanation_template": "Required validity restrictions or extraneous-root checks were omitted. Frame the domain at line 1 ('before') and filter every candidate root against it at the final line ('after').",
+      "contrast_example_hint": "Show an equation where algebraic squaring/clearing yields two roots, one creating division by zero or a negative radicand.",
+      "guided_drill_focus": "Write 'Domain:' in a top box and 'Check roots:' in a bottom box for two rational or surd equations.",
+      "independent_drill_focus": "Solve two equations containing restricted denominators or radicals and explicitly state accepted vs rejected roots.",
+      "transfer_challenge_prompt": "Solve an unfamiliar equation combining a variable denominator and a quadratic step; state all excluded values upfront and explicitly accept or reject every algebraic root obtained.",
+      "confidence_check_prompt": "Substitute every accepted root back into the original un-simplified stem; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-DOMAIN-RESTRICTION-OMISSION-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Undefined-Boundary Investigation",
+          "explanation_template": "Algebraic steps do not preserve equivalence when multiplying by zero or squaring both sides; domain constraints track the exact points where equivalence can break.",
+          "contrast_example_hint": "Demonstrate how dividing by (x - 3) behaves differently when x = 3 versus x != 3.",
+          "guided_drill_focus": "List exact forbidden values for two rational/radical/trig expressions before any manipulation.",
+          "independent_drill_focus": "Match two simplified forms with their missing original domain restrictions.",
+          "transfer_challenge_prompt": "Explain why a simplified rational function and its original expression are NOT identical functions everywhere, and specify the exact hole/restriction and graph impact.",
+          "confidence_check_prompt": "Rate confidence (0-100%) that no forbidden input survives in your final answer."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-DOMAIN-RESTRICTION-OMISSION-03",
+          "intervention_class": "trap_resistance",
+          "label": "Extraneous-Root Rejection Sweep",
+          "explanation_template": "Treat every algebraic root as a 'suspect' until it passes substitution in the original equation.",
+          "contrast_example_hint": "Show two roots where memo awards full marks only after crossing out the extraneous value with 'N/A' or 'invalid'.",
+          "guided_drill_focus": "Test each candidate root in the original left-hand and right-hand sides on two problems.",
+          "independent_drill_focus": "Solve two surd/rational equations keeping a visible reject/accept verdict per root.",
+          "transfer_challenge_prompt": "Given a completed solution missing its final validity check, identify any extraneous root that fails the original equation and justify its rejection concisely.",
+          "confidence_check_prompt": "Confirm every kept root evaluates cleanly on both LHS and RHS; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-XT-NOTATION-MISMATCH",
+      "taxonomy_intervention_class": "INT-NOTATION-PRECISION-REWRITE",
+      "intervention_class": "exam_language_decoding",
+      "transfer_check_class": "TRN-SYMBOL-TO-VERBAL",
+      "transfer_structural_shift": "Shifts from correcting a single missing prime/bracket to translating between formal symbolic statements and exact verbal mathematical meaning across two different contexts.",
+      "strategy_id": "STR-ERR-XT-NOTATION-MISMATCH-01",
+      "label": "Notation Precision Rewrite",
+      "explanation_template": "Ambiguous or invalid notation misrepresented the mathematical object (e.g., f(x) vs f'(x), sin x^2 vs sin^2 x, or false '=' chains). Formal symbols must match the exact object on each line.",
+      "contrast_example_hint": "Pair 'f(x) = x^2 = 2x' (false equality chain) against 'f(x) = x^2  =>  f'(x) = 2x'.",
+      "guided_drill_focus": "Rewrite two sloppy solution snippets using strict object labels (f(x), f'(x), LHS, RHS, implications) and correct brackets.",
+      "independent_drill_focus": "Write clean multi-line solutions for two calculus/trig prompts preserving exact notation on every line.",
+      "transfer_challenge_prompt": "Translate two verbal mathematical relationships from a different topic into strictly valid symbolic statements, and critique one subtly flawed equality chain.",
+      "confidence_check_prompt": "Check whether every '=' sign actually equates identical mathematical objects; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-XT-NOTATION-MISMATCH-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Object-Identity Labeling",
+          "explanation_template": "Functions, derivatives, angles, coordinates, and numbers are distinct types; never recycle a label across different types.",
+          "contrast_example_hint": "Compare an equation solving step, a function definition, and a derivative evaluation side by side.",
+          "guided_drill_focus": "Tag each line's mathematical object type (value, equation, function, derivative, ratio) before simplifying.",
+          "independent_drill_focus": "Annotate and fix notation mismatches in two mixed-topic snippets.",
+          "transfer_challenge_prompt": "Given a calculus or trig statement written ambiguously without brackets/primes, produce two distinct valid interpretations and identify which matches the prompt's intent.",
+          "confidence_check_prompt": "Rate confidence (0-100%) that every symbol carries a single unambiguous meaning."
+        },
+        {
+          "strategy_id": "STR-ERR-XT-NOTATION-MISMATCH-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Memo-Ready Line Format",
+          "explanation_template": "Adopting NSC memo conventions (explicit 'therefore', 'units', 'dx', and bracketed exponents) keeps communication rigorous under exam marking.",
+          "contrast_example_hint": "Compare an informal scratch-pad draft with a clean NSC memo-grade line sequence.",
+          "guided_drill_focus": "Polish two rough drafts into clean line-by-line memo notation.",
+          "independent_drill_focus": "Produce one notation-clean proof/derivation checking brackets, primes, and units.",
+          "transfer_challenge_prompt": "Rewrite a terse rough note from a geometry, stats, or calculus task into a formally marked memo-ready solution with unambiguous equality and units.",
+          "confidence_check_prompt": "Confirm units, primes, and brackets are present where required; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-ALG-CANCEL-TERMS",
+      "taxonomy_intervention_class": "INT-FACTOR-THEN-CANCEL",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-NUMERIC-COUNTEREXAMPLE-CANCEL",
+      "transfer_structural_shift": "Shifts from symbolic rational simplification to testing validity via numeric counterexamples and identifying cancelable factors inside a mixed-expression structure.",
+      "strategy_id": "STR-ERR-P1-ALG-CANCEL-TERMS-01",
+      "label": "Factor-Then-Cancel Protocol",
+      "explanation_template": "Additive terms were cancelled across a fraction bar without factorising first. Division cancels ONLY common multiplicative factors, never separated terms connected by + or -.",
+      "contrast_example_hint": "Show '(2+3)/(2+5) = 5/7 != 3/5' directly beside '(x+2)/(x+5)' vs '(2(x+1))/(2(x+3)) = (x+1)/(x+3)'.",
+      "guided_drill_focus": "Lock numerators and denominators in protective parentheses and fully factorise both before cancelling any common bracket.",
+      "independent_drill_focus": "Simplify two rational expressions stating the exact common factor cancelled and domain restriction.",
+      "transfer_challenge_prompt": "Given a rational fraction and two proposed simplifications (one cancelling a term, one factoring first), disprove the illegal cancellation using a numeric counterexample and complete the valid simplification with restrictions.",
+      "confidence_check_prompt": "Test your simplified fraction against the original at a safe integer (e.g., x = 2); rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-ALG-CANCEL-TERMS-02",
+          "intervention_class": "trap_resistance",
+          "label": "Instant Numeric Counterexample Test",
+          "explanation_template": "Whenever tempted to cross out matching symbols across a fraction bar, plug in x = 1 or x = 2 mentally to test if equality survives.",
+          "contrast_example_hint": "Contrast x^2/x = x (holds for x != 0) against (x^2 + 1)/x != x + 1 (fails at x = 2: 5/2 != 3).",
+          "guided_drill_focus": "Test three tempting cancellations with x = 2 and sort them into Legal vs Illegal.",
+          "independent_drill_focus": "Simplify two expressions using the mental numeric check before cancelling.",
+          "transfer_challenge_prompt": "Determine which algebraic simplification inside a difference-quotient or limit-prep expression is valid, disproving the distractor with a numerical substitution.",
+          "confidence_check_prompt": "Rate confidence (0-100%) after verifying numerical equality before and after cancellation."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-ALG-CANCEL-TERMS-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Protective-Bracket Factor Rewrite",
+          "explanation_template": "Wrapping every numerator and denominator in outer brackets reveals visually that '+' and '-' lock terms together as indivisible units.",
+          "contrast_example_hint": "Rewrite '(x + 3)/(x + 6)' as '[(x + 3)] / [(x + 6)]' to show x is NOT a standalone factor.",
+          "guided_drill_focus": "Wrap, factorise to product form, and cancel only matching complete bracket factors.",
+          "independent_drill_focus": "Complete two rational product/division simplifications using protective brackets.",
+          "transfer_challenge_prompt": "Simplify a division of two rational quadratic expressions by flipping, factoring completely, and cancelling only identical full factors (stating restrictions).",
+          "confidence_check_prompt": "Confirm every cancelled item was connected by multiplication; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-ALG-FRACTION-LCM",
+      "taxonomy_intervention_class": "INT-LCM-ALL-TERMS-LOCK",
+      "intervention_class": "procedural_fluency",
+      "transfer_check_class": "TRN-RATIONAL-EQUATION-CLEAR",
+      "transfer_structural_shift": "Shifts from clearing a simple binomial fraction to solving a multi-term rational equation with both polynomial denominators and a standalone constant term.",
+      "strategy_id": "STR-ERR-P1-ALG-FRACTION-LCM-01",
+      "label": "LCM All-Terms Multiplication Lock",
+      "explanation_template": "Denominators were dropped without multiplying every term on both sides by the complete LCM. Clearing fractions works only by scaling the entire equation equally.",
+      "contrast_example_hint": "Compare dropping '(x-1)' on one side against writing 'LCM * (term1) + LCM * (term2) = LCM * (constant)' explicitly.",
+      "guided_drill_focus": "Factor all denominators first, state LCM and restrictions, then place the LCM multiplier visibly in front of EVERY term including integers.",
+      "independent_drill_focus": "Solve two rational equations containing standalone constants using explicit LCM distribution.",
+      "transfer_challenge_prompt": "Solve an unfamiliar rational equation combining a factored quadratic denominator, a linear denominator, and a constant term on the RHS, explicitly checking excluded values before reporting valid roots.",
+      "confidence_check_prompt": "Verify every original denominator was divided cleanly and every constant was scaled; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-ALG-FRACTION-LCM-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Balance-Scale Equivalence",
+          "explanation_template": "An equation is a balanced scale: multiplying only fraction terms tilts the scale unless constants and non-fraction terms are multiplied identically.",
+          "contrast_example_hint": "Show '(x/2) + 1 = 3' multiplied only on x/2 gives 'x + 1 = 3' (x=2, WRONG!) versus scaling every term 'x + 2 = 6' (x=4, TRUE).",
+          "guided_drill_focus": "Test balance on two short rational equations by plugging roots back into the original equation.",
+          "independent_drill_focus": "Convert two rational equations to equivalent polynomial equations without losing constant scaling.",
+          "transfer_challenge_prompt": "Given a rational-equation step where the constant was left unscaled, identify the exact scaling error, repair the equation, and verify the true root satisfies LHS = RHS.",
+          "confidence_check_prompt": "Rate confidence (0-100%) after verifying LHS = RHS with your final root."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-ALG-FRACTION-LCM-03",
+          "intervention_class": "exam_language_decoding",
+          "label": "Combine-vs-Clear Distinction",
+          "explanation_template": "Expressions without '=' must keep the common denominator; only equations with '=' may clear the denominator by multiplying both sides.",
+          "contrast_example_hint": "Contrast simplifying '(2/x) + (3/(x+1))' (keep denominator) vs solving '(2/x) + (3/(x+1)) = 1' (multiply both sides).",
+          "guided_drill_focus": "Label two tasks 'EXPRESSION (keep LCD)' vs 'EQUATION (multiply all by LCM)' before starting.",
+          "independent_drill_focus": "Complete one expression combination and one equation solve without confusing the rules.",
+          "transfer_challenge_prompt": "Determine the valid next step for two look-alike rational tasks (one simplify, one solve), execute both accurately, and justify why the denominator disappears in only one of them.",
+          "confidence_check_prompt": "Check whether '=' is present before dropping any denominator; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-ALG-KMETHOD-SPLIT",
+      "taxonomy_intervention_class": "INT-KMETHOD-STRUCTURE-MAP",
+      "intervention_class": "procedural_fluency",
+      "transfer_check_class": "TRN-DISGUISED-QUADRATIC-SOLVE",
+      "transfer_structural_shift": "Shifts from a direct polynomial factor pair error to recognizing and solving a disguised quadratic using explicit substitution, product-sum verification, and full back-substitution.",
+      "strategy_id": "STR-ERR-P1-ALG-KMETHOD-SPLIT-01",
+      "label": "K-Method & ac-Pair Verification Map",
+      "explanation_template": "The quadratic factorisation, middle-term split, or k-substitution broke down. Verify BOTH product (p*q = a*c) and sum (p+q = b), and map the repeated block explicitly to k.",
+      "contrast_example_hint": "Show a flawed factor pair that hits only sum OR only product beside a verified ac-table hitting both constraints.",
+      "guided_drill_focus": "Circle the repeated expression as 'Let k = ...', write the standard quadratic in k, and build a quick p*q / p+q check row.",
+      "independent_drill_focus": "Factor and solve two non-monic quadratics or disguised quadratics, expanding back to verify.",
+      "transfer_challenge_prompt": "Recognize and solve a disguised quadratic in an exponential, surd, or rational context (e.g., 2^(2x) - 5*2^x + 4 = 0 or u + 6/u = 5) using k-substitution, checking all real roots back in the original equation.",
+      "confidence_check_prompt": "Re-multiply your factors mentally to confirm they reproduce the original quadratic; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-ALG-KMETHOD-SPLIT-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Structural Block Recognition",
+          "explanation_template": "Disguised quadratics share the template A*(block)^2 + B*(block) + C = 0 regardless of whether 'block' is x^2, 2^x, or (x+1).",
+          "contrast_example_hint": "Align three different-looking equations under a single A*k^2 + B*k + C = 0 frame.",
+          "guided_drill_focus": "Identify the hidden 'k' block in two unfamiliar equations before attempting any algebra.",
+          "independent_drill_focus": "Rewrite two equations purely in terms of k, verify discriminant/factor pairs, and back-substitute.",
+          "transfer_challenge_prompt": "Spot the quadratic-in-disguise structure inside a trigonometry or logarithm equation, rewrite it in terms of k, solve cleanly, and filter invalid k values.",
+          "confidence_check_prompt": "Rate confidence (0-100%) on your factorisation and validity filter after back-substitution."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-ALG-KMETHOD-SPLIT-03",
+          "intervention_class": "trap_resistance",
+          "label": "Quadratic Formula Cross-Check",
+          "explanation_template": "When an ac-pair feels slippery or signs clash, cross-checking with b^2 - 4ac reveals immediately whether rational factors even exist.",
+          "contrast_example_hint": "Compare guessing non-existent integer factors against checking the discriminant first.",
+          "guided_drill_focus": "Compute a*c and b^2 - 4ac on two tricky quadratics before committing to splitting vs formula.",
+          "independent_drill_focus": "Solve two quadratics verifying factored roots match formula roots.",
+          "transfer_challenge_prompt": "Decide whether a new disguised quadratic factors cleanly or needs the quadratic formula (surd/decimal form), execute accurately, and verify one root.",
+          "confidence_check_prompt": "State your confidence (0-100%) after verifying the sum and product of your roots."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-EXP-BASE-MISMATCH",
+      "taxonomy_intervention_class": "INT-PRIME-BASE-REWRITE",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-BASE-MATCH-VS-LOG-CHOICE",
+      "transfer_structural_shift": "Shifts from fixing a single base mismatch to deciding between prime-base rewriting and taking logarithms after isolating the exponential term.",
+      "strategy_id": "STR-ERR-P1-EXP-BASE-MISMATCH-01",
+      "label": "Prime-Base Rewrite First",
+      "explanation_template": "Exponents were equated before the bases were identical (or logs were taken before isolating the power). Only when b^f(x) = b^g(x) with matching base b > 0, b != 1 does f(x) = g(x).",
+      "contrast_example_hint": "Show '2^(x+1) = 4^x' rewritten correctly as '2^(x+1) = (2^2)^x = 2^(2x)' beside the illegal leap 'x+1 = x'.",
+      "guided_drill_focus": "Rewrite every numerical coefficient as a prime power in brackets before equating any exponents.",
+      "independent_drill_focus": "Solve two exponential equations requiring prime-base conversion (e.g., 4, 8, 9, 27, 1/3).",
+      "transfer_challenge_prompt": "Given two exponential equations—one solvable by matching prime bases and one requiring logarithms after isolating the exponential—select the right method for each and solve both accurately.",
+      "confidence_check_prompt": "Verify bases are identical (or power isolated before taking log) before dropping bases; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-EXP-BASE-MISMATCH-02",
+          "intervention_class": "procedural_fluency",
+          "label": "Isolate-Then-Log Pipeline",
+          "explanation_template": "When prime bases cannot match (e.g., 3^x = 10), you MUST isolate the exponential term first before taking logs of both sides.",
+          "contrast_example_hint": "Contrast '2 * 3^x = 18 => 3^x = 9 => x = 2' against falsely merging '2 * 3^x = 6^x'.",
+          "guided_drill_focus": "Isolate the power term visibly on LHS before rewriting as prime base or applying log.",
+          "independent_drill_focus": "Solve two equations with coefficients multiplying an exponential base.",
+          "transfer_challenge_prompt": "Solve a compound growth or decay equation A = P(1 + i)^n for n by isolating the power factor first, applying logs correctly, and checking reasonableness.",
+          "confidence_check_prompt": "Plug your solved exponent back into the original equation; rate confidence (0-100%)."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-EXP-BASE-MISMATCH-03",
+          "intervention_class": "exam_language_decoding",
+          "label": "Base-Family Classifier",
+          "explanation_template": "Scanning bases for shared prime roots ({2,4,8,16}, {3,9,27}, {5,25,125}) instantly separates algebraic base-match questions from log-approximation questions.",
+          "contrast_example_hint": "Contrast '9^(x-1) = 27^x' (exact prime family 3) against '2^x = 5' (no shared prime base -> logs).",
+          "guided_drill_focus": "Sort four exponential stems into 'Shared Prime Base' vs 'Isolate + Log' before solving.",
+          "independent_drill_focus": "Solve one item from each bucket cleanly.",
+          "transfer_challenge_prompt": "Given an unfamiliar mixed exponential problem with negative/fractional bases (e.g., (1/8)^x = 4^(x+2)), express both sides on a single prime base and verify with substitution.",
+          "confidence_check_prompt": "Rate confidence (0-100%) on your chosen base rewrite and power-of-a-power distribution."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-LOG-DOMAIN-INVALID",
+      "taxonomy_intervention_class": "INT-LOG-DOMAIN-FIRST-BOOKEND",
+      "intervention_class": "trap_resistance",
+      "transfer_check_class": "TRN-LOG-ROOT-VERIFICATION",
+      "transfer_structural_shift": "Shifts from noticing a single negative argument to solving a combined logarithmic equation yielding two algebraic roots where only one satisfies every original argument > 0 constraint.",
+      "strategy_id": "STR-ERR-P1-LOG-DOMAIN-INVALID-01",
+      "label": "Log Domain-First Bookend",
+      "explanation_template": "A candidate root produced a non-positive logarithm argument (<= 0) or invalid base (<= 0 or = 1). Real logarithms require strictly positive arguments and valid bases.",
+      "contrast_example_hint": "Show why x = -2 in log_2(x + 1) asks '2 to what power equals -1?', which has no real solution.",
+      "guided_drill_focus": "Write every log argument inequality (> 0) at the top of the solution before applying any log law to combine terms.",
+      "independent_drill_focus": "Solve two logarithmic equations explicitly intersecting candidate roots with the stated domain inequality.",
+      "transfer_challenge_prompt": "Solve an unfamiliar logarithmic equation whose quadratic yields two roots (one positive overall but still making one original log argument <= 0); explicitly accept/reject each root against every original log term.",
+      "confidence_check_prompt": "Check every original log argument (not the combined one!) with your final answer; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-LOG-DOMAIN-INVALID-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Inverse-Exponential Meaning Check",
+          "explanation_template": "Because y = log_b(x) means b^y = x with b > 0, no real exponent y can ever make b^y zero or negative.",
+          "contrast_example_hint": "Plot the vertical asymptote x = 0 of y = log_2(x) showing the graph never exists left of or on the y-axis.",
+          "guided_drill_focus": "Determine the domain boundary (asymptote) of two shifted log functions log_b(ax + c).",
+          "independent_drill_focus": "Evaluate validity of candidate x-values directly inside shifted log arguments.",
+          "transfer_challenge_prompt": "Link a shifted log function's graph domain/asymptote to the algebraic rejection condition when solving f(x) = g(x) involving that log function.",
+          "confidence_check_prompt": "Rate confidence (0-100%) that every kept root sits strictly right of every asymptote."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-LOG-DOMAIN-INVALID-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Original-Form Substitution Gate",
+          "explanation_template": "Combining log(x) + log(x-2) into log(x(x-2)) hides the individual sign traps (e.g., negative * negative looks positive!). Always test in the uncombined original line.",
+          "contrast_example_hint": "Show x = -1 makes x(x-2) = +3 look legal in the combined log, even though log(-1) and log(-3) are both undefined.",
+          "guided_drill_focus": "Test roots inside each separate original log term on two problems.",
+          "independent_drill_focus": "Audit two worked log solutions to flag the hidden extraneous root that slipped past combining.",
+          "transfer_challenge_prompt": "Critique a completed log-equation solution containing a false double-negative root accepted after combining logs; identify the exact uncombined argument that fails and state the true solution set.",
+          "confidence_check_prompt": "Verify each separate log term is strictly > 0; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-LOG-LAW-MISAPPLIED",
+      "taxonomy_intervention_class": "INT-LOG-LAW-CONTRAST-DRILL",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-LOG-COMBINE-AND-SWAP",
+      "transfer_structural_shift": "Shifts from spotting an illegal log(a+b) split to combining same-base logs, checking base equality, and converting cleanly to exponential form in an unfamiliar multi-step context.",
+      "strategy_id": "STR-ERR-P1-LOG-LAW-MISAPPLIED-01",
+      "label": "Log-Law Contrast Drill",
+      "explanation_template": "An invalid logarithmic identity or base-swap was used. Logarithms turn multiplication into addition and division into subtraction—they NEVER distribute across sums inside brackets.",
+      "contrast_example_hint": "Contrast 'log(10 + 10) = log(20) ~= 1.30' against 'log(10) + log(10) = 1 + 1 = 2' to break the linear log(a+b) illusion.",
+      "guided_drill_focus": "Pair each legal log law with its common illegal twin (sum-inside vs product-inside, mismatched bases, power rule) before rewriting.",
+      "independent_drill_focus": "Simplify and convert two same-base logarithmic expressions without fabricating distributive splits.",
+      "transfer_challenge_prompt": "Given an unfamiliar multi-term logarithmic equation requiring the power law, same-base combination, and log-to-exponential swap (plus domain check), solve step-by-step and verify numerically.",
+      "confidence_check_prompt": "Confirm bases match and no sum was split across log; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-LOG-LAW-MISAPPLIED-02",
+          "intervention_class": "procedural_fluency",
+          "label": "Base-Exponent Triangle Swap",
+          "explanation_template": "Converting log_b(A) = C strictly to b^C = A ('base stays base, answer becomes exponent') stops miswired exponential swaps.",
+          "contrast_example_hint": "Map 'log_2(8) = 3 <-> 2^3 = 8' beside the common inverted error '3^2 = 8'.",
+          "guided_drill_focus": "Perform four bidirectional swaps between log form and exponential form using the anchor phrase 'base stays base'.",
+          "independent_drill_focus": "Isolate the single log term on two equations and convert cleanly to exponential form.",
+          "transfer_challenge_prompt": "Solve a change-of-base or financial doubling-time problem by rewriting accurately between exponential and logarithmic forms and verifying with a calculator sanity check.",
+          "confidence_check_prompt": "Read your exponential swap back in words ('base to what power gives argument?'); rate confidence (0-100%)."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-LOG-LAW-MISAPPLIED-03",
+          "intervention_class": "trap_resistance",
+          "label": "Same-Base Pre-Merge Gate",
+          "explanation_template": "Just like fractions need a common denominator, logs require an identical base before any product/quotient law can merge them.",
+          "contrast_example_hint": "Contrast 'log_2(x) + log_2(3)' (mergeable) against 'log_2(x) + log_3(x)' (NOT directly mergeable).",
+          "guided_drill_focus": "Highlight every log base first and verify equality before applying any merge law.",
+          "independent_drill_focus": "Convert mismatched bases using change-of-base on one item and combine same-base terms on another.",
+          "transfer_challenge_prompt": "Evaluate an expression containing logs of two related bases (e.g., base 2 and base 4) without assuming they can be added directly, proving your answer via exact powers.",
+          "confidence_check_prompt": "Rate confidence (0-100%) on every base conversion and identity law applied."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-FUNC-COMPOSITION-ORDER",
+      "taxonomy_intervention_class": "INT-INSIDE-FIRST-PIPELINE",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-NON-COMMUTATIVE-COMPOSITION",
+      "transfer_structural_shift": "Shifts from a single numeric f(g(a)) reversal to comparing f(g(x)) vs g(f(x)) algebraically and interpreting composition via a table/graph machine pipeline.",
+      "strategy_id": "STR-ERR-P1-FUNC-COMPOSITION-ORDER-01",
+      "label": "Inside-First Pipeline Model",
+      "explanation_template": "Composite functions were evaluated outside-first or multiplied instead of substituted. Composition f(g(x)) means feed x into inner machine g FIRST, then feed that output into outer machine f.",
+      "contrast_example_hint": "Draw the two-box pipeline 'x -> [g] -> g(x) -> [f] -> f(g(x))' beside the reversed order 'x -> [f] -> [g]'.",
+      "guided_drill_focus": "Use a two-step 'Inner result =' then 'Outer(Inner result) =' template on two numerical and algebraic compositions.",
+      "independent_drill_focus": "Compute both f(g(x)) and g(f(x)) cleanly to verify they are generally distinct.",
+      "transfer_challenge_prompt": "Using a table or graph representation of two functions p and q (not just formulas), evaluate both p(q(a)) and q(p(a)) and explain why composition is non-commutative in this case.",
+      "confidence_check_prompt": "Confirm you applied the innermost bracket function FIRST; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-FUNC-COMPOSITION-ORDER-02",
+          "intervention_class": "procedural_fluency",
+          "label": "Empty-Slot Substitution Shell",
+          "explanation_template": "Writing the outer rule with blank parentheses f( [ ] ) before dropping the entire inner expression inside eliminates order swaps and multiplication confusion.",
+          "contrast_example_hint": "For f(x) = 2x + 3 and g(x) = x^2, write 'f( [ ] ) = 2( [ ] ) + 3', then drop 'x^2' inside.",
+          "guided_drill_focus": "Build the empty-slot shell before substituting in two composite-function tasks.",
+          "independent_drill_focus": "Evaluate f(g(x)) and f(f(x)) using explicit empty-slot shells.",
+          "transfer_challenge_prompt": "Given a linear function and its inverse candidate, compose both f(g(x)) and g(f(x)) via empty-slot shells to verify whether both collapse to x.",
+          "confidence_check_prompt": "Rate confidence (0-100%) after testing one concrete input x = 2 through both steps."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-FUNC-COMPOSITION-ORDER-03",
+          "intervention_class": "exam_language_decoding",
+          "label": "Notation-vs-Multiplication Gate",
+          "explanation_template": "The parentheses in f(g(x)) denote input nesting, never multiplication f * g * x.",
+          "contrast_example_hint": "Contrast 'f(g(2))' (input 2 to g, then output to f) against 'f(2) * g(2)' (product of two outputs).",
+          "guided_drill_focus": "Label two prompts 'SUBSTITUTE/COMPOSE' vs 'MULTIPLY OUTPUTS' before computing.",
+          "independent_drill_focus": "Compute both f(g(2)) and f(2)*g(2) for a given pair to contrast the numeric outcomes.",
+          "transfer_challenge_prompt": "Given a real-life two-stage conversion (e.g., Celsius to Fahrenheit or discount then tax), write which function acts inner vs outer and explain why swapping order alters the final result.",
+          "confidence_check_prompt": "Confirm your result reflects sequential input feeding rather than multiplication; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-SEQ-FORMULA-CONFUSION",
+      "taxonomy_intervention_class": "INT-SEQUENCE-CLASSIFIER-GATE",
+      "intervention_class": "exam_language_decoding",
+      "transfer_check_class": "TRN-PATTERN-TO-FORMULA-MATCH",
+      "transfer_structural_shift": "Shifts from substituting into a single misselected formula to classifying an unfamiliar mixed pattern/series stem (type + target quantity) before invoking any formula sheet entry.",
+      "strategy_id": "STR-ERR-P1-SEQ-FORMULA-CONFUSION-01",
+      "label": "Sequence Classifier Gate",
+      "explanation_template": "The wrong formula family (arithmetic vs geometric vs quadratic) or wrong target (term T_n vs sum S_n / S_inf) was chosen. Always classify pattern type AND target quantity before picking a formula.",
+      "contrast_example_hint": "Compare 'find the 12th term' (T_12) beside 'find the sum of the first 12 terms' (S_12) on the exact same sequence.",
+      "guided_drill_focus": "Complete a 2-question gate before solving: (1) Constant difference / second difference / constant ratio? (2) Single term T_n OR total sum S_n?",
+      "independent_drill_focus": "Classify and set up the opening formula line for three mixed sequence/series questions.",
+      "transfer_challenge_prompt": "Given two unfamiliar word problems (one asking for a specific term value, one asking for a cumulative total across n terms or sigma notation), classify both type and target, justify each formula choice, and solve completely.",
+      "confidence_check_prompt": "Re-read the prompt word ('term' vs 'sum' / 'sigma' / 'converge') and rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-SEQ-FORMULA-CONFUSION-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Difference-vs-Ratio Signature Test",
+          "explanation_template": "Every sequence announces its family through how consecutive terms relate: T_2 - T_1 = T_3 - T_2 (arithmetic), T_2/T_1 = T_3/T_2 (geometric), constant 2nd difference (quadratic).",
+          "contrast_example_hint": "Test 2, 4, 8, ... (d fails: 2 != 4; r holds: 2 = 2) beside 2, 4, 6, ... (d holds: 2 = 2; r fails: 2 != 1.5).",
+          "guided_drill_focus": "Compute BOTH T_2-T_1, T_3-T_2 AND T_2/T_1, T_3/T_2 before labeling d or r.",
+          "independent_drill_focus": "Classify two numeric sequences and one algebraic sequence (in terms of x).",
+          "transfer_challenge_prompt": "Given the first three terms of a sequence involving an unknown k, set up the correct constraint equation for arithmetic vs geometric and verify the resulting pattern.",
+          "confidence_check_prompt": "Rate confidence (0-100%) after confirming your signature test matches the first three terms."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-SEQ-FORMULA-CONFUSION-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Formula-Sheet Parameter Extraction",
+          "explanation_template": "Listing a, d (or r), n, and target (T_n or S_n) explicitly stops mixing n with T_n or using d inside a geometric formula.",
+          "contrast_example_hint": "Show 'Which term equals 81?' (find n given T_n = 81) beside 'What is the 81st term?' (find T_81 given n = 81).",
+          "guided_drill_focus": "Extract {type, target, a, d/r, n} visibly in a box before copying a formula from the sheet.",
+          "independent_drill_focus": "Solve two inverse prompts where n is unknown given T_n or S_n.",
+          "transfer_challenge_prompt": "Interpret a sigma-notation series starting at k = 0 or k = 2, extract the true first term a, common ratio/difference, and exact number of terms n, then evaluate the sum.",
+          "confidence_check_prompt": "Verify term count n = top - bottom + 1 (if sigma) and check your formula choice; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P1-CALC-RULE-OMISSION",
+      "taxonomy_intervention_class": "INT-PREP-DIFFERENTIATE-CHECK",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-INDEX-FORM-DERIVATIVE",
+      "transfer_structural_shift": "Shifts from a single power-rule slip to preparing a mixed expression (radical, reciprocal, product/fraction) into standard ax^n sum form before differentiating and verifying.",
+      "strategy_id": "STR-ERR-P1-CALC-RULE-OMISSION-01",
+      "label": "Prep -> Differentiate -> Check",
+      "explanation_template": "Differentiation was applied before rewriting surds, fractions, or brackets into standard ax^n form, or a power/constant rule term was missed. Prepare every term into ax^n BEFORE differentiating.",
+      "contrast_example_hint": "Show differentiating 1/x directly (wrong: 1/1) beside rewriting '1/x = x^(-1) => -1*x^(-2) = -1/x^2'.",
+      "guided_drill_focus": "Split working into two strictly separate lines labeled 'PREP (still f(x))' and 'DIFF (now f'(x))'.",
+      "independent_drill_focus": "Differentiate two mixed expressions containing roots, negative powers, and standalone constants.",
+      "transfer_challenge_prompt": "Given an unfamiliar quotient/product expression with a square root in the numerator (e.g., (x^2 - sqrt(x))/x), rewrite into ax^n sum form first, compute the exact derivative, and evaluate the gradient of the tangent at x = 4.",
+      "confidence_check_prompt": "Confirm constant terms vanished (d/dx(c)=0) and every exponent decreased by 1; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P1-CALC-RULE-OMISSION-02",
+          "intervention_class": "exam_language_decoding",
+          "label": "Derivative-vs-Algebra Separation",
+          "explanation_template": "Mixing algebraic rewriting and differentiation on the same line triggers partial differentiation where half the terms get differentiated and half do not.",
+          "contrast_example_hint": "Highlight a mixed line where 'x^2' became '2x' while '1/x' stayed untouched.",
+          "guided_drill_focus": "Underline every term in f(x) and verify ALL terms transition simultaneously on the single differentiation line.",
+          "independent_drill_focus": "Execute two stationary-point prep derivations with explicit term-count matching.",
+          "transfer_challenge_prompt": "Find the x-values of the turning points of a cubic function derived from an expanded factored expression, auditing every term's derivative transition.",
+          "confidence_check_prompt": "Count terms pre- and post-differentiation (accounting for constants -> 0); rate confidence (0-100%)."
+        },
+        {
+          "strategy_id": "STR-ERR-P1-CALC-RULE-OMISSION-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Exponent-Prep Cheat Sheet",
+          "explanation_template": "Fluency converting 1/x^n -> x^(-n) and sqrt(x^m) -> x^(m/2) removes friction before the power rule even begins.",
+          "contrast_example_hint": "Side-by-side table of '3/(2x^2) = (3/2)x^(-2)' avoiding the fatal error of lifting the constant 2 into the numerator.",
+          "guided_drill_focus": "Rewrite four tricky fraction/surd terms strictly into a*x^n form without differentiating yet.",
+          "independent_drill_focus": "Prepare and differentiate two terms with numerical denominators beside variable powers.",
+          "transfer_challenge_prompt": "Compute the derivative of an expression containing a fraction coefficient with variable denominator (e.g., 5/(3x^2) - 2*cbrt(x)) and rewrite your final derivative with positive exponents.",
+          "confidence_check_prompt": "Check coefficient stayed in its fraction position before differentiating; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P2-TRIG-QUADRANT-SIGN",
+      "taxonomy_intervention_class": "INT-CAST-PLANE-ANCHOR",
+      "intervention_class": "procedural_fluency",
+      "transfer_check_class": "TRN-FOUR-QUADRANT-REDUCTION",
+      "transfer_structural_shift": "Shifts from a single angle reduction sign error to solving a multi-quadrant reduction/general-solution problem anchored explicitly to the Cartesian unit circle.",
+      "strategy_id": "STR-ERR-P2-TRIG-QUADRANT-SIGN-01",
+      "label": "CAST Plane Anchor Method",
+      "explanation_template": "The wrong quadrant sign or missing quadrant branch appeared during trig reduction or general solution solving. Anchor every terminal angle visually on the CAST plane before picking sign or co-function.",
+      "contrast_example_hint": "Sketch 180+x in Quadrant III (where ONLY tan is positive -> cos is negative) beside 360-x in Quadrant IV.",
+      "guided_drill_focus": "For every reduction, draw a quick cross-axes, label the quadrant (I/II/III/IV), circle the sign from CAST, and check 90/270 co-function flip.",
+      "independent_drill_focus": "Reduce two compound trig expressions and find all solutions on [0, 360] deg.",
+      "transfer_challenge_prompt": "Evaluate a multi-factor reduction expression containing both 90-axis co-functions and obtuse/negative angles (e.g., cos(180+x), sin(90-x), tan(-x)), then find all valid angles in [-180, 180] deg for the resulting equation.",
+      "confidence_check_prompt": "Confirm every angle landed in the intended quadrant and check co-function rule; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P2-TRIG-QUADRANT-SIGN-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Original-Function Sign Check",
+          "explanation_template": "When reducing a co-function like sin(90 + x), the sign ALWAYS comes from the ORIGINAL function (sin in QII -> +), never from the new function (cos).",
+          "contrast_example_hint": "Contrast 'sin(90+x) = +cos(x)' (sin is + in QII) vs 'cos(90+x) = -sin(x)' (cos is - in QII).",
+          "guided_drill_focus": "Test both co-function reductions at a concrete acute angle (e.g., x = 20 deg -> 110 deg) using sign reasoning.",
+          "independent_drill_focus": "Complete two 90/270-axis reductions tagging 'original function sign'.",
+          "transfer_challenge_prompt": "Simplify a trig identity fraction combining sin(90+x) and cos(90+x) and verify numerically using x = 30 deg.",
+          "confidence_check_prompt": "Verify with one acute test angle (e.g., x = 30 deg); rate confidence (0-100%)."
+        },
+        {
+          "strategy_id": "STR-ERR-P2-TRIG-QUADRANT-SIGN-03",
+          "intervention_class": "trap_resistance",
+          "label": "Two-Branch General Solution Lock",
+          "explanation_template": "Every basic equation sin/cos/tan(theta) = k (with |k|<1) yields TWO distinct angle families per 360 deg cycle; check both CAST quadrants every time.",
+          "contrast_example_hint": "Show sin(theta) = -0.5 having roots in BOTH QIII (210 deg) AND QIV (330 deg), not only the calculator reference angle.",
+          "guided_drill_focus": "Write 'Ref angle =' then list BOTH positive/negative quadrants matching the equation's sign before adding k*360.",
+          "independent_drill_focus": "Solve two general solutions within a restricted interval like [-180, 180] deg.",
+          "transfer_challenge_prompt": "Find the complete general solution and specific roots inside [-90, 270] deg for a shifted trig equation like 2cos(2x - 30) = -1.",
+          "confidence_check_prompt": "Plug one root from EACH quadrant family back into the original equation; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P2-TRIG-IDENTITY-MISUSE",
+      "taxonomy_intervention_class": "INT-TRIG-LHS-RHS-SEPARATION",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-IDENTITY-PROOF-AUDIT",
+      "transfer_structural_shift": "Shifts from correcting a single illegal expansion to auditing a trig proof for LHS/RHS separation, valid identity laws, and root-preserving factoring.",
+      "strategy_id": "STR-ERR-P2-TRIG-IDENTITY-MISUSE-01",
+      "label": "LHS/RHS Separation & Exact Identity Law",
+      "explanation_template": "An invalid identity (such as sin(A+B)=sin A+sin B), mixed-side proof, or division by sin(x)/cos(x) occurred. Trig functions are non-linear, proofs work one side at a time, and variable factors must be factored—never divided away.",
+      "contrast_example_hint": "Test sin(30+60)=sin(90)=1 vs sin(30)+sin(60)=0.5+0.866=1.366; show LHS stays strictly separate from RHS.",
+      "guided_drill_focus": "Draw a vertical wall between LHS and RHS during proofs and factor out common sin(x)/cos(x) instead of dividing in equations.",
+      "independent_drill_focus": "Prove one trig identity staying strictly on one side, and solve one equation preserving the sin(x)=0 branch.",
+      "transfer_challenge_prompt": "Audit a flawed trig proof/equation script containing both an illegal trig expansion and a dropped factor root; explain why each step fails using a test angle and deliver the complete valid proof/solution.",
+      "confidence_check_prompt": "Confirm you never crossed '=' during a proof and never divided by sin/cos without handling 0; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P2-TRIG-IDENTITY-MISUSE-02",
+          "intervention_class": "trap_resistance",
+          "label": "Factor-Not-Divide Equation Rule",
+          "explanation_template": "Dividing both sides of sin(x)cos(x) = sin(x) by sin(x) silently deletes all solutions where sin(x) = 0. Move all terms to LHS and factor!",
+          "contrast_example_hint": "Compare dividing out sin(x) (loses 0, 180, 360 deg!) vs factoring sin(x)(cos(x) - 1) = 0.",
+          "guided_drill_focus": "Move everything to one side equal to 0 and factor out common trig ratios on two equations.",
+          "independent_drill_focus": "Solve two mixed trig equations retaining all zero-factor roots.",
+          "transfer_challenge_prompt": "Solve sin(2x) = cos(x) on [0, 360] deg by applying the double-angle identity and factoring rather than dividing out cos(x); state every root.",
+          "confidence_check_prompt": "Check whether cos(x)=0 or sin(x)=0 satisfies the original equation; rate confidence (0-100%)."
+        },
+        {
+          "strategy_id": "STR-ERR-P2-TRIG-IDENTITY-MISUSE-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Formula-Sheet Identity Anchor",
+          "explanation_template": "Compound and double-angle identities are non-distributive; always copy the exact identity skeleton from the formula sheet before substituting angles.",
+          "contrast_example_hint": "Pair 'cos(2x) = 1 - 2sin^2(x)' beside the false guess '2cos(x)'.",
+          "guided_drill_focus": "Copy the exact identity template first, then substitute A and B inside brackets on two items.",
+          "independent_drill_focus": "Prove two trig identities using sin^2+cos^2=1, tan=sin/cos, and sheet identities.",
+          "transfer_challenge_prompt": "Rewrite and simplify a compound-angle proof combining tan(x) and double-angle cos(2x) choosing the exact cos(2x) variant that cancels constants cleanly.",
+          "confidence_check_prompt": "Test your final identity simplification at x = 30 deg; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P2-GEO-REASON-MISSING",
+      "taxonomy_intervention_class": "INT-STATEMENT-REASON-PAIRING",
+      "intervention_class": "exam_language_decoding",
+      "transfer_check_class": "TRN-EUCLIDEAN-PROOF-JUSTIFY",
+      "transfer_structural_shift": "Shifts from adding a single missing theorem label to constructing a full paired Statement | Reason deductive chain across an unfamiliar circle/parallel-line rider.",
+      "strategy_id": "STR-ERR-P2-GEO-REASON-MISSING-01",
+      "label": "Statement-Reason Two-Column Pairing",
+      "explanation_template": "A geometric equality was stated without a matching valid theorem reason. In NSC Euclidean geometry, an unjustified visual claim earns zero statement-reason marks.",
+      "contrast_example_hint": "Compare bare 'angle A = angle B' (0/1) against 'angle A = angle B | angles in same segment' (1/1).",
+      "guided_drill_focus": "Format every proof step in a strict two-column table: 'Statement | Formal Reason' leaving no blank cell.",
+      "independent_drill_focus": "Complete two short circle-geometry riders with complete NSC-accepted reason wording.",
+      "transfer_challenge_prompt": "Using an unfamiliar rider diagram combining a tangent/cyclic quad and parallel lines, write a 3-step two-column proof where every angle equality cites its exact accepted theorem reason.",
+      "confidence_check_prompt": "Scan the Reason column: is every row non-empty and exact? Rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P2-GEO-REASON-MISSING-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Theorem-Trigger Phrase Matching",
+          "explanation_template": "Each geometric statement carries a unique warrant (e.g., 'tan chord theorem', 'ext angle of cyclic quad'); match the diagram feature to its exact formal name.",
+          "contrast_example_hint": "Contrast vague wording 'circle rule' (rejected) with exact 'angle at centre = 2x angle at circumference'.",
+          "guided_drill_focus": "Match three geometric statements to their precise accepted NSC theorem wording.",
+          "independent_drill_focus": "Annotate a partially completed rider inserting the exact missing theorem reasons.",
+          "transfer_challenge_prompt": "Critique a rider where every angle calculation is numerically right but two reasons are missing or vague; supply the exact accepted NSC reasons for full marks.",
+          "confidence_check_prompt": "Rate confidence (0-100%) that no vague reason ('circle rule', 'opposite angles') remains."
+        },
+        {
+          "strategy_id": "STR-ERR-P2-GEO-REASON-MISSING-03",
+          "intervention_class": "trap_resistance",
+          "label": "Reverse-Dependency Warrant Check",
+          "explanation_template": "Before naming a reason, double-check the exact diagram lines/points cited in the reason actually satisfy it (e.g., naming the parallel lines in 'alt angles; AB || CD').",
+          "contrast_example_hint": "Show 'alt angles' (missing pair) vs 'alt angles; AB || CD' (complete warrant).",
+          "guided_drill_focus": "Append the explicit parallel/radius/cyclic justification beside two geometry reasons.",
+          "independent_drill_focus": "Write two multi-step deduction chains linking each reason directly to given diagram features.",
+          "transfer_challenge_prompt": "Prove two triangles similar in a new geometric figure by explicitly pairing each of the three equal-angle statements with its valid theorem reason and final 'AAA' conclusion.",
+          "confidence_check_prompt": "Confirm every cited parallel line, chord, or centre condition is grounded in the stem; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P2-ANAL-GRADIENT-SWAP",
+      "taxonomy_intervention_class": "INT-LABELLED-COORDINATE-SLOPE",
+      "intervention_class": "procedural_fluency",
+      "transfer_check_class": "TRN-ORTHOGONAL-LINE-CHECK",
+      "transfer_structural_shift": "Shifts from a single gradient formula swap to deriving and verifying perpendicular/collinear lines from labelled coordinates inside a circle-tangent or triangle-altitude context.",
+      "strategy_id": "STR-ERR-P2-ANAL-GRADIENT-SWAP-01",
+      "label": "Labelled Coordinate Slope Routine",
+      "explanation_template": "Rise and run were inverted (delta x / delta y), point order mismatched, or perpendicular slopes failed m1*m2 = -1. Label (x1, y1) and (x2, y2) directly above coordinates before substituting.",
+      "contrast_example_hint": "Compare '(x2-x1)/(y2-y1)' (wrong) beside '(y2-y1)/(x2-x1)' with vertical rise over horizontal run arrows.",
+      "guided_drill_focus": "Write (x1, y1) and (x2, y2) above both points, keep point-2 minus point-1 aligned top and bottom, and verify sign matches upward/downward tilt.",
+      "independent_drill_focus": "Compute two gradients (one negative) and their corresponding perpendicular slopes verifying m1*m2 = -1.",
+      "transfer_challenge_prompt": "Given the centre of a circle and a point of tangency, calculate the radius gradient using labelled coordinates, find the perpendicular tangent gradient (checking m1*m2 = -1), and determine the tangent line equation.",
+      "confidence_check_prompt": "Check whether the line slopes up (+) or down (-) matches your gradient sign and verify m1*m2 = -1; rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P2-ANAL-GRADIENT-SWAP-02",
+          "intervention_class": "conceptual_repair",
+          "label": "Visual Rise/Run & Reciprocal Check",
+          "explanation_template": "A steep line has a large |m| (big rise, small run); a perpendicular line tilts the opposite direction (flip fraction AND flip sign).",
+          "contrast_example_hint": "Sketch slope +2 (steep uphill) beside perpendicular slope -1/2 (gentle downhill) versus +1/2 (wrong: still uphill!).",
+          "guided_drill_focus": "Sketch quick rise-over-run arrows for two coordinate pairs before plugging into the formula.",
+          "independent_drill_focus": "Test perpendicularity of two line pairs numerically via m1 * m2 == -1.",
+          "transfer_challenge_prompt": "Prove whether a triangle given by three vertex coordinates contains a right angle using gradient calculations and an explicit visual-tilt sanity check.",
+          "confidence_check_prompt": "Rate confidence (0-100%) after verifying the sign matches the sketch tilt."
+        },
+        {
+          "strategy_id": "STR-ERR-P2-ANAL-GRADIENT-SWAP-03",
+          "intervention_class": "trap_resistance",
+          "label": "Point-Order Alignment Lock",
+          "explanation_template": "Swapping point order on top but not bottom (y2 - y1)/(x1 - x2) silently multiplies the true gradient by -1.",
+          "contrast_example_hint": "Circle the leading subscripts '2 - 1' over '2 - 1' to enforce matching vertical order.",
+          "guided_drill_focus": "Compute the gradient of the same pair both ways (B-A and A-B) to prove order matches give the exact same value.",
+          "independent_drill_focus": "Compute two slopes using negative coordinates and double-check subscript alignment.",
+          "transfer_challenge_prompt": "Find an unknown coordinate k so that three points are collinear (equal gradients) and verify both computed slopes match in magnitude and sign.",
+          "confidence_check_prompt": "Confirm both top and bottom subtract in the exact same point order; rate confidence (0-100%)."
+        }
+      ]
+    },
+    {
+      "category_id": "ERR-P2-STAT-MEASURE-CONFUSION",
+      "taxonomy_intervention_class": "INT-STATS-CONTRAST-TABLE",
+      "intervention_class": "conceptual_repair",
+      "transfer_check_class": "TRN-DATA-INTERPRETATION-AUDIT",
+      "transfer_structural_shift": "Shifts from confusing two isolated summary statistics to auditing a skewed dataset, box-plot, or regression conclusion for valid measure choice and safe interpolation.",
+      "strategy_id": "STR-ERR-P2-STAT-MEASURE-CONFUSION-01",
+      "label": "Statistics Definition Contrast Table",
+      "explanation_template": "Distinct statistical measures or regression interpretations were treated as interchangeable. Match each measure strictly to its formal definition and sensitivity to outliers.",
+      "contrast_example_hint": "Contrast mean vs median on {2, 3, 4, 5, 100} (mean pulled to 22.8, median stays 4) and variance (squared units) vs standard deviation (original units).",
+      "guided_drill_focus": "Build a quick contrast row: Measure | What it measures | Outlier sensitive? | Units before answering two stats questions.",
+      "independent_drill_focus": "Interpret skewness (mean vs median) and spread (IQR vs range, SD vs variance) on two datasets.",
+      "transfer_challenge_prompt": "Audit a short statistical report containing a skewed salary distribution and a least-squares regression prediction well outside the data range; identify the misused summary measures/extrapolation and supply the valid interpretation.",
+      "confidence_check_prompt": "Confirm your chosen measure matches the exact prompt term (e.g., IQR not range, SD not variance); rate confidence (0-100%).",
+      "alternate_strategies": [
+        {
+          "strategy_id": "STR-ERR-P2-STAT-MEASURE-CONFUSION-02",
+          "intervention_class": "exam_language_decoding",
+          "label": "Regression Scope & Correlation Gate",
+          "explanation_template": "Correlation measures linear association strength only—never causation—and predicting outside [min x, max x] is risky extrapolation.",
+          "contrast_example_hint": "Contrast valid interpolation (inside recorded x-range) against unreliable extrapolation far beyond the sample.",
+          "guided_drill_focus": "Check the observed x-interval and correlation wording on two regression prompts.",
+          "independent_drill_focus": "Evaluate two statements distinguishing interpolation vs extrapolation and correlation vs causation.",
+          "transfer_challenge_prompt": "Given a scatter-plot summary with recorded x in [10, 40] and r = -0.86, interpret the relationship accurately and classify two proposed predictions as reliable or unreliable with justification.",
+          "confidence_check_prompt": "Rate confidence (0-100%) on your scope and wording precision."
+        },
+        {
+          "strategy_id": "STR-ERR-P2-STAT-MEASURE-CONFUSION-03",
+          "intervention_class": "procedural_fluency",
+          "label": "Box-Plot & Five-Number Mapping",
+          "explanation_template": "Anchoring Q1, Median (Q2), Q3, min, and max directly on a box-plot removes confusion between IQR (Q3 - Q1, middle 50%) and total range (max - min).",
+          "contrast_example_hint": "Label 'box width = IQR (50%)' beside 'total whisker span = range (100%)' directly on a skewed box plot.",
+          "guided_drill_focus": "Extract all five-number values first, then compute IQR, range, and skewness direction on two plots.",
+          "independent_drill_focus": "Compare two distributions using median/IQR rather than range alone.",
+          "transfer_challenge_prompt": "From an ogive (cumulative frequency curve), estimate Q1, Q2, Q3, calculate IQR, and describe how an added high outlier would affect mean vs median and range vs IQR.",
+          "confidence_check_prompt": "Check units and exact quartile subtraction; rate confidence (0-100%)."
+        }
+      ]
+    }
+  ]
+}
