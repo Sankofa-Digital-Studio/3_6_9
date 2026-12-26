@@ -28,6 +28,7 @@ const routes = {
   "question-pack-save": () => require("../server/question-pack-save"),
   "reasoning-events-ingest": () => require("../server/reasoning-events-ingest"),
   "reasoning-events-list": () => require("../server/reasoning-events-list"),
+  remediation: () => require("../server/remediation-api"),
   "resources-list": () => require("../server/resources-list"),
   roadmap: () => require("../server/roadmap"),
   "step-assessment-submit": () => require("../server/step-assessment-submit"),
