@@ -1,0 +1,1200 @@
+{
+  "schema": "nsc-diagnostic-fixtures/v1",
+  "version": "1.0.0",
+  "description": "46 gold-standard worked-error, ambiguous, clean-correct, and combined reasoning+mark-event fixtures for M2.4 diagnostic inference engine across Paper 1 topics and all 24 M2.1 taxonomy categories.",
+  "fixtures": [
+    {
+      "id": "FX-01",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-FIX-01",
+      "description": "Operator neglect: dropped square root sign while isolating x.",
+      "reasoning_events": [
+        {
+          "id": "fx01-e1",
+          "step_index": 0,
+          "observed_action": "Wrote x^2 = 16 as valid first step",
+          "correctness": "correct",
+          "confidence": 75
+        },
+        {
+          "id": "fx01-e2",
+          "step_index": 1,
+          "observed_action": "Dropped square root when solving sqrt(x - 2) = 4 and wrote x - 2 = 4",
+          "correctness": "incorrect",
+          "confidence": 60,
+          "tags": ["operator_neglect"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-OPERATOR-NEGLECT",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-02",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_002",
+      "student_code": "STU-FIX-02",
+      "description": "Sign propagation: lost negative sign transposing -3x.",
+      "reasoning_events": [
+        {
+          "id": "fx02-e1",
+          "step_index": 1,
+          "observed_action": "Lost negative sign when transposing -3x across equals sign",
+          "correctness": "incorrect",
+          "confidence": 55,
+          "tags": ["sign_error"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-SIGN-PROPAGATION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-03",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_003",
+      "student_code": "STU-FIX-03",
+      "description": "Premature closure: stopped at k without solving for x.",
+      "reasoning_events": [
+        {
+          "id": "fx03-e1",
+          "step_index": 0,
+          "observed_action": "Substituted k = x^2 - 1 correctly",
+          "correctness": "correct",
+          "confidence": 80
+        },
+        {
+          "id": "fx03-e2",
+          "step_index": 2,
+          "observed_action": "Stopped at k = 4 and k = -1 without solving back for x",
+          "correctness": "partial",
+          "confidence": 70,
+          "tags": ["premature_closure"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-PREMATURE-CLOSURE",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-04",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_004",
+      "student_code": "STU-FIX-04",
+      "description": "Partial distribution: only distributed multiplier to first term inside bracket.",
+      "reasoning_events": [
+        {
+          "id": "fx04-e1",
+          "step_index": 0,
+          "observed_action": "Expanded -2(x - 5) as -2x - 5; only distributed to first term",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["partial_distribution"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-PARTIAL-DISTRIBUTION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-05",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "series",
+      "question_id": "series_001",
+      "student_code": "STU-FIX-05",
+      "description": "Theorem-condition neglect: applied S_inf without verifying |r| < 1.",
+      "reasoning_events": [
+        {
+          "id": "fx05-e1",
+          "step_index": 1,
+          "observed_action": "Applied sum to infinity formula; did not check |r|<1 for r = 3/2",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["theorem_condition"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-06",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "finance",
+      "question_id": "finance_001",
+      "student_code": "STU-FIX-06",
+      "description": "Calculator dependence: premature rounding of intermediate compound factor.",
+      "reasoning_events": [
+        {
+          "id": "fx06-e1",
+          "step_index": 1,
+          "observed_action": "Premature rounding of (1 + 0.085/12) to 1.01 before raising to power 48",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["calculator_dependence"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-CALCULATOR-DEPENDENCE",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-07",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_005",
+      "student_code": "STU-FIX-07",
+      "description": "Confidence mismatch: high confidence (95) on incorrect algebraic step.",
+      "reasoning_events": [
+        {
+          "id": "fx07-e1",
+          "step_index": 0,
+          "observed_action": "Reported 2x + 3 = 11 gives x = 7",
+          "correctness": "incorrect",
+          "confidence": 95,
+          "signals": ["confidence_gap_high"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-CONFIDENCE-MISMATCH",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-08",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "finance",
+      "question_id": "finance_002",
+      "student_code": "STU-FIX-08",
+      "description": "Time-pressure slip: valid method followed by rushed transcription error.",
+      "reasoning_events": [
+        {
+          "id": "fx08-e1",
+          "step_index": 0,
+          "observed_action": "Set up A = P(1 + i)^n with correct rate and compounding periods",
+          "correctness": "correct",
+          "confidence": 75
+        },
+        {
+          "id": "fx08-e2",
+          "step_index": 2,
+          "observed_action": "Copied wrong number under time pressure on final line",
+          "correctness": "incorrect",
+          "confidence": 40,
+          "signals": ["time_pressure_high"],
+          "raw_evidence": { "remaining_seconds": 45, "time_pressure": true }
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-TIME-PRESSURE-SLIP",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-09",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_006",
+      "student_code": "STU-FIX-09",
+      "description": "Domain restriction omission: failed to exclude division by zero.",
+      "reasoning_events": [
+        {
+          "id": "fx09-e1",
+          "step_index": 2,
+          "observed_action": "Solved rational equation cleanly but did not reject extraneous root causing division by zero",
+          "correctness": "partial",
+          "confidence": 70,
+          "tags": ["domain_check"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-10",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "functions",
+      "question_id": "functions_001",
+      "student_code": "STU-FIX-10",
+      "description": "Notation mismatch: omitted derivative prime when writing f'(x).",
+      "reasoning_events": [
+        {
+          "id": "fx10-e1",
+          "step_index": 1,
+          "observed_action": "Wrote f(x) = 3x^2 - 4 when reporting the derivative (missing derivative prime)",
+          "correctness": "partial",
+          "confidence": 70,
+          "tags": ["notation_error"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-NOTATION-MISMATCH",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-11",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_007",
+      "student_code": "STU-FIX-11",
+      "description": "Cancelling terms instead of factors in rational expression.",
+      "reasoning_events": [
+        {
+          "id": "fx11-e1",
+          "step_index": 0,
+          "observed_action": "Cancelled terms in (x+2)/(x+5) to write 2/5",
+          "correctness": "incorrect",
+          "confidence": 70,
+          "tags": ["algebra_simplify"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-ALG-CANCEL-TERMS",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-12",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_008",
+      "student_code": "STU-FIX-12",
+      "description": "Fraction LCM clearing failure: dropped denominator without scaling constant.",
+      "reasoning_events": [
+        {
+          "id": "fx12-e1",
+          "step_index": 1,
+          "observed_action": "Dropped denominator on left without multiplying right-hand constant term by LCM",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["fraction_lcm"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-ALG-FRACTION-LCM",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-13",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_009",
+      "student_code": "STU-FIX-13",
+      "description": "K-method / quadratic factoring failure: wrong ac pair.",
+      "reasoning_events": [
+        {
+          "id": "fx13-e1",
+          "step_index": 1,
+          "observed_action": "Chose wrong ac pair during middle term split of 2x^2 - 7x + 3",
+          "correctness": "incorrect",
+          "confidence": 60,
+          "tags": ["kmethod_middle_term"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-ALG-KMETHOD-SPLIT",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-14",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "exponentials",
+      "question_id": "exponentials_001",
+      "student_code": "STU-FIX-14",
+      "description": "Exponential base mismatch: equated exponents before matching bases.",
+      "reasoning_events": [
+        {
+          "id": "fx14-e1",
+          "step_index": 0,
+          "observed_action": "Equated exponents directly for 2^(x+1) = 4^x with different bases",
+          "correctness": "incorrect",
+          "confidence": 68,
+          "tags": ["exp_same_base"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-EXP-BASE-MISMATCH",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-15",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_001",
+      "student_code": "STU-FIX-15",
+      "description": "Logarithm domain violation: accepted root producing negative argument.",
+      "reasoning_events": [
+        {
+          "id": "fx15-e1",
+          "step_index": 3,
+          "observed_action": "Kept x = -3 giving negative log argument in log_2(x)",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["log_domain"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-LOG-DOMAIN-INVALID",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-16",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_002",
+      "student_code": "STU-FIX-16",
+      "description": "Logarithm law misapplication: split log(x+3) into log(x)+log(3).",
+      "reasoning_events": [
+        {
+          "id": "fx16-e1",
+          "step_index": 1,
+          "observed_action": "Rewrote log(x+3) as log(x) + log(3)",
+          "correctness": "incorrect",
+          "confidence": 70,
+          "tags": ["log_laws"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-LOG-LAW-MISAPPLIED",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-17",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "functions",
+      "question_id": "functions_002",
+      "student_code": "STU-FIX-17",
+      "description": "Function composition order reversal: evaluated g(f(2)) instead of f(g(2)).",
+      "reasoning_events": [
+        {
+          "id": "fx17-e1",
+          "step_index": 0,
+          "observed_action": "Evaluated g(f(2)) instead of f(g(2)); reversed composition order",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["function_composition_order"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-FUNC-COMPOSITION-ORDER",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-18",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "number_patterns",
+      "question_id": "number_patterns_001",
+      "student_code": "STU-FIX-18",
+      "description": "Sequence formula confusion: used T_n instead of S_n.",
+      "reasoning_events": [
+        {
+          "id": "fx18-e1",
+          "step_index": 1,
+          "observed_action": "Used Tn instead of Sn when asked for sum of first 12 terms",
+          "correctness": "incorrect",
+          "confidence": 60,
+          "tags": ["sequence_formula"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-19",
+      "group": "single_category",
+      "paper_id": "P1",
+      "topic_id": "functions",
+      "question_id": "functions_003",
+      "student_code": "STU-FIX-19",
+      "description": "Calculus rule omission: applied power rule without index form rewrite.",
+      "reasoning_events": [
+        {
+          "id": "fx19-e1",
+          "step_index": 0,
+          "observed_action": "Power rule error on 1/x without rewriting as x^(-1) before differentiating",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["calculus_rule"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-CALC-RULE-OMISSION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-20",
+      "group": "single_category",
+      "paper_id": "P2",
+      "topic_id": "trigonometry",
+      "question_id": "trig_001",
+      "student_code": "STU-FIX-20",
+      "description": "Trig quadrant sign error on CAST diagram.",
+      "reasoning_events": [
+        {
+          "id": "fx20-e1",
+          "step_index": 1,
+          "observed_action": "Used positive sign for cos(180 + x) due to wrong quadrant sign on CAST diagram",
+          "correctness": "incorrect",
+          "confidence": 60,
+          "tags": ["trig_quadrant"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P2-TRIG-QUADRANT-SIGN",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-21",
+      "group": "single_category",
+      "paper_id": "P2",
+      "topic_id": "trigonometry",
+      "question_id": "trig_002",
+      "student_code": "STU-FIX-21",
+      "description": "Trig identity misuse: divided by sin(x) losing roots.",
+      "reasoning_events": [
+        {
+          "id": "fx21-e1",
+          "step_index": 1,
+          "observed_action": "Divided by sin(x) on both sides and lost sin(x)=0 solutions",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["trig_identity"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P2-TRIG-IDENTITY-MISUSE",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-22",
+      "group": "single_category",
+      "paper_id": "P2",
+      "topic_id": "euclidean_geometry",
+      "question_id": "geo_001",
+      "student_code": "STU-FIX-22",
+      "description": "Euclidean geometry statement without reason.",
+      "reasoning_events": [
+        {
+          "id": "fx22-e1",
+          "step_index": 2,
+          "observed_action": "Stated angle A = angle B with no reason given in proof",
+          "correctness": "partial",
+          "confidence": 70,
+          "tags": ["geometry_reason"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P2-GEO-REASON-MISSING",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-23",
+      "group": "single_category",
+      "paper_id": "P2",
+      "topic_id": "analytical_geometry",
+      "question_id": "anal_001",
+      "student_code": "STU-FIX-23",
+      "description": "Analytical geometry gradient swapped run over rise.",
+      "reasoning_events": [
+        {
+          "id": "fx23-e1",
+          "step_index": 0,
+          "observed_action": "Computed run over rise when calculating slope between A(1,2) and B(5,10)",
+          "correctness": "incorrect",
+          "confidence": 60,
+          "tags": ["analytical_gradient"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P2-ANAL-GRADIENT-SWAP",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-24",
+      "group": "single_category",
+      "paper_id": "P2",
+      "topic_id": "statistics",
+      "question_id": "stat_001",
+      "student_code": "STU-FIX-24",
+      "description": "Statistics measure confusion: mean vs median on skewed distribution.",
+      "reasoning_events": [
+        {
+          "id": "fx24-e1",
+          "step_index": 0,
+          "observed_action": "Confused mean and median for skewed learner mark distribution",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["statistics_measure"]
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P2-STAT-MEASURE-CONFUSION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-25",
+      "group": "heuristic_paper1",
+      "paper_id": "P1",
+      "topic_id": "probability",
+      "question_id": "probability_001",
+      "student_code": "STU-FIX-25",
+      "description": "Probability heuristic: unverified independence precondition.",
+      "reasoning_events": [
+        {
+          "id": "fx25-e1",
+          "step_index": 1,
+          "observed_action": "Multiplied P(A)*P(B) assuming independent events under unverified precondition",
+          "correctness": "incorrect",
+          "confidence": 55
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+      "expected_match_kind": "heuristic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-26",
+      "group": "heuristic_paper1",
+      "paper_id": "P1",
+      "topic_id": "probability",
+      "question_id": "probability_002",
+      "student_code": "STU-FIX-26",
+      "description": "Probability heuristic: rounded intermediate decimal too early.",
+      "reasoning_events": [
+        {
+          "id": "fx26-e1",
+          "step_index": 2,
+          "observed_action": "Rounded too early to 0.33 instead of keeping 1/3 giving rounding error in final probability",
+          "correctness": "incorrect",
+          "confidence": 50
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-CALCULATOR-DEPENDENCE",
+      "expected_match_kind": "heuristic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-27",
+      "group": "heuristic_paper1",
+      "paper_id": "P1",
+      "topic_id": "series",
+      "question_id": "series_002",
+      "student_code": "STU-FIX-27",
+      "description": "Series heuristic: confused arithmetic common difference vs geometric ratio.",
+      "reasoning_events": [
+        {
+          "id": "fx27-e1",
+          "step_index": 0,
+          "observed_action": "Used arithmetic formula on geometric sequence with common difference vs ratio confusion",
+          "correctness": "incorrect",
+          "confidence": 55
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION",
+      "expected_match_kind": "heuristic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-28",
+      "group": "heuristic_paper1",
+      "paper_id": "P1",
+      "topic_id": "number_patterns",
+      "question_id": "number_patterns_002",
+      "student_code": "STU-FIX-28",
+      "description": "Number patterns heuristic: sign slip in second-difference term.",
+      "reasoning_events": [
+        {
+          "id": "fx28-e1",
+          "step_index": 1,
+          "observed_action": "Made a wrong sign when solving 2a = -4 giving a = 2",
+          "correctness": "incorrect",
+          "confidence": 60
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-SIGN-PROPAGATION",
+      "expected_match_kind": "heuristic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-29",
+      "group": "heuristic_paper1",
+      "paper_id": "P1",
+      "topic_id": "exponentials",
+      "question_id": "exponentials_002",
+      "student_code": "STU-FIX-29",
+      "description": "Exponentials heuristic: unmatched base rewritten incorrectly.",
+      "reasoning_events": [
+        {
+          "id": "fx29-e1",
+          "step_index": 0,
+          "observed_action": "Left unmatched base in 9^x = 27^(x-1) and simplified exponent base wrong",
+          "correctness": "incorrect",
+          "confidence": 58
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-P1-EXP-BASE-MISMATCH",
+      "expected_match_kind": "heuristic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-30",
+      "group": "heuristic_paper1",
+      "paper_id": "P1",
+      "topic_id": "functions",
+      "question_id": "functions_004",
+      "student_code": "STU-FIX-30",
+      "description": "Functions heuristic: stopped early after finding x-coordinate of turning point.",
+      "reasoning_events": [
+        {
+          "id": "fx30-e1",
+          "step_index": 2,
+          "observed_action": "Only gave x = 3 for turning point with missing y-coordinate",
+          "correctness": "partial",
+          "confidence": 60
+        }
+      ],
+      "mark_events": [],
+      "expected_primary_category_id": "ERR-XT-PREMATURE-CLOSURE",
+      "expected_match_kind": "heuristic",
+      "expected_min_hypotheses": 1,
+      "expected_ambiguous": false
+    },
+    {
+      "id": "FX-31",
+      "group": "ambiguous",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-FIX-31",
+      "description": "Ambiguous: wrong factorisation could stem from sign slip or bad factor pair.",
+      "reasoning_events": [
+        {
+          "id": "fx31-e1",
+          "step_index": 0,
+          "observed_action": "Wrote (x + 3)(x - 7) = 0 with a wrong sign and quadratic factor error",
+          "correctness": "incorrect",
+          "confidence": 60
+        }
+      ],
+      "mark_events": [
+        {
+          "mark_id": "ALG001-M1",
+          "mark_type": "M",
+          "max_marks": 2,
+          "awarded_marks": 0,
+          "status": "failed",
+          "reason": "Factorisation into linear binomials incorrect.",
+          "misconception_tags": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION"]
+        }
+      ],
+      "expected_allowed_top_categories": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION"],
+      "expected_min_hypotheses": 2,
+      "expected_ambiguous": true
+    },
+    {
+      "id": "FX-32",
+      "group": "ambiguous",
+      "paper_id": "P1",
+      "topic_id": "series",
+      "question_id": "series_003",
+      "student_code": "STU-FIX-32",
+      "description": "Ambiguous: sum-to-infinity misuse overlaps formula confusion and theorem condition neglect.",
+      "reasoning_events": [
+        {
+          "id": "fx32-e1",
+          "step_index": 1,
+          "observed_action": "Applied sum to infinity formula on arithmetic vs geometric mixed problem with unverified precondition",
+          "correctness": "incorrect",
+          "confidence": 55
+        }
+      ],
+      "mark_events": [],
+      "expected_allowed_top_categories": ["ERR-XT-THEOREM-CONDITION-NEGLECT", "ERR-P1-SEQ-FORMULA-CONFUSION"],
+      "expected_min_hypotheses": 2,
+      "expected_ambiguous": true
+    },
+    {
+      "id": "FX-33",
+      "group": "ambiguous",
+      "paper_id": "P1",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_003",
+      "student_code": "STU-FIX-33",
+      "description": "Ambiguous: log equation solution has both combined log law issue and log domain issue.",
+      "reasoning_events": [
+        {
+          "id": "fx33-e1",
+          "step_index": 2,
+          "observed_action": "Combined log terms incorrectly and kept negative root in log argument",
+          "correctness": "incorrect",
+          "confidence": 65
+        }
+      ],
+      "mark_events": [],
+      "expected_allowed_top_categories": ["ERR-P1-LOG-LAW-MISAPPLIED", "ERR-P1-LOG-DOMAIN-INVALID"],
+      "expected_min_hypotheses": 2,
+      "expected_ambiguous": true
+    },
+    {
+      "id": "FX-34",
+      "group": "ambiguous",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_010",
+      "student_code": "STU-FIX-34",
+      "description": "Ambiguous: rational equation error could be partial distribution or fraction LCM clearing.",
+      "reasoning_events": [
+        {
+          "id": "fx34-e1",
+          "step_index": 1,
+          "observed_action": "Had incomplete expansion and dropped denominator without multiplying constant term",
+          "correctness": "incorrect",
+          "confidence": 50
+        }
+      ],
+      "mark_events": [],
+      "expected_allowed_top_categories": ["ERR-P1-ALG-FRACTION-LCM", "ERR-XT-PARTIAL-DISTRIBUTION"],
+      "expected_min_hypotheses": 2,
+      "expected_ambiguous": true
+    },
+    {
+      "id": "FX-35",
+      "group": "ambiguous",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_011",
+      "student_code": "STU-FIX-35",
+      "description": "Ambiguous: failed mark event carrying two competing taxonomy tags with minimal text.",
+      "reasoning_events": [
+        {
+          "id": "fx35-e1",
+          "step_index": 2,
+          "observed_action": "Line 2 produced x = 4 instead of x = 7",
+          "correctness": "incorrect",
+          "confidence": 50
+        }
+      ],
+      "mark_events": [
+        {
+          "mark_id": "ALG001-A2",
+          "mark_type": "A",
+          "max_marks": 1,
+          "awarded_marks": 0,
+          "status": "failed",
+          "reason": "Second root missing or incorrect.",
+          "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-PREMATURE-CLOSURE"]
+        }
+      ],
+      "expected_allowed_top_categories": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-PREMATURE-CLOSURE"],
+      "expected_min_hypotheses": 2,
+      "expected_ambiguous": true
+    },
+    {
+      "id": "FX-36",
+      "group": "clean_correct",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-FIX-36",
+      "description": "Clean correct quadratic factorisation with all marks awarded.",
+      "reasoning_events": [
+        {
+          "id": "fx36-e1",
+          "step_index": 0,
+          "observed_action": "Factorised x^2 - 10x + 21 into (x - 3)(x - 7) = 0",
+          "correctness": "correct",
+          "confidence": 85
+        },
+        {
+          "id": "fx36-e2",
+          "step_index": 1,
+          "observed_action": "Solved x = 3 or x = 7 and verified both roots",
+          "correctness": "correct",
+          "confidence": 90
+        }
+      ],
+      "mark_events": [
+        { "mark_id": "ALG001-M1", "mark_type": "M", "max_marks": 2, "awarded_marks": 2, "status": "awarded", "reason": "Criterion met.", "misconception_tags": [] },
+        { "mark_id": "ALG001-A1", "mark_type": "A", "max_marks": 1, "awarded_marks": 1, "status": "awarded", "reason": "Criterion met.", "misconception_tags": [] },
+        { "mark_id": "ALG001-A2", "mark_type": "A", "max_marks": 1, "awarded_marks": 1, "status": "awarded", "reason": "Criterion met.", "misconception_tags": [] }
+      ],
+      "expected_diagnosis_count": 0
+    },
+    {
+      "id": "FX-37",
+      "group": "clean_correct",
+      "paper_id": "P1",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_076",
+      "student_code": "STU-FIX-37",
+      "description": "Clean correct log equation including explicit domain check and rejection.",
+      "reasoning_events": [
+        {
+          "id": "fx37-e1",
+          "step_index": 0,
+          "observed_action": "Stated log domain restriction x > 2 before solving",
+          "correctness": "correct",
+          "confidence": 80
+        },
+        {
+          "id": "fx37-e2",
+          "step_index": 1,
+          "observed_action": "Applied product log law correctly and rejected negative root",
+          "correctness": "correct",
+          "confidence": 85
+        }
+      ],
+      "mark_events": [
+        { "mark_id": "LOG076-M1", "mark_type": "M", "max_marks": 1, "awarded_marks": 1, "status": "awarded", "reason": "Domain stated.", "misconception_tags": [] },
+        { "mark_id": "LOG076-M2", "mark_type": "M", "max_marks": 1, "awarded_marks": 1, "status": "awarded", "reason": "Product law valid.", "misconception_tags": [] }
+      ],
+      "expected_diagnosis_count": 0
+    },
+    {
+      "id": "FX-38",
+      "group": "clean_correct",
+      "paper_id": "P1",
+      "topic_id": "finance",
+      "question_id": "finance_001",
+      "student_code": "STU-FIX-38",
+      "description": "Clean correct finance compounding with exact intermediate precision.",
+      "reasoning_events": [
+        {
+          "id": "fx38-e1",
+          "step_index": 0,
+          "observed_action": "Substituted exact P, i, n into A = P(1+i)^n without premature rounding",
+          "correctness": "correct",
+          "confidence": 80
+        },
+        {
+          "id": "fx38-e2",
+          "step_index": 1,
+          "observed_action": "Computed final answer rounded to 2 decimal places accurately",
+          "correctness": "correct",
+          "confidence": 85
+        }
+      ],
+      "mark_events": [],
+      "expected_diagnosis_count": 0
+    },
+    {
+      "id": "FX-39",
+      "group": "clean_correct",
+      "paper_id": "P1",
+      "topic_id": "series",
+      "question_id": "series_001",
+      "student_code": "STU-FIX-39",
+      "description": "Clean correct geometric series sum verification.",
+      "reasoning_events": [
+        {
+          "id": "fx39-e1",
+          "step_index": 0,
+          "observed_action": "Checked |r| < 1 and confirmed convergence before applying sum to infinity",
+          "correctness": "correct",
+          "confidence": 90
+        }
+      ],
+      "mark_events": [],
+      "expected_diagnosis_count": 0
+    },
+    {
+      "id": "FX-40",
+      "group": "clean_correct",
+      "paper_id": "P1",
+      "topic_id": "probability",
+      "question_id": "probability_001",
+      "student_code": "STU-FIX-40",
+      "description": "Clean correct probability tree evaluation.",
+      "reasoning_events": [
+        {
+          "id": "fx40-e1",
+          "step_index": 0,
+          "observed_action": "Constructed complete probability tree with branch sums equal to 1",
+          "correctness": "correct",
+          "confidence": 75
+        },
+        {
+          "id": "fx40-e2",
+          "step_index": 1,
+          "observed_action": "Summed mutually exclusive paths to obtain exact fraction 7/12",
+          "correctness": "correct",
+          "confidence": 80
+        }
+      ],
+      "mark_events": [],
+      "expected_diagnosis_count": 0
+    },
+    {
+      "id": "FX-41",
+      "group": "combined_reasoning_and_marks",
+      "paper_id": "P1",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_076",
+      "student_code": "STU-FIX-41",
+      "description": "Combined: fatal log law error corroborated by M2.3 denied downstream marks.",
+      "reasoning_events": [
+        {
+          "id": "fx41-e1",
+          "step_index": 0,
+          "observed_action": "Stated domain x > 2 correctly",
+          "correctness": "correct",
+          "confidence": 80
+        },
+        {
+          "id": "fx41-e2",
+          "step_index": 1,
+          "observed_action": "Rewrote log(x+1) + log(x-2) as log(x+1+x-2)",
+          "correctness": "incorrect",
+          "confidence": 90,
+          "tags": ["log_laws"]
+        }
+      ],
+      "mark_events": [
+        { "mark_id": "LOG076-M1", "mark_type": "M", "max_marks": 1, "awarded_marks": 1, "status": "awarded", "reason": "Domain check valid.", "misconception_tags": [] },
+        { "mark_id": "LOG076-M2", "mark_type": "M", "max_marks": 1, "awarded_marks": 0, "status": "failed", "reason": "Fatal conceptual error: added arguments inside log.", "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"] },
+        { "mark_id": "LOG076-M3", "mark_type": "M", "max_marks": 1, "awarded_marks": 0, "status": "denied_fatal_error", "reason": "Denied after LOG076-M2.", "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"] }
+      ],
+      "expected_primary_category_id": "ERR-P1-LOG-LAW-MISAPPLIED",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 2,
+      "expected_also_includes": ["ERR-XT-CONFIDENCE-MISMATCH"],
+      "expected_requires_mark_citation": true
+    },
+    {
+      "id": "FX-42",
+      "group": "combined_reasoning_and_marks",
+      "paper_id": "P1",
+      "topic_id": "algebra",
+      "question_id": "algebra_066",
+      "student_code": "STU-FIX-42",
+      "description": "Combined: sign slip corroborated by failed mark with CA follow-through preserved.",
+      "reasoning_events": [
+        {
+          "id": "fx42-e1",
+          "step_index": 0,
+          "observed_action": "Set up simultaneous elimination cleanly",
+          "correctness": "correct",
+          "confidence": 80
+        },
+        {
+          "id": "fx42-e2",
+          "step_index": 1,
+          "observed_action": "Lost negative sign during elimination giving wrong y value",
+          "correctness": "incorrect",
+          "confidence": 65,
+          "tags": ["sign_error"]
+        }
+      ],
+      "mark_events": [
+        { "mark_id": "ALG066-M1", "mark_type": "M", "max_marks": 2, "awarded_marks": 2, "status": "awarded", "reason": "Elimination setup valid.", "misconception_tags": [] },
+        { "mark_id": "ALG066-A1", "mark_type": "A", "max_marks": 1, "awarded_marks": 0, "status": "failed", "reason": "Incorrect sign in elimination.", "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"] },
+        { "mark_id": "ALG066-CA1", "mark_type": "CA", "max_marks": 1, "awarded_marks": 1, "status": "awarded_ca", "reason": "CA awarded.", "misconception_tags": [] }
+      ],
+      "expected_primary_category_id": "ERR-XT-SIGN-PROPAGATION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_requires_mark_citation": true
+    },
+    {
+      "id": "FX-43",
+      "group": "combined_reasoning_and_marks",
+      "paper_id": "P1",
+      "topic_id": "exponentials",
+      "question_id": "exponentials_001",
+      "student_code": "STU-FIX-43",
+      "description": "Combined: unique mark event alone triggers deterministic diagnosis.",
+      "reasoning_events": [],
+      "mark_events": [
+        { "mark_id": "EXP001-M1", "mark_type": "M", "max_marks": 2, "awarded_marks": 0, "status": "failed", "reason": "Failed to rewrite both sides to base 2.", "misconception_tags": ["ERR-P1-EXP-BASE-MISMATCH"] }
+      ],
+      "expected_primary_category_id": "ERR-P1-EXP-BASE-MISMATCH",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_requires_mark_citation": true
+    },
+    {
+      "id": "FX-44",
+      "group": "combined_reasoning_and_marks",
+      "paper_id": "P1",
+      "topic_id": "number_patterns",
+      "question_id": "number_patterns_003",
+      "student_code": "STU-FIX-44",
+      "description": "Combined: sequence formula confusion corroborated by failed rubric mark.",
+      "reasoning_events": [
+        {
+          "id": "fx44-e1",
+          "step_index": 0,
+          "observed_action": "Substituted into T_n instead of S_n formula for partial sum",
+          "correctness": "incorrect",
+          "confidence": 60,
+          "tags": ["sequence_formula"]
+        }
+      ],
+      "mark_events": [
+        { "mark_id": "NP003-M1", "mark_type": "M", "max_marks": 2, "awarded_marks": 0, "status": "failed", "reason": "Wrong formula selected for sum.", "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"] }
+      ],
+      "expected_primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_requires_mark_citation": true
+    },
+    {
+      "id": "FX-45",
+      "group": "combined_reasoning_and_marks",
+      "paper_id": "P1",
+      "topic_id": "finance",
+      "question_id": "finance_003",
+      "student_code": "STU-FIX-45",
+      "description": "Combined: premature rounding plus high confidence mismatch.",
+      "reasoning_events": [
+        {
+          "id": "fx45-e1",
+          "step_index": 1,
+          "observed_action": "Premature rounding of effective monthly interest rate led to wrong balance",
+          "correctness": "incorrect",
+          "confidence": 92
+        }
+      ],
+      "mark_events": [
+        { "mark_id": "FIN003-A1", "mark_type": "A", "max_marks": 1, "awarded_marks": 0, "status": "failed", "reason": "Accuracy lost due to rounding intermediate rate.", "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"] }
+      ],
+      "expected_primary_category_id": "ERR-XT-CALCULATOR-DEPENDENCE",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 2,
+      "expected_also_includes": ["ERR-XT-CONFIDENCE-MISMATCH"],
+      "expected_requires_mark_citation": true
+    },
+    {
+      "id": "FX-46",
+      "group": "combined_reasoning_and_marks",
+      "paper_id": "P1",
+      "topic_id": "functions",
+      "question_id": "functions_005",
+      "student_code": "STU-FIX-46",
+      "description": "Combined: reversed function composition corroborated by failed mark.",
+      "reasoning_events": [
+        {
+          "id": "fx46-e1",
+          "step_index": 0,
+          "observed_action": "Evaluated g(f(x)) instead of f(g(x)) for composite function prompt",
+          "correctness": "incorrect",
+          "confidence": 60
+        }
+      ],
+      "mark_events": [
+        { "mark_id": "FUN005-M1", "mark_type": "M", "max_marks": 2, "awarded_marks": 0, "status": "failed", "reason": "Substituted outer function before inner.", "misconception_tags": ["ERR-P1-FUNC-COMPOSITION-ORDER"] }
+      ],
+      "expected_primary_category_id": "ERR-P1-FUNC-COMPOSITION-ORDER",
+      "expected_match_kind": "deterministic",
+      "expected_min_hypotheses": 1,
+      "expected_requires_mark_citation": true
+    }
+  ],
+  "recurrence_groups": [
+    {
+      "id": "REC-01",
+      "description": "Sign propagation recurs across algebra, functions, and number_patterns while keeping ERR-P1-LOG-DOMAIN-INVALID distinct.",
+      "records": [
+        { "student_code": "STU-REC-1", "topic_id": "algebra", "question_id": "algebra_001", "category_id": "ERR-XT-SIGN-PROPAGATION", "match_kind": "deterministic", "confidence": 0.9, "occurred_at": "2026-11-01T08:00:00Z" },
+        { "student_code": "STU-REC-1", "topic_id": "functions", "question_id": "functions_002", "category_id": "ERR-XT-SIGN-PROPAGATION", "match_kind": "deterministic", "confidence": 0.85, "occurred_at": "2026-11-03T10:30:00Z" },
+        { "student_code": "STU-REC-1", "topic_id": "number_patterns", "question_id": "number_patterns_002", "category_id": "ERR-XT-SIGN-PROPAGATION", "match_kind": "heuristic", "confidence": 0.62, "occurred_at": "2026-11-05T14:15:00Z" },
+        { "student_code": "STU-REC-1", "topic_id": "logarithms", "question_id": "logarithms_001", "category_id": "ERR-P1-LOG-DOMAIN-INVALID", "match_kind": "deterministic", "confidence": 0.88, "occurred_at": "2026-11-06T09:00:00Z" }
+      ],
+      "expected_distinct_categories": 2,
+      "expected_cross_topic_category_ids": ["ERR-XT-SIGN-PROPAGATION"],
+      "expected_latest_timestamp": "2026-11-05T14:15:00.000Z"
+    },
+    {
+      "id": "REC-02",
+      "description": "Domain restriction omission and theorem-condition neglect stay separate across algebra, series, and probability.",
+      "records": [
+        { "student_code": "STU-REC-2", "topic_id": "algebra", "question_id": "algebra_006", "category_id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION", "match_kind": "deterministic", "confidence": 0.86, "occurred_at": "2026-11-02T11:00:00Z" },
+        { "student_code": "STU-REC-2", "topic_id": "functions", "question_id": "functions_006", "category_id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION", "match_kind": "deterministic", "confidence": 0.84, "occurred_at": "2026-11-04T12:00:00Z" },
+        { "student_code": "STU-REC-2", "topic_id": "series", "question_id": "series_001", "category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT", "match_kind": "deterministic", "confidence": 0.88, "occurred_at": "2026-11-05T08:00:00Z" },
+        { "student_code": "STU-REC-2", "topic_id": "probability", "question_id": "probability_001", "category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT", "match_kind": "heuristic", "confidence": 0.58, "occurred_at": "2026-11-07T16:45:00Z" }
+      ],
+      "expected_distinct_categories": 2,
+      "expected_cross_topic_category_ids": ["ERR-XT-DOMAIN-RESTRICTION-OMISSION", "ERR-XT-THEOREM-CONDITION-NEGLECT"]
+    }
+  ]
+}
