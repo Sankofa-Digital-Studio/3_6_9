@@ -7,6 +7,7 @@ const routes = {
   "comfort-list": () => require("../server/comfort-list"),
   "comfort-save": () => require("../server/comfort-save"),
   "dev-health": () => require("../server/dev-health"),
+  "diagnostic-inference": () => require("../server/diagnostic-inference-api"),
   "error-log": () => require("../server/error-log"),
   "feedback-archive-list": () => require("../server/feedback-archive-list"),
   "feedback-archive-save": () => require("../server/feedback-archive-save"),
