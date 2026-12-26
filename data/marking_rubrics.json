@@ -1,0 +1,2218 @@
+{
+  "schema": "nsc-marking-rubrics/v1",
+  "version": "1.0.0",
+  "description": "Structured NSC Paper 1 memo marking rubrics modeling mark-bearing events (M, A, CA), step dependencies, follow-through rules, fatal conceptual errors, alternate valid methods, and M2.1 cognitive-error taxonomy tags.",
+  "rubrics": [
+    {
+      "question_id": "algebra_001",
+      "paper_id": "paper1",
+      "topic_id": "algebra",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "factorisation",
+          "label": "Factorisation into linear binomials",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "ALG001-M1",
+              "criterion": "Correctly factorise x^2 - 10x + 21 into (x - 3)(x - 7) = 0.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["(x - 3)(x - 7) = 0", "(x - 7)(x - 3) = 0"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Identifies factor pair (-3, -7) with product 21 and sum -10."
+            },
+            {
+              "mark_id": "ALG001-A1",
+              "criterion": "State first root x = 3.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG001-M1"],
+              "acceptable_forms": ["x = 3", "3"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Applies zero-product property to (x - 3) = 0."
+            },
+            {
+              "mark_id": "ALG001-A2",
+              "criterion": "State second root x = 7.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG001-M1"],
+              "acceptable_forms": ["x = 7", "7"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Applies zero-product property to (x - 7) = 0."
+            }
+          ]
+        },
+        {
+          "method_id": "quadratic_formula",
+          "label": "Quadratic formula substitution",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "ALG001-ALT-M1",
+              "criterion": "Substitute a = 1, b = -10, c = 21 correctly into the quadratic formula.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["x = (10 +- sqrt((-10)^2 - 4(1)(21))) / (2(1))", "x = (10 +- sqrt(100 - 84)) / 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-OPERATOR-NEGLECT"],
+              "explanation": "Correct substitution into x = (-b +- sqrt(b^2 - 4ac)) / (2a)."
+            },
+            {
+              "mark_id": "ALG001-ALT-M2",
+              "criterion": "Evaluate discriminant correctly to get sqrt(16) = 4.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["ALG001-ALT-M1"],
+              "acceptable_forms": ["sqrt(16) = 4", "x = (10 +- 4) / 2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Computes 100 - 84 = 16 and takes square root."
+            },
+            {
+              "mark_id": "ALG001-ALT-A1",
+              "criterion": "Obtain x = 3.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["ALG001-ALT-M2"],
+              "acceptable_forms": ["x = 3", "3"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Simplifies (10 - 4)/2 = 3."
+            },
+            {
+              "mark_id": "ALG001-ALT-A2",
+              "criterion": "Obtain x = 7.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["ALG001-ALT-M2"],
+              "acceptable_forms": ["x = 7", "7"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Simplifies (10 + 4)/2 = 7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "algebra_026",
+      "paper_id": "paper1",
+      "topic_id": "algebra",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "divide_common_factor",
+          "label": "Divide by GCF 2 then factorise",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "ALG026-M1",
+              "criterion": "Divide the whole equation by 2 to obtain x^2 - 8x + 15 = 0.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["x^2 - 8x + 15 = 0", "2(x^2 - 8x + 15) = 0"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PARTIAL-DISTRIBUTION"],
+              "explanation": "Removes common factor 2 from every term cleanly."
+            },
+            {
+              "mark_id": "ALG026-M2",
+              "criterion": "Factorise x^2 - 8x + 15 = 0 into (x - 3)(x - 5) = 0.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["ALG026-M1"],
+              "acceptable_forms": ["(x - 3)(x - 5) = 0", "2(x - 3)(x - 5) = 0"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Splits quadratic into valid linear factors."
+            },
+            {
+              "mark_id": "ALG026-A1",
+              "criterion": "Conclude x = 3.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG026-M2"],
+              "acceptable_forms": ["x = 3", "3"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Solves first linear factor."
+            },
+            {
+              "mark_id": "ALG026-A2",
+              "criterion": "Conclude x = 5.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG026-M2"],
+              "acceptable_forms": ["x = 5", "5"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Solves second linear factor."
+            }
+          ]
+        },
+        {
+          "method_id": "quadratic_formula",
+          "label": "Direct quadratic formula on 2x^2 - 16x + 30 = 0",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "ALG026-ALT-M1",
+              "criterion": "Substitute a = 2, b = -16, c = 30 into the quadratic formula.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["x = (16 +- sqrt((-16)^2 - 4(2)(30))) / 4", "x = (16 +- sqrt(256 - 240)) / 4"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-OPERATOR-NEGLECT"],
+              "explanation": "Substitutes original coefficients directly into the formula."
+            },
+            {
+              "mark_id": "ALG026-ALT-M2",
+              "criterion": "Simplify discriminant to sqrt(16) = 4.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["ALG026-ALT-M1"],
+              "acceptable_forms": ["x = (16 +- 4) / 4", "sqrt(16) = 4"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Evaluates 256 - 240 = 16."
+            },
+            {
+              "mark_id": "ALG026-ALT-CA1",
+              "criterion": "Obtain both roots x = 3 and x = 5.",
+              "mark_type": "CA",
+              "mark_value": 2,
+              "depends_on": ["ALG026-ALT-M2"],
+              "acceptable_forms": ["x = 3 or x = 5", "3, 5"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Computes (16 - 4)/4 = 3 and (16 + 4)/4 = 5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "algebra_066",
+      "paper_id": "paper1",
+      "topic_id": "algebra",
+      "total_marks": 6,
+      "methods": [
+        {
+          "method_id": "elimination",
+          "label": "Eliminate x by subtracting equations",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "ALG066-M1",
+              "criterion": "Subtract (2x - 2y = -2) from (2x + y = 7) to eliminate x.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["(2x + y) - (2x - 2y) = 7 - (-2)", "3y = 9"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-PARTIAL-DISTRIBUTION"],
+              "explanation": "Aligned x-coefficients cancel cleanly; signs on -2y and -2 are properly distributed."
+            },
+            {
+              "mark_id": "ALG066-A1",
+              "criterion": "Solve 3y = 9 to get y = 3.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG066-M1"],
+              "acceptable_forms": ["y = 3"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Divides both sides by 3."
+            },
+            {
+              "mark_id": "ALG066-M2",
+              "criterion": "Substitute y = 3 into an original equation.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["ALG066-A1"],
+              "acceptable_forms": ["2x + 3 = 7", "2x - 2(3) = -2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Back-substitutes into original equation rather than stopping at y."
+            },
+            {
+              "mark_id": "ALG066-CA1",
+              "criterion": "Solve for x = 2.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["ALG066-M2"],
+              "acceptable_forms": ["x = 2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Computes 2x = 4 so x = 2 consistently."
+            },
+            {
+              "mark_id": "ALG066-A2",
+              "criterion": "State final solution as ordered pair (2, 3).",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG066-A1", "ALG066-CA1"],
+              "acceptable_forms": ["(2, 3)", "x = 2, y = 3"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-NOTATION-MISMATCH"],
+              "explanation": "Formats both coordinates in (x, y) order."
+            }
+          ]
+        },
+        {
+          "method_id": "substitution",
+          "label": "Isolate y from equation 1 and substitute into equation 2",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "ALG066-ALT-M1",
+              "criterion": "Rearrange first equation to y = 7 - 2x.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["y = 7 - 2x", "y = -2x + 7"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Correctly isolates y in terms of x."
+            },
+            {
+              "mark_id": "ALG066-ALT-M2",
+              "criterion": "Substitute y = 7 - 2x into 2x - 2y = -2.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["ALG066-ALT-M1"],
+              "acceptable_forms": ["2x - 2(7 - 2x) = -2", "6x - 14 = -2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PARTIAL-DISTRIBUTION", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Distributes -2 across both terms of (7 - 2x)."
+            },
+            {
+              "mark_id": "ALG066-ALT-CA1",
+              "criterion": "Solve to obtain x = 2.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["ALG066-ALT-M2"],
+              "acceptable_forms": ["x = 2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "6x = 12 yields x = 2."
+            },
+            {
+              "mark_id": "ALG066-ALT-M3",
+              "criterion": "Back-substitute x = 2 into y = 7 - 2x to get y = 3.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["ALG066-ALT-CA1"],
+              "acceptable_forms": ["y = 7 - 4 = 3", "y = 3"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Completes system by finding y."
+            },
+            {
+              "mark_id": "ALG066-ALT-A1",
+              "criterion": "Write final ordered pair (2, 3).",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG066-ALT-M3"],
+              "acceptable_forms": ["(2, 3)", "x = 2, y = 3"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-NOTATION-MISMATCH"],
+              "explanation": "Orders coordinates correctly as (x, y)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "algebra_086",
+      "paper_id": "paper1",
+      "topic_id": "algebra",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "factor_and_parabola",
+          "label": "Factorise then use upward parabola sign region",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "ALG086-M1",
+              "criterion": "Factorise x^2 + 2x - 8 into (x + 4)(x - 2) <= 0.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["(x + 4)(x - 2) <= 0", "(x - 2)(x + 4) <= 0"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Finds factors giving product -8 and sum +2."
+            },
+            {
+              "mark_id": "ALG086-A1",
+              "criterion": "Identify critical values x = -4 and x = 2.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["ALG086-M1"],
+              "acceptable_forms": ["cv: -4 and 2", "x = -4, x = 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Locates roots of boundary equation."
+            },
+            {
+              "mark_id": "ALG086-A2",
+              "criterion": "Select inclusive between-roots interval -4 <= x <= 2.",
+              "mark_type": "CA",
+              "mark_value": 2,
+              "depends_on": ["ALG086-A1"],
+              "acceptable_forms": ["-4 <= x <= 2", "x in [-4; 2]", "[-4, 2]"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-NOTATION-MISMATCH", "ERR-XT-DOMAIN-RESTRICTION-OMISSION"],
+              "explanation": "Selects region below/on x-axis for upward parabola including endpoints."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "functions_001",
+      "paper_id": "paper1",
+      "topic_id": "functions",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "evaluate_inside_first",
+          "label": "Evaluate g(-6) first then substitute into f",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "FUN001-M1",
+              "criterion": "Identify inner function evaluation g(-6) = (-6)^2 + 1.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["g(-6) = (-6)^2 + 1", "g(-6) = 36 + 1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-FUNC-COMPOSITION-ORDER", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Evaluates inner function first instead of reversing composition order."
+            },
+            {
+              "mark_id": "FUN001-A1",
+              "criterion": "Compute g(-6) = 37.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["FUN001-M1"],
+              "acceptable_forms": ["37", "g(-6) = 37"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Squares -6 to +36 and adds 1."
+            },
+            {
+              "mark_id": "FUN001-M2",
+              "criterion": "Substitute result into f: f(37) = 2(37) - 10.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["FUN001-A1"],
+              "acceptable_forms": ["f(37) = 2(37) - 10", "74 - 10"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Feeds output of g into outer function f."
+            },
+            {
+              "mark_id": "FUN001-CA1",
+              "criterion": "Obtain final value 64.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["FUN001-M2"],
+              "acceptable_forms": ["64", "f(g(-6)) = 64"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Computes 74 - 10 = 64."
+            }
+          ]
+        },
+        {
+          "method_id": "algebraic_composition",
+          "label": "Derive f(g(x)) first then substitute x = -6",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "FUN001-ALT-M1",
+              "criterion": "Substitute g(x) into f(x): f(g(x)) = 2(x^2 + 1) - 10.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["2(x^2 + 1) - 10", "2x^2 - 8"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-FUNC-COMPOSITION-ORDER", "ERR-XT-PARTIAL-DISTRIBUTION"],
+              "explanation": "Forms symbolic composite rule correctly."
+            },
+            {
+              "mark_id": "FUN001-ALT-M2",
+              "criterion": "Substitute x = -6 into composite expression.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["FUN001-ALT-M1"],
+              "acceptable_forms": ["2(-6)^2 - 8", "2(36) - 8"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Evaluates quadratic composite at x = -6."
+            },
+            {
+              "mark_id": "FUN001-ALT-CA1",
+              "criterion": "Conclude f(g(-6)) = 64.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["FUN001-ALT-M2"],
+              "acceptable_forms": ["64", "f(g(-6)) = 64"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "72 - 8 = 64."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "functions_081",
+      "paper_id": "paper1",
+      "topic_id": "functions",
+      "total_marks": 3,
+      "methods": [
+        {
+          "method_id": "intercept_and_slope",
+          "label": "Zero substitution for intercepts plus gradient interpretation",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "FUN081-A1",
+              "criterion": "State y-intercept (0, -18).",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["(0, -18)", "y = -18"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-NOTATION-MISMATCH"],
+              "explanation": "Sets x = 0 to read constant term -18."
+            },
+            {
+              "mark_id": "FUN081-A2",
+              "criterion": "Set y = 0 and solve to state x-intercept (9, 0).",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["(9, 0)", "x = 9"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Solves 2x - 18 = 0 giving x = 9."
+            },
+            {
+              "mark_id": "FUN081-A3",
+              "criterion": "Interpret gradient m = 2 as rising 2 units for every 1 unit right.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["rises by 2 for each unit right", "increasing at rate 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Connects positive slope coefficient to upward rate of change."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "functions_101",
+      "paper_id": "paper1",
+      "topic_id": "functions",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "average_gradient_formula",
+          "label": "Evaluate endpoints and compute (f(b) - f(a)) / (b - a)",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "FUN101-M1",
+              "criterion": "Evaluate f(-10) = -24 and f(-5) = -14.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["f(-10) = -24, f(-5) = -14", "(-10, -24) and (-5, -14)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Substitutes both x-values cleanly into f(x) = 2x - 4."
+            },
+            {
+              "mark_id": "FUN101-M2",
+              "criterion": "Substitute coordinates into average gradient formula (-14 - (-24)) / (-5 - (-10)).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["FUN101-M1"],
+              "acceptable_forms": ["(-14 - (-24)) / (-5 - (-10))", "10 / 5"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P2-ANAL-GRADIENT-SWAP", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Uses rise/run with matching point order."
+            },
+            {
+              "mark_id": "FUN101-A1",
+              "criterion": "Obtain average gradient equal to 2.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["FUN101-M2"],
+              "acceptable_forms": ["2", "m_avg = 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Simplifies 10/5 = 2."
+            },
+            {
+              "mark_id": "FUN101-A2",
+              "criterion": "Explain that linear functions have a constant rate of change/gradient across any interval.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["FUN101-A1"],
+              "acceptable_forms": ["constant rate of change", "same gradient everywhere"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Links average gradient back to linearity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "functions_126",
+      "paper_id": "paper1",
+      "topic_id": "functions",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "denominator_restriction",
+          "label": "Set denominator non-zero and justify undefined division",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "FUN126-M1",
+              "criterion": "Identify restriction condition x - 2 != 0.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["x - 2 != 0", "denominator != 0"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-DOMAIN-RESTRICTION-OMISSION"],
+              "explanation": "Enforces rational denominator exclusion before stating domain."
+            },
+            {
+              "mark_id": "FUN126-A1",
+              "criterion": "State domain x != 2 (x in R, x != 2).",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": ["FUN126-M1"],
+              "acceptable_forms": ["x != 2", "x in R, x != 2", "(-inf, 2) U (2, inf)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-NOTATION-MISMATCH", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Solves exclusion accurately and expresses domain."
+            },
+            {
+              "mark_id": "FUN126-A2",
+              "criterion": "Explain that x = 2 causes division by zero, which is undefined.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["FUN126-M1"],
+              "acceptable_forms": ["division by zero is undefined", "1/0 is undefined"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Gives mathematical reason for excluding x = 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "logarithms_001",
+      "paper_id": "paper1",
+      "topic_id": "logarithms",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "power_law_direct",
+          "label": "Evaluate each log term directly using inverse law",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "LOG001-M1",
+              "criterion": "Apply log_b(b^k) = k to first term: log_2(2^2) = 2.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["2", "2 log_2(2) = 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Recognises inverse relationship between log base 2 and power of 2."
+            },
+            {
+              "mark_id": "LOG001-M2",
+              "criterion": "Apply log_b(b^k) = k to second term: log_2(2^1) = 1.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["1", "1 log_2(2) = 1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Evaluates log_2(2) = 1."
+            },
+            {
+              "mark_id": "LOG001-A1",
+              "criterion": "Subtract 2 - 1 to obtain 1.",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": ["LOG001-M1", "LOG001-M2"],
+              "acceptable_forms": ["1", "2 - 1 = 1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Completes subtraction accurately."
+            }
+          ]
+        },
+        {
+          "method_id": "quotient_law",
+          "label": "Combine using log quotient law first",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "LOG001-ALT-M1",
+              "criterion": "Combine logs using quotient law: log_2(2^2 / 2^1).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["log_2(2^2 / 2^1)", "log_2(4 / 2)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Converts difference of matching-base logs to quotient."
+            },
+            {
+              "mark_id": "LOG001-ALT-M2",
+              "criterion": "Simplify inside argument to log_2(2).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["LOG001-ALT-M1"],
+              "acceptable_forms": ["log_2(2)", "log_2(2^1)"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-EXP-BASE-MISMATCH"],
+              "explanation": "Simplifies 2^2 / 2^1 = 2."
+            },
+            {
+              "mark_id": "LOG001-ALT-A1",
+              "criterion": "Evaluate log_2(2) = 1.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["LOG001-ALT-M2"],
+              "acceptable_forms": ["1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Applies log_b(b) = 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "logarithms_041",
+      "paper_id": "paper1",
+      "topic_id": "logarithms",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "one_to_one_equating",
+          "label": "State domain, equate arguments, solve and verify",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "LOG041-M1",
+              "criterion": "State domain restriction x + 1 > 0 (i.e., x > -1).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["x > -1", "x + 1 > 0"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-LOG-DOMAIN-INVALID"],
+              "explanation": "Checks positivity of log argument before solving."
+            },
+            {
+              "mark_id": "LOG041-M2",
+              "criterion": "Justify equating arguments (same base / one-to-one property of log_2).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["same base 2, one-to-one function", "log_2 is strictly increasing so arguments are equal"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Gives formal warrant for removing log_2."
+            },
+            {
+              "mark_id": "LOG041-M3",
+              "criterion": "Write equation x + 1 = 4.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["LOG041-M2"],
+              "acceptable_forms": ["x + 1 = 4"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Equates positive arguments under matching base."
+            },
+            {
+              "mark_id": "LOG041-A1",
+              "criterion": "Solve to obtain x = 3.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["LOG041-M3"],
+              "acceptable_forms": ["x = 3"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Subtracts 1 from both sides."
+            },
+            {
+              "mark_id": "LOG041-CA1",
+              "criterion": "Confirm x = 3 satisfies domain x > -1.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["LOG041-M1", "LOG041-A1"],
+              "acceptable_forms": ["valid since 3 > -1", "3 + 1 = 4 > 0, valid"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-LOG-DOMAIN-INVALID"],
+              "explanation": "Validates root against original log domain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "logarithms_076",
+      "paper_id": "paper1",
+      "topic_id": "logarithms",
+      "total_marks": 6,
+      "methods": [
+        {
+          "method_id": "domain_first_product_law",
+          "label": "Domain restrictions, product law, quadratic solve, reject extraneous root",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "LOG076-M1",
+              "criterion": "State both domain restrictions x + 1 > 0 and x - 2 > 0, concluding x > 2.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["x > 2", "x > -1 and x > 2 => x > 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-LOG-DOMAIN-INVALID", "ERR-XT-DOMAIN-RESTRICTION-OMISSION"],
+              "explanation": "Establishes valid solution domain before combining logarithms."
+            },
+            {
+              "mark_id": "LOG076-M2",
+              "criterion": "Combine using product law: log_2((x + 1)(x - 2)) = 3.322.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["log_2((x + 1)(x - 2)) = 3.322", "log_2(x^2 - x - 2) = 3.322"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Correctly applies log_b(A) + log_b(B) = log_b(AB) on matching base 2."
+            },
+            {
+              "mark_id": "LOG076-M3",
+              "criterion": "Rewrite in exponential form: (x + 1)(x - 2) = 2^3.322 = 10.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["LOG076-M2"],
+              "acceptable_forms": ["(x + 1)(x - 2) = 2^3.322", "x^2 - x - 2 = 10"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED", "ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Translates logarithmic form to exponential form using base 2."
+            },
+            {
+              "mark_id": "LOG076-M4",
+              "criterion": "Rearrange and factorise x^2 - x - 12 = 0 into (x - 4)(x + 3) = 0.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["LOG076-M3"],
+              "acceptable_forms": ["(x - 4)(x + 3) = 0", "x^2 - x - 12 = 0"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Sets quadratic to zero and factors correctly."
+            },
+            {
+              "mark_id": "LOG076-A1",
+              "criterion": "Obtain candidate roots x = 4 and x = -3.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["LOG076-M4"],
+              "acceptable_forms": ["x = 4 or x = -3", "4, -3"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Solves both linear factors accurately."
+            },
+            {
+              "mark_id": "LOG076-CA1",
+              "criterion": "Reject x = -3 (outside domain x > 2) and state final valid root x = 4.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["LOG076-M4"],
+              "acceptable_forms": ["x = 4 (reject x = -3)", "x = 4 only, since x > 2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-LOG-DOMAIN-INVALID"],
+              "explanation": "Filters extraneous root using original log domain restriction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "logarithms_111",
+      "paper_id": "paper1",
+      "topic_id": "logarithms",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "common_log_change_of_base",
+          "label": "Change of base using base-10 log",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "LOG111-M1",
+              "criterion": "Write change-of-base formula log_2(11) = log(11) / log(2).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["log(11) / log(2)", "log_10(11) / log_10(2)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Places argument 11 in numerator and base 2 in denominator."
+            },
+            {
+              "mark_id": "LOG111-A1",
+              "criterion": "Evaluate to 3.459 (rounded to three decimal places).",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["LOG111-M1"],
+              "acceptable_forms": ["3.459"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Computes quotient to required rounding accuracy."
+            },
+            {
+              "mark_id": "LOG111-A2",
+              "criterion": "Interpret 3.459 as the exponent such that 2^3.459 ≈ 11.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["LOG111-A1"],
+              "acceptable_forms": ["2^3.459 ≈ 11", "power of 2 needed to make 11 is about 3.459"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Translates decimal log back into exponential meaning."
+            }
+          ]
+        },
+        {
+          "method_id": "natural_log_change_of_base",
+          "label": "Change of base using natural log (ln)",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "LOG111-ALT-M1",
+              "criterion": "Write change-of-base formula log_2(11) = ln(11) / ln(2).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["ln(11) / ln(2)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Valid change of base using base e."
+            },
+            {
+              "mark_id": "LOG111-ALT-A1",
+              "criterion": "Evaluate to 3.459.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["LOG111-ALT-M1"],
+              "acceptable_forms": ["3.459"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Matches three decimal places requirement."
+            },
+            {
+              "mark_id": "LOG111-ALT-A2",
+              "criterion": "Interpret 2^3.459 ≈ 11.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["LOG111-ALT-A1"],
+              "acceptable_forms": ["2^3.459 ≈ 11", "exponent of 2 that gives 11"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Explains meaning of the logarithm value."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "exponentials_001",
+      "paper_id": "paper1",
+      "topic_id": "exponentials",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "same_base_equating",
+          "label": "Equate exponents for matching base 2",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "EXP001-M1",
+              "criterion": "Explain that bases are identical (both 2) and 2^t is one-to-one, so exponents may be equated.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["same base 2", "exponential function is one-to-one"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-EXP-BASE-MISMATCH", "ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Justifies dropping identical bases."
+            },
+            {
+              "mark_id": "EXP001-M2",
+              "criterion": "Equate exponents: x + 2 = -3.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["x + 2 = -3", "1x + 2 = -3"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-EXP-BASE-MISMATCH", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Forms equivalent linear equation in x."
+            },
+            {
+              "mark_id": "EXP001-A1",
+              "criterion": "Solve to get x = -5.",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": ["EXP001-M2"],
+              "acceptable_forms": ["x = -5", "-5"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Subtracts 2 from -3 to obtain -5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "exponentials_046",
+      "paper_id": "paper1",
+      "topic_id": "exponentials",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "take_common_logs",
+          "label": "Take log both sides and apply power law",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "EXP046-M1",
+              "criterion": "Take log on both sides: log(2^x) = log(18).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["log(2^x) = log(18)", "ln(2^x) = ln(18)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-EXP-BASE-MISMATCH"],
+              "explanation": "Applies logarithm consistently to both sides since bases do not match."
+            },
+            {
+              "mark_id": "EXP046-M2",
+              "criterion": "Apply and name the power law: x log(2) = log(18).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["EXP046-M1"],
+              "acceptable_forms": ["x log(2) = log(18); power law", "x ln(2) = ln(18); power law"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Moves exponent x to coefficient using the power law of logarithms."
+            },
+            {
+              "mark_id": "EXP046-M3",
+              "criterion": "Isolate x = log(18) / log(2).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["EXP046-M2"],
+              "acceptable_forms": ["x = log(18) / log(2)", "x = ln(18) / ln(2)"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-OPERATOR-NEGLECT"],
+              "explanation": "Divides both sides by log(2)."
+            },
+            {
+              "mark_id": "EXP046-A1",
+              "criterion": "Evaluate x = 4.170 (three decimal places).",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["EXP046-M3"],
+              "acceptable_forms": ["4.170", "x = 4.170"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Computes quotient to three decimal places."
+            }
+          ]
+        },
+        {
+          "method_id": "direct_log_definition",
+          "label": "Rewrite using log definition x = log_2(18) and name power/inverse law",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "EXP046-ALT-M1",
+              "criterion": "Convert to log definition x = log_2(18) and note power/inverse law equivalence.",
+              "mark_type": "M",
+              "mark_value": 3,
+              "depends_on": [],
+              "acceptable_forms": ["x = log_2(18)", "log_2(2^x) = log_2(18); power law"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED", "ERR-P1-EXP-BASE-MISMATCH"],
+              "explanation": "Applies definition of logarithm base 2 directly."
+            },
+            {
+              "mark_id": "EXP046-ALT-M2",
+              "criterion": "Apply change of base to evaluate numerically.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["EXP046-ALT-M1"],
+              "acceptable_forms": ["log(18)/log(2)", "ln(18)/ln(2)"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-LOG-LAW-MISAPPLIED"],
+              "explanation": "Prepares exact log expression for decimal evaluation."
+            },
+            {
+              "mark_id": "EXP046-ALT-A1",
+              "criterion": "Conclude x = 4.170.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["EXP046-ALT-M2"],
+              "acceptable_forms": ["4.170", "x = 4.170"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Rounds correctly to 3 decimal places."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "exponentials_111",
+      "paper_id": "paper1",
+      "topic_id": "exponentials",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "transformation_analysis",
+          "label": "Horizontal translation direction plus invariant asymptote",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "EXP111-A1",
+              "criterion": "State horizontal shift of 1 unit to the right.",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["shift right by 1 unit", "translates 1 unit right"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Replacing x by (x - 1) shifts the graph right, not left."
+            },
+            {
+              "mark_id": "EXP111-A2",
+              "criterion": "Identify an invariant feature: horizontal asymptote y = 0 (or range y > 0 / domain R).",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["asymptote y = 0 remains", "range y > 0 remains unchanged", "domain x in R unchanged"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Horizontal translations preserve horizontal asymptote and range."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "exponentials_131",
+      "paper_id": "paper1",
+      "topic_id": "exponentials",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "decay_formula",
+          "label": "Exponential decay model A(t) = A_0(1 - r)^t",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "EXP131-M1",
+              "criterion": "Write decay model A(t) = 80(0.94)^t (using 1 - 0.06 = 0.94).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["80(0.94)^t", "A(t) = 80(1 - 0.06)^t"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION", "ERR-P1-EXP-BASE-MISMATCH"],
+              "explanation": "Uses decay factor 0.94 rather than growth factor 1.06 or linear subtraction."
+            },
+            {
+              "mark_id": "EXP131-M2",
+              "criterion": "Substitute t = 2: A(2) = 80(0.94)^2.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["EXP131-M1"],
+              "acceptable_forms": ["80(0.94)^2", "80 * 0.8836"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Evaluates model at t = 2 hours."
+            },
+            {
+              "mark_id": "EXP131-CA1",
+              "criterion": "Conclude mass is 70.688 g.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["EXP131-M2"],
+              "acceptable_forms": ["70.688", "70.688 g", "70.69 g"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Computes 80 * 0.8836 = 70.688 grams."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "finance_001",
+      "paper_id": "paper1",
+      "topic_id": "finance",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "simple_interest_formula",
+          "label": "Use A = P(1 + in)",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "FIN001-M1",
+              "criterion": "Substitute P = 3000, i = 0.06, n = 2 into A = P(1 + in).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["A = 3000(1 + 0.06(2))", "3000(1 + 0.12)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT", "ERR-XT-NOTATION-MISMATCH"],
+              "explanation": "Selects simple interest formula rather than compound interest."
+            },
+            {
+              "mark_id": "FIN001-M2",
+              "criterion": "Simplify multiplier to 3000(1.12).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["FIN001-M1"],
+              "acceptable_forms": ["3000(1.12)", "3000 * 1.12"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Evaluates 1 + 0.12 = 1.12 accurately."
+            },
+            {
+              "mark_id": "FIN001-A1",
+              "criterion": "State accumulated amount R3360.00.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["FIN001-M2"],
+              "acceptable_forms": ["R3360.00", "R3 360.00", "R3360"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Gives total accumulated amount, not just interest earned."
+            }
+          ]
+        },
+        {
+          "method_id": "interest_plus_principal",
+          "label": "Compute simple interest SI = Prt then add P",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "FIN001-ALT-M1",
+              "criterion": "Compute simple interest I = 3000 * 0.06 * 2 = R360.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["I = 3000(0.06)(2) = 360", "R360.00 interest"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Finds linear interest accrued over 2 years."
+            },
+            {
+              "mark_id": "FIN001-ALT-M2",
+              "criterion": "Add interest to principal: A = 3000 + 360.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["FIN001-ALT-M1"],
+              "acceptable_forms": ["3000 + 360", "A = P + I"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Combines principal and interest for accumulated total."
+            },
+            {
+              "mark_id": "FIN001-ALT-CA1",
+              "criterion": "State final accumulated amount R3360.00.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["FIN001-ALT-M2"],
+              "acceptable_forms": ["R3360.00", "R3 360.00", "R3360"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Matches total accumulated value."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "finance_041",
+      "paper_id": "paper1",
+      "topic_id": "finance",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "compound_interest_formula",
+          "label": "Use A = P(1 + i)^n",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "FIN041-M1",
+              "criterion": "Select compound interest formula A = P(1 + i)^n.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["A = P(1 + i)^n"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Distinguishes compound growth from simple interest."
+            },
+            {
+              "mark_id": "FIN041-M2",
+              "criterion": "Substitute P = 5000, i = 0.07, n = 2: A = 5000(1.07)^2.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["FIN041-M1"],
+              "acceptable_forms": ["5000(1 + 0.07)^2", "5000(1.07)^2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-NOTATION-MISMATCH", "ERR-XT-OPERATOR-NEGLECT"],
+              "explanation": "Converts 7% to 0.07 and places n = 2 in exponent."
+            },
+            {
+              "mark_id": "FIN041-M3",
+              "criterion": "Evaluate (1.07)^2 = 1.1449 correctly.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["FIN041-M2"],
+              "acceptable_forms": ["5000(1.1449)", "1.1449"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Avoids premature rounding of growth factor."
+            },
+            {
+              "mark_id": "FIN041-A1",
+              "criterion": "State final accumulated amount R5724.50.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["FIN041-M3"],
+              "acceptable_forms": ["R5724.50", "R5 724.50"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Gives exact currency amount to two decimals."
+            }
+          ]
+        },
+        {
+          "method_id": "year_by_year",
+          "label": "Recursive year-by-year compounding",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "FIN041-ALT-M1",
+              "criterion": "Calculate Year 1 balance: 5000 * 1.07 = R5350.00.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["5000 * 1.07 = 5350", "5000 + 350 = 5350"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Applies 7% to initial principal for year 1."
+            },
+            {
+              "mark_id": "FIN041-ALT-M2",
+              "criterion": "Apply Year 2 interest to Year 1 balance: 5350 * 1.07.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["FIN041-ALT-M1"],
+              "acceptable_forms": ["5350 * 1.07", "5350 + 374.50"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Compounds interest on previous year's total."
+            },
+            {
+              "mark_id": "FIN041-ALT-CA1",
+              "criterion": "Conclude final balance R5724.50.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["FIN041-ALT-M2"],
+              "acceptable_forms": ["R5724.50", "R5 724.50"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Matches compounded total after 2 years."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "finance_121",
+      "paper_id": "paper1",
+      "topic_id": "finance",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "compound_inflation",
+          "label": "Apply compound growth formula for inflation plus conceptual reason",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "FIN121-M1",
+              "criterion": "Substitute into compound inflation model: A = 2500(1 + 0.05)^2.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["2500(1.05)^2", "2500(1 + 0.05)^2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Models inflation as compound exponential growth."
+            },
+            {
+              "mark_id": "FIN121-A1",
+              "criterion": "Compute estimated price R2756.25.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["FIN121-M1"],
+              "acceptable_forms": ["R2756.25", "R2 756.25"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-CALCULATOR-DEPENDENCE"],
+              "explanation": "Computes 2500 * 1.1025 = 2756.25."
+            },
+            {
+              "mark_id": "FIN121-A2",
+              "criterion": "Explain that inflation applies each year's percentage to the previous year's new price (exponential growth).",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["percentage is applied to the new price each year", "compounds on prior year price"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Articulates multiplicative compounding mechanism."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "probability_001",
+      "paper_id": "paper1",
+      "topic_id": "probability",
+      "total_marks": 3,
+      "methods": [
+        {
+          "method_id": "classical_ratio",
+          "label": "Favourable outcomes divided by total sample space",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "PRO001-M1",
+              "criterion": "Compute total counters: 2 + 3 + 4 = 9.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["9", "2 + 3 + 4 = 9"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Finds size of sample space n(S) = 9."
+            },
+            {
+              "mark_id": "PRO001-M2",
+              "criterion": "Identify favourable count n(red) = 2.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["n(R) = 2", "2 red"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-OPERATOR-NEGLECT"],
+              "explanation": "Selects correct favourable event count."
+            },
+            {
+              "mark_id": "PRO001-CA1",
+              "criterion": "Write probability P(red) = 2/9.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["PRO001-M1", "PRO001-M2"],
+              "acceptable_forms": ["2/9", "0.222"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-NOTATION-MISMATCH"],
+              "explanation": "Forms ratio n(E)/n(S)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "probability_041",
+      "paper_id": "paper1",
+      "topic_id": "probability",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "direct_enumeration",
+          "label": "List outcomes >= 2 directly plus complement explanation",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "PRO041-M1",
+              "criterion": "Identify favourable outcomes {2, 3, 4, 5, 6} (5 outcomes out of 6).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["{2, 3, 4, 5, 6}", "5 favourable out of 6"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-DOMAIN-RESTRICTION-OMISSION"],
+              "explanation": "Includes boundary value 2 for 'at least 2'."
+            },
+            {
+              "mark_id": "PRO041-A1",
+              "criterion": "State probability P(X >= 2) = 5/6.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["PRO041-M1"],
+              "acceptable_forms": ["5/6", "0.833"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Forms correct fraction 5/6."
+            },
+            {
+              "mark_id": "PRO041-A2",
+              "criterion": "Explain complement rule: only outcome 1 fails, so 1 - P(1) = 1 - 1/6 = 5/6.",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["1 - P(1) = 1 - 1/6 = 5/6", "complement excludes rolling 1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Connects event and its complement summing to 1."
+            }
+          ]
+        },
+        {
+          "method_id": "complement_direct",
+          "label": "Solve directly via complement 1 - P(1)",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "PRO041-ALT-M1",
+              "criterion": "Identify complement event {1} with P(1) = 1/6.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["P(1) = 1/6", "complement is rolling 1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-DOMAIN-RESTRICTION-OMISSION"],
+              "explanation": "Frames complement cleanly."
+            },
+            {
+              "mark_id": "PRO041-ALT-A1",
+              "criterion": "Compute 1 - 1/6 = 5/6 and explain complement covers all other outcomes.",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": ["PRO041-ALT-M1"],
+              "acceptable_forms": ["1 - 1/6 = 5/6", "5/6 because total probability is 1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Subtracts complement probability from 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "probability_076",
+      "paper_id": "paper1",
+      "topic_id": "probability",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "without_replacement_product",
+          "label": "Multiply conditional branch probabilities without replacement",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "PRO076-M1",
+              "criterion": "State first-draw probability P(R1) = 3/5.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["3/5"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "3 red out of 5 total balls."
+            },
+            {
+              "mark_id": "PRO076-M2",
+              "criterion": "Update sample space without replacement: P(B2 | R1) = 2/4 = 1/2.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["PRO076-M1"],
+              "acceptable_forms": ["2/4", "1/2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Denominator drops from 5 to 4 after drawing a ball without replacement."
+            },
+            {
+              "mark_id": "PRO076-M3",
+              "criterion": "Multiply sequential probabilities: (3/5) * (2/4).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["PRO076-M1", "PRO076-M2"],
+              "acceptable_forms": ["3/5 * 2/4", "3/5 * 1/2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-OPERATOR-NEGLECT"],
+              "explanation": "Uses multiplication rule for sequential 'and' events."
+            },
+            {
+              "mark_id": "PRO076-A1",
+              "criterion": "Obtain final probability 6/20 (or 3/10 / 0.3).",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["PRO076-M3"],
+              "acceptable_forms": ["6/20", "3/10", "0.3"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Simplifies product cleanly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "probability_111",
+      "paper_id": "paper1",
+      "topic_id": "probability",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "inclusion_exclusion",
+          "label": "Use addition rule P(S U N) = P(S) + P(N) - P(S n N)",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "PRO111-M1",
+              "criterion": "State addition rule for mutually inclusive events.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["P(S or N) = P(S) + P(N) - P(S and N)", "24 + 18 - 5"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Subtracts intersection so dual-sport learners are not double-counted."
+            },
+            {
+              "mark_id": "PRO111-M2",
+              "criterion": "Substitute counts/probabilities: (24/80) + (18/80) - (5/80).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["PRO111-M1"],
+              "acceptable_forms": ["24/80 + 18/80 - 5/80", "(24 + 18 - 5) / 80"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Includes all three given frequencies correctly."
+            },
+            {
+              "mark_id": "PRO111-A1",
+              "criterion": "Evaluate numerator 37 and state final probability 37/80.",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": ["PRO111-M2"],
+              "acceptable_forms": ["37/80", "0.4625"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "24 + 18 - 5 = 37 over total 80."
+            }
+          ]
+        },
+        {
+          "method_id": "venn_diagram_regions",
+          "label": "Split into disjoint Venn regions (19, 5, 13)",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "PRO111-ALT-M1",
+              "criterion": "Compute soccer-only = 24 - 5 = 19 and netball-only = 18 - 5 = 13.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["19 and 13", "soccer only 19, both 5, netball only 13"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-XT-THEOREM-CONDITION-NEGLECT"],
+              "explanation": "Removes overlap from each circle to form disjoint regions."
+            },
+            {
+              "mark_id": "PRO111-ALT-M2",
+              "criterion": "Sum disjoint regions: 19 + 5 + 13 = 37.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["PRO111-ALT-M1"],
+              "acceptable_forms": ["19 + 5 + 13 = 37", "37"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Counts union without double counting."
+            },
+            {
+              "mark_id": "PRO111-ALT-CA1",
+              "criterion": "Divide by total 80 to obtain 37/80.",
+              "mark_type": "CA",
+              "mark_value": 2,
+              "depends_on": ["PRO111-ALT-M2"],
+              "acceptable_forms": ["37/80", "0.4625"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Converts union count to probability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "number_patterns_001",
+      "paper_id": "paper1",
+      "topic_id": "number_patterns",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "constant_first_difference",
+          "label": "Compute constant first difference d = 2 and write T(n) = 2n",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "PAT001-M1",
+              "criterion": "Calculate consecutive first differences: 4 - 2 = 2, 6 - 4 = 2, 8 - 6 = 2.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["d = 2", "first differences are 2, 2, 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Verifies constant difference before choosing linear formula."
+            },
+            {
+              "mark_id": "PAT001-A1",
+              "criterion": "Derive general term T(n) = 2n.",
+              "mark_type": "A",
+              "mark_value": 2,
+              "depends_on": ["PAT001-M1"],
+              "acceptable_forms": ["T(n) = 2n", "2n + 0", "T_n = 2n"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Applies T(n) = a + (n - 1)d = 2 + 2(n - 1) = 2n."
+            },
+            {
+              "mark_id": "PAT001-A2",
+              "criterion": "Explain that the pattern is linear because the first difference is constant.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["PAT001-M1"],
+              "acceptable_forms": ["constant first difference", "increases by 2 every time"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Links constant difference to linear/arithmetic classification."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "number_patterns_051",
+      "paper_id": "paper1",
+      "topic_id": "number_patterns",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "second_difference_method",
+          "label": "Use 2a, 3a + b, a + b + c from second differences",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "PAT051-M1",
+              "criterion": "Compute first differences (5, 7, 9) and constant second difference (2).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["first diff: 5, 7, 9; second diff: 2", "2a = 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Identifies pattern as quadratic via constant second difference."
+            },
+            {
+              "mark_id": "PAT051-A1",
+              "criterion": "Solve 2a = 2 to obtain a = 1.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["PAT051-M1"],
+              "acceptable_forms": ["a = 1"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Uses coefficient identity 2a = second difference."
+            },
+            {
+              "mark_id": "PAT051-CA1",
+              "criterion": "Solve 3a + b = 5 => b = 2 and a + b + c = -3 => c = -6.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["PAT051-A1"],
+              "acceptable_forms": ["b = 2, c = -6"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Back-solves b and c consistently."
+            },
+            {
+              "mark_id": "PAT051-A2",
+              "criterion": "Write general rule T(n) = n^2 + 2n - 6.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["PAT051-CA1"],
+              "acceptable_forms": ["T(n) = n^2 + 2n - 6", "1n^2 + 2n - 6"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-NOTATION-MISMATCH"],
+              "explanation": "Assembles full quadratic general term."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "number_patterns_121",
+      "paper_id": "paper1",
+      "topic_id": "number_patterns",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "arithmetic_context_model",
+          "label": "Model with a = 15, d = 4 and evaluate T(10)",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "PAT121-M1",
+              "criterion": "Identify a = 15, d = 4, n = 10.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["a = 15, d = 4, n = 10"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Extracts arithmetic parameters from word problem."
+            },
+            {
+              "mark_id": "PAT121-M2",
+              "criterion": "Substitute into T(n) = a + (n - 1)d: T(10) = 15 + (10 - 1)(4).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["PAT121-M1"],
+              "acceptable_forms": ["15 + 9(4)", "15 + (10 - 1)(4)"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Uses term formula T_n rather than sum formula S_n."
+            },
+            {
+              "mark_id": "PAT121-A1",
+              "criterion": "Obtain 51 questions on day 10.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["PAT121-M2"],
+              "acceptable_forms": ["51", "51 questions"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "15 + 36 = 51."
+            },
+            {
+              "mark_id": "PAT121-A2",
+              "criterion": "Explain pattern is arithmetic because the increase (+4 per day) is constant.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["constant increase of 4", "constant common difference"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Connects real-world wording to constant first difference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "series_001",
+      "paper_id": "paper1",
+      "topic_id": "series",
+      "total_marks": 5,
+      "methods": [
+        {
+          "method_id": "arithmetic_sum_d_form",
+          "label": "Use S_n = (n/2)[2a + (n - 1)d]",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "SER001-M1",
+              "criterion": "Select arithmetic sum formula S_n = (n/2)[2a + (n - 1)d].",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["S_n = (n/2)[2a + (n - 1)d]"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Distinguishes sum formula S_n from term formula T_n and geometric sum."
+            },
+            {
+              "mark_id": "SER001-M2",
+              "criterion": "Substitute n = 10, a = 3, d = 2: S_10 = (10/2)[2(3) + (10 - 1)(2)].",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["SER001-M1"],
+              "acceptable_forms": ["5[6 + 9(2)]", "(10/2)[2(3) + 9(2)]"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-OPERATOR-NEGLECT", "ERR-XT-PARTIAL-DISTRIBUTION"],
+              "explanation": "Substitutes all three known values accurately."
+            },
+            {
+              "mark_id": "SER001-M3",
+              "criterion": "Simplify inside bracket to 5(24).",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["SER001-M2"],
+              "acceptable_forms": ["5(24)", "5 * 24"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "6 + 18 = 24."
+            },
+            {
+              "mark_id": "SER001-A1",
+              "criterion": "Conclude S_10 = 120.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["SER001-M3"],
+              "acceptable_forms": ["120", "S_10 = 120"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "5 * 24 = 120."
+            }
+          ]
+        },
+        {
+          "method_id": "last_term_sum_form",
+          "label": "Find T_10 first then use S_n = (n/2)(a + l)",
+          "is_primary": false,
+          "steps": [
+            {
+              "mark_id": "SER001-ALT-M1",
+              "criterion": "Compute 10th term T_10 = 3 + 9(2) = 21.",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["T_10 = 21", "3 + 9(2) = 21"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Finds final term l before summing."
+            },
+            {
+              "mark_id": "SER001-ALT-M2",
+              "criterion": "Substitute into S_10 = (10/2)(3 + 21).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": ["SER001-ALT-M1"],
+              "acceptable_forms": ["5(3 + 21)", "(10/2)(3 + 21)"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Uses endpoint sum formula correctly."
+            },
+            {
+              "mark_id": "SER001-ALT-CA1",
+              "criterion": "Obtain S_10 = 120.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["SER001-ALT-M2"],
+              "acceptable_forms": ["120", "S_10 = 120"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "5 * 24 = 120."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "series_101",
+      "paper_id": "paper1",
+      "topic_id": "series",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "arithmetic_nth_term",
+          "label": "Derive T(n) = 3n + 2 then evaluate T(14)",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "SER101-M1",
+              "criterion": "Substitute a = 5, d = 3 into T(n) = a + (n - 1)d.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["T(n) = 5 + 3(n - 1)", "5 + (n - 1)(3)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION"],
+              "explanation": "Selects arithmetic general term formula."
+            },
+            {
+              "mark_id": "SER101-A1",
+              "criterion": "Simplify to T(n) = 3n + 2.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["SER101-M1"],
+              "acceptable_forms": ["T(n) = 3n + 2", "3n + 2"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PARTIAL-DISTRIBUTION", "ERR-XT-SIGN-PROPAGATION"],
+              "explanation": "Distributes 3 across (n - 1) and combines 5 - 3 = 2."
+            },
+            {
+              "mark_id": "SER101-M2",
+              "criterion": "Substitute n = 14 into general term: 3(14) + 2.",
+              "mark_type": "M",
+              "mark_value": 1,
+              "depends_on": ["SER101-A1"],
+              "acceptable_forms": ["3(14) + 2", "42 + 2"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Uses derived rule to find the requested 14th term."
+            },
+            {
+              "mark_id": "SER101-CA1",
+              "criterion": "Conclude T(14) = 44.",
+              "mark_type": "CA",
+              "mark_value": 1,
+              "depends_on": ["SER101-M2"],
+              "acceptable_forms": ["44", "T(14) = 44"],
+              "follow_through_allowed": true,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "42 + 2 = 44."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "series_126",
+      "paper_id": "paper1",
+      "topic_id": "series",
+      "total_marks": 4,
+      "methods": [
+        {
+          "method_id": "geometric_nth_term",
+          "label": "Use T(n) = ar^(n - 1) and justify exponential growth",
+          "is_primary": true,
+          "steps": [
+            {
+              "mark_id": "SER126-M1",
+              "criterion": "Substitute a = 4, r = 2, n = 7 into geometric term formula T(7) = 4 * 2^(7 - 1).",
+              "mark_type": "M",
+              "mark_value": 2,
+              "depends_on": [],
+              "acceptable_forms": ["4 * 2^6", "4(2)^(7 - 1)"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": true,
+              "misconception_tags": ["ERR-P1-SEQ-FORMULA-CONFUSION", "ERR-P1-EXP-BASE-MISMATCH"],
+              "explanation": "Selects geometric formula with exponent n - 1 rather than arithmetic formula."
+            },
+            {
+              "mark_id": "SER126-A1",
+              "criterion": "Evaluate T(7) = 4 * 64 = 256.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": ["SER126-M1"],
+              "acceptable_forms": ["256", "T(7) = 256"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-TIME-PRESSURE-SLIP"],
+              "explanation": "Computes power before multiplying by 4."
+            },
+            {
+              "mark_id": "SER126-A2",
+              "criterion": "Explain that the rule is exponential in n because the common ratio is multiplied repeatedly.",
+              "mark_type": "A",
+              "mark_value": 1,
+              "depends_on": [],
+              "acceptable_forms": ["ratio is multiplied repeatedly", "n appears in the exponent"],
+              "follow_through_allowed": false,
+              "fatal_conceptual_error": false,
+              "misconception_tags": ["ERR-XT-PREMATURE-CLOSURE"],
+              "explanation": "Connects repeated multiplication by r to exponential growth in term index."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
