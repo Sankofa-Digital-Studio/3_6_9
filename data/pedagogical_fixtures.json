@@ -1,0 +1,1883 @@
+{
+  "schema_version": "nsc-pedagogical-fixtures/v1",
+  "version": "1.0.0",
+  "description": "68 gold-standard end-to-end pedagogical contract fixtures (M2.6 — Milestone M2 Exit Gate) covering M2.3 mark-bearing evaluation, M2.4 diagnostic inference, and M2.5 remediation/escalation/calibration/transfer across all 6 NSC Paper 1 families. Extensible for Paper 2 via paper_registry and paper_id.",
+  "paper_registry": [
+    {
+      "paper_id": "paper1",
+      "label": "NSC Mathematics Paper 1",
+      "status": "active",
+      "families": [
+        "algebra",
+        "functions",
+        "finance",
+        "probability",
+        "patterns_series",
+        "exponentials_logarithms"
+      ],
+      "topics": [
+        "algebra",
+        "functions",
+        "finance",
+        "probability",
+        "number_patterns",
+        "series",
+        "exponentials",
+        "logarithms"
+      ]
+    },
+    {
+      "paper_id": "paper2",
+      "label": "NSC Mathematics Paper 2 (extensible slot)",
+      "status": "planned",
+      "families": [
+        "trigonometry",
+        "euclidean_geometry",
+        "analytical_geometry",
+        "statistics"
+      ],
+      "topics": [
+        "trigonometry",
+        "euclidean_geometry",
+        "analytical_geometry",
+        "statistics"
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "PED-ALG-01",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-PED-01",
+      "scenario": "clean_correct",
+      "description": "Clean quadratic factorisation earning full 4/4 marks with zero diagnoses.",
+      "prompt": "Solve x^2 - 10x + 21 = 0",
+      "observed_steps": [
+        { "mark_id": "ALG001-M1", "correct": true },
+        { "mark_id": "ALG001-A1", "correct": true },
+        { "mark_id": "ALG001-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pa01-e1", "step_index": 0, "observed_action": "Factorised x^2 - 10x + 21 into (x - 3)(x - 7) = 0", "correctness": "correct", "confidence": 85 },
+        { "id": "pa01-e2", "step_index": 1, "observed_action": "Applied zero-product rule to get x = 3 or x = 7", "correctness": "correct", "confidence": 90 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "factorisation", "is_alternate_method": false, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0, "must_not_diagnose": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION", "ERR-XT-CONFIDENCE-MISMATCH"] }
+      }
+    },
+    {
+      "id": "PED-ALG-02",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-PED-02",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate valid quadratic formula method earning full 4/4 marks on algebra_001.",
+      "prompt": "Solve x^2 - 10x + 21 = 0",
+      "observed_steps": [
+        { "mark_id": "ALG001-ALT-M1", "correct": true },
+        { "mark_id": "ALG001-ALT-M2", "correct": true },
+        { "mark_id": "ALG001-ALT-A1", "correct": true },
+        { "mark_id": "ALG001-ALT-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pa02-e1", "step_index": 0, "observed_action": "Substituted a=1, b=-10, c=21 into quadratic formula", "correctness": "correct", "confidence": 80 },
+        { "id": "pa02-e2", "step_index": 1, "observed_action": "Evaluated sqrt(16) = 4 and obtained x = 3 or x = 7", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "quadratic_formula", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0, "must_not_diagnose": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-OPERATOR-NEGLECT"] }
+      }
+    },
+    {
+      "id": "PED-ALG-03",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_026",
+      "student_code": "STU-PED-03",
+      "scenario": "alternate_valid_method",
+      "description": "Direct quadratic formula on 2x^2 - 16x + 30 = 0 earns full 5/5 marks.",
+      "prompt": "Solve 2x^2 - 16x + 30 = 0",
+      "observed_steps": [
+        { "mark_id": "ALG026-ALT-M1", "correct": true },
+        { "mark_id": "ALG026-ALT-M2", "correct": true },
+        { "mark_id": "ALG026-ALT-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pa03-e1", "step_index": 0, "observed_action": "Substituted a=2, b=-16, c=30 directly into quadratic formula", "correctness": "correct", "confidence": 80 },
+        { "id": "pa03-e2", "step_index": 1, "observed_action": "Simplified (16 +- 4)/4 to x = 3 or x = 5", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 5, "total_marks": 5, "method_used": "quadratic_formula", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0, "must_not_diagnose": ["ERR-XT-PARTIAL-DISTRIBUTION", "ERR-P1-ALG-KMETHOD-SPLIT"] }
+      }
+    },
+    {
+      "id": "PED-ALG-04",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_066",
+      "student_code": "STU-PED-04",
+      "scenario": "alternate_valid_method",
+      "description": "Simultaneous equations solved by substitution earn equivalent full 6/6 marks.",
+      "prompt": "Solve 2x + y = 7 and 2x - 2y = -2",
+      "observed_steps": [
+        { "mark_id": "ALG066-ALT-M1", "correct": true },
+        { "mark_id": "ALG066-ALT-M2", "correct": true },
+        { "mark_id": "ALG066-ALT-CA1", "correct": true },
+        { "mark_id": "ALG066-ALT-M3", "correct": true },
+        { "mark_id": "ALG066-ALT-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pa04-e1", "step_index": 0, "observed_action": "Rearranged y = 7 - 2x and substituted into second equation", "correctness": "correct", "confidence": 80 },
+        { "id": "pa04-e2", "step_index": 1, "observed_action": "Solved x = 2 and y = 3, wrote (2, 3)", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 6, "total_marks": 6, "method_used": "substitution", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0, "must_not_diagnose": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-PREMATURE-CLOSURE"] }
+      }
+    },
+    {
+      "id": "PED-ALG-05",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-PED-05",
+      "scenario": "final_answer_correct_method_invalid",
+      "description": "Guessed final roots x = 3 and x = 7 after invalid factorisation; fatal method failure denies answer marks (no blind answer-only pass).",
+      "prompt": "Solve x^2 - 10x + 21 = 0",
+      "observed_steps": [
+        { "mark_id": "ALG001-M1", "status": "failed", "note": "Chose wrong ac pair (x + 2)(x - 12) = 0." },
+        { "mark_id": "ALG001-A1", "correct": true, "note": "Stated x = 3 without valid factorisation." },
+        { "mark_id": "ALG001-A2", "correct": true, "note": "Stated x = 7 without valid factorisation." }
+      ],
+      "reasoning_events": [
+        { "id": "pa05-e1", "step_index": 0, "observed_action": "Wrote wrong ac pair during factorisation then jumped to x = 3 and x = 7", "correctness": "incorrect", "confidence": 70, "tags": ["kmethod_middle_term"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 0,
+          "total_marks": 4,
+          "fatal_error_triggered": true,
+          "fatal_mark_ids": ["ALG001-M1"],
+          "denied_fatal_count": 2,
+          "step_statuses": { "ALG001-M1": "failed", "ALG001-A1": "denied_fatal_error", "ALG001-A2": "denied_fatal_error" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-ALG-KMETHOD-SPLIT",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-LOG-LAW-MISAPPLIED", "ERR-P1-SEQ-FORMULA-CONFUSION", "ERR-P2-TRIG-QUADRANT-SIGN"]
+        },
+        "remediation": { "intervention_class": "procedural_fluency", "escalated_to_lecturer": false }
+      }
+    },
+    {
+      "id": "PED-ALG-06",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_066",
+      "student_code": "STU-PED-06",
+      "scenario": "valid_method_arithmetic_slip",
+      "description": "Valid elimination setup (M1=2) with arithmetic slip on y (A1=0, tagged ERR-XT-TIME-PRESSURE-SLIP), preserving follow-through CA marks downstream (5/6).",
+      "prompt": "Solve 2x + y = 7 and 2x - 2y = -2",
+      "observed_steps": [
+        { "mark_id": "ALG066-M1", "correct": true },
+        { "mark_id": "ALG066-A1", "status": "failed", "note": "Arithmetic slip solving 3y = 9 gave y = 2." },
+        { "mark_id": "ALG066-M2", "consistent_with_prior": true },
+        { "mark_id": "ALG066-CA1", "consistent_with_prior": true },
+        { "mark_id": "ALG066-A2", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "pa06-e1", "step_index": 0, "observed_action": "Subtracted equations correctly to eliminate x", "correctness": "correct", "confidence": 80 },
+        { "id": "pa06-e2", "step_index": 1, "observed_action": "Made an arithmetic slip when dividing 3y = 9", "correctness": "incorrect", "confidence": 65, "raw_evidence": { "remaining_seconds": 60, "time_pressure": true } }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 5,
+          "total_marks": 6,
+          "fatal_error_triggered": false,
+          "min_m_marks_awarded": 3,
+          "min_ca_marks_awarded": 3,
+          "step_statuses": { "ALG066-M1": "awarded", "ALG066-A1": "failed", "ALG066-M2": "awarded_ca", "ALG066-CA1": "awarded_ca", "ALG066-A2": "awarded_ca" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-TIME-PRESSURE-SLIP",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-ALG-CANCEL-TERMS", "ERR-P1-LOG-DOMAIN-INVALID"]
+        },
+        "remediation": { "intervention_class": "trap_resistance", "escalated_to_lecturer": false }
+      }
+    },
+    {
+      "id": "PED-ALG-07",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_086",
+      "student_code": "STU-PED-07",
+      "scenario": "fatal_conceptual_error",
+      "description": "Invalid quadratic factorisation in inequality triggers fatal denial of all downstream critical-value and interval marks.",
+      "prompt": "Solve x^2 + 2x - 8 <= 0",
+      "observed_steps": [
+        { "mark_id": "ALG086-M1", "status": "failed", "note": "Factorised x^2 + 2x - 8 as (x - 4)(x + 2) <= 0." },
+        { "mark_id": "ALG086-A1", "correct": true },
+        { "mark_id": "ALG086-A2", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "pa07-e1", "step_index": 0, "observed_action": "Selected invalid factor pair for x^2 + 2x - 8", "correctness": "incorrect", "confidence": 65, "tags": ["kmethod_middle_term"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 0,
+          "total_marks": 5,
+          "fatal_error_triggered": true,
+          "fatal_mark_ids": ["ALG086-M1"],
+          "denied_fatal_count": 2,
+          "step_statuses": { "ALG086-M1": "failed", "ALG086-A1": "denied_fatal_error", "ALG086-A2": "denied_fatal_error" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-ALG-KMETHOD-SPLIT",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-XT-CALCULATOR-DEPENDENCE", "ERR-P1-EXP-BASE-MISMATCH"]
+        },
+        "remediation": { "escalated_to_lecturer": false }
+      }
+    },
+    {
+      "id": "PED-ALG-08",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_cancel_01",
+      "student_code": "STU-PED-08",
+      "scenario": "transfer_distinctness",
+      "description": "Cancelling additive terms across a fraction bar maps to conceptual_repair with a distinct numeric-counterexample transfer check.",
+      "prompt": "Simplify (x + 2) / (x + 5)",
+      "reasoning_events": [
+        { "id": "pa08-e1", "step_index": 0, "observed_action": "Cancelled terms in (x + 2)/(x + 5) to write 2/5 without factoring", "correctness": "incorrect", "confidence": 70, "tags": ["algebra_simplify"] }
+      ],
+      "remediation_input": { "remediation_completed": true },
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-ALG-CANCEL-TERMS",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-XT-DOMAIN-RESTRICTION-OMISSION", "ERR-P1-ALG-FRACTION-LCM"]
+        },
+        "remediation": {
+          "intervention_class": "conceptual_repair",
+          "transfer_check_class": "TRN-NUMERIC-COUNTEREXAMPLE-CANCEL",
+          "transfer_status": "ready_for_transfer",
+          "mandatory_next_stage": "transfer_challenge"
+        }
+      }
+    },
+    {
+      "id": "PED-ALG-09",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_lcm_01",
+      "student_code": "STU-PED-09",
+      "scenario": "negative_assertion",
+      "description": "Dropped denominator without multiplying RHS constant classifies strictly as ERR-P1-ALG-FRACTION-LCM, not partial distribution or cancel terms.",
+      "prompt": "Solve 2/x + 3/(x+1) = 1",
+      "reasoning_events": [
+        { "id": "pa09-e1", "step_index": 1, "observed_action": "Dropped denominator without multiplying constant 1 by LCM", "correctness": "incorrect", "confidence": 65, "tags": ["fraction_lcm"] }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-ALG-FRACTION-LCM",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-XT-PARTIAL-DISTRIBUTION", "ERR-P1-ALG-CANCEL-TERMS", "ERR-P1-LOG-LAW-MISAPPLIED"]
+        },
+        "remediation": { "intervention_class": "procedural_fluency", "transfer_check_class": "TRN-RATIONAL-EQUATION-CLEAR" }
+      }
+    },
+    {
+      "id": "PED-ALG-10",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_dist_01",
+      "student_code": "STU-PED-10",
+      "scenario": "negative_assertion",
+      "description": "Partial distribution over bracket classifies as ERR-XT-PARTIAL-DISTRIBUTION without misclassifying as LCM clearing.",
+      "prompt": "Expand -2(x - 5)",
+      "reasoning_events": [
+        { "id": "pa10-e1", "step_index": 0, "observed_action": "Only distributed -2 to first term giving -2x - 5", "correctness": "incorrect", "confidence": 60, "tags": ["partial_distribution"] }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-PARTIAL-DISTRIBUTION",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-P1-ALG-FRACTION-LCM", "ERR-P1-ALG-CANCEL-TERMS"]
+        },
+        "remediation": { "intervention_class": "conceptual_repair" }
+      }
+    },
+    {
+      "id": "PED-ALG-11",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-PED-11",
+      "scenario": "ambiguous_multi_hypothesis",
+      "description": "Wrong binomial sign/factor pair yields ambiguous multi-hypothesis ranking across kmethod_split and sign_propagation.",
+      "prompt": "Solve x^2 - 10x + 21 = 0",
+      "observed_steps": [
+        { "mark_id": "ALG001-M1", "status": "failed", "note": "Wrote (x + 3)(x - 7) = 0." }
+      ],
+      "reasoning_events": [
+        { "id": "pa11-e1", "step_index": 0, "observed_action": "Wrote (x + 3)(x - 7) = 0 with wrong sign and quadratic factor error", "correctness": "incorrect", "confidence": 60 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 4, "fatal_error_triggered": true },
+        "diagnosis": {
+          "allowed_top_categories": ["ERR-P1-ALG-KMETHOD-SPLIT", "ERR-XT-SIGN-PROPAGATION"],
+          "min_hypotheses": 2,
+          "ambiguous": true,
+          "must_not_diagnose": ["ERR-P1-SEQ-FORMULA-CONFUSION", "ERR-P1-LOG-DOMAIN-INVALID"]
+        }
+      }
+    },
+    {
+      "id": "PED-ALG-12",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_conf_01",
+      "student_code": "STU-PED-12",
+      "scenario": "confidence_mismatch",
+      "description": "High overconfidence (95%) on incorrect algebraic step with confidenceGap=30 triggers calibration signal in both M2.4 and M2.5.",
+      "prompt": "Solve 2x + 3 = 11",
+      "reasoning_events": [
+        { "id": "pa12-e1", "step_index": 0, "observed_action": "Lost negative sign moving +3 and reported x = 7", "correctness": "incorrect", "confidence": 95, "tags": ["sign_error"] }
+      ],
+      "remediation_input": { "confidence_gap": 30 },
+      "expected": {
+        "diagnosis": {
+          "also_includes": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-CONFIDENCE-MISMATCH"],
+          "min_hypotheses": 2,
+          "ambiguous": true
+        },
+        "remediation": {
+          "confidence_calibration_required": true,
+          "secondary_focus_includes": ["confidence_calibration"]
+        }
+      }
+    },
+    {
+      "id": "PED-ALG-13",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_066",
+      "student_code": "STU-PED-13",
+      "scenario": "strategy_rotation_or_escalation",
+      "description": "Repeated sign propagation error after primary strategy failed rotates automatically to alternate strategy 02.",
+      "prompt": "Solve 2x + y = 7 and 2x - 2y = -2",
+      "reasoning_events": [
+        { "id": "pa13-e1", "step_index": 1, "observed_action": "Lost negative sign again while eliminating x", "correctness": "incorrect", "confidence": 60, "tags": ["sign_error"] }
+      ],
+      "remediation_input": {
+        "failed_scored_attempts": 1,
+        "intervention_history": [
+          { "strategy_id": "STR-ERR-XT-SIGN-PROPAGATION-01", "category_id": "ERR-XT-SIGN-PROPAGATION", "outcome": "ineffective", "transfer_passed": false, "student_code": "STU-PED-13" }
+        ]
+      },
+      "expected": {
+        "diagnosis": { "primary_category_id": "ERR-XT-SIGN-PROPAGATION", "match_kind": "deterministic" },
+        "remediation": {
+          "strategy_id": "STR-ERR-XT-SIGN-PROPAGATION-02",
+          "strategy_rotated": true,
+          "skipped_strategy_ids": ["STR-ERR-XT-SIGN-PROPAGATION-01"],
+          "escalated_to_lecturer": false
+        }
+      }
+    },
+    {
+      "id": "PED-ALG-14",
+      "paper_id": "paper1",
+      "family": "algebra",
+      "topic_id": "algebra",
+      "question_id": "algebra_001",
+      "student_code": "STU-PED-14",
+      "scenario": "strategy_rotation_or_escalation",
+      "description": "Three failed scored attempts escalate immediately to lecturer_required with marks summary retained.",
+      "prompt": "Solve x^2 - 10x + 21 = 0",
+      "observed_steps": [
+        { "mark_id": "ALG001-M1", "status": "failed", "note": "Invalid factorisation." }
+      ],
+      "reasoning_events": [
+        { "id": "pa14-e1", "step_index": 0, "observed_action": "Wrong ac pair repeated on third scored attempt", "correctness": "incorrect", "confidence": 55, "tags": ["kmethod_middle_term"] }
+      ],
+      "remediation_input": { "failed_scored_attempts": 3 },
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 4, "fatal_error_triggered": true },
+        "diagnosis": { "primary_category_id": "ERR-P1-ALG-KMETHOD-SPLIT", "match_kind": "deterministic" },
+        "remediation": {
+          "intervention_class": "lecturer_required",
+          "escalated_to_lecturer": true,
+          "escalation_reason": "three_failed_scored_attempts",
+          "history_outcome": "escalated"
+        }
+      }
+    },
+    {
+      "id": "PED-FUN-01",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_001",
+      "student_code": "STU-PED-15",
+      "scenario": "clean_correct",
+      "description": "Clean inside-first composite evaluation f(g(-6)) = 64 earns 4/4 with zero diagnoses.",
+      "prompt": "Given f(x) = 2x - 10 and g(x) = x^2 + 1, find f(g(-6))",
+      "observed_steps": [
+        { "mark_id": "FUN001-M1", "correct": true },
+        { "mark_id": "FUN001-A1", "correct": true },
+        { "mark_id": "FUN001-M2", "correct": true },
+        { "mark_id": "FUN001-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pf01-e1", "step_index": 0, "observed_action": "Computed g(-6) = 37 then f(37) = 64", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "evaluate_inside_first", "is_alternate_method": false, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0, "must_not_diagnose": ["ERR-P1-FUNC-COMPOSITION-ORDER"] }
+      }
+    },
+    {
+      "id": "PED-FUN-02",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_001",
+      "student_code": "STU-PED-16",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate algebraic composition method 2x^2 - 8 evaluated at x = -6 earns full 4/4 marks.",
+      "prompt": "Given f(x) = 2x - 10 and g(x) = x^2 + 1, find f(g(-6))",
+      "observed_steps": [
+        { "mark_id": "FUN001-ALT-M1", "correct": true },
+        { "mark_id": "FUN001-ALT-M2", "correct": true },
+        { "mark_id": "FUN001-ALT-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pf02-e1", "step_index": 0, "observed_action": "Derived f(g(x)) = 2x^2 - 8 and evaluated at x = -6 to get 64", "correctness": "correct", "confidence": 80 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "algebraic_composition", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-FUN-03",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_001",
+      "student_code": "STU-PED-17",
+      "scenario": "final_answer_correct_method_invalid",
+      "description": "Claimed final value 64 after reversed composition g(f(-6)); fatal error denies downstream marks.",
+      "prompt": "Given f(x) = 2x - 10 and g(x) = x^2 + 1, find f(g(-6))",
+      "observed_steps": [
+        { "mark_id": "FUN001-M1", "status": "failed", "note": "Evaluated g(f(-6)) instead of f(g(-6))." },
+        { "mark_id": "FUN001-A1", "correct": true },
+        { "mark_id": "FUN001-M2", "correct": true },
+        { "mark_id": "FUN001-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pf03-e1", "step_index": 0, "observed_action": "Evaluated g(f(-6)) instead of f(g(-6)); reversed composition order", "correctness": "incorrect", "confidence": 70, "tags": ["function_composition_order"] }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 4, "fatal_error_triggered": true, "denied_fatal_count": 3 },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-FUNC-COMPOSITION-ORDER",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-ALG-CANCEL-TERMS", "ERR-P1-CALC-RULE-OMISSION"]
+        },
+        "remediation": { "transfer_check_class": "TRN-NON-COMMUTATIVE-COMPOSITION" }
+      }
+    },
+    {
+      "id": "PED-FUN-04",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_101",
+      "student_code": "STU-PED-18",
+      "scenario": "valid_method_arithmetic_slip",
+      "description": "Valid endpoint evaluation and average-gradient setup (M1=2, M2=1) with final division slip (A1=0), preserving CA justification A2=1 (4/5).",
+      "prompt": "Find the average gradient of f(x) = 2x - 4 between x = -10 and x = -5",
+      "observed_steps": [
+        { "mark_id": "FUN101-M1", "correct": true },
+        { "mark_id": "FUN101-M2", "correct": true },
+        { "mark_id": "FUN101-A1", "status": "failed", "note": "Wrote 10/5 = 3 arithmetic slip." },
+        { "mark_id": "FUN101-A2", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "pf04-e1", "step_index": 0, "observed_action": "Substituted endpoints cleanly into average gradient formula", "correctness": "correct", "confidence": 80 },
+        { "id": "pf04-e2", "step_index": 2, "observed_action": "Copied wrong number on final division 10/5", "correctness": "incorrect", "confidence": 45, "raw_evidence": { "remaining_seconds": 60, "time_pressure": true } }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 4,
+          "total_marks": 5,
+          "fatal_error_triggered": false,
+          "min_m_marks_awarded": 3,
+          "min_ca_marks_awarded": 1,
+          "step_statuses": { "FUN101-M1": "awarded", "FUN101-M2": "awarded", "FUN101-A1": "failed", "FUN101-A2": "awarded_ca" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-TIME-PRESSURE-SLIP",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-P2-ANAL-GRADIENT-SWAP"]
+        }
+      }
+    },
+    {
+      "id": "PED-FUN-05",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_126",
+      "student_code": "STU-PED-19",
+      "scenario": "fatal_conceptual_error",
+      "description": "Omitting rational denominator exclusion triggers fatal denial of downstream domain and justification marks.",
+      "prompt": "State the domain of f(x) = 1 / (x - 2)",
+      "observed_steps": [
+        { "mark_id": "FUN126-M1", "status": "failed", "note": "Did not set x - 2 != 0." },
+        { "mark_id": "FUN126-A1", "correct": true },
+        { "mark_id": "FUN126-A2", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "pf05-e1", "step_index": 0, "observed_action": "Omitted denominator restriction allowing division by zero", "correctness": "incorrect", "confidence": 65, "tags": ["domain_check"] }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 4, "fatal_error_triggered": true, "denied_fatal_count": 2 },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-DOMAIN-RESTRICTION-OMISSION",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-LOG-DOMAIN-INVALID"]
+        }
+      }
+    },
+    {
+      "id": "PED-FUN-06",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_081",
+      "student_code": "STU-PED-20",
+      "scenario": "clean_correct",
+      "description": "Clean intercepts and gradient interpretation on y = 2x - 18 earn 3/3 with zero diagnoses.",
+      "prompt": "Identify intercepts and interpret gradient of y = 2x - 18",
+      "observed_steps": [
+        { "mark_id": "FUN081-A1", "correct": true },
+        { "mark_id": "FUN081-A2", "correct": true },
+        { "mark_id": "FUN081-A3", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pf06-e1", "step_index": 0, "observed_action": "Found (0, -18), (9, 0) and described positive rate of change 2", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 3, "total_marks": 3, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-FUN-07",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_tp_01",
+      "student_code": "STU-PED-21",
+      "scenario": "negative_assertion",
+      "description": "Stopping at turning-point x-coordinate without computing y maps to ERR-XT-PREMATURE-CLOSURE.",
+      "prompt": "Find the coordinates of the turning point of f(x) = x^2 - 6x + 5",
+      "reasoning_events": [
+        { "id": "pf07-e1", "step_index": 1, "observed_action": "Only gave x = 3 for turning point with missing y-coordinate", "correctness": "partial", "confidence": 60, "tags": ["premature_closure"] }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-PREMATURE-CLOSURE",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-XT-DOMAIN-RESTRICTION-OMISSION", "ERR-P1-CALC-RULE-OMISSION"]
+        },
+        "remediation": { "intervention_class": "exam_language_decoding" }
+      }
+    },
+    {
+      "id": "PED-FUN-08",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_not_01",
+      "student_code": "STU-PED-22",
+      "scenario": "negative_assertion",
+      "description": "Writing f(x) instead of f'(x) maps to ERR-XT-NOTATION-MISMATCH, not calculus rule omission.",
+      "prompt": "Differentiate f(x) = x^3 - 4x",
+      "reasoning_events": [
+        { "id": "pf08-e1", "step_index": 1, "observed_action": "Wrote f(x) = 3x^2 - 4 missing derivative prime", "correctness": "partial", "confidence": 70, "tags": ["notation_error"] }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-NOTATION-MISMATCH",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-P1-CALC-RULE-OMISSION"]
+        },
+        "remediation": { "intervention_class": "exam_language_decoding" }
+      }
+    },
+    {
+      "id": "PED-FUN-09",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_calc_01",
+      "student_code": "STU-PED-23",
+      "scenario": "negative_assertion",
+      "description": "Applying power rule without rewriting 1/x to x^-1 maps to ERR-P1-CALC-RULE-OMISSION, not notation mismatch.",
+      "prompt": "Find dy/dx for y = 1/x",
+      "reasoning_events": [
+        { "id": "pf09-e1", "step_index": 0, "observed_action": "Power rule error on 1/x because did not rewrite in index form", "correctness": "incorrect", "confidence": 65, "tags": ["calculus_rule"] }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-CALC-RULE-OMISSION",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-XT-NOTATION-MISMATCH", "ERR-XT-PREMATURE-CLOSURE"]
+        },
+        "remediation": { "transfer_check_class": "TRN-INDEX-FORM-DERIVATIVE" }
+      }
+    },
+    {
+      "id": "PED-FUN-10",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_101",
+      "student_code": "STU-PED-24",
+      "scenario": "ambiguous_multi_hypothesis",
+      "description": "Failed average gradient setup with dual tags yields ambiguous gradient-swap vs sign-propagation hypotheses.",
+      "prompt": "Find the average gradient of f(x) = 2x - 4 between x = -10 and x = -5",
+      "observed_steps": [
+        { "mark_id": "FUN101-M1", "correct": true },
+        { "mark_id": "FUN101-M2", "status": "failed", "note": "Inverted delta x / delta y." }
+      ],
+      "reasoning_events": [
+        { "id": "pf10-e1", "step_index": 1, "observed_action": "Computed inverted fraction between coordinates", "correctness": "incorrect", "confidence": 55 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 2, "total_marks": 5, "fatal_error_triggered": true },
+        "diagnosis": {
+          "allowed_top_categories": ["ERR-P2-ANAL-GRADIENT-SWAP", "ERR-XT-SIGN-PROPAGATION"],
+          "min_hypotheses": 2,
+          "ambiguous": true
+        }
+      }
+    },
+    {
+      "id": "PED-FUN-11",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_081",
+      "student_code": "STU-PED-25",
+      "scenario": "confidence_mismatch",
+      "description": "Underconfident correct solution (confidence 15%, gap -35) triggers ERR-XT-CONFIDENCE-MISMATCH without false mathematical error.",
+      "prompt": "Identify intercepts of y = 2x - 18",
+      "observed_steps": [
+        { "mark_id": "FUN081-A1", "correct": true },
+        { "mark_id": "FUN081-A2", "correct": true },
+        { "mark_id": "FUN081-A3", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pf11-e1", "step_index": 0, "observed_action": "Found exact intercepts (0, -18) and (9, 0) but guessed low confidence", "correctness": "correct", "confidence": 15 }
+      ],
+      "remediation_input": { "confidence_gap": -35 },
+      "expected": {
+        "marks": { "earned_marks": 3, "total_marks": 3, "fatal_error_triggered": false },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-CONFIDENCE-MISMATCH",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-XT-SIGN-PROPAGATION", "ERR-P1-FUNC-COMPOSITION-ORDER"]
+        },
+        "remediation": {
+          "intervention_class": "confidence_calibration",
+          "confidence_calibration_required": true
+        }
+      }
+    },
+    {
+      "id": "PED-FUN-12",
+      "paper_id": "paper1",
+      "family": "functions",
+      "topic_id": "functions",
+      "question_id": "functions_001",
+      "student_code": "STU-PED-26",
+      "scenario": "strategy_rotation_or_escalation",
+      "description": "Exhausting all 3 automated remediation strategies for composition-order error escalates to lecturer_required.",
+      "prompt": "Given f(x) = 2x - 10 and g(x) = x^2 + 1, find f(g(-6))",
+      "reasoning_events": [
+        { "id": "pf12-e1", "step_index": 0, "observed_action": "Reversed composition order again", "correctness": "incorrect", "confidence": 50, "tags": ["function_composition_order"] }
+      ],
+      "remediation_input": {
+        "failed_scored_attempts": 2,
+        "intervention_history": [
+          { "strategy_id": "STR-ERR-P1-FUNC-COMPOSITION-ORDER-01", "category_id": "ERR-P1-FUNC-COMPOSITION-ORDER", "outcome": "failed", "transfer_passed": false, "student_code": "STU-PED-26" },
+          { "strategy_id": "STR-ERR-P1-FUNC-COMPOSITION-ORDER-02", "category_id": "ERR-P1-FUNC-COMPOSITION-ORDER", "outcome": "ineffective", "transfer_passed": false, "student_code": "STU-PED-26" },
+          { "strategy_id": "STR-ERR-P1-FUNC-COMPOSITION-ORDER-03", "category_id": "ERR-P1-FUNC-COMPOSITION-ORDER", "outcome": "repeat_error", "transfer_passed": false, "student_code": "STU-PED-26" }
+        ]
+      },
+      "expected": {
+        "diagnosis": { "primary_category_id": "ERR-P1-FUNC-COMPOSITION-ORDER", "match_kind": "deterministic" },
+        "remediation": {
+          "intervention_class": "lecturer_required",
+          "escalated_to_lecturer": true,
+          "escalation_reason": "strategies_exhausted",
+          "history_outcome": "escalated"
+        }
+      }
+    },
+    {
+      "id": "PED-FIN-01",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_001",
+      "student_code": "STU-PED-27",
+      "scenario": "clean_correct",
+      "description": "Clean simple-interest calculation earns full 4/4 marks with zero diagnoses.",
+      "prompt": "Calculate simple interest accumulated amount A = P(1 + in)",
+      "observed_steps": [
+        { "mark_id": "FIN001-M1", "correct": true },
+        { "mark_id": "FIN001-M2", "correct": true },
+        { "mark_id": "FIN001-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pfn01-e1", "step_index": 0, "observed_action": "Substituted exact P, i, n into A = P(1 + in) and computed exact final value", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "simple_interest_formula", "is_alternate_method": false, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-FIN-02",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_001",
+      "student_code": "STU-PED-28",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate interest-plus-principal method earns equivalent full 4/4 marks.",
+      "prompt": "Calculate simple interest accumulated amount",
+      "observed_steps": [
+        { "mark_id": "FIN001-ALT-M1", "correct": true },
+        { "mark_id": "FIN001-ALT-M2", "correct": true },
+        { "mark_id": "FIN001-ALT-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pfn02-e1", "step_index": 0, "observed_action": "Calculated I = Pin then added back principal P", "correctness": "correct", "confidence": 80 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "interest_plus_principal", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-FIN-03",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_041",
+      "student_code": "STU-PED-29",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate year-by-year compounding schedule earns equivalent full 5/5 marks.",
+      "prompt": "Calculate compound amount over n periods",
+      "observed_steps": [
+        { "mark_id": "FIN041-ALT-M1", "correct": true },
+        { "mark_id": "FIN041-ALT-M2", "correct": true },
+        { "mark_id": "FIN041-ALT-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pfn03-e1", "step_index": 0, "observed_action": "Compounded year-by-year keeping unrounded values until final line", "correctness": "correct", "confidence": 80 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 5, "total_marks": 5, "method_used": "year_by_year", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-FIN-04",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_041",
+      "student_code": "STU-PED-30",
+      "scenario": "final_answer_correct_method_invalid",
+      "description": "Using wrong compounding model then stating target amount denies all downstream marks after fatal M1.",
+      "prompt": "Calculate compound amount over n periods",
+      "observed_steps": [
+        { "mark_id": "FIN041-M1", "status": "failed", "note": "Used simple interest instead of compound formula." },
+        { "mark_id": "FIN041-M2", "correct": true },
+        { "mark_id": "FIN041-M3", "correct": true },
+        { "mark_id": "FIN041-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pfn04-e1", "step_index": 0, "observed_action": "Applied formula with theorem condition not met for compounding", "correctness": "incorrect", "confidence": 70, "tags": ["theorem_condition"] }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 5, "fatal_error_triggered": true, "denied_fatal_count": 3 },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-SEQ-FORMULA-CONFUSION"]
+        }
+      }
+    },
+    {
+      "id": "PED-FIN-05",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_041",
+      "student_code": "STU-PED-31",
+      "scenario": "valid_method_arithmetic_slip",
+      "description": "Valid compound formula setup (M1=1) and substitution (M2=2) with premature rounding slip at M3=0, denying non-FT A1.",
+      "prompt": "Calculate compound amount over n periods",
+      "observed_steps": [
+        { "mark_id": "FIN041-M1", "correct": true },
+        { "mark_id": "FIN041-M2", "correct": true },
+        { "mark_id": "FIN041-M3", "status": "failed", "note": "Rounded intermediate factor too early." },
+        { "mark_id": "FIN041-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pfn05-e1", "step_index": 0, "observed_action": "Selected compound interest formula correctly", "correctness": "correct", "confidence": 80 },
+        { "id": "pfn05-e2", "step_index": 2, "observed_action": "Premature rounding of (1 + i) to 2 decimal places before raising to n", "correctness": "incorrect", "confidence": 65, "tags": ["calculator_dependence"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 3,
+          "total_marks": 5,
+          "fatal_error_triggered": false,
+          "min_m_marks_awarded": 3,
+          "denied_no_ft_count": 1,
+          "step_statuses": { "FIN041-M1": "awarded", "FIN041-M2": "awarded", "FIN041-M3": "failed", "FIN041-A1": "denied_no_follow_through" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-CALCULATOR-DEPENDENCE",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-XT-THEOREM-CONDITION-NEGLECT"]
+        }
+      }
+    },
+    {
+      "id": "PED-FIN-06",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_121",
+      "student_code": "STU-PED-32",
+      "scenario": "fatal_conceptual_error",
+      "description": "Fatal error on compound inflation formula denies dependent A1 while leaving independent A2 untouched.",
+      "prompt": "Calculate future cost with annual inflation rate",
+      "observed_steps": [
+        { "mark_id": "FIN121-M1", "status": "failed", "note": "Used depreciation sign instead of inflation growth." },
+        { "mark_id": "FIN121-A1", "correct": true },
+        { "mark_id": "FIN121-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pfn06-e1", "step_index": 0, "observed_action": "Invalid theorem assumption treating inflation as depreciation", "correctness": "incorrect", "confidence": 65, "tags": ["theorem_condition"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 2,
+          "total_marks": 5,
+          "fatal_error_triggered": true,
+          "denied_fatal_count": 1,
+          "step_statuses": { "FIN121-M1": "failed", "FIN121-A1": "denied_fatal_error", "FIN121-A2": "awarded" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+          "match_kind": "deterministic"
+        }
+      }
+    },
+    {
+      "id": "PED-FIN-07",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_round_01",
+      "student_code": "STU-PED-33",
+      "scenario": "negative_assertion",
+      "description": "Intermediate decimal rounding maps strictly to ERR-XT-CALCULATOR-DEPENDENCE, not time-pressure slip.",
+      "prompt": "Compute balance after 48 monthly compoundings at 8.5% p.a.",
+      "reasoning_events": [
+        { "id": "pfn07-e1", "step_index": 1, "observed_action": "Premature rounding of (1 + 0.085/12) to 1.01", "correctness": "incorrect", "confidence": 65, "tags": ["calculator_dependence"] }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-CALCULATOR-DEPENDENCE",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-XT-TIME-PRESSURE-SLIP", "ERR-XT-SIGN-PROPAGATION"]
+        },
+        "remediation": { "transfer_check_class": "TRN-REASONABLENESS-CHECK" }
+      }
+    },
+    {
+      "id": "PED-FIN-08",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_time_01",
+      "student_code": "STU-PED-34",
+      "scenario": "negative_assertion",
+      "description": "Rushed final-line transcription slip after valid compounding setup maps to ERR-XT-TIME-PRESSURE-SLIP.",
+      "prompt": "Compute final accumulated value after 6 years",
+      "reasoning_events": [
+        { "id": "pfn08-e1", "step_index": 0, "observed_action": "Set up A = P(1+i)^n with exact rate and periods", "correctness": "correct", "confidence": 80 },
+        { "id": "pfn08-e2", "step_index": 2, "observed_action": "Copied wrong number under time pressure on final line", "correctness": "incorrect", "confidence": 40, "signals": ["time_pressure_high"], "raw_evidence": { "remaining_seconds": 30, "time_pressure": true } }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-TIME-PRESSURE-SLIP",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-P1-ALG-CANCEL-TERMS", "ERR-XT-THEOREM-CONDITION-NEGLECT"]
+        }
+      }
+    },
+    {
+      "id": "PED-FIN-09",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_conf_01",
+      "student_code": "STU-PED-35",
+      "scenario": "confidence_mismatch",
+      "description": "Overconfident premature rounding (confidence 92%, gap 25) raises calibration flag alongside calculator dependence.",
+      "prompt": "Calculate effective monthly compound factor",
+      "reasoning_events": [
+        { "id": "pfn09-e1", "step_index": 1, "observed_action": "Premature rounding of interest rate caused wrong balance", "correctness": "incorrect", "confidence": 92, "tags": ["calculator_dependence"] }
+      ],
+      "remediation_input": { "confidence_gap": 25 },
+      "expected": {
+        "diagnosis": { "also_includes": ["ERR-XT-CALCULATOR-DEPENDENCE", "ERR-XT-CONFIDENCE-MISMATCH"], "min_hypotheses": 2 },
+        "remediation": { "confidence_calibration_required": true, "secondary_focus_includes": ["confidence_calibration"] }
+      }
+    },
+    {
+      "id": "PED-FIN-10",
+      "paper_id": "paper1",
+      "family": "finance",
+      "topic_id": "finance",
+      "question_id": "finance_041",
+      "student_code": "STU-PED-36",
+      "scenario": "transfer_distinctness",
+      "description": "Completed remediation on finance_041 serves a structurally distinct ready_for_transfer challenge.",
+      "prompt": "Calculate compound amount over n periods",
+      "observed_steps": [
+        { "mark_id": "FIN041-M1", "correct": true },
+        { "mark_id": "FIN041-M2", "correct": true },
+        { "mark_id": "FIN041-M3", "status": "failed", "note": "Rounded intermediate factor." }
+      ],
+      "reasoning_events": [
+        { "id": "pfn10-e1", "step_index": 2, "observed_action": "Premature rounding before applying exponent", "correctness": "incorrect", "confidence": 65, "tags": ["calculator_dependence"] }
+      ],
+      "remediation_input": { "remediation_completed": true, "source_prompt": "Calculate compound amount over n periods" },
+      "expected": {
+        "marks": { "earned_marks": 3, "total_marks": 5, "fatal_error_triggered": false },
+        "diagnosis": { "primary_category_id": "ERR-XT-CALCULATOR-DEPENDENCE" },
+        "remediation": {
+          "transfer_status": "ready_for_transfer",
+          "mandatory_next_stage": "transfer_challenge",
+          "history_outcome": "transfer_pending"
+        }
+      }
+    },
+    {
+      "id": "PED-PRO-01",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_001",
+      "student_code": "STU-PED-37",
+      "scenario": "clean_correct",
+      "description": "Clean classical probability ratio earns full 3/3 marks with zero diagnoses.",
+      "prompt": "Find classical probability P(A) = n(A)/n(S)",
+      "observed_steps": [
+        { "mark_id": "PRO001-M1", "correct": true },
+        { "mark_id": "PRO001-M2", "correct": true },
+        { "mark_id": "PRO001-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pp01-e1", "step_index": 0, "observed_action": "Counted favourable and sample space outcomes and simplified ratio", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 3, "total_marks": 3, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-PRO-02",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_041",
+      "student_code": "STU-PED-38",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate complement probability method earns full 4/4 marks.",
+      "prompt": "Find probability of at least one success",
+      "observed_steps": [
+        { "mark_id": "PRO041-ALT-M1", "correct": true },
+        { "mark_id": "PRO041-ALT-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pp02-e1", "step_index": 0, "observed_action": "Computed 1 - P(none) cleanly using complement rule", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "complement_direct", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-PRO-03",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_111",
+      "student_code": "STU-PED-39",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate Venn diagram regions method earns equivalent full 5/5 marks.",
+      "prompt": "Compute P(A or B) given P(A), P(B), and P(A and B)",
+      "observed_steps": [
+        { "mark_id": "PRO111-ALT-M1", "correct": true },
+        { "mark_id": "PRO111-ALT-M2", "correct": true },
+        { "mark_id": "PRO111-ALT-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pp03-e1", "step_index": 0, "observed_action": "Populated Venn regions cleanly and summed disjoint sections", "correctness": "correct", "confidence": 80 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 5, "total_marks": 5, "method_used": "venn_diagram_regions", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-PRO-04",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_111",
+      "student_code": "STU-PED-40",
+      "scenario": "final_answer_correct_method_invalid",
+      "description": "Fatal inclusion-exclusion precondition failure denies claimed downstream answer marks (0/5).",
+      "prompt": "Compute P(A or B) for overlapping events",
+      "observed_steps": [
+        { "mark_id": "PRO111-M1", "status": "failed", "note": "Treated overlapping events as mutually exclusive." },
+        { "mark_id": "PRO111-M2", "correct": true },
+        { "mark_id": "PRO111-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pp04-e1", "step_index": 0, "observed_action": "Applied mutually exclusive rule with theorem condition not met", "correctness": "incorrect", "confidence": 70, "tags": ["theorem_condition"] }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 5, "fatal_error_triggered": true, "denied_fatal_count": 2 },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-SEQ-FORMULA-CONFUSION"]
+        }
+      }
+    },
+    {
+      "id": "PED-PRO-05",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_001",
+      "student_code": "STU-PED-41",
+      "scenario": "valid_method_arithmetic_slip",
+      "description": "Valid favourable count (M1=1), slip in denominator (M2=0), CA ratio mark preserved (2/3).",
+      "prompt": "Find classical probability P(A) = n(A)/n(S)",
+      "observed_steps": [
+        { "mark_id": "PRO001-M1", "correct": true },
+        { "mark_id": "PRO001-M2", "status": "failed", "note": "Dropped total count operator." },
+        { "mark_id": "PRO001-CA1", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "pp05-e1", "step_index": 0, "observed_action": "Counted favourable outcomes accurately", "correctness": "correct", "confidence": 80 },
+        { "id": "pp05-e2", "step_index": 1, "observed_action": "Omitted operator when computing total sample space", "correctness": "incorrect", "confidence": 60, "tags": ["operator_neglect"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 2,
+          "total_marks": 3,
+          "fatal_error_triggered": false,
+          "min_m_marks_awarded": 1,
+          "min_ca_marks_awarded": 1,
+          "step_statuses": { "PRO001-M1": "awarded", "PRO001-M2": "failed", "PRO001-CA1": "awarded_ca" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-OPERATOR-NEGLECT",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true
+        }
+      }
+    },
+    {
+      "id": "PED-PRO-06",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_076",
+      "student_code": "STU-PED-42",
+      "scenario": "fatal_conceptual_error",
+      "description": "Valid first draw (M1=1), fatal failure to decrement denominator without replacement (M2=0) denies downstream M3 and A1.",
+      "prompt": "Two draws without replacement",
+      "observed_steps": [
+        { "mark_id": "PRO076-M1", "correct": true },
+        { "mark_id": "PRO076-M2", "status": "failed", "note": "Did not decrement denominator on second draw." },
+        { "mark_id": "PRO076-M3", "consistent_with_prior": true },
+        { "mark_id": "PRO076-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pp06-e1", "step_index": 1, "observed_action": "Assumed independence with unverified precondition for without-replacement draw", "correctness": "incorrect", "confidence": 65, "tags": ["theorem_condition"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 1,
+          "total_marks": 5,
+          "fatal_error_triggered": true,
+          "fatal_mark_ids": ["PRO076-M2"],
+          "denied_fatal_count": 2,
+          "step_statuses": { "PRO076-M1": "awarded", "PRO076-M2": "failed", "PRO076-M3": "denied_fatal_error", "PRO076-A1": "denied_fatal_error" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true
+        }
+      }
+    },
+    {
+      "id": "PED-PRO-07",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_indep_01",
+      "student_code": "STU-PED-43",
+      "scenario": "negative_assertion",
+      "description": "Unverified independence heuristic triggers ERR-XT-THEOREM-CONDITION-NEGLECT without misclassifying as sequence formula error.",
+      "prompt": "Find P(A and B)",
+      "reasoning_events": [
+        { "id": "pp07-e1", "step_index": 1, "observed_action": "Multiplied P(A)*P(B) assuming independent events under unverified precondition", "correctness": "incorrect", "confidence": 55 }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+          "match_kind": "heuristic",
+          "must_not_diagnose": ["ERR-P1-SEQ-FORMULA-CONFUSION", "ERR-P1-LOG-LAW-MISAPPLIED"]
+        }
+      }
+    },
+    {
+      "id": "PED-PRO-08",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_round_01",
+      "student_code": "STU-PED-44",
+      "scenario": "negative_assertion",
+      "description": "Prematurely rounding 1/3 to 0.33 triggers ERR-XT-CALCULATOR-DEPENDENCE (heuristic), not sign propagation.",
+      "prompt": "Calculate exact probability of two consecutive draws",
+      "reasoning_events": [
+        { "id": "pp08-e1", "step_index": 2, "observed_action": "Rounded too early to 0.33 instead of keeping 1/3 giving rounding error", "correctness": "incorrect", "confidence": 50 }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-CALCULATOR-DEPENDENCE",
+          "match_kind": "heuristic",
+          "must_not_diagnose": ["ERR-XT-SIGN-PROPAGATION", "ERR-XT-PREMATURE-CLOSURE"]
+        }
+      }
+    },
+    {
+      "id": "PED-PRO-09",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_001",
+      "student_code": "STU-PED-45",
+      "scenario": "confidence_mismatch",
+      "description": "Exact threshold boundary |confidenceGap| = 20 activates confidence_calibration secondary focus.",
+      "prompt": "Find classical probability P(A) = n(A)/n(S)",
+      "reasoning_events": [
+        { "id": "pp09-e1", "step_index": 0, "observed_action": "Dropped division operator in probability ratio", "correctness": "incorrect", "confidence": 65, "tags": ["operator_neglect"] }
+      ],
+      "remediation_input": { "confidence_gap": 20 },
+      "expected": {
+        "diagnosis": { "primary_category_id": "ERR-XT-OPERATOR-NEGLECT" },
+        "remediation": {
+          "confidence_calibration_required": true,
+          "secondary_focus_includes": ["confidence_calibration"]
+        }
+      }
+    },
+    {
+      "id": "PED-PRO-10",
+      "paper_id": "paper1",
+      "family": "probability",
+      "topic_id": "probability",
+      "question_id": "probability_076",
+      "student_code": "STU-PED-46",
+      "scenario": "strategy_rotation_or_escalation",
+      "description": "Repeated without-replacement failure reaching 3 scored attempts escalates to lecturer_required.",
+      "prompt": "Two draws without replacement",
+      "observed_steps": [
+        { "mark_id": "PRO076-M1", "correct": true },
+        { "mark_id": "PRO076-M2", "status": "failed" }
+      ],
+      "reasoning_events": [
+        { "id": "pp10-e1", "step_index": 1, "observed_action": "Condition not met: treated dependent draw as independent", "correctness": "incorrect", "confidence": 60, "tags": ["theorem_condition"] }
+      ],
+      "remediation_input": { "failed_scored_attempts": 3 },
+      "expected": {
+        "marks": { "earned_marks": 1, "total_marks": 5, "fatal_error_triggered": true },
+        "diagnosis": { "primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT" },
+        "remediation": {
+          "intervention_class": "lecturer_required",
+          "escalated_to_lecturer": true,
+          "escalation_reason": "three_failed_scored_attempts",
+          "history_outcome": "escalated"
+        }
+      }
+    },
+    {
+      "id": "PED-PAT-01",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "number_patterns",
+      "question_id": "number_patterns_001",
+      "student_code": "STU-PED-47",
+      "scenario": "clean_correct",
+      "description": "Clean constant-first-difference linear pattern earns full 4/4 marks with zero diagnoses.",
+      "prompt": "Determine the general term of the arithmetic pattern",
+      "observed_steps": [
+        { "mark_id": "PAT001-M1", "correct": true },
+        { "mark_id": "PAT001-A1", "correct": true },
+        { "mark_id": "PAT001-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt01-e1", "step_index": 0, "observed_action": "Verified constant first difference d and derived T_n cleanly", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-PAT-02",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_001",
+      "student_code": "STU-PED-48",
+      "scenario": "clean_correct",
+      "description": "Clean arithmetic sum formula earns full 5/5 marks with zero diagnoses.",
+      "prompt": "Calculate S_n of the arithmetic series",
+      "observed_steps": [
+        { "mark_id": "SER001-M1", "correct": true },
+        { "mark_id": "SER001-M2", "correct": true },
+        { "mark_id": "SER001-M3", "correct": true },
+        { "mark_id": "SER001-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt02-e1", "step_index": 0, "observed_action": "Applied S_n = n/2[2a + (n-1)d] accurately", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 5, "total_marks": 5, "method_used": "arithmetic_sum_d_form", "is_alternate_method": false, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-PAT-03",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_001",
+      "student_code": "STU-PED-49",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate last-term sum form S_n = n/2(a + l) earns full 5/5 marks.",
+      "prompt": "Calculate S_n of the arithmetic series",
+      "observed_steps": [
+        { "mark_id": "SER001-ALT-M1", "correct": true },
+        { "mark_id": "SER001-ALT-M2", "correct": true },
+        { "mark_id": "SER001-ALT-CA1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt03-e1", "step_index": 0, "observed_action": "Found last term l and applied S_n = n/2(a + l)", "correctness": "correct", "confidence": 80 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 5, "total_marks": 5, "method_used": "last_term_sum_form", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-PAT-04",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "number_patterns",
+      "question_id": "number_patterns_051",
+      "student_code": "STU-PED-50",
+      "scenario": "final_answer_correct_method_invalid",
+      "description": "Invalid second-difference method denies all claimed downstream quadratic pattern marks (0/5).",
+      "prompt": "Determine T_n for the quadratic number pattern",
+      "observed_steps": [
+        { "mark_id": "PAT051-M1", "status": "failed", "note": "Used first differences as constant." },
+        { "mark_id": "PAT051-A1", "correct": true },
+        { "mark_id": "PAT051-CA1", "correct": true },
+        { "mark_id": "PAT051-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt04-e1", "step_index": 0, "observed_action": "Used wrong sequence formula on quadratic pattern", "correctness": "incorrect", "confidence": 65, "tags": ["sequence_formula"] }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 5, "fatal_error_triggered": true, "denied_fatal_count": 3 },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-LOG-LAW-MISAPPLIED"]
+        }
+      }
+    },
+    {
+      "id": "PED-PAT-05",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_126",
+      "student_code": "STU-PED-51",
+      "scenario": "final_answer_correct_method_invalid",
+      "description": "Invalid geometric nth-term setup denies dependent A1 while preserving independent A2 (1/4).",
+      "prompt": "Determine geometric term T_n",
+      "observed_steps": [
+        { "mark_id": "SER126-M1", "status": "failed", "note": "Used arithmetic formula instead of geometric." },
+        { "mark_id": "SER126-A1", "correct": true },
+        { "mark_id": "SER126-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt05-e1", "step_index": 0, "observed_action": "Confused d and r on geometric sequence", "correctness": "incorrect", "confidence": 65, "tags": ["sequence_formula"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 1,
+          "total_marks": 4,
+          "fatal_error_triggered": true,
+          "denied_fatal_count": 1,
+          "step_statuses": { "SER126-M1": "failed", "SER126-A1": "denied_fatal_error", "SER126-A2": "awarded" }
+        },
+        "diagnosis": { "primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION", "match_kind": "deterministic" }
+      }
+    },
+    {
+      "id": "PED-PAT-06",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_101",
+      "student_code": "STU-PED-52",
+      "scenario": "valid_method_arithmetic_slip",
+      "description": "Valid arithmetic nth-term setup (M1=1), bracket slip (A1=0), CA follow-through marks preserved (3/4).",
+      "prompt": "Find nth term and specific value in arithmetic sequence",
+      "observed_steps": [
+        { "mark_id": "SER101-M1", "correct": true },
+        { "mark_id": "SER101-A1", "status": "failed", "note": "Partial distribution on (n-1)d." },
+        { "mark_id": "SER101-M2", "consistent_with_prior": true },
+        { "mark_id": "SER101-CA1", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt06-e1", "step_index": 0, "observed_action": "Chose correct arithmetic T_n formula", "correctness": "correct", "confidence": 80 },
+        { "id": "ppt06-e2", "step_index": 1, "observed_action": "Only distributed d to first term inside (n - 1)", "correctness": "incorrect", "confidence": 60, "tags": ["partial_distribution"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 3,
+          "total_marks": 4,
+          "fatal_error_triggered": false,
+          "min_m_marks_awarded": 2,
+          "min_ca_marks_awarded": 2,
+          "step_statuses": { "SER101-M1": "awarded", "SER101-A1": "failed", "SER101-M2": "awarded_ca", "SER101-CA1": "awarded_ca" }
+        },
+        "diagnosis": { "primary_category_id": "ERR-XT-PARTIAL-DISTRIBUTION", "match_kind": "deterministic", "requires_mark_citation": true }
+      }
+    },
+    {
+      "id": "PED-PAT-07",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "number_patterns",
+      "question_id": "number_patterns_051",
+      "student_code": "STU-PED-53",
+      "scenario": "valid_method_arithmetic_slip",
+      "description": "Valid second-difference setup (M1=2), slip solving coefficient (A1=0), CA follow-through preserved (4/5).",
+      "prompt": "Determine quadratic pattern general term",
+      "observed_steps": [
+        { "mark_id": "PAT051-M1", "correct": true },
+        { "mark_id": "PAT051-A1", "status": "failed", "note": "Wrong sequence formula coefficient slip." },
+        { "mark_id": "PAT051-CA1", "consistent_with_prior": true },
+        { "mark_id": "PAT051-A2", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt07-e1", "step_index": 0, "observed_action": "Computed constant second differences accurately", "correctness": "correct", "confidence": 80 },
+        { "id": "ppt07-e2", "step_index": 1, "observed_action": "Confused coefficient formula in quadratic pattern", "correctness": "incorrect", "confidence": 60, "tags": ["sequence_formula"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 4,
+          "total_marks": 5,
+          "fatal_error_triggered": false,
+          "min_m_marks_awarded": 2,
+          "min_ca_marks_awarded": 2
+        },
+        "diagnosis": { "primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION", "match_kind": "deterministic" }
+      }
+    },
+    {
+      "id": "PED-PAT-08",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_001",
+      "student_code": "STU-PED-54",
+      "scenario": "fatal_conceptual_error",
+      "description": "Selecting T_n instead of S_n on series_001 denies all downstream marks (0/5).",
+      "prompt": "Find the sum of the first 12 terms of the series",
+      "observed_steps": [
+        { "mark_id": "SER001-M1", "status": "failed", "note": "Used T_n instead of S_n." },
+        { "mark_id": "SER001-M2", "consistent_with_prior": true },
+        { "mark_id": "SER001-M3", "consistent_with_prior": true },
+        { "mark_id": "SER001-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt08-e1", "step_index": 0, "observed_action": "Used Tn instead of Sn when asked for sum of first 12 terms", "correctness": "incorrect", "confidence": 60, "tags": ["sequence_formula"] }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 0, "total_marks": 5, "fatal_error_triggered": true, "denied_fatal_count": 3 },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true
+        },
+        "remediation": { "transfer_check_class": "TRN-PATTERN-TO-FORMULA-MATCH" }
+      }
+    },
+    {
+      "id": "PED-PAT-09",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_inf_01",
+      "student_code": "STU-PED-55",
+      "scenario": "negative_assertion",
+      "description": "Applying S_inf with |r| = 3/2 maps to ERR-XT-THEOREM-CONDITION-NEGLECT, not log domain invalid.",
+      "prompt": "Determine whether sum to infinity exists for r = 3/2",
+      "reasoning_events": [
+        { "id": "ppt09-e1", "step_index": 1, "observed_action": "Applied sum to infinity formula; did not check |r|<1 for r = 3/2", "correctness": "incorrect", "confidence": 65, "tags": ["theorem_condition"] }
+      ],
+      "expected": {
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-THEOREM-CONDITION-NEGLECT",
+          "match_kind": "deterministic",
+          "must_not_diagnose": ["ERR-P1-LOG-DOMAIN-INVALID", "ERR-P1-SEQ-FORMULA-CONFUSION"]
+        }
+      }
+    },
+    {
+      "id": "PED-PAT-10",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_amb_01",
+      "student_code": "STU-PED-56",
+      "scenario": "ambiguous_multi_hypothesis",
+      "description": "Mixed arithmetic/geometric sum-to-infinity misuse produces ambiguous multi-hypothesis output.",
+      "prompt": "Evaluate the series if it converges",
+      "reasoning_events": [
+        { "id": "ppt10-e1", "step_index": 1, "observed_action": "Applied sum to infinity formula on arithmetic vs geometric mixed problem with unverified precondition", "correctness": "incorrect", "confidence": 55 }
+      ],
+      "expected": {
+        "diagnosis": {
+          "allowed_top_categories": ["ERR-XT-THEOREM-CONDITION-NEGLECT", "ERR-P1-SEQ-FORMULA-CONFUSION"],
+          "min_hypotheses": 2,
+          "ambiguous": true
+        }
+      }
+    },
+    {
+      "id": "PED-PAT-11",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "series",
+      "question_id": "series_001",
+      "student_code": "STU-PED-57",
+      "scenario": "strategy_rotation_or_escalation",
+      "description": "Two prior ineffective strategies rotate sequence-formula confusion to alternate strategy 03.",
+      "prompt": "Find the sum of the first 12 terms of the series",
+      "reasoning_events": [
+        { "id": "ppt11-e1", "step_index": 0, "observed_action": "Confused d and r again selecting wrong series formula", "correctness": "incorrect", "confidence": 55, "tags": ["sequence_formula"] }
+      ],
+      "remediation_input": {
+        "failed_scored_attempts": 2,
+        "intervention_history": [
+          { "strategy_id": "STR-ERR-P1-SEQ-FORMULA-CONFUSION-01", "category_id": "ERR-P1-SEQ-FORMULA-CONFUSION", "outcome": "failed", "transfer_passed": false, "student_code": "STU-PED-57" },
+          { "strategy_id": "STR-ERR-P1-SEQ-FORMULA-CONFUSION-02", "category_id": "ERR-P1-SEQ-FORMULA-CONFUSION", "outcome": "ineffective", "transfer_passed": false, "student_code": "STU-PED-57" }
+        ]
+      },
+      "expected": {
+        "diagnosis": { "primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION" },
+        "remediation": {
+          "strategy_id": "STR-ERR-P1-SEQ-FORMULA-CONFUSION-03",
+          "strategy_rotated": true,
+          "skipped_strategy_ids": ["STR-ERR-P1-SEQ-FORMULA-CONFUSION-01", "STR-ERR-P1-SEQ-FORMULA-CONFUSION-02"],
+          "escalated_to_lecturer": false
+        }
+      }
+    },
+    {
+      "id": "PED-PAT-12",
+      "paper_id": "paper1",
+      "family": "patterns_series",
+      "topic_id": "number_patterns",
+      "question_id": "number_patterns_121",
+      "student_code": "STU-PED-58",
+      "scenario": "transfer_distinctness",
+      "description": "Completed remediation on arithmetic context model mandates distinct transfer challenge.",
+      "prompt": "Model the seating capacity growth arithmetically",
+      "observed_steps": [
+        { "mark_id": "PAT121-M1", "status": "failed" },
+        { "mark_id": "PAT121-M2", "consistent_with_prior": true },
+        { "mark_id": "PAT121-A1", "correct": true },
+        { "mark_id": "PAT121-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "ppt12-e1", "step_index": 0, "observed_action": "Used wrong sequence formula for context model", "correctness": "incorrect", "confidence": 60, "tags": ["sequence_formula"] }
+      ],
+      "remediation_input": { "remediation_completed": true },
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 5, "fatal_error_triggered": false, "min_ca_marks_awarded": 2 },
+        "diagnosis": { "primary_category_id": "ERR-P1-SEQ-FORMULA-CONFUSION" },
+        "remediation": {
+          "transfer_status": "ready_for_transfer",
+          "mandatory_next_stage": "transfer_challenge",
+          "history_outcome": "transfer_pending"
+        }
+      }
+    },
+    {
+      "id": "PED-EXP-01",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_001",
+      "student_code": "STU-PED-59",
+      "scenario": "clean_correct",
+      "description": "Clean inverse log law evaluation log_2(2^2) - log_2(2^1) = 1 earns 4/4 with zero diagnoses.",
+      "prompt": "Evaluate log_2(4) - log_2(2)",
+      "observed_steps": [
+        { "mark_id": "LOG001-M1", "correct": true },
+        { "mark_id": "LOG001-M2", "correct": true },
+        { "mark_id": "LOG001-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pe01-e1", "step_index": 0, "observed_action": "Applied inverse log law directly giving 2 - 1 = 1", "correctness": "correct", "confidence": 90 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "power_law_direct", "is_alternate_method": false, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-EXP-02",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_001",
+      "student_code": "STU-PED-60",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate quotient law method earns equivalent full 4/4 marks.",
+      "prompt": "Evaluate log_2(4) - log_2(2)",
+      "observed_steps": [
+        { "mark_id": "LOG001-ALT-M1", "correct": true },
+        { "mark_id": "LOG001-ALT-M2", "correct": true },
+        { "mark_id": "LOG001-ALT-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pe02-e1", "step_index": 0, "observed_action": "Combined via quotient law log_2(4/2) = log_2(2) = 1", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "quotient_law", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-EXP-03",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "exponentials",
+      "question_id": "exponentials_046",
+      "student_code": "STU-PED-61",
+      "scenario": "alternate_valid_method",
+      "description": "Direct log definition method on exponential equation earns full 5/5 marks.",
+      "prompt": "Solve exponential equation using logarithms",
+      "observed_steps": [
+        { "mark_id": "EXP046-ALT-M1", "correct": true },
+        { "mark_id": "EXP046-ALT-M2", "correct": true },
+        { "mark_id": "EXP046-ALT-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pe03-e1", "step_index": 0, "observed_action": "Converted directly to log form and simplified accurately", "correctness": "correct", "confidence": 80 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 5, "total_marks": 5, "method_used": "direct_log_definition", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-EXP-04",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_111",
+      "student_code": "STU-PED-62",
+      "scenario": "alternate_valid_method",
+      "description": "Alternate natural-log change-of-base method earns full 4/4 marks.",
+      "prompt": "Evaluate log_a(b) using change of base",
+      "observed_steps": [
+        { "mark_id": "LOG111-ALT-M1", "correct": true },
+        { "mark_id": "LOG111-ALT-A1", "correct": true },
+        { "mark_id": "LOG111-ALT-A2", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pe04-e1", "step_index": 0, "observed_action": "Used ln(b)/ln(a) change-of-base formula accurately", "correctness": "correct", "confidence": 85 }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 4, "total_marks": 4, "method_used": "natural_log_change_of_base", "is_alternate_method": true, "fatal_error_triggered": false },
+        "diagnosis": { "count": 0 }
+      }
+    },
+    {
+      "id": "PED-EXP-05",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "exponentials",
+      "question_id": "exponentials_001",
+      "student_code": "STU-PED-63",
+      "scenario": "final_answer_correct_method_invalid",
+      "description": "Equating exponents on unmatched bases denies claimed final answer A1 after fatal M2 (1/4).",
+      "prompt": "Solve 2^(x+1) = 4^x",
+      "observed_steps": [
+        { "mark_id": "EXP001-M1", "correct": true },
+        { "mark_id": "EXP001-M2", "status": "failed", "note": "Equated exponents before rewriting to common base 2." },
+        { "mark_id": "EXP001-A1", "correct": true }
+      ],
+      "reasoning_events": [
+        { "id": "pe05-e1", "step_index": 1, "observed_action": "Equated exponents directly for 2^(x+1) = 4^x with different bases", "correctness": "incorrect", "confidence": 70, "tags": ["exp_same_base"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 1,
+          "total_marks": 4,
+          "fatal_error_triggered": true,
+          "denied_fatal_count": 1,
+          "step_statuses": { "EXP001-M1": "awarded", "EXP001-M2": "failed", "EXP001-A1": "denied_fatal_error" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-EXP-BASE-MISMATCH",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-LOG-DOMAIN-INVALID"]
+        }
+      }
+    },
+    {
+      "id": "PED-EXP-06",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "exponentials",
+      "question_id": "exponentials_131",
+      "student_code": "STU-PED-64",
+      "scenario": "valid_method_arithmetic_slip",
+      "description": "Valid exponential decay formula (M1=2), arithmetic slip on M2=0, CA1 follow-through preserved (3/4).",
+      "prompt": "Compute remaining quantity under exponential decay",
+      "observed_steps": [
+        { "mark_id": "EXP131-M1", "correct": true },
+        { "mark_id": "EXP131-M2", "status": "failed", "note": "Rushed substitution slip." },
+        { "mark_id": "EXP131-CA1", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "pe06-e1", "step_index": 0, "observed_action": "Set up exponential decay formula cleanly", "correctness": "correct", "confidence": 80 },
+        { "id": "pe06-e2", "step_index": 1, "observed_action": "Copied wrong number under time pressure on final line", "correctness": "incorrect", "confidence": 45, "raw_evidence": { "remaining_seconds": 50, "time_pressure": true } }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 3,
+          "total_marks": 4,
+          "fatal_error_triggered": false,
+          "min_m_marks_awarded": 2,
+          "min_ca_marks_awarded": 1,
+          "step_statuses": { "EXP131-M1": "awarded", "EXP131-M2": "failed", "EXP131-CA1": "awarded_ca" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-XT-TIME-PRESSURE-SLIP",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true
+        }
+      }
+    },
+    {
+      "id": "PED-EXP-07",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_076",
+      "student_code": "STU-PED-65",
+      "scenario": "fatal_conceptual_error",
+      "description": "Valid domain check (M1=1), fatal illegal log(a+b) split (M2=0) denies all 4 downstream marks (1/6).",
+      "prompt": "Solve log(x+1) + log(x-2) = log(10)",
+      "observed_steps": [
+        { "mark_id": "LOG076-M1", "correct": true },
+        { "mark_id": "LOG076-M2", "status": "failed", "note": "Added arguments inside log." },
+        { "mark_id": "LOG076-M3", "consistent_with_prior": true },
+        { "mark_id": "LOG076-M4", "consistent_with_prior": true },
+        { "mark_id": "LOG076-A1", "correct": true },
+        { "mark_id": "LOG076-CA1", "consistent_with_prior": true }
+      ],
+      "reasoning_events": [
+        { "id": "pe07-e1", "step_index": 0, "observed_action": "Stated domain x > 2 correctly", "correctness": "correct", "confidence": 80 },
+        { "id": "pe07-e2", "step_index": 1, "observed_action": "Rewrote log(x+1) + log(x-2) as log(x+1+x-2)", "correctness": "incorrect", "confidence": 65, "tags": ["log_laws"] }
+      ],
+      "expected": {
+        "marks": {
+          "earned_marks": 1,
+          "total_marks": 6,
+          "fatal_error_triggered": true,
+          "fatal_mark_ids": ["LOG076-M2"],
+          "denied_fatal_count": 4,
+          "step_statuses": { "LOG076-M1": "awarded", "LOG076-M2": "failed", "LOG076-M3": "denied_fatal_error", "LOG076-M4": "denied_fatal_error", "LOG076-A1": "denied_fatal_error", "LOG076-CA1": "denied_fatal_error" }
+        },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-LOG-LAW-MISAPPLIED",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-P1-SEQ-FORMULA-CONFUSION", "ERR-P1-ALG-CANCEL-TERMS"]
+        },
+        "remediation": { "intervention_class": "conceptual_repair", "transfer_check_class": "TRN-LOG-COMBINE-AND-SWAP" }
+      }
+    },
+    {
+      "id": "PED-EXP-08",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_041",
+      "student_code": "STU-PED-66",
+      "scenario": "negative_assertion",
+      "description": "Accepting negative log argument fails M1 and denies non-FT CA1 while preserving valid equating marks (3/5).",
+      "prompt": "Solve log(x+1) = log(2x-3)",
+      "observed_steps": [
+        { "mark_id": "LOG041-M1", "status": "failed", "note": "Omitted positivity check x + 1 > 0." },
+        { "mark_id": "LOG041-M2", "correct": true },
+        { "mark_id": "LOG041-M3", "correct": true },
+        { "mark_id": "LOG041-A1", "correct": true },
+        { "mark_id": "LOG041-CA1", "status": "failed", "note": "Kept invalid negative root." }
+      ],
+      "reasoning_events": [
+        { "id": "pe08-e1", "step_index": 3, "observed_action": "Kept x = -3 giving negative log argument", "correctness": "incorrect", "confidence": 65, "tags": ["log_domain"] }
+      ],
+      "expected": {
+        "marks": { "earned_marks": 3, "total_marks": 5, "fatal_error_triggered": false },
+        "diagnosis": {
+          "primary_category_id": "ERR-P1-LOG-DOMAIN-INVALID",
+          "match_kind": "deterministic",
+          "requires_mark_citation": true,
+          "must_not_diagnose": ["ERR-XT-DOMAIN-RESTRICTION-OMISSION", "ERR-P1-EXP-BASE-MISMATCH"]
+        },
+        "remediation": { "transfer_check_class": "TRN-LOG-ROOT-VERIFICATION" }
+      }
+    },
+    {
+      "id": "PED-EXP-09",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_001",
+      "student_code": "STU-PED-67",
+      "scenario": "confidence_mismatch",
+      "description": "High confidence (90%, gap 30) on dropped log operator activates both ERR-XT-CONFIDENCE-MISMATCH and calibration focus.",
+      "prompt": "Evaluate log_2(4) - log_2(2)",
+      "reasoning_events": [
+        { "id": "pe09-e1", "step_index": 0, "observed_action": "Dropped log operator and wrote 4 - 2 = 2", "correctness": "incorrect", "confidence": 90, "tags": ["operator_neglect"] }
+      ],
+      "remediation_input": { "confidence_gap": 30 },
+      "expected": {
+        "diagnosis": {
+          "also_includes": ["ERR-XT-OPERATOR-NEGLECT", "ERR-XT-CONFIDENCE-MISMATCH"],
+          "min_hypotheses": 2,
+          "ambiguous": true
+        },
+        "remediation": {
+          "confidence_calibration_required": true,
+          "secondary_focus_includes": ["confidence_calibration"]
+        }
+      }
+    },
+    {
+      "id": "PED-EXP-10",
+      "paper_id": "paper1",
+      "family": "exponentials_logarithms",
+      "topic_id": "logarithms",
+      "question_id": "logarithms_076",
+      "student_code": "STU-PED-68",
+      "scenario": "ambiguous_multi_hypothesis",
+      "description": "Combined log law error and invalid negative log root yield ambiguous hypotheses and distinct transfer challenge.",
+      "prompt": "Solve log(x+1) + log(x-2) = log(10)",
+      "reasoning_events": [
+        { "id": "pe10-e1", "step_index": 2, "observed_action": "Combined log terms incorrectly and kept negative root in log argument", "correctness": "incorrect", "confidence": 65 }
+      ],
+      "remediation_input": { "remediation_completed": true },
+      "expected": {
+        "diagnosis": {
+          "allowed_top_categories": ["ERR-P1-LOG-LAW-MISAPPLIED", "ERR-P1-LOG-DOMAIN-INVALID"],
+          "min_hypotheses": 2,
+          "ambiguous": true
+        },
+        "remediation": {
+          "transfer_status": "ready_for_transfer",
+          "mandatory_next_stage": "transfer_challenge"
+        }
+      }
+    }
+  ]
+}
